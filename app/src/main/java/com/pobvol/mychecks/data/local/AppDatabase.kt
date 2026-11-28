@@ -1,3 +1,7 @@
+/*
+ *  My software is <a href="https://en.wikipedia.org/wiki/Free_software" target="_blank" rel="nofollow">Free Software</a>☯ and delivered as open source via <a href="https://github.com/pobvolcom/" target="_blank" rel="nofollow">GitHub</a>☯. You can download, install, operate, modify, and redistribute my software under the terms of the <a href="https://www.gnu.org/licenses/gpl-3.0" target="_blank" rel="nofollow">GNU General Public License v3</a>☯. Copyright © 2026 Volker Pobloth, pobvol Software Services, poppi66292@gmail.com. Developed with Google Android Studio and Gemini 3.5 Flash Lite and Gemini 3.6 Flash
+ */
+
 package com.pobvol.mychecks.data.local
 
 import android.content.Context
@@ -19,7 +23,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         ChecklistSubmissionEntity::class,
         ChecklistAnswerEntity::class,
     ],
-    version = 6,
+    version = 8,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -49,8 +53,27 @@ abstract class AppDatabase : RoomDatabase() {
                     "mychecksdb.sqlite3",
                 )
                     .addMigrations(
-                        //MIGRATION_1_2,
-                        //MIGRATION_2_3,
+                        object : androidx.room.migration.Migration(6, 7) {
+                            override fun migrate(db: SupportSQLiteDatabase) {
+                                try {
+                                    db.execSQL("ALTER TABLE categories ADD COLUMN icon TEXT DEFAULT NULL")
+                                } catch (_: Exception) {
+                                }
+                                try {
+                                    db.execSQL("ALTER TABLE categories ADD COLUMN color TEXT DEFAULT NULL")
+                                } catch (_: Exception) {
+                                }
+                            }
+                        },
+                        object : androidx.room.migration.Migration(7, 8) {
+                            override fun migrate(db: SupportSQLiteDatabase) {
+                                try {
+                                    db.execSQL("ALTER TABLE checklist_questions ADD COLUMN pos TEXT DEFAULT NULL")
+                                    db.execSQL("UPDATE checklist_questions SET pos = CAST(sortno AS TEXT) WHERE pos IS NULL OR pos = ''")
+                                } catch (_: Exception) {
+                                }
+                            }
+                        }
                     )
                     .fallbackToDestructiveMigration(true)
                     .addCallback(
@@ -75,6 +98,14 @@ abstract class AppDatabase : RoomDatabase() {
                                 db.execSQL("INSERT OR IGNORE INTO categories (category, title) VALUES ('UVV', 'UVV')")
                                 db.execSQL("INSERT OR IGNORE INTO categories (category, title) VALUES ('PERSONAL', 'Personal')")
 
+                            }
+
+                            override fun onOpen(db: SupportSQLiteDatabase) {
+                                super.onOpen(db)
+                                try {
+                                    db.execSQL("UPDATE checklist_questions SET pos = CAST(sortno AS TEXT) WHERE pos IS NULL OR pos = ''")
+                                } catch (_: Exception) {
+                                }
                             }
                         },
                     )

@@ -728,6 +728,7 @@ class MainViewModel(
                                 sortno = q.sortno,
                                 minValue = q.minValue,
                                 maxValue = q.maxValue,
+                                pos = q.pos,
                             )
                         )
                     }
@@ -772,6 +773,7 @@ class MainViewModel(
                         sortno = q.sortno,
                         minValue = q.minValue,
                         maxValue = q.maxValue,
+                        pos = q.pos,
                     )
                 )
             }
@@ -788,9 +790,11 @@ class MainViewModel(
         sortno: Int = 0,
         minValue: Double? = null,
         maxValue: Double? = null,
+        pos: String? = null,
     ) {
         val checklist = _selectedChecklistForQuestions.value ?: return
         val currentEdit = _questionToEdit.value
+        val effectiveRequired = !type.equals("header", ignoreCase = true) && required
         viewModelScope.launch(Dispatchers.IO) {
             if (currentEdit == null) {
                 val currentQuestions =
@@ -802,10 +806,11 @@ class MainViewModel(
                     description = description.ifBlank { null },
                     type = type,
                     options = options.ifBlank { null },
-                    required = required,
+                    required = effectiveRequired,
                     sortno = nextSortNo,
                     minValue = minValue,
                     maxValue = maxValue,
+                    pos = pos,
                 )
                 questionRepository.insertChecklistQuestion(newQuestion)
             } else {
@@ -814,9 +819,10 @@ class MainViewModel(
                     description = description.ifBlank { null },
                     type = type,
                     options = options.ifBlank { null },
-                    required = required,
+                    required = effectiveRequired,
                     minValue = minValue,
                     maxValue = maxValue,
+                    pos = pos,
                     timestamp = System.currentTimeMillis(),
                 )
                 questionRepository.updateChecklistQuestion(updated)
@@ -881,7 +887,7 @@ class MainViewModel(
             val questions =
                 questionRepository.getChecklistQuestionsByChecklistId(checklistId).first()
             val allRequiredAnswered = questions.all { q ->
-                !q.required || answers[q.id]?.value?.isNotBlank() == true
+                q.type.lowercase() == "header" || !q.required || answers[q.id]?.value?.isNotBlank() == true
             }
             val finalStatus = if (allRequiredAnswered) "COMPLETED" else "IN_PROGRESS"
 
@@ -980,7 +986,7 @@ class MainViewModel(
                 questionRepository.getChecklistQuestionsByChecklistId(normalizedSubmission.checklistid)
                     .first()
             val allRequiredAnswered = questions.all { q ->
-                !q.required || updatedAnswersMap[q.id]?.value?.isNotBlank() == true
+                q.type.lowercase() == "header" || !q.required || updatedAnswersMap[q.id]?.value?.isNotBlank() == true
             }
             val finalStatus = if (allRequiredAnswered) "COMPLETED" else "IN_PROGRESS"
 
@@ -1244,9 +1250,15 @@ class MainViewModel(
     suspend fun loadDemoDatabase(c: Context): Boolean {
         return withContext(Dispatchers.IO) {
             try {
-                val dbFile = c.getDatabasePath("mychecksdb.sqlite3")
                 AppDatabase.resetDatabaseInstance()
+
+                val dbFile = c.getDatabasePath("mychecksdb.sqlite3")
+                val walFile = c.getDatabasePath("mychecksdb.sqlite3-wal")
+                val shmFile = c.getDatabasePath("mychecksdb.sqlite3-shm")
+
                 if (dbFile.exists()) dbFile.delete()
+                if (walFile.exists()) walFile.delete()
+                if (shmFile.exists()) shmFile.delete()
 
                 val assetManager = c.assets
                 assetManager.open("demo_db.sqlite3").use { inputStream ->
@@ -1254,6 +1266,40 @@ class MainViewModel(
                         inputStream.copyTo(outputStream)
                     }
                 }
+
+                try {
+                    val db = android.database.sqlite.SQLiteDatabase.openDatabase(
+                        dbFile.absolutePath,
+                        null,
+                        android.database.sqlite.SQLiteDatabase.OPEN_READWRITE
+                    )
+                    try {
+                        db.execSQL("ALTER TABLE categories ADD COLUMN icon TEXT DEFAULT NULL")
+                    } catch (_: Exception) {
+                    }
+                    try {
+                        db.execSQL("ALTER TABLE categories ADD COLUMN color TEXT DEFAULT NULL")
+                    } catch (_: Exception) {
+                    }
+                    try {
+                        db.execSQL("ALTER TABLE checklist_questions ADD COLUMN pos TEXT DEFAULT NULL")
+                    } catch (_: Exception) {
+                    }
+                    try {
+                        db.execSQL("UPDATE checklist_questions SET pos = CAST(sortno AS TEXT) WHERE pos IS NULL OR pos = ''")
+                    } catch (_: Exception) {
+                    }
+                    try {
+                        db.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)")
+                        db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '4f74dda34e2d8347e3bcdcca081bdba3')")
+                    } catch (_: Exception) {
+                    }
+                    db.execSQL("PRAGMA user_version = 8")
+                    db.close()
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+
                 true
             } catch (e: Exception) {
                 e.printStackTrace()

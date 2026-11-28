@@ -1,3 +1,7 @@
+/*
+ *  My software is <a href="https://en.wikipedia.org/wiki/Free_software" target="_blank" rel="nofollow">Free Software</a>☯ and delivered as open source via <a href="https://github.com/pobvolcom/" target="_blank" rel="nofollow">GitHub</a>☯. You can download, install, operate, modify, and redistribute my software under the terms of the <a href="https://www.gnu.org/licenses/gpl-3.0" target="_blank" rel="nofollow">GNU General Public License v3</a>☯. Copyright © 2026 Volker Pobloth, pobvol Software Services, poppi66292@gmail.com. Developed with Google Android Studio and Gemini 3.5 Flash Lite and Gemini 3.6 Flash
+ */
+
 package com.pobvol.mychecks.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
@@ -46,9 +50,10 @@ import com.pobvol.mychecks.ui.theme.mychecksTheme
 fun AddEditQuestionDialog(
     questionToEdit: ChecklistQuestionEntity?,
     onDismiss: () -> Unit,
-    onSave: (title: String, description: String, type: String, options: String, required: Boolean, sortno: Int, minValue: Double?, maxValue: Double?) -> Unit,
+    onSave: (title: String, description: String, type: String, options: String, required: Boolean, sortno: Int, minValue: Double?, maxValue: Double?, pos: String?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    var posText by remember { mutableStateOf(questionToEdit?.pos ?: "") }
     var title by remember { mutableStateOf(questionToEdit?.title ?: "") }
     var description by remember { mutableStateOf(questionToEdit?.description ?: "") }
     var type by remember { mutableStateOf(questionToEdit?.type ?: "text") }
@@ -61,7 +66,8 @@ fun AddEditQuestionDialog(
     var titleError by remember { mutableStateOf(false) }
     var typeExpanded by remember { mutableStateOf(false) }
 
-    val answerTypes = listOf("text", "number", "checkbox", "combobox", "multiselect", "nfc", "qr-code")
+    val answerTypes =
+        listOf("header", "text", "number", "checkbox", "combobox", "multiselect", "nfc", "qr-code")
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -114,6 +120,16 @@ fun AddEditQuestionDialog(
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth(),
                     maxLines = 3,
+                )
+
+                OutlinedTextField(
+                    value = posText,
+                    onValueChange = { posText = it },
+                    label = { Text("Pos / Position No. (e.g. 1, 1.1)") },
+                    placeholder = { Text("e.g. 1, 1.1, 2.1") },
+                    singleLine = true,
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth(),
                 )
 
                 OutlinedTextField(
@@ -198,19 +214,21 @@ fun AddEditQuestionDialog(
                     )
                 }
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = stringResource(R.string.required_question),
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
-                    Switch(
-                        checked = required,
-                        onCheckedChange = { required = it },
-                    )
+                if (type != "header") {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.required_question),
+                            style = MaterialTheme.typography.bodyLarge,
+                        )
+                        Switch(
+                            checked = required,
+                            onCheckedChange = { required = it },
+                        )
+                    }
                 }
             }
         },
@@ -223,7 +241,16 @@ fun AddEditQuestionDialog(
                         val sortnoVal = sortnoText.toIntOrNull() ?: 0
                         val minVal = minValueText.toDoubleOrNull()
                         val maxVal = maxValueText.toDoubleOrNull()
-                        onSave(title, description, type, options, required, sortnoVal, minVal, maxVal)
+                        onSave(
+                            title,
+                            description,
+                            type,
+                            options,
+                            required,
+                            sortnoVal,
+                            minVal,
+                            maxVal,
+                            posText.ifBlank { null })
                     }
                 },
                 shape = RoundedCornerShape(12.dp),
@@ -249,7 +276,7 @@ fun AddEditQuestionDialogPreview() {
         AddEditQuestionDialog(
             questionToEdit = null,
             onDismiss = {},
-            onSave = { _, _, _, _, _, _, _, _ -> },
+            onSave = { _, _, _, _, _, _, _, _, _ -> },
         )
     }
 }

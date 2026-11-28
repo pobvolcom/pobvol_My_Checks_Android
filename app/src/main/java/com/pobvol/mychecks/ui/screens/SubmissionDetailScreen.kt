@@ -39,6 +39,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
@@ -495,36 +496,72 @@ fun SubmissionDetailScreen(
                     items = uiState.questionsForSelectedChecklist,
                     key = { it.id },
                 ) { question ->
-                    AnswerQuestionItem(
-                        question = question,
-                        currentAnswer = answersMap[question.id]?.value ?: "",
-                        onAnswerChanged = { value ->
-                            val current = answersMap[question.id] ?: AnswerInput()
-                            answersMap[question.id] = current.copy(value = value)
-                        },
-                        currentNotes = answersMap[question.id]?.notes ?: "",
-                        onNotesChanged = { notesVal ->
-                            val current = answersMap[question.id] ?: AnswerInput()
-                            answersMap[question.id] = current.copy(notes = notesVal)
-                        },
-                        currentImageUri = answersMap[question.id]?.imageUri
-                            ?: answersMap[question.id]?.imagePath,
-                        onImageChanged = { uri ->
-                            val current = answersMap[question.id] ?: AnswerInput()
-                            answersMap[question.id] = current.copy(
-                                imageUri = uri,
-                                imagePath = if (uri == null) null else current.imagePath
-                            )
-                        },
-                        isActiveNfcTarget = (activeNfcQuestionId == question.id),
-                        onActivateNfcScan = { activeNfcQuestionId = question.id },
-                        textBlocks = uiState.textBlocks,
-                        currentPictureSize = answersMap[question.id]?.pictureSize ?: "medium",
-                        onPictureSizeChanged = { size ->
-                            val current = answersMap[question.id] ?: AnswerInput()
-                            answersMap[question.id] = current.copy(pictureSize = size)
-                        },
-                    )
+                    if (question.type.lowercase() == "header") {
+                        Surface(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 12.dp, bottom = 4.dp),
+                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Column(modifier = Modifier.padding(14.dp)) {
+                                val headerTitleDisplay = if (!question.pos.isNullOrBlank()) {
+                                    if (question.pos.trim()
+                                            .endsWith(".")
+                                    ) "${question.pos.trim()} ${question.title}" else "${question.pos.trim()}. ${question.title}"
+                                } else {
+                                    question.title
+                                }
+                                Text(
+                                    text = headerTitleDisplay,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                                )
+                                if (!question.description.isNullOrBlank()) {
+                                    Spacer(modifier = Modifier.height(2.dp))
+                                    Text(
+                                        text = question.description,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(
+                                            alpha = 0.8f
+                                        )
+                                    )
+                                }
+                            }
+                        }
+                    } else {
+                        AnswerQuestionItem(
+                            question = question,
+                            currentAnswer = answersMap[question.id]?.value ?: "",
+                            onAnswerChanged = { value ->
+                                val current = answersMap[question.id] ?: AnswerInput()
+                                answersMap[question.id] = current.copy(value = value)
+                            },
+                            currentNotes = answersMap[question.id]?.notes ?: "",
+                            onNotesChanged = { notesVal ->
+                                val current = answersMap[question.id] ?: AnswerInput()
+                                answersMap[question.id] = current.copy(notes = notesVal)
+                            },
+                            currentImageUri = answersMap[question.id]?.imageUri
+                                ?: answersMap[question.id]?.imagePath,
+                            onImageChanged = { uri ->
+                                val current = answersMap[question.id] ?: AnswerInput()
+                                answersMap[question.id] = current.copy(
+                                    imageUri = uri,
+                                    imagePath = if (uri == null) null else current.imagePath
+                                )
+                            },
+                            isActiveNfcTarget = (activeNfcQuestionId == question.id),
+                            onActivateNfcScan = { activeNfcQuestionId = question.id },
+                            textBlocks = uiState.textBlocks,
+                            currentPictureSize = answersMap[question.id]?.pictureSize ?: "medium",
+                            onPictureSizeChanged = { size ->
+                                val current = answersMap[question.id] ?: AnswerInput()
+                                answersMap[question.id] = current.copy(pictureSize = size)
+                            },
+                        )
+                    }
                 }
             }
 

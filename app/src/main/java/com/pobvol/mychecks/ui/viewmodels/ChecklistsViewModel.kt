@@ -192,6 +192,7 @@ class ChecklistsViewModel(
                         sortno = q.sortno,
                         minValue = q.minValue,
                         maxValue = q.maxValue,
+                        pos = q.pos,
                     )
                 )
             }
@@ -234,6 +235,7 @@ class ChecklistsViewModel(
                                 sortno = q.sortno,
                                 minValue = q.minValue,
                                 maxValue = q.maxValue,
+                                pos = q.pos,
                             )
                         )
                     }

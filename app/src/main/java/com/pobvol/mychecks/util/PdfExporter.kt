@@ -539,13 +539,46 @@ object PdfExporter {
 
         val sortedQuestions =
             questions.sortedWith(compareBy({ it.sortno }, { it.id })).filter { q ->
-                val answerEntity = answersMap[q.id]
-                val hasAnswer =
-                    !answerEntity?.value.isNullOrBlank() || !answerEntity?.imagePath.isNullOrBlank()
-                settings.includeUnansweredQuestions || hasAnswer
+                if (q.type.lowercase() == "header") {
+                    true
+                } else {
+                    val answerEntity = answersMap[q.id]
+                    val hasAnswer =
+                        !answerEntity?.value.isNullOrBlank() || !answerEntity?.imagePath.isNullOrBlank()
+                    settings.includeUnansweredQuestions || hasAnswer
+                }
             }
 
         sortedQuestions.forEachIndexed { qIndex, q ->
+
+            if (q.type.lowercase() == "header") {
+                y += 18f
+                if (y + 40 > bottomLimit) {
+                    startNewPage()
+                    y += 30f
+                }
+                canvas.drawLine(startX, y - 6f, endX, y - 6f, dividerPaint)
+                paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+                paint.textSize = 12f
+                paint.color = Color.BLACK
+                val headerTitle = if (!q.pos.isNullOrBlank()) {
+                    if (q.pos.trim()
+                            .endsWith(".")
+                    ) "${q.pos.trim()} ${q.title}" else "${q.pos.trim()}. ${q.title}"
+                } else {
+                    q.title
+                }
+                canvas.drawText(headerTitle, startX + 6f, y + 8f, paint)
+                if (!q.description.isNullOrBlank()) {
+                    paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
+                    paint.textSize = 9f
+                    paint.color = Color.DKGRAY
+                    canvas.drawText(q.description, startX + 6f, y + 20f, paint)
+                    y += 12f
+                }
+                y += 16f
+                return@forEachIndexed
+            }
 
             val answerEntity = answersMap[q.id]
             val answerValueRaw = answerEntity?.value ?: context.getString(R.string.pdf_no_answer)
@@ -664,7 +697,11 @@ object PdfExporter {
                 paint.textSize = 10f
                 paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
                 paint.textAlign = Paint.Align.LEFT
-                canvas.drawText("${qIndex + 1}", 46f, y + 10f, paint)
+                paint.color = Color.BLACK
+                val posStr = q.pos?.ifBlank { null } ?: ""
+                if (posStr.isNotBlank()) {
+                    canvas.drawText(posStr, 46f, y + 10f, paint)
+                }
 
 
                 // LEFT BLOCK RENDERING (Title -> Left Answer -> Notes -> Picture)

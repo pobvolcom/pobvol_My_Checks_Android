@@ -443,13 +443,13 @@ fun StartOptionBox(
                 shadowElevation = 2.dp,
             ) {
                 Box(
-                    modifier = Modifier.padding(8.dp),
+                    modifier = Modifier.padding(0.dp),
                     contentAlignment = Alignment.Center,
                 ) {
                     Image(
                         painter = painterResource(id = imageResId),
                         contentDescription = null,
-                        modifier = Modifier.size(64.dp),
+                        modifier = Modifier.size(96.dp),
                         contentScale = ContentScale.Fit,
                     )
                 }

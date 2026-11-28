@@ -77,7 +77,7 @@ fun ChecklistQuestionsScreen(
     onMoveQuestionUp: (ChecklistQuestionEntity) -> Unit = {},
     onMoveQuestionDown: (ChecklistQuestionEntity) -> Unit = {},
     onDismissAddEditQuestionDialog: () -> Unit,
-    onSaveQuestion: (title: String, description: String, type: String, options: String, required: Boolean, sortno: Int, minValue: Double?, maxValue: Double?) -> Unit,
+    onSaveQuestion: (title: String, description: String, type: String, options: String, required: Boolean, sortno: Int, minValue: Double?, maxValue: Double?, pos: String?) -> Unit,
     onDismissDeleteQuestionDialog: () -> Unit,
     onConfirmDeleteQuestion: () -> Unit,
     onUserMessageShown: () -> Unit,
@@ -257,8 +257,10 @@ fun QuestionItem(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                val titleDisplay =
+                    if (!question.pos.isNullOrBlank()) "${question.pos}. ${question.title}" else question.title
                 Text(
-                    text = question.title,
+                    text = titleDisplay,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f),
@@ -416,7 +418,7 @@ fun ChecklistQuestionsScreenPreview() {
             onMoveQuestionUp = {},
             onMoveQuestionDown = {},
             onDismissAddEditQuestionDialog = {},
-            onSaveQuestion = { _, _, _, _, _, _, _, _ -> },
+            onSaveQuestion = { _, _, _, _, _, _, _, _, _ -> },
             onDismissDeleteQuestionDialog = {},
             onConfirmDeleteQuestion = {},
             onUserMessageShown = {},
@@ -428,6 +430,7 @@ fun ChecklistQuestionsScreenPreview() {
 @Composable
 fun getAnswerTypeLabel(type: String): String {
     return when (type.lowercase()) {
+        "header" -> stringResource(R.string.answer_type_header)
         "text" -> stringResource(R.string.answer_type_text)
         "number" -> stringResource(R.string.answer_type_number)
         "checkbox" -> stringResource(R.string.answer_type_checkbox)
