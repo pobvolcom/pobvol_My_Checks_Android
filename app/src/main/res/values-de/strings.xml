@@ -95,6 +95,8 @@
     <string name="qr_code_content">QR-Code-Inhalt</string>
     <string name="scan_or_enter_qr">QR-Code-Daten scannen oder eingeben</string>
     <string name="scan_qr_button">QR-Code scannen</string>
+    <string name="open_in_browser">Link im Browser öffnen</string>
+    <string name="msg_cannot_open_browser">Link kann nicht im Browser geöffnet werden</string>
     <string name="enter_response">Antwort eingeben</string>
     <string name="answer_notes_optional">Antwortnotizen (Optional)</string>
     <string name="general_settings">Allgemeine Einstellungen</string>

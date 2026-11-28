@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Cameraswitch
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.FlashOff
@@ -40,7 +41,9 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -71,6 +74,7 @@ import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.common.InputImage
 import com.pobvol.mychecks.R
+import com.pobvol.mychecks.util.UrlUtil
 
 private const val TAG = "QrCodeScanner"
 
@@ -401,19 +405,51 @@ fun QrCodeScannerDialog(
                     }
                 }
 
+                val manualUrl = remember(manualQrText) { UrlUtil.extractUrl(manualQrText) }
+
                 OutlinedTextField(
                     value = manualQrText,
                     onValueChange = { manualQrText = it },
                     label = { Text(stringResource(R.string.manual_qr_input)) },
                     placeholder = { Text(stringResource(R.string.enter_simulate_qr)) },
                     singleLine = true,
+                    trailingIcon = if (manualUrl != null) {
+                        {
+                            IconButton(onClick = { UrlUtil.openInBrowser(context, manualUrl) }) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                                    contentDescription = stringResource(R.string.open_in_browser),
+                                    tint = MaterialTheme.colorScheme.primary,
+                                )
+                            }
+                        }
+                    } else null,
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth(),
                 )
 
+                if (manualUrl != null) {
+                    FilledTonalButton(
+                        onClick = { UrlUtil.openInBrowser(context, manualUrl) },
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                            contentDescription = null,
+                            modifier = Modifier.padding(end = 8.dp),
+                        )
+                        Text(stringResource(R.string.open_in_browser))
+                    }
+                }
+
                 Button(
                     onClick = {
-                        val simulated = "QR-CODE-${(100000..999999).random()}"
+                        val simulated = if ((0..1).random() == 0) {
+                            "https://en.wikipedia.org/wiki/Free_software"
+                        } else {
+                            "QR-CODE-${(100000..999999).random()}"
+                        }
                         onQrCodeScanned(simulated)
                     },
                     shape = RoundedCornerShape(12.dp),

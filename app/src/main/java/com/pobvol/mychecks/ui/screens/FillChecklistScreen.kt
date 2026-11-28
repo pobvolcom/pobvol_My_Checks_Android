@@ -29,6 +29,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.HelpCenter
 import androidx.compose.material.icons.automirrored.rounded.Note
+import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.CalendarToday
 import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.Cancel
@@ -48,6 +49,7 @@ import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -96,6 +98,7 @@ import com.pobvol.mychecks.ui.components.QrCodeScannerDialog
 import com.pobvol.mychecks.ui.theme.mychecksTheme
 import com.pobvol.mychecks.util.DateUtil
 import com.pobvol.mychecks.util.PdfExporter
+import com.pobvol.mychecks.util.UrlUtil
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -651,6 +654,8 @@ fun AnswerQuestionItem(
     onPictureSizeChanged: (String) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
+    val context = LocalContext.current
+
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -850,6 +855,7 @@ fun AnswerQuestionItem(
 
                 "qr-code", "qrcode" -> {
                     var isQrScannerOpen by remember { mutableStateOf(false) }
+                    val urlToOpen = remember(currentAnswer) { UrlUtil.extractUrl(currentAnswer) }
 
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedTextField(
@@ -860,9 +866,41 @@ fun AnswerQuestionItem(
                             singleLine = false,
                             minLines = 3,
                             maxLines = 6,
+                            trailingIcon = if (urlToOpen != null) {
+                                {
+                                    IconButton(onClick = {
+                                        UrlUtil.openInBrowser(
+                                            context,
+                                            urlToOpen
+                                        )
+                                    }) {
+                                        Icon(
+                                            imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                                            contentDescription = stringResource(R.string.open_in_browser),
+                                            tint = MaterialTheme.colorScheme.primary,
+                                        )
+                                    }
+                                }
+                            } else null,
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.fillMaxWidth(),
                         )
+
+                        if (urlToOpen != null) {
+                            FilledTonalButton(
+                                onClick = { UrlUtil.openInBrowser(context, urlToOpen) },
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                                    contentDescription = null,
+                                    modifier = Modifier.padding(end = 8.dp),
+                                )
+                                Text(stringResource(R.string.open_in_browser))
+                            }
+                        }
+
                         Button(
                             onClick = { isQrScannerOpen = true },
                             shape = RoundedCornerShape(12.dp),
@@ -953,6 +991,24 @@ fun AnswerQuestionItem(
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.fillMaxWidth(),
                     )
+
+                    val textUrlToOpen =
+                        remember(currentAnswer) { UrlUtil.extractUrl(currentAnswer) }
+                    if (textUrlToOpen != null) {
+                        Spacer(modifier = Modifier.height(8.dp))
+                        FilledTonalButton(
+                            onClick = { UrlUtil.openInBrowser(context, textUrlToOpen) },
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                                contentDescription = null,
+                                modifier = Modifier.padding(end = 8.dp),
+                            )
+                            Text(stringResource(R.string.open_in_browser))
+                        }
+                    }
                 }
             }
 
@@ -1025,7 +1081,6 @@ fun AnswerQuestionItem(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            val context = LocalContext.current
             var tempCameraUri by remember { mutableStateOf<Uri?>(null) }
 
             val cameraLauncher =
