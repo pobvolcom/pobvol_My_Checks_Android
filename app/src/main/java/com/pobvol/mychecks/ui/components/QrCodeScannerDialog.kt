@@ -124,10 +124,15 @@ fun QrCodeScannerDialog(
     val cameraExecutor = remember { Executors.newSingleThreadExecutor() }
 
     val scanner = remember {
-        val options = BarcodeScannerOptions.Builder()
-            .setBarcodeFormats(Barcode.FORMAT_ALL_FORMATS)
-            .build()
-        BarcodeScanning.getClient(options)
+        try {
+            val options = BarcodeScannerOptions.Builder()
+                .setBarcodeFormats(Barcode.FORMAT_ALL_FORMATS)
+                .build()
+            BarcodeScanning.getClient(options)
+        } catch (e: Exception) {
+            Log.e(TAG, "Error initializing BarcodeScanner", e)
+            null
+        }
     }
 
     val cameraProviderRef = rememberUpdatedState(cameraProvider)
@@ -144,7 +149,7 @@ fun QrCodeScannerDialog(
                 Log.e(TAG, "Error shutting down camera executor", e)
             }
             try {
-                scanner.close()
+                scanner?.close()
             } catch (e: Exception) {
                 Log.e(TAG, "Error closing scanner", e)
             }
@@ -201,13 +206,14 @@ fun QrCodeScannerDialog(
 
             imageAnalysis.setAnalyzer(cameraExecutor) { imageProxy ->
                 val mediaImage = imageProxy.image
-                if (mediaImage != null && !isScanned) {
+                val sc = scanner
+                if (mediaImage != null && !isScanned && sc != null) {
                     try {
                         val image = InputImage.fromMediaImage(
                             mediaImage,
                             imageProxy.imageInfo.rotationDegrees,
                         )
-                        scanner.process(image)
+                        sc.process(image)
                             .addOnSuccessListener { barcodes ->
                                 if (!isScanned) {
                                     for (barcode in barcodes) {
