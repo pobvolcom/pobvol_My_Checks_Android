@@ -325,6 +325,11 @@ Durch Klicken auf [Akzeptieren &amp; Zustimmen] bestätigen Sie, dass Sie diese 
     <string name="numeric_values_dual">Numerische Werte (Reihe 1 &amp; 2)</string>
     <string name="series_1">• Reihe 1: </string>
     <string name="series_2">• Reihe 2: </string>
+    <string name="export_charts_pdf">Diagramme als PDF exportieren</string>
+    <string name="msg_charts_pdf_exported">Diagramm-PDF gespeichert: %1$s</string>
+    <string name="msg_charts_pdf_export_failed">Export der Diagramme als PDF fehlgeschlagen</string>
+    <string name="chart_no_submissions">Noch keine Protokolle vorhanden.</string>
+    <string name="chart_no_answers">Keine Antworten vorhanden.</string>
     <string name="menu_clear_cache">App-Cache leeren</string>
     <string name="clear_cache_confirm_title">App-Cache leeren?</string>
     <string name="clear_cache_confirm_message">Dadurch werden temporäre Cache-Dateien gelöscht (wie temporäre Kamerafotos und generierte PDF-Vorschauen).</string>

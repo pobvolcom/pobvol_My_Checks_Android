@@ -325,6 +325,11 @@ En cliquant sur « Accepter et Accepter », vous confirmez avoir lu, compris et 
     <string name="numeric_values_dual">Valeurs numériques (Série 1 &amp; 2)</string>
     <string name="series_1">• Série 1: </string>
     <string name="series_2">• Série 2: </string>
+    <string name="export_charts_pdf">Exporter les graphiques en PDF</string>
+    <string name="msg_charts_pdf_exported">PDF des graphiques enregistré : %1$s</string>
+    <string name="msg_charts_pdf_export_failed">Échec de l\'exportation des graphiques en PDF</string>
+    <string name="chart_no_submissions">Aucune soumission enregistrée pour le moment.</string>
+    <string name="chart_no_answers">Aucune réponse enregistrée.</string>
     <string name="menu_clear_cache">Vider le cache de l\'application</string>
     <string name="clear_cache_confirm_title">Vider le cache de l\'application ?</string>
     <string name="clear_cache_confirm_message">Cela supprimera les fichiers temporaires mis en cache (tels que les photos de caméra temporaires et les aperçus PDF générés).</string>

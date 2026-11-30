@@ -22,9 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.automirrored.rounded.Help
 import androidx.compose.material.icons.rounded.Menu
-import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -262,19 +260,19 @@ fun StartScreen(
 
                 actions = {
 
-                    IconButton(onClick = onOpenHelpClick) {
+                    /*IconButton(onClick = onOpenHelpClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.Help,
                             contentDescription = stringResource(R.string.help),
                         )
-                    }
+                    }*/
 
-                    IconButton(onClick = onOpenSettingsClick) {
+                    /*IconButton(onClick = onOpenSettingsClick) {
                         Icon(
                             imageVector = Icons.Rounded.Settings,
                             contentDescription = stringResource(R.string.settings_content_description),
                         )
-                    }
+                    }*/
                 },
 
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -449,7 +447,7 @@ fun StartOptionBox(
                     Image(
                         painter = painterResource(id = imageResId),
                         contentDescription = null,
-                        modifier = Modifier.size(96.dp),
+                        modifier = Modifier.size(80.dp),
                         contentScale = ContentScale.Fit,
                     )
                 }

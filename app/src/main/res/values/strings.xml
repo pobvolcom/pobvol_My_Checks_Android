@@ -327,6 +327,11 @@ By clicking [Accept &amp; Agree], you confirm that you have read, understood and
     <string name="numeric_values_dual">Numeric Values (Series 1 &amp; 2)</string>
     <string name="series_1">• Series 1: </string>
     <string name="series_2">• Series 2: </string>
+    <string name="export_charts_pdf">Export charts as PDF</string>
+    <string name="msg_charts_pdf_exported">Charts PDF saved: %1$s</string>
+    <string name="msg_charts_pdf_export_failed">Failed to export charts PDF</string>
+    <string name="chart_no_submissions">No submissions recorded yet.</string>
+    <string name="chart_no_answers">No submission answers recorded.</string>
     <string name="menu_clear_cache">Clear App Cache</string>
     <string name="clear_cache_confirm_title">Clear App Cache?</string>
     <string name="clear_cache_confirm_message">This will delete temporary cached files (such as temporary camera photos and generated PDF previews).</string>

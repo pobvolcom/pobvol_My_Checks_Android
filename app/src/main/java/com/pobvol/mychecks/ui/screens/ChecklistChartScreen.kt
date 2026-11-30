@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
@@ -25,21 +26,26 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Analytics
+import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,6 +54,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -58,7 +65,13 @@ import com.pobvol.mychecks.data.local.ChecklistEntity
 import com.pobvol.mychecks.data.local.ChecklistSubmissionEntity
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.ChecklistUiState
+import com.pobvol.mychecks.util.ChartPdfExportData
+import com.pobvol.mychecks.util.ChartPdfExporter
 import com.pobvol.mychecks.util.DateUtil
+import com.pobvol.mychecks.util.PdfExporter
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.log10
@@ -253,6 +266,11 @@ fun ChecklistChartScreen(
 ) {
     BackHandler(onBack = onBackClick)
 
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+    val snackbarHostState = remember { SnackbarHostState() }
+    var isExportingPdf by remember { mutableStateOf(false) }
+
     val systemDark = isSystemInDarkTheme()
     val isDarkTheme = when (uiState.userSettings.themeMode) {
         ThemeMode.LIGHT -> false
@@ -297,8 +315,78 @@ fun ChecklistChartScreen(
         ""
     }
 
+    val activeFilterLabel = when (chartTimeMode) {
+        ChartTimeMode.ALL -> stringResource(R.string.chart_filter_all)
+        ChartTimeMode.ONE_MONTH -> stringResource(R.string.chart_filter_1m)
+        ChartTimeMode.SIX_MONTHS -> stringResource(R.string.chart_filter_6m)
+    }
+    val submissionsChartTitle =
+        stringResource(R.string.submissions_per_day) + " (${submissions.size})" + dateRangeStr
+    val numericValueLabel = stringResource(R.string.numeric_value)
+    val numericValuesDualLabel = stringResource(R.string.numeric_values_dual)
+    val series1Prefix = stringResource(R.string.series_1)
+    val series2Prefix = stringResource(R.string.series_2)
+    val noSubmissionsText = stringResource(R.string.chart_no_submissions)
+    val noAnswersText = stringResource(R.string.chart_no_answers)
+    val exportChartsPdfLabel = stringResource(R.string.export_charts_pdf)
+    val chartsPdfExportedFormat = stringResource(R.string.msg_charts_pdf_exported, "%s")
+    val chartsPdfExportFailedMsg = stringResource(R.string.msg_charts_pdf_export_failed)
+
+    val singleSeriesAreaData = remember(filteredSubmissions, uiState.answers, numberQuestions) {
+        if (numberQuestions.isEmpty()) {
+            emptyList()
+        } else {
+            val q1 = numberQuestions[0]
+            filteredSubmissions.map { sub ->
+                val subAnswers = uiState.answers.filter { it.submissionid == sub.id }
+                val rawV1 = subAnswers.find { it.questionid == q1.id }?.value ?: ""
+                val v1 = rawV1.replace(',', '.').toDoubleOrNull() ?: 0.0
+                Pair(sub.date.ifBlank { "Sub #${sub.id}" }, v1)
+            }
+        }
+    }
+
+    val singleSeriesLineData = remember(submissions, uiState.answers, numberQuestions) {
+        if (numberQuestions.size != 1) {
+            emptyList()
+        } else {
+            val q1 = numberQuestions[0]
+            submissions.mapNotNull { sub ->
+                val subAnswers = uiState.answers.filter { it.submissionid == sub.id }
+                val v1 = subAnswers.find { it.questionid == q1.id }?.value
+                    ?.replace(',', '.')
+                    ?.toDoubleOrNull()
+                if (v1 != null) Pair(sub.date, v1) else null
+            }
+        }
+    }
+
+    val dualSeriesLineData = remember(submissions, uiState.answers, numberQuestions) {
+        if (numberQuestions.size < 2) {
+            emptyList()
+        } else {
+            val q1 = numberQuestions[0]
+            val q2 = numberQuestions[1]
+            submissions.mapNotNull { sub ->
+                val subAnswers = uiState.answers.filter { it.submissionid == sub.id }
+                val v1 = subAnswers.find { it.questionid == q1.id }?.value
+                    ?.replace(',', '.')
+                    ?.toDoubleOrNull()
+                val v2 = subAnswers.find { it.questionid == q2.id }?.value
+                    ?.replace(',', '.')
+                    ?.toDoubleOrNull()
+                if (v1 != null || v2 != null) {
+                    Triple(sub.date, v1 ?: 0.0, v2 ?: 0.0)
+                } else {
+                    null
+                }
+            }
+        }
+    }
+
     Scaffold(
         modifier = modifier.fillMaxSize(),
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
         topBar = {
             CenterAlignedTopAppBar(
                 title = { Text(checklist.title, maxLines = 1, fontWeight = FontWeight.Bold) },
@@ -308,6 +396,82 @@ fun ChecklistChartScreen(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                             contentDescription = stringResource(R.string.back),
                         )
+                    }
+                },
+                actions = {
+                    IconButton(
+                        enabled = !isExportingPdf,
+                        onClick = {
+                            if (isExportingPdf) return@IconButton
+                            isExportingPdf = true
+                            val exportData = ChartPdfExportData(
+                                checklist = checklist,
+                                preferredLang = preferredLang,
+                                timeFilterLabel = activeFilterLabel,
+                                dateRangeStr = dateRangeStr,
+                                submissionsChartTitle = submissionsChartTitle,
+                                submissionsPerPeriod = submissionsPerPeriod,
+                                areaChartTitle = numberQuestions.firstOrNull()?.let {
+                                    "$numericValueLabel: ${it.title}"
+                                },
+                                areaChartData = singleSeriesAreaData,
+                                singleLineChartTitle = if (numberQuestions.size == 1) {
+                                    "$numericValueLabel: ${numberQuestions[0].title}"
+                                } else {
+                                    null
+                                },
+                                singleLineChartData = singleSeriesLineData,
+                                dualLineChartTitle = if (numberQuestions.size >= 2) {
+                                    numericValuesDualLabel
+                                } else {
+                                    null
+                                },
+                                dualSeries1Legend = if (numberQuestions.size >= 2) {
+                                    series1Prefix + numberQuestions[0].title
+                                } else {
+                                    null
+                                },
+                                dualSeries2Legend = if (numberQuestions.size >= 2) {
+                                    series2Prefix + numberQuestions[1].title
+                                } else {
+                                    null
+                                },
+                                dualLineChartData = dualSeriesLineData,
+                                noSubmissionsText = noSubmissionsText,
+                                noAnswersText = noAnswersText,
+                                footerText = uiState.userSettings.pdfFooterText,
+                            )
+                            coroutineScope.launch {
+                                val result = withContext(Dispatchers.IO) {
+                                    ChartPdfExporter.exportChartsPdf(context, exportData)
+                                }
+                                isExportingPdf = false
+                                if (result != null) {
+                                    PdfExporter.openPdfCacheFile(
+                                        context = context,
+                                        cacheFile = result.cacheFile,
+                                        shareTitle = exportChartsPdfLabel,
+                                    )
+                                    snackbarHostState.showSnackbar(
+                                        String.format(chartsPdfExportedFormat, result.fileName)
+                                    )
+                                } else {
+                                    snackbarHostState.showSnackbar(chartsPdfExportFailedMsg)
+                                }
+                            }
+                        },
+                    ) {
+                        if (isExportingPdf) {
+                            CircularProgressIndicator(
+                                modifier = Modifier.size(20.dp),
+                                strokeWidth = 2.dp,
+                            )
+                        } else {
+                            Icon(
+                                imageVector = Icons.Rounded.PictureAsPdf,
+                                contentDescription = stringResource(R.string.export_charts_pdf),
+                            )
+                        }
                     }
                 },
                 colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
@@ -365,7 +529,7 @@ fun ChecklistChartScreen(
                                 tint = MaterialTheme.colorScheme.primary
                             )
                             Text(
-                                text = stringResource(R.string.submissions_per_day) + " (${submissions.size})" + dateRangeStr,
+                                text = submissionsChartTitle,
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                             )
@@ -373,7 +537,7 @@ fun ChecklistChartScreen(
                         Spacer(modifier = Modifier.height(16.dp))
                         if (submissionsPerPeriod.isEmpty()) {
                             Text(
-                                text = "No submissions recorded yet.",
+                                text = noSubmissionsText,
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -402,29 +566,21 @@ fun ChecklistChartScreen(
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Text(
-                                text = stringResource(R.string.numeric_value) + ": ${q1.title}",
+                                text = "$numericValueLabel: ${q1.title}",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                             )
                             Spacer(modifier = Modifier.height(16.dp))
 
-                            val singleSeriesData = filteredSubmissions.map { sub ->
-                                val subAnswers =
-                                    uiState.answers.filter { it.submissionid == sub.id }
-                                val rawV1 = subAnswers.find { it.questionid == q1.id }?.value ?: ""
-                                val v1 = rawV1.replace(',', '.').toDoubleOrNull() ?: 0.0
-                                Pair(sub.date.ifBlank { "Sub #${sub.id}" }, v1)
-                            }
-
-                            if (singleSeriesData.isEmpty()) {
+                            if (singleSeriesAreaData.isEmpty()) {
                                 Text(
-                                    text = "No submission answers recorded.",
+                                    text = noAnswersText,
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             } else {
                                 SingleSeriesAreaChart(
-                                    data = singleSeriesData,
+                                    data = singleSeriesAreaData,
                                     isDarkTheme = isDarkTheme,
                                     chartTimeMode = chartTimeMode,
                                     preferredLang = preferredLang
@@ -448,25 +604,15 @@ fun ChecklistChartScreen(
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Text(
-                                text = stringResource(R.string.numeric_value) + ": ${q1.title}",
+                                text = "$numericValueLabel: ${q1.title}",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                             )
                             Spacer(modifier = Modifier.height(16.dp))
 
-                            val singleSeriesLineData = submissions.mapNotNull { sub ->
-                                val subAnswers =
-                                    uiState.answers.filter { it.submissionid == sub.id }
-                                val v1 = subAnswers.find { it.questionid == q1.id }?.value?.replace(
-                                    ',',
-                                    '.'
-                                )?.toDoubleOrNull()
-                                if (v1 != null) Pair(sub.date, v1) else null
-                            }
-
                             if (singleSeriesLineData.isEmpty()) {
                                 Text(
-                                    text = "No submission answers recorded.",
+                                    text = noAnswersText,
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
@@ -494,47 +640,27 @@ fun ChecklistChartScreen(
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Text(
-                                text = stringResource(R.string.numeric_values_dual),
+                                text = numericValuesDualLabel,
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text = stringResource(R.string.series_1) + q1.title + "\n" + stringResource(
-                                    R.string.series_2
-                                ) + q2.title,
+                                text = series1Prefix + q1.title + "\n" + series2Prefix + q2.title,
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                             Spacer(modifier = Modifier.height(16.dp))
 
-                            val seriesData = submissions.mapNotNull { sub ->
-                                val subAnswers =
-                                    uiState.answers.filter { it.submissionid == sub.id }
-                                val v1 = subAnswers.find { it.questionid == q1.id }?.value?.replace(
-                                    ',',
-                                    '.'
-                                )?.toDoubleOrNull()
-                                val v2 = subAnswers.find { it.questionid == q2.id }?.value?.replace(
-                                    ',',
-                                    '.'
-                                )?.toDoubleOrNull()
-                                if (v1 != null || v2 != null) {
-                                    Triple(sub.date, v1 ?: 0.0, v2 ?: 0.0)
-                                } else {
-                                    null
-                                }
-                            }
-
-                            if (seriesData.isEmpty()) {
+                            if (dualSeriesLineData.isEmpty()) {
                                 Text(
-                                    text = "No submission answers recorded.",
+                                    text = noAnswersText,
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                             } else {
                                 DualSeriesLineChart(
-                                    data = seriesData,
+                                    data = dualSeriesLineData,
                                     isDarkTheme = isDarkTheme,
                                     chartTimeMode = chartTimeMode,
                                     preferredLang = preferredLang

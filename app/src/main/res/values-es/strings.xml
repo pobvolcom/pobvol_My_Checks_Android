@@ -325,6 +325,11 @@ Al hacer clic en [Aceptar y Aceptar], confirmas que has leído, entendido y acep
     <string name="numeric_values_dual">Valores numéricos (Serie 1 y 2)</string>
     <string name="series_1">• Serie 1: </string>
     <string name="series_2">• Serie 2: </string>
+    <string name="export_charts_pdf">Exportar gráficos como PDF</string>
+    <string name="msg_charts_pdf_exported">PDF de gráficos guardado: %1$s</string>
+    <string name="msg_charts_pdf_export_failed">Error al exportar los gráficos a PDF</string>
+    <string name="chart_no_submissions">Aún no hay envíos registrados.</string>
+    <string name="chart_no_answers">No hay respuestas registradas.</string>
     <string name="menu_clear_cache">Borrar caché de la app</string>
     <string name="clear_cache_confirm_title">¿Borrar caché de la app?</string>
     <string name="clear_cache_confirm_message">Esto eliminará los archivos temporales en caché (como fotos de cámara temporales y vistas previas de PDF).</string>

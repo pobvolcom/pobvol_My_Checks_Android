@@ -539,44 +539,47 @@ object PdfExporter {
 
         val sortedQuestions =
             questions.sortedWith(compareBy({ it.sortno }, { it.id })).filter { q ->
-                if (q.type.lowercase() == "header") {
-                    true
-                } else {
-                    val answerEntity = answersMap[q.id]
-                    val hasAnswer =
-                        !answerEntity?.value.isNullOrBlank() || !answerEntity?.imagePath.isNullOrBlank()
-                    settings.includeUnansweredQuestions || hasAnswer
-                }
+                val answerEntity = answersMap[q.id]
+                val hasAnswer =
+                    !answerEntity?.value.isNullOrBlank() || !answerEntity?.imagePath.isNullOrBlank()
+                q.type.lowercase() == "header" || settings.includeUnansweredQuestions || hasAnswer
             }
 
         sortedQuestions.forEachIndexed { qIndex, q ->
 
             if (q.type.lowercase() == "header") {
-                y += 18f
-                if (y + 40 > bottomLimit) {
-                    startNewPage()
-                    y += 30f
-                }
-                canvas.drawLine(startX, y - 6f, endX, y - 6f, dividerPaint)
-                paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-                paint.textSize = 12f
-                paint.color = Color.BLACK
-                val headerTitle = if (!q.pos.isNullOrBlank()) {
+                val headerText = if (!q.pos.isNullOrBlank()) {
                     if (q.pos.trim()
                             .endsWith(".")
                     ) "${q.pos.trim()} ${q.title}" else "${q.pos.trim()}. ${q.title}"
                 } else {
                     q.title
                 }
-                canvas.drawText(headerTitle, startX + 6f, y + 8f, paint)
-                if (!q.description.isNullOrBlank()) {
-                    paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
-                    paint.textSize = 9f
-                    paint.color = Color.DKGRAY
-                    canvas.drawText(q.description, startX + 6f, y + 20f, paint)
-                    y += 12f
+
+                val headerHeight = if (!q.description.isNullOrBlank()) 36f else 24f
+                if (y + headerHeight > bottomLimit) {
+                    startNewPage()
                 }
-                y += 16f
+
+                val bgPaint = Paint().apply {
+                    color = Color.parseColor("#E8EEF5")
+                    style = Paint.Style.FILL
+                }
+                canvas.drawRect(startX, y, endX, y + headerHeight + 4f, bgPaint)
+
+                paint.textSize = 11f
+                paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+                paint.color = Color.parseColor("#1A365D")
+                canvas.drawText(headerText, startX + 8f, y + 16f, paint)
+
+                if (!q.description.isNullOrBlank()) {
+                    paint.textSize = 9f
+                    paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.ITALIC)
+                    paint.color = Color.DKGRAY
+                    canvas.drawText(q.description, startX + 8f, y + 28f, paint)
+                }
+
+                y += headerHeight + 8f
                 return@forEachIndexed
             }
 
@@ -697,11 +700,8 @@ object PdfExporter {
                 paint.textSize = 10f
                 paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
                 paint.textAlign = Paint.Align.LEFT
-                paint.color = Color.BLACK
-                val posStr = q.pos?.ifBlank { null } ?: ""
-                if (posStr.isNotBlank()) {
-                    canvas.drawText(posStr, 46f, y + 10f, paint)
-                }
+                val posText = if (!q.pos.isNullOrBlank()) q.pos.trim() else ""
+                canvas.drawText(posText, 46f, y + 10f, paint)
 
 
                 // LEFT BLOCK RENDERING (Title -> Left Answer -> Notes -> Picture)
@@ -1189,5 +1189,79 @@ object PdfExporter {
             e.printStackTrace()
         }
         pdfDocument.close()
+    }
+
+    internal fun savePdfBytesToMyChecks(
+        context: Context,
+        fileName: String,
+        pdfBytes: ByteArray,
+    ): Boolean {
+        return try {
+            val dir = SqlExporter.getPdfDir(context)
+            if (!dir.exists()) dir.mkdirs()
+            val file = File(dir, fileName)
+            file.writeBytes(pdfBytes)
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    internal fun openPdfCacheFile(
+        context: Context,
+        cacheFile: File,
+        shareTitle: String = "Share Inspection PDF Report",
+    ): Boolean {
+        if (!cacheFile.exists() || cacheFile.length() <= 0) return false
+
+        val authority = "${context.packageName}.fileprovider"
+        val contentUri = FileProvider.getUriForFile(context, authority, cacheFile)
+
+        val intent = Intent(Intent.ACTION_VIEW).apply {
+            setDataAndType(contentUri, "application/pdf")
+            clipData = ClipData.newUri(context.contentResolver, "PDF Report", contentUri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+
+        try {
+            context.startActivity(intent)
+            return true
+        } catch (_: Exception) {
+            try {
+                val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                    type = "application/pdf"
+                    putExtra(Intent.EXTRA_STREAM, contentUri)
+                    clipData = ClipData.newUri(context.contentResolver, "PDF Report", contentUri)
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                val chooser = Intent.createChooser(shareIntent, shareTitle)
+                chooser.clipData =
+                    ClipData.newUri(context.contentResolver, "PDF Report", contentUri)
+                chooser.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                context.startActivity(chooser)
+                return true
+            } catch (_: Exception) {
+                return false
+            }
+        }
+    }
+
+    fun getExistingPdfSubmissionIds(
+        context: Context,
+        submissionIds: Collection<String>,
+    ): Set<String> {
+        val found = mutableSetOf<String>()
+        val dir = SqlExporter.getPdfDir(context)
+        if (!dir.exists() || !dir.isDirectory) return found
+        submissionIds.forEach { id ->
+            val file = File(dir, "Submission_${id}_Report.pdf")
+            if (file.exists() && file.length() > 0) {
+                found.add(id)
+            }
+        }
+        return found
     }
 }

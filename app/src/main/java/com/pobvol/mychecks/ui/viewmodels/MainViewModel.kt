@@ -1110,7 +1110,6 @@ class MainViewModel(
                 status = "SIGNED",
                 timestamp = System.currentTimeMillis()
             )
-            submissionRepository.updateChecklistSubmission(updatedSubmission)
 
             val checklist =
                 repository.getAllChecklists().first().find { it.id == submission.checklistid }
@@ -1128,6 +1127,7 @@ class MainViewModel(
                     answers,
                     settings
                 )
+                submissionRepository.updateChecklistSubmission(updatedSubmission)
                 _userMessage.value =
                     context.getString(com.pobvol.mychecks.R.string.msg_pdf_signed_success)
                 withContext(Dispatchers.Main) {
@@ -1140,7 +1140,7 @@ class MainViewModel(
     }
 
     fun exportSubmissionPdf(context: Context, submission: ChecklistSubmissionEntity) {
-        viewModelScope.launch(Dispatchers.Main) {
+        viewModelScope.launch(Dispatchers.IO) {
             val opened = PdfExporter.openExistingSubmissionPdf(context, submission.id)
             if (!opened) {
                 _userMessage.value = "PDF file not found"

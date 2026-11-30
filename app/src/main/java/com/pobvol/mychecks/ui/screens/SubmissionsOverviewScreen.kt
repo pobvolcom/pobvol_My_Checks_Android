@@ -9,6 +9,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -38,6 +39,7 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
+import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -81,6 +83,8 @@ import com.pobvol.mychecks.ui.components.PdfSettingsDialog
 import com.pobvol.mychecks.ui.components.SettingsDialog
 import com.pobvol.mychecks.ui.theme.mychecksTheme
 import com.pobvol.mychecks.util.DateUtil
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -141,6 +145,21 @@ fun SubmissionsOverviewScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val checklistMap = remember(uiState.checklists) {
         uiState.checklists.associateBy { it.id }
+    }
+
+    val context = LocalContext.current
+    var existingPdfIds by remember { mutableStateOf<Set<String>>(emptySet()) }
+    var pdfCheckTrigger by remember { mutableStateOf(0) }
+
+    LaunchedEffect(uiState.submissions, pdfCheckTrigger) {
+        if (uiState.submissions.isNotEmpty()) {
+            existingPdfIds = withContext(Dispatchers.IO) {
+                com.pobvol.mychecks.util.PdfExporter.getExistingPdfSubmissionIds(
+                    context,
+                    uiState.submissions.map { it.id }
+                )
+            }
+        }
     }
 
     var isSearchActive by remember { mutableStateOf(false) }
@@ -362,6 +381,7 @@ fun SubmissionsOverviewScreen(
                                 submission = submission,
                                 checklistTitle = checklistTitle,
                                 preferredLang = uiState.userSettings.preferredLanguage,
+                                hasPdfFile = submission.id in existingPdfIds,
                                 onExportPdfClick = { onExportPdfClick(submission) },
                                 onSignPdfClick = { onSignPdfClick(submission) },
                                 onExportSqlClick = { onExportSqlClick(submission) },
@@ -454,6 +474,7 @@ fun SubmissionItem(
     submission: ChecklistSubmissionEntity,
     checklistTitle: String,
     preferredLang: String = "en",
+    hasPdfFile: Boolean = false,
     onExportPdfClick: () -> Unit = {},
     onSignPdfClick: () -> Unit = {},
     onExportSqlClick: () -> Unit = {},
@@ -472,84 +493,136 @@ fun SubmissionItem(
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
+        BoxWithConstraints {
+            val isTablet = maxWidth > 600.dp
+
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
             ) {
+                val submissionStatusText = when (submission.status.uppercase()) {
+                    "All" -> stringResource(R.string.status_all)
+                    "SIGNED" -> stringResource(R.string.status_signed)
+                    "COMPLETED" -> stringResource(R.string.status_completed)
+                    "IN_PROGRESS" -> stringResource(R.string.status_in_progress)
+                    "PENDING" -> stringResource(R.string.status_pending)
+                    else -> submission.status
+                }
 
-                Icon(
-                    imageVector = Icons.Rounded.Schedule,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f),
-                    modifier = Modifier.size(18.dp),
-                )
+                if (isTablet) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Schedule,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f),
+                            modifier = Modifier.size(18.dp),
+                        )
+                        Text(
+                            text = DateUtil.formatDateByLanguage(submission.date, preferredLang),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            maxLines = 1,
+                        )
+                        Text(
+                            text = "/",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.5f),
+                        )
+                        Text(
+                            text = checklistTitle,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f),
+                        )
+                        AssistChip(
+                            onClick = {},
+                            label = { Text(submissionStatusText, fontWeight = FontWeight.Bold) },
+                            colors = AssistChipDefaults.assistChipColors(
+                                containerColor = MaterialTheme.colorScheme.surface,
+                                labelColor = MaterialTheme.colorScheme.onSurface
+                            ),
+                            shape = RoundedCornerShape(12.dp)
+                        )
+                    }
+                } else {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                imageVector = Icons.Rounded.Schedule,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f),
+                                modifier = Modifier.size(16.dp),
+                            )
+                            Text(
+                                text = " " + DateUtil.formatDateByLanguage(
+                                    submission.date,
+                                    preferredLang
+                                ),
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
 
-                /*
-                val inspectorStr =
-                    submission.inspector?.ifBlank { null } ?: stringResource(R.string.anonymous)
-                */
+                        AssistChip(
+                            onClick = {},
+                            label = { Text(submissionStatusText, fontWeight = FontWeight.Bold) },
+                            colors = AssistChipDefaults.assistChipColors(
+                                containerColor = MaterialTheme.colorScheme.surface,
+                                labelColor = MaterialTheme.colorScheme.onSurface
+                            ),
+                            shape = RoundedCornerShape(12.dp)
+                        )
+                    }
+                    Text(
+                        text = checklistTitle,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 0.dp),
+                        lineHeight = MaterialTheme.typography.titleMedium.lineHeight * 0.9f
+                    )
+                }
 
-                Text(
-                    text = " " + DateUtil.formatDateByLanguage(
-                        submission.date,
-                        preferredLang
-                    ) + " / " + checklistTitle,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSecondaryContainer,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f),
-                )
+                if (!submission.notes.isNullOrBlank()) {
+                    Text(
+                        text = submission.notes,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        fontWeight = FontWeight.Normal,
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(top = 0.dp),
+                        lineHeight = MaterialTheme.typography.bodyMedium.lineHeight * 0.9f
+                    )
+                }
 
-            }
-
-            if (!submission.notes.isNullOrBlank()) {
-                // Spacer(modifier = Modifier.height(4.dp))
-                Text(
-                    //text = stringResource(R.string.notes_label, submission.notes),
-                    text = submission.notes,
-                    style = MaterialTheme.typography.bodyMedium,
-                    /* color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.75f), */
-                    color = MaterialTheme.colorScheme.onSecondaryContainer,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 3,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-
-            // Spacer(modifier = Modifier.height(12.dp))
-            val submissionStatusText = when (submission.status.uppercase()) {
-                "All" -> stringResource(R.string.status_all)
-                "SIGNED" -> stringResource(R.string.status_signed)
-                "COMPLETED" -> stringResource(R.string.status_completed)
-                "IN_PROGRESS" -> stringResource(R.string.status_in_progress)
-                "PENDING" -> stringResource(R.string.status_pending)
-                else -> submission.status
-            }
-            Text(
-                //text = stringResource(R.string.notes_label, submission.notes),
-                text = submissionStatusText,
-                style = MaterialTheme.typography.bodyMedium,
-                /* color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.75f), */
-                color = MaterialTheme.colorScheme.onSecondaryContainer,
-                fontWeight = FontWeight.Bold,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
-            )
-
-            // Spacer(modifier = Modifier.height(12.dp))
+                // Status chip moved to the top row in both modes now
 
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 10.dp),
+                    .padding(top = 0.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -567,16 +640,6 @@ fun SubmissionItem(
                         )
                     }
 
-                    if (!submission.status.equals("SIGNED", ignoreCase = true)) {
-                        IconButton(onClick = onDeleteClick) {
-                            Icon(
-                                imageVector = Icons.Rounded.Delete,
-                                contentDescription = stringResource(R.string.delete),
-                                tint = MaterialTheme.colorScheme.error,
-                                modifier = Modifier.size(28.dp)
-                            )
-                        }
-                    }
                     if (submission.status.equals("COMPLETED", ignoreCase = true)) {
                         IconButton(onClick = onSignPdfClick) {
                             Icon(
@@ -588,12 +651,15 @@ fun SubmissionItem(
                         }
                     }
 
-                    val context = LocalContext.current
-                    val hasPdfFile = remember(submission.id, submission.status) {
-                        com.pobvol.mychecks.util.PdfExporter.doesSubmissionPdfExist(
-                            context,
-                            submission.id
-                        )
+                    if (!submission.status.equals("SIGNED", ignoreCase = true)) {
+                        IconButton(onClick = onDeleteClick) {
+                            Icon(
+                                imageVector = Icons.Rounded.Delete,
+                                contentDescription = stringResource(R.string.delete),
+                                tint = MaterialTheme.colorScheme.error,
+                                modifier = Modifier.size(28.dp)
+                            )
+                        }
                     }
 
                     if (hasPdfFile) {
@@ -615,7 +681,8 @@ fun SubmissionItem(
                 ) {
                 }
             }
-        }
+            } // end Column
+        } // end BoxWithConstraints
     }
 }
 

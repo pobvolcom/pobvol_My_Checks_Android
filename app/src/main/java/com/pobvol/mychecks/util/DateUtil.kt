@@ -1,3 +1,7 @@
+/*
+ *  My software is <a href="https://en.wikipedia.org/wiki/Free_software" target="_blank" rel="nofollow">Free Software</a>☯ and delivered as open source via <a href="https://github.com/pobvolcom/" target="_blank" rel="nofollow">GitHub</a>☯. You can download, install, operate, modify, and redistribute my software under the terms of the <a href="https://www.gnu.org/licenses/gpl-3.0" target="_blank" rel="nofollow">GNU General Public License v3</a>☯. Copyright © 2026 Volker Pobloth, pobvol Software Services, poppi66292@gmail.com. Developed with Google Android Studio and Gemini 3.5 Flash Lite and Gemini 3.6 Flash
+ */
+
 package com.pobvol.mychecks.util
 
 import java.text.SimpleDateFormat
@@ -9,9 +13,11 @@ object DateUtil {
         return formatDateForDisplay(dateStr, preferredLang)
     }
 
+    private val ISO_DATE_REGEX = Regex("\\d{4}-\\d{2}-\\d{2}.*")
+
     fun toIsoDate(dateStr: String, preferredLang: String = "de"): String {
         if (dateStr.isBlank()) return SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
-        if (dateStr.matches(Regex("\\d{4}-\\d{2}-\\d{2}.*"))) return dateStr.split(" ")[0]
+        if (ISO_DATE_REGEX.matches(dateStr)) return dateStr.split(" ")[0]
         try {
             val clean = dateStr.split(" ")[0].trim()
             val sep = when {

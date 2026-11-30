@@ -154,7 +154,6 @@ class SubmissionsViewModel(
                 status = "SIGNED",
                 timestamp = System.currentTimeMillis()
             )
-            submissionRepository.updateChecklistSubmission(updatedSubmission)
 
             val checklist = checklistRepository.getAllChecklists().first()
                 .find { it.id == submission.checklistid }
@@ -171,6 +170,8 @@ class SubmissionsViewModel(
                 answers,
                 settings
             )
+
+            submissionRepository.updateChecklistSubmission(updatedSubmission)
         }
     }
 
