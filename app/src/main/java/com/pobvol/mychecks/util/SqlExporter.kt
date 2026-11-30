@@ -1,3 +1,7 @@
+/*
+ *  My software is <a href="https://en.wikipedia.org/wiki/Free_software" target="_blank" rel="nofollow">Free Software</a>☯ and delivered as open source via <a href="https://github.com/pobvolcom/" target="_blank" rel="nofollow">GitHub</a>☯. You can download, install, operate, modify, and redistribute my software under the terms of the <a href="https://www.gnu.org/licenses/gpl-3.0" target="_blank" rel="nofollow">GNU General Public License v3</a>☯. Copyright © 2026 Volker Pobloth, pobvol Software Services, poppi66292@gmail.com. Developed with Google Android Studio and Gemini 3.5 Flash Lite and Gemini 3.6 Flash
+ */
+
 package com.pobvol.mychecks.util
 
 import android.content.ClipData
@@ -433,11 +437,51 @@ object SqlExporter {
                     input.copyTo(output)
                 }
             }
+            patchImportedDatabase(dbFile)
             return true
         } catch (e: Exception) {
             e.printStackTrace()
         }
         return false
+    }
+
+    fun patchImportedDatabase(dbFile: File) {
+        if (!dbFile.exists() || dbFile.length() == 0L) return
+        try {
+            val db = android.database.sqlite.SQLiteDatabase.openDatabase(
+                dbFile.absolutePath,
+                null,
+                android.database.sqlite.SQLiteDatabase.OPEN_READWRITE
+            )
+            try {
+                db.execSQL("ALTER TABLE categories ADD COLUMN icon TEXT DEFAULT NULL")
+            } catch (_: Exception) {
+            }
+            try {
+                db.execSQL("ALTER TABLE categories ADD COLUMN color TEXT DEFAULT NULL")
+            } catch (_: Exception) {
+            }
+            try {
+                db.execSQL("ALTER TABLE checklist_questions ADD COLUMN pos TEXT DEFAULT NULL")
+            } catch (_: Exception) {
+            }
+            try {
+                db.execSQL("UPDATE checklist_questions SET pos = CAST(sortno AS TEXT) WHERE pos IS NULL OR pos = ''")
+            } catch (_: Exception) {
+            }
+            try {
+                db.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)")
+                db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'ee8bd4e208ee6e06d1832714e7290206')")
+            } catch (_: Exception) {
+            }
+            try {
+                db.execSQL("PRAGMA user_version = 8")
+            } catch (_: Exception) {
+            }
+            db.close()
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
     }
 
     fun generateDemoDbAsset(context: Context): Boolean {

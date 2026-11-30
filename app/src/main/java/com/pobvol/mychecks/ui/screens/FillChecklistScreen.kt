@@ -509,8 +509,7 @@ fun FillChecklistScreen(
                             shape = RoundedCornerShape(12.dp)
                         ) {
                             Column(modifier = Modifier.padding(14.dp)) {
-                                val headerTitleDisplay =
-                                    if (!question.pos.isNullOrBlank()) "${question.pos}. ${question.title}" else question.title
+                                val headerTitleDisplay = question.title
                                 Text(
                                     text = headerTitleDisplay,
                                     style = MaterialTheme.typography.titleMedium,
@@ -674,8 +673,7 @@ fun AnswerQuestionItem(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                val titleDisplay =
-                    if (!question.pos.isNullOrBlank()) "${question.pos}. ${question.title}" else question.title
+                val titleDisplay = question.title
                 Text(
                     text = titleDisplay,
                     style = MaterialTheme.typography.titleMedium,

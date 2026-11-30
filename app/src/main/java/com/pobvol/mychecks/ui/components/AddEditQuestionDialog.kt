@@ -53,7 +53,6 @@ fun AddEditQuestionDialog(
     onSave: (title: String, description: String, type: String, options: String, required: Boolean, sortno: Int, minValue: Double?, maxValue: Double?, pos: String?) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var posText by remember { mutableStateOf(questionToEdit?.pos ?: "") }
     var title by remember { mutableStateOf(questionToEdit?.title ?: "") }
     var description by remember { mutableStateOf(questionToEdit?.description ?: "") }
     var type by remember { mutableStateOf(questionToEdit?.type ?: "text") }
@@ -120,16 +119,6 @@ fun AddEditQuestionDialog(
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth(),
                     maxLines = 3,
-                )
-
-                OutlinedTextField(
-                    value = posText,
-                    onValueChange = { posText = it },
-                    label = { Text("Pos / Position No. (e.g. 1, 1.1)") },
-                    placeholder = { Text("e.g. 1, 1.1, 2.1") },
-                    singleLine = true,
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier.fillMaxWidth(),
                 )
 
                 OutlinedTextField(
@@ -250,7 +239,8 @@ fun AddEditQuestionDialog(
                             sortnoVal,
                             minVal,
                             maxVal,
-                            posText.ifBlank { null })
+                            null
+                        )
                     }
                 },
                 shape = RoundedCornerShape(12.dp),

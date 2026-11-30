@@ -42,7 +42,6 @@ class SettingsRepositoryImpl(
         val PDF_INCLUDE_ANSWER_VALUE = booleanPreferencesKey("pdf_include_answer_value")
         val INCLUDE_ANSWER_NOTES = booleanPreferencesKey("include_answer_notes")
         val PDF_INCLUDE_ANSWER_PICTURE = booleanPreferencesKey("pdf_include_answer_picture")
-        val COMPACT_ANSWER_LAYOUT = booleanPreferencesKey("compact_answer_layout")
         val PDF_FOOTER_TEXT = stringPreferencesKey("pdf_footer_text")
         val PDF_TEMPLATE_VERSION = stringPreferencesKey("pdf_template_version")
         val AUDIO_FEEDBACK = booleanPreferencesKey("audio_feedback")
@@ -103,7 +102,6 @@ class SettingsRepositoryImpl(
             val includeAnswerNotes = preferences[PreferencesKeys.INCLUDE_ANSWER_NOTES] ?: true
             val pdfIncludeAnswerPicture =
                 preferences[PreferencesKeys.PDF_INCLUDE_ANSWER_PICTURE] ?: true
-            val compactAnswerLayout = preferences[PreferencesKeys.COMPACT_ANSWER_LAYOUT] ?: false
             val pdfFooterText = preferences[PreferencesKeys.PDF_FOOTER_TEXT] ?: ""
             val pdfTemplateVersion = preferences[PreferencesKeys.PDF_TEMPLATE_VERSION] ?: "V1"
             val audioFeedback = preferences[PreferencesKeys.AUDIO_FEEDBACK] ?: false
@@ -133,7 +131,6 @@ class SettingsRepositoryImpl(
                 pdfIncludeAnswerValue = pdfIncludeAnswerValue,
                 pdfIncludeAnswerNotes = includeAnswerNotes,
                 pdfIncludeAnswerPicture = pdfIncludeAnswerPicture,
-                compactAnswerLayout = compactAnswerLayout,
                 pdfFooterText = pdfFooterText,
                 pdfTemplateVersion = pdfTemplateVersion,
                 audioFeedback = audioFeedback,
@@ -266,12 +263,6 @@ class SettingsRepositoryImpl(
     override suspend fun updatePdfIncludeAnswerPicture(include: Boolean) {
         context.dataStore.edit { preferences ->
             preferences[PreferencesKeys.PDF_INCLUDE_ANSWER_PICTURE] = include
-        }
-    }
-
-    override suspend fun updatePdfCompactAnswerLayout(compact: Boolean) {
-        context.dataStore.edit { preferences ->
-            preferences[PreferencesKeys.COMPACT_ANSWER_LAYOUT] = compact
         }
     }
 

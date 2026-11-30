@@ -161,7 +161,6 @@
     <string name="include_inspector">Include inspector name</string>
     <string name="include_unanswered_questions">Include unanswered questions</string>
     <string name="include_answer_notes">Include answer notes</string>
-    <string name="compact_answer_layout">Compact answer layout</string>
     <string name="send_sql">Send SQL</string>
     <string name="status_all">All</string>
     <string name="status_signed">Signed</string>

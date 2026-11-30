@@ -158,12 +158,32 @@ object PdfExporter {
             val words = paragraph.split(" ")
             var currentLine = StringBuilder()
             for (word in words) {
-                val testLine = if (currentLine.isEmpty()) word else "$currentLine $word"
-                if (paint.measureText(testLine) <= maxWidth) {
-                    currentLine.append(if (currentLine.isEmpty()) word else " $word")
+                if (paint.measureText(word) > maxWidth) {
+                    if (currentLine.isNotEmpty()) {
+                        lineCount++
+                        currentLine = StringBuilder()
+                    }
+                    var subWord = StringBuilder()
+                    for (char in word) {
+                        val testSub = subWord.toString() + char
+                        if (paint.measureText(testSub) <= maxWidth) {
+                            subWord.append(char)
+                        } else {
+                            lineCount++
+                            subWord = StringBuilder(char.toString())
+                        }
+                    }
+                    if (subWord.isNotEmpty()) {
+                        currentLine = subWord
+                    }
                 } else {
-                    lineCount++
-                    currentLine = StringBuilder(word)
+                    val testLine = if (currentLine.isEmpty()) word else "$currentLine $word"
+                    if (paint.measureText(testLine) <= maxWidth) {
+                        currentLine.append(if (currentLine.isEmpty()) word else " $word")
+                    } else {
+                        lineCount++
+                        currentLine = StringBuilder(word)
+                    }
                 }
             }
             if (currentLine.isNotEmpty()) {
@@ -197,17 +217,48 @@ object PdfExporter {
             var currentLine = StringBuilder()
 
             for (word in words) {
-                val testLine = if (currentLine.isEmpty()) word else "$currentLine $word"
-                if (paint.measureText(testLine) <= maxWidth) {
-                    currentLine.append(if (currentLine.isEmpty()) word else " $word")
-                } else {
-                    if (currentY > bottomLimit) {
-                        onPageOverflow()
-                        currentY = 50f
+                if (paint.measureText(word) > maxWidth) {
+                    if (currentLine.isNotEmpty()) {
+                        if (currentY > bottomLimit) {
+                            onPageOverflow()
+                            currentY = 50f
+                        }
+                        canvas.drawText(currentLine.toString(), startX, currentY, paint)
+                        currentY += lineHeight
+                        currentLine = StringBuilder()
                     }
-                    canvas.drawText(currentLine.toString(), startX, currentY, paint)
-                    currentY += lineHeight
-                    currentLine = StringBuilder(word)
+
+                    var subWord = StringBuilder()
+                    for (char in word) {
+                        val testSub = subWord.toString() + char
+                        if (paint.measureText(testSub) <= maxWidth) {
+                            subWord.append(char)
+                        } else {
+                            if (currentY > bottomLimit) {
+                                onPageOverflow()
+                                currentY = 50f
+                            }
+                            canvas.drawText(subWord.toString(), startX, currentY, paint)
+                            currentY += lineHeight
+                            subWord = StringBuilder(char.toString())
+                        }
+                    }
+                    if (subWord.isNotEmpty()) {
+                        currentLine = subWord
+                    }
+                } else {
+                    val testLine = if (currentLine.isEmpty()) word else "$currentLine $word"
+                    if (paint.measureText(testLine) <= maxWidth) {
+                        currentLine.append(if (currentLine.isEmpty()) word else " $word")
+                    } else {
+                        if (currentY > bottomLimit) {
+                            onPageOverflow()
+                            currentY = 50f
+                        }
+                        canvas.drawText(currentLine.toString(), startX, currentY, paint)
+                        currentY += lineHeight
+                        currentLine = StringBuilder(word)
+                    }
                 }
             }
 
@@ -545,16 +596,33 @@ object PdfExporter {
                 q.type.lowercase() == "header" || settings.includeUnansweredQuestions || hasAnswer
             }
 
+        val hasCheckpoints = sortedQuestions.any { it.type.lowercase() == "header" }
+        var checkpointIndex = 0
+        var questionIndex = 0
+
         sortedQuestions.forEachIndexed { qIndex, q ->
 
-            if (q.type.lowercase() == "header") {
-                val headerText = if (!q.pos.isNullOrBlank()) {
-                    if (q.pos.trim()
-                            .endsWith(".")
-                    ) "${q.pos.trim()} ${q.title}" else "${q.pos.trim()}. ${q.title}"
+            val isHeader = q.type.lowercase() == "header"
+            val computedPos: String
+            if (isHeader) {
+                checkpointIndex++
+                questionIndex = 0
+                computedPos = "$checkpointIndex."
+            } else {
+                questionIndex++
+                if (hasCheckpoints) {
+                    if (checkpointIndex > 0) {
+                        computedPos = "$checkpointIndex.$questionIndex."
+                    } else {
+                        computedPos = "$questionIndex."
+                    }
                 } else {
-                    q.title
+                    computedPos = "$questionIndex."
                 }
+            }
+
+            if (isHeader) {
+                val headerText = "$computedPos ${q.title}"
 
                 val headerHeight = if (!q.description.isNullOrBlank()) 36f else 24f
                 if (y + headerHeight > bottomLimit) {
@@ -600,6 +668,10 @@ object PdfExporter {
             }
 
             val linePadding = if (qIndex > 0) 6f else 0f
+            val answerLineHeight = 16f
+            val noteLineHeight = 14f
+            val titleYOffset = 24f
+
             val hasTitle = settings.pdfIncludeQuestionTitle
             val hasDescription =
                 settings.pdfIncludeQuestionDescription && !q.description.isNullOrBlank()
@@ -620,7 +692,7 @@ object PdfExporter {
                     "    ${q.description}",
                     paint,
                     endX - startX,
-                    14f
+                    noteLineHeight
                 )
             }
             if (hasValue && !isRightAlignedType) {
@@ -631,7 +703,7 @@ object PdfExporter {
                     answerContent,
                     paint,
                     endX - startX,
-                    16f
+                    answerLineHeight
                 )
             }
             if (hasNotes) {
@@ -641,7 +713,7 @@ object PdfExporter {
                     "    ${answerEntity.notes}",
                     paint,
                     endX - startX,
-                    14f
+                    noteLineHeight
                 )
             }
 
@@ -651,16 +723,33 @@ object PdfExporter {
                 val picFile = getPictureFile(context, answerEntity.imagePath)
                 if (picFile != null && picFile.exists()) {
                     try {
-                        picBitmap = BitmapFactory.decodeFile(picFile.absolutePath)
-                        if (picBitmap != null) {
-                            val maxAllowedWidth = when (answerEntity.pictureSize.lowercase()) {
-                                "small", "s" -> settings.pdfPictureSizeSmall.toFloat()
-                                "large", "l" -> settings.pdfPictureSizeLarge.toFloat()
-                                else -> settings.pdfPictureSizeMedium.toFloat()
-                            }
-                            val targetWidth = minOf(picBitmap.width.toFloat(), maxAllowedWidth)
+                        val maxAllowedWidthInt = when (answerEntity.pictureSize.lowercase()) {
+                            "small", "s" -> settings.pdfPictureSizeSmall
+                            "large", "l" -> settings.pdfPictureSizeLarge
+                            else -> settings.pdfPictureSizeMedium
+                        }
+                        val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                        BitmapFactory.decodeFile(picFile.absolutePath, options)
+                        var sampleSize = 1
+                        while ((options.outWidth / (sampleSize * 2)) >= maxAllowedWidthInt && (options.outHeight / (sampleSize * 2)) >= maxAllowedWidthInt) {
+                            sampleSize *= 2
+                        }
+                        val decodeOpts = BitmapFactory.Options().apply { inSampleSize = sampleSize }
+                        val decoded = BitmapFactory.decodeFile(picFile.absolutePath, decodeOpts)
+                        if (decoded != null) {
+                            val maxAllowedWidth = maxAllowedWidthInt.toFloat()
+                            val targetWidth = minOf(decoded.width.toFloat(), maxAllowedWidth)
                             val targetHeight =
-                                (picBitmap.height.toFloat() / picBitmap.width.toFloat()) * targetWidth
+                                (decoded.height.toFloat() / decoded.width.toFloat()) * targetWidth
+                            picBitmap = Bitmap.createScaledBitmap(
+                                decoded,
+                                targetWidth.toInt().coerceAtLeast(1),
+                                targetHeight.toInt().coerceAtLeast(1),
+                                true
+                            )
+                            if (picBitmap != decoded) {
+                                decoded.recycle()
+                            }
                             picHeight = targetHeight + 8f
                             leftBlockHeight += picHeight
                         }
@@ -675,9 +764,9 @@ object PdfExporter {
             if (hasValue && isRightAlignedType) {
                 if (qType == "multiselect") {
                     val optionsSelected = getOrderedSelectedOptions(q.options, answerValue)
-                    rightBlockHeight += maxOf(1, optionsSelected.size) * 16f
+                    rightBlockHeight += maxOf(1, optionsSelected.size) * answerLineHeight
                 } else {
-                    rightBlockHeight += 16f
+                    rightBlockHeight += answerLineHeight
                 }
             }
 
@@ -700,8 +789,7 @@ object PdfExporter {
                 paint.textSize = 10f
                 paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
                 paint.textAlign = Paint.Align.LEFT
-                val posText = if (!q.pos.isNullOrBlank()) q.pos.trim() else ""
-                canvas.drawText(posText, 46f, y + 10f, paint)
+                canvas.drawText(computedPos, 46f, y + 10f, paint)
 
 
                 // LEFT BLOCK RENDERING (Title -> Left Answer -> Notes -> Picture)
@@ -713,7 +801,7 @@ object PdfExporter {
                     paint.color = Color.BLACK
                     val titleStr = truncateText(paint, q.title, 320f)
                     canvas.drawText(titleStr, startX + 40f, y + 10f, paint)
-                    leftY = y + 24f
+                    leftY = y + titleYOffset
                 }
 
                 // QUESTION DESCRIPTION
@@ -729,7 +817,7 @@ object PdfExporter {
                         startY = leftY,
                         paint = paint,
                         maxWidth = 320f,
-                        lineHeight = 14f,
+                        lineHeight = noteLineHeight,
                         bottomLimit = bottomLimit,
                         onPageOverflow = { startNewPage() }
                     )
@@ -747,7 +835,7 @@ object PdfExporter {
                         startY = leftY,
                         paint = paint,
                         maxWidth = 320f,
-                        lineHeight = 16f,
+                        lineHeight = answerLineHeight,
                         bottomLimit = bottomLimit,
                         onPageOverflow = { startNewPage() }
                     )
@@ -766,7 +854,7 @@ object PdfExporter {
                         startY = leftY,
                         paint = paint,
                         maxWidth = 320f,
-                        lineHeight = 14f,
+                        lineHeight = noteLineHeight,
                         bottomLimit = bottomLimit,
                         onPageOverflow = { startNewPage() }
                     )
@@ -824,11 +912,11 @@ object PdfExporter {
                             paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
                             paint.color = Color.BLACK
                             canvas.drawText(answerValue, valX, rightY, paint)
-                            rightY += 16f
+                            rightY += answerLineHeight
                         } else {
                             rightY += 10f
                             optionsSelected.forEachIndexed { optIndex, optVal ->
-                                val optY = rightY + (optIndex * 16f)
+                                val optY = rightY + (optIndex * answerLineHeight)
                                 val cleanedOpt = cleanOptionText(optVal)
                                 val highlightColor = getComboboxHighlightColor(q.options, optVal)
 

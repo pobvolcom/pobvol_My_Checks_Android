@@ -641,10 +641,6 @@ class MainViewModel(
         viewModelScope.launch { settingsRepository.updatePdfIncludeAnswerPicture(i) }
     }
 
-    fun updatePdfCompactAnswerLayout(c: Boolean) {
-        viewModelScope.launch { settingsRepository.updatePdfCompactAnswerLayout(c) }
-    }
-
     fun updatePdfFooterText(t: String) {
         viewModelScope.launch { settingsRepository.updatePdfFooterText(t) }
     }
@@ -1267,38 +1263,7 @@ class MainViewModel(
                     }
                 }
 
-                try {
-                    val db = android.database.sqlite.SQLiteDatabase.openDatabase(
-                        dbFile.absolutePath,
-                        null,
-                        android.database.sqlite.SQLiteDatabase.OPEN_READWRITE
-                    )
-                    try {
-                        db.execSQL("ALTER TABLE categories ADD COLUMN icon TEXT DEFAULT NULL")
-                    } catch (_: Exception) {
-                    }
-                    try {
-                        db.execSQL("ALTER TABLE categories ADD COLUMN color TEXT DEFAULT NULL")
-                    } catch (_: Exception) {
-                    }
-                    try {
-                        db.execSQL("ALTER TABLE checklist_questions ADD COLUMN pos TEXT DEFAULT NULL")
-                    } catch (_: Exception) {
-                    }
-                    try {
-                        db.execSQL("UPDATE checklist_questions SET pos = CAST(sortno AS TEXT) WHERE pos IS NULL OR pos = ''")
-                    } catch (_: Exception) {
-                    }
-                    try {
-                        db.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)")
-                        db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '4f74dda34e2d8347e3bcdcca081bdba3')")
-                    } catch (_: Exception) {
-                    }
-                    db.execSQL("PRAGMA user_version = 8")
-                    db.close()
-                } catch (e: Exception) {
-                    e.printStackTrace()
-                }
+                SqlExporter.patchImportedDatabase(dbFile)
 
                 true
             } catch (e: Exception) {
@@ -1365,6 +1330,8 @@ class MainViewModel(
                         inputStream.copyTo(outputStream)
                     }
                 } ?: return@withContext false
+
+                SqlExporter.patchImportedDatabase(dbFile)
 
                 true
             } catch (e: Exception) {

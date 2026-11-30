@@ -27,7 +27,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.FactCheck
-import androidx.compose.material.icons.automirrored.rounded.Help
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Delete
@@ -123,7 +122,6 @@ fun SubmissionsOverviewScreen(
     onPdfIncludeAnswerValueChanged: (Boolean) -> Unit = {},
     onPdfIncludeAnswerNotesChanged: (Boolean) -> Unit = {},
     onPdfIncludeAnswerPictureChanged: (Boolean) -> Unit = {},
-    onPdfCompactAnswerLayoutChanged: (Boolean) -> Unit = {},
     onPdfFooterTextChanged: (String) -> Unit = {},
     onPdfTemplateVersionChanged: (String) -> Unit = {},
     onPdfPictureSizeSmallChanged: (Int) -> Unit = {},
@@ -210,12 +208,12 @@ fun SubmissionsOverviewScreen(
                 },
                 actions = {
 
-                    IconButton(onClick = onOpenHelpClick) {
+                    /*IconButton(onClick = onOpenHelpClick) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.Help,
                             contentDescription = stringResource(R.string.help),
                         )
-                    }
+                    }*/
 
                     IconButton(onClick = onOpenPdfSettingsClick) {
                         Icon(
@@ -440,7 +438,6 @@ fun SubmissionsOverviewScreen(
                 onPdfIncludeAnswerValueChanged = onPdfIncludeAnswerValueChanged,
                 onPdfIncludeAnswerNotesChanged = onPdfIncludeAnswerNotesChanged,
                 onPdfIncludeAnswerPictureChanged = onPdfIncludeAnswerPictureChanged,
-                onPdfCompactAnswerLayoutChanged = onPdfCompactAnswerLayoutChanged,
                 onPdfFooterTextChanged = onPdfFooterTextChanged,
                 onPdfTemplateVersionChanged = onPdfTemplateVersionChanged,
                 onPdfPictureSizeSmallChanged = onPdfPictureSizeSmallChanged,

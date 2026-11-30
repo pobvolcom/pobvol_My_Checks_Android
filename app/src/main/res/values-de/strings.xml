@@ -161,7 +161,6 @@
     <string name="include_inspector">Prüfernamen einschließen</string>
     <string name="include_unanswered_questions">Unbeantwortete Fragen einschließen</string>
     <string name="include_answer_notes">Antwortnotizen einschließen</string>
-    <string name="compact_answer_layout">Kompaktes Antwortlayout</string>
     <string name="send_sql">SQL senden</string>
     <string name="status_all">Alle</string>
     <string name="status_signed">Signiert</string>

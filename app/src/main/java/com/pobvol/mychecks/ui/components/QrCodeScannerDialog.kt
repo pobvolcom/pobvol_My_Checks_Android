@@ -75,6 +75,7 @@ import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.common.InputImage
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.util.UrlUtil
+import java.util.concurrent.Executors
 
 private const val TAG = "QrCodeScanner"
 
@@ -119,6 +120,8 @@ fun QrCodeScannerDialog(
     var isCameraLoading by remember { mutableStateOf(true) }
     var cameraError by remember { mutableStateOf<String?>(null) }
     var isScanned by remember { mutableStateOf(false) }
+    var previewView by remember { mutableStateOf<PreviewView?>(null) }
+    val cameraExecutor = remember { Executors.newSingleThreadExecutor() }
 
     val scanner = remember {
         val options = BarcodeScannerOptions.Builder()
@@ -135,7 +138,16 @@ fun QrCodeScannerDialog(
             } catch (e: Exception) {
                 Log.e(TAG, "Error unbinding camera on dispose", e)
             }
-            scanner.close()
+            try {
+                cameraExecutor.shutdown()
+            } catch (e: Exception) {
+                Log.e(TAG, "Error shutting down camera executor", e)
+            }
+            try {
+                scanner.close()
+            } catch (e: Exception) {
+                Log.e(TAG, "Error closing scanner", e)
+            }
         }
     }
 
@@ -159,6 +171,99 @@ fun QrCodeScannerDialog(
                 isCameraLoading = false
             }
         }, ContextCompat.getMainExecutor(context))
+    }
+
+    LaunchedEffect(cameraProvider, lensFacing, previewView, hasCameraPermission) {
+        val provider = cameraProvider ?: return@LaunchedEffect
+        val pView = previewView ?: return@LaunchedEffect
+        if (!hasCameraPermission) return@LaunchedEffect
+
+        try {
+            provider.unbindAll()
+
+            val selector = CameraSelector.Builder()
+                .requireLensFacing(lensFacing)
+                .build()
+
+            if (!provider.hasCamera(selector)) {
+                cameraError = "Selected camera is not available"
+                isCameraLoading = false
+                return@LaunchedEffect
+            }
+
+            val preview = Preview.Builder().build().also {
+                it.surfaceProvider = pView.surfaceProvider
+            }
+
+            val imageAnalysis = ImageAnalysis.Builder()
+                .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
+                .build()
+
+            imageAnalysis.setAnalyzer(cameraExecutor) { imageProxy ->
+                val mediaImage = imageProxy.image
+                if (mediaImage != null && !isScanned) {
+                    try {
+                        val image = InputImage.fromMediaImage(
+                            mediaImage,
+                            imageProxy.imageInfo.rotationDegrees,
+                        )
+                        scanner.process(image)
+                            .addOnSuccessListener { barcodes ->
+                                if (!isScanned) {
+                                    for (barcode in barcodes) {
+                                        val rawValue = barcode.rawValue
+                                        if (!rawValue.isNullOrBlank() && !isScanned) {
+                                            isScanned = true
+                                            try {
+                                                onQrCodeScanned(rawValue)
+                                            } catch (e: Exception) {
+                                                Log.e(TAG, "Error in onQrCodeScanned callback", e)
+                                            }
+                                            break
+                                        }
+                                    }
+                                }
+                            }
+                            .addOnFailureListener { exc ->
+                                Log.e(TAG, "Barcode analysis failure", exc)
+                            }
+                            .addOnCompleteListener {
+                                try {
+                                    imageProxy.close()
+                                } catch (_: Exception) {
+                                }
+                            }
+                    } catch (e: Exception) {
+                        Log.e(TAG, "Error processing image frame", e)
+                        try {
+                            imageProxy.close()
+                        } catch (_: Exception) {
+                        }
+                    }
+                } else {
+                    try {
+                        imageProxy.close()
+                    } catch (_: Exception) {
+                    }
+                }
+            }
+
+            val camera = provider.bindToLifecycle(
+                lifecycleOwner,
+                selector,
+                preview,
+                imageAnalysis,
+            )
+            cameraControl = camera.cameraControl
+            cameraInfo = camera.cameraInfo
+            hasTorch = camera.cameraInfo.hasFlashUnit()
+            isCameraLoading = false
+            cameraError = null
+        } catch (e: Exception) {
+            Log.e(TAG, "Error binding camera to lifecycle", e)
+            cameraError = e.localizedMessage ?: "Failed to start camera preview"
+            isCameraLoading = false
+        }
     }
 
     var manualQrText by remember { mutableStateOf("") }
@@ -207,80 +312,10 @@ fun QrCodeScannerDialog(
                                     // renders reliably within Compose AlertDialog and dialog windows.
                                     implementationMode = PreviewView.ImplementationMode.COMPATIBLE
                                     scaleType = PreviewView.ScaleType.FILL_CENTER
+                                    previewView = this
                                 }
                             },
-                            update = { previewView ->
-                                val provider = cameraProvider ?: return@AndroidView
-                                try {
-                                    provider.unbindAll()
-
-                                    val selector = CameraSelector.Builder()
-                                        .requireLensFacing(lensFacing)
-                                        .build()
-
-                                    if (!provider.hasCamera(selector)) {
-                                        cameraError = "Selected camera is not available"
-                                        isCameraLoading = false
-                                        return@AndroidView
-                                    }
-
-                                    val preview = Preview.Builder().build().also {
-                                        it.surfaceProvider = previewView.surfaceProvider
-                                    }
-
-                                    val imageAnalysis = ImageAnalysis.Builder()
-                                        .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-                                        .build()
-
-                                    val executor =
-                                        ContextCompat.getMainExecutor(previewView.context)
-                                    imageAnalysis.setAnalyzer(executor) { imageProxy ->
-                                        val mediaImage = imageProxy.image
-                                        if (mediaImage != null && !isScanned) {
-                                            val image = InputImage.fromMediaImage(
-                                                mediaImage,
-                                                imageProxy.imageInfo.rotationDegrees,
-                                            )
-                                            scanner.process(image)
-                                                .addOnSuccessListener { barcodes ->
-                                                    for (barcode in barcodes) {
-                                                        val rawValue = barcode.rawValue
-                                                        if (!rawValue.isNullOrBlank() && !isScanned) {
-                                                            isScanned = true
-                                                            onQrCodeScanned(rawValue)
-                                                            break
-                                                        }
-                                                    }
-                                                }
-                                                .addOnFailureListener { exc ->
-                                                    Log.e(TAG, "Barcode analysis failure", exc)
-                                                }
-                                                .addOnCompleteListener {
-                                                    imageProxy.close()
-                                                }
-                                        } else {
-                                            imageProxy.close()
-                                        }
-                                    }
-
-                                    val camera = provider.bindToLifecycle(
-                                        lifecycleOwner,
-                                        selector,
-                                        preview,
-                                        imageAnalysis,
-                                    )
-                                    cameraControl = camera.cameraControl
-                                    cameraInfo = camera.cameraInfo
-                                    hasTorch = camera.cameraInfo.hasFlashUnit()
-                                    isCameraLoading = false
-                                    cameraError = null
-                                } catch (e: Exception) {
-                                    Log.e(TAG, "Error binding camera to lifecycle", e)
-                                    cameraError =
-                                        e.localizedMessage ?: "Failed to start camera preview"
-                                    isCameraLoading = false
-                                }
-                            },
+                            update = { },
                             modifier = Modifier.fillMaxSize(),
                         )
 

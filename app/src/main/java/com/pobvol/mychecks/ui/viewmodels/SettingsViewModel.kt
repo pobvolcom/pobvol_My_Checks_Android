@@ -169,10 +169,6 @@ class SettingsViewModel(
         viewModelScope.launch { settingsRepository.updatePdfIncludeAnswerPicture(include) }
     }
 
-    fun updatePdfCompactAnswerLayout(compact: Boolean) {
-        viewModelScope.launch { settingsRepository.updatePdfCompactAnswerLayout(compact) }
-    }
-
     fun updatePdfFooterText(text: String) {
         viewModelScope.launch { settingsRepository.updatePdfFooterText(text) }
     }

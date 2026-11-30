@@ -260,8 +260,7 @@ fun QuestionItem(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                val titleDisplay =
-                    if (!question.pos.isNullOrBlank()) "${question.pos}. ${question.title}" else question.title
+                val titleDisplay = question.title
                 Text(
                     text = titleDisplay,
                     style = MaterialTheme.typography.titleMedium,

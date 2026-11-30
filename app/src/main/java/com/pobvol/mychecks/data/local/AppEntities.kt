@@ -90,7 +90,9 @@ data class CategoryEntity(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
     val category: String,
-    val title: String
+    val title: String,
+    val icon: String? = null,
+    val color: String? = null
 )
 
 

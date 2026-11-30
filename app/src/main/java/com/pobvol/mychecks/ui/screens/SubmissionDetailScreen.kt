@@ -505,13 +505,7 @@ fun SubmissionDetailScreen(
                             shape = RoundedCornerShape(12.dp)
                         ) {
                             Column(modifier = Modifier.padding(14.dp)) {
-                                val headerTitleDisplay = if (!question.pos.isNullOrBlank()) {
-                                    if (question.pos.trim()
-                                            .endsWith(".")
-                                    ) "${question.pos.trim()} ${question.title}" else "${question.pos.trim()}. ${question.title}"
-                                } else {
-                                    question.title
-                                }
+                                val headerTitleDisplay = question.title
                                 Text(
                                     text = headerTitleDisplay,
                                     style = MaterialTheme.typography.titleMedium,

@@ -70,7 +70,6 @@ fun PdfSettingsDialog(
     onPdfIncludeAnswerValueChanged: (Boolean) -> Unit,
     onPdfIncludeAnswerNotesChanged: (Boolean) -> Unit,
     onPdfIncludeAnswerPictureChanged: (Boolean) -> Unit,
-    onPdfCompactAnswerLayoutChanged: (Boolean) -> Unit,
     onPdfFooterTextChanged: (String) -> Unit,
     onPdfTemplateVersionChanged: (String) -> Unit = {},
     onPdfPictureSizeSmallChanged: (Int) -> Unit = {},
@@ -226,11 +225,6 @@ fun PdfSettingsDialog(
                         stringResource(R.string.pdf_include_answer_picture),
                         userSettings.pdfIncludeAnswerPicture,
                         onPdfIncludeAnswerPictureChanged
-                    )
-                    PdfSwitchRow(
-                        stringResource(R.string.compact_answer_layout),
-                        userSettings.compactAnswerLayout,
-                        onPdfCompactAnswerLayoutChanged
                     )
                 }
 

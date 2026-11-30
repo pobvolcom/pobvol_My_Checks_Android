@@ -161,7 +161,6 @@
     <string name="include_inspector">"Inclure le nom de l'inspecteur"</string>
     <string name="include_unanswered_questions">Inclure les questions sans réponse</string>
     <string name="include_answer_notes">Inclure les notes de réponse</string>
-    <string name="compact_answer_layout">Mise en page compacte des réponses</string>
     <string name="send_sql">Envoyer SQL</string>
     <string name="status_all">Tous</string>
     <string name="status_signed">Signé</string>
