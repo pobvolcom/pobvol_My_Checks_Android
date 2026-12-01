@@ -7,6 +7,7 @@ package com.pobvol.mychecks.ui.screens
 import android.Manifest
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -36,6 +37,7 @@ import androidx.compose.material.icons.rounded.Cancel
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.QrCodeScanner
+import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Upload
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
@@ -56,6 +58,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
@@ -558,6 +561,7 @@ fun FillChecklistScreen(
                                 val current = answersMap[question.id] ?: AnswerInput()
                                 answersMap[question.id] = current.copy(pictureSize = size)
                             },
+                            preferredLang = uiState.userSettings.preferredLanguage,
                         )
                     }
                 }
@@ -651,6 +655,7 @@ fun AnswerQuestionItem(
     textBlocks: List<TextBlockEntity> = emptyList(),
     currentPictureSize: String = "medium",
     onPictureSizeChanged: (String) -> Unit = {},
+    preferredLang: String = "en",
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
@@ -828,11 +833,206 @@ fun AnswerQuestionItem(
                     )
                 }
 
+                "date" -> {
+                    val displayDate = remember(currentAnswer, preferredLang) {
+                        DateUtil.formatDateForDisplay(currentAnswer, preferredLang)
+                    }
+
+                    fun openDatePicker() {
+                        try {
+                            val cal = Calendar.getInstance()
+                            if (currentAnswer.isNotBlank()) {
+                                val iso = DateUtil.toIsoDate(currentAnswer, preferredLang)
+                                val parts = iso.split("-")
+                                if (parts.size >= 3) {
+                                    parts[0].toIntOrNull()
+                                        ?.let { cal.set(Calendar.YEAR, it) }
+                                    parts[1].toIntOrNull()?.let {
+                                        cal.set(
+                                            Calendar.MONTH,
+                                            (it - 1).coerceIn(0, 11)
+                                        )
+                                    }
+                                    parts[2].toIntOrNull()
+                                        ?.let { cal.set(Calendar.DAY_OF_MONTH, it) }
+                                }
+                            }
+                            android.app.DatePickerDialog(
+                                context,
+                                android.R.style.Theme_Holo_Light_Dialog,
+                                { _, y, m, d ->
+                                    val isoDate = String.format(
+                                        Locale.US,
+                                        "%04d-%02d-%02d",
+                                        y,
+                                        m + 1,
+                                        d
+                                    )
+                                    onAnswerChanged(isoDate)
+                                },
+                                cal.get(Calendar.YEAR),
+                                cal.get(Calendar.MONTH),
+                                cal.get(Calendar.DAY_OF_MONTH)
+                            ).show()
+                        } catch (e: Exception) {
+                            try {
+                                val cal = Calendar.getInstance()
+                                android.app.DatePickerDialog(
+                                    context,
+                                    { _, y, m, d ->
+                                        val isoDate = String.format(
+                                            Locale.US,
+                                            "%04d-%02d-%02d",
+                                            y,
+                                            m + 1,
+                                            d
+                                        )
+                                        onAnswerChanged(isoDate)
+                                    },
+                                    cal.get(Calendar.YEAR),
+                                    cal.get(Calendar.MONTH),
+                                    cal.get(Calendar.DAY_OF_MONTH)
+                                ).show()
+                            } catch (_: Exception) {
+                            }
+                        }
+                    }
+
+                    Box(modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { openDatePicker() }) {
+                        OutlinedTextField(
+                            value = displayDate,
+                            onValueChange = {},
+                            readOnly = true,
+                            enabled = false,
+                            label = { Text(stringResource(R.string.answer_type_date)) },
+                            trailingIcon = {
+                                IconButton(onClick = { openDatePicker() }) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.CalendarToday,
+                                        contentDescription = stringResource(R.string.answer_type_date),
+                                        tint = MaterialTheme.colorScheme.primary
+                                    )
+                                }
+                            },
+                            colors = OutlinedTextFieldDefaults.colors(
+                                disabledTextColor = MaterialTheme.colorScheme.onSurface,
+                                disabledBorderColor = MaterialTheme.colorScheme.outline,
+                                disabledLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                disabledTrailingIconColor = MaterialTheme.colorScheme.primary,
+                            ),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                }
+
+                "date_time", "datetime" -> {
+                    val displayDateTime = remember(currentAnswer, preferredLang) {
+                        DateUtil.formatDateTimeForDisplay(currentAnswer, preferredLang)
+                    }
+
+                    fun openDateTimePicker() {
+                        try {
+                            val cal = Calendar.getInstance()
+                            var initHour = cal.get(Calendar.HOUR_OF_DAY)
+                            var initMinute = cal.get(Calendar.MINUTE)
+
+                            if (currentAnswer.isNotBlank()) {
+                                val parts = currentAnswer.trim().split(Regex("[- ]"))
+                                if (parts.size >= 5) {
+                                    parts[0].toIntOrNull()
+                                        ?.let { cal.set(Calendar.YEAR, it) }
+                                    parts[1].toIntOrNull()?.let {
+                                        cal.set(
+                                            Calendar.MONTH,
+                                            (it - 1).coerceIn(0, 11)
+                                        )
+                                    }
+                                    parts[2].toIntOrNull()
+                                        ?.let { cal.set(Calendar.DAY_OF_MONTH, it) }
+                                    parts[3].toIntOrNull()?.let { initHour = it }
+                                    parts[4].toIntOrNull()?.let { initMinute = it }
+                                }
+                            }
+
+                            android.app.DatePickerDialog(
+                                context,
+                                android.R.style.Theme_Holo_Light_Dialog,
+                                { _, y, m, d ->
+                                    try {
+                                        android.app.TimePickerDialog(
+                                            context,
+                                            android.R.style.Theme_Holo_Light_Dialog,
+                                            { _, hr, min ->
+                                                val isoDateTime = String.format(
+                                                    Locale.US,
+                                                    "%04d-%02d-%02d-%02d-%02d",
+                                                    y,
+                                                    m + 1,
+                                                    d,
+                                                    hr,
+                                                    min
+                                                )
+                                                onAnswerChanged(isoDateTime)
+                                            },
+                                            initHour,
+                                            initMinute,
+                                            true
+                                        ).show()
+                                    } catch (e: Exception) {
+                                        Log.e(
+                                            "FillChecklistScreen",
+                                            "Error showing TimePickerDialog",
+                                            e
+                                        )
+                                    }
+                                },
+                                cal.get(Calendar.YEAR),
+                                cal.get(Calendar.MONTH),
+                                cal.get(Calendar.DAY_OF_MONTH)
+                            ).show()
+                        } catch (e: Exception) {
+                            Log.e("FillChecklistScreen", "Failed to show DateTimePicker", e)
+                        }
+                    }
+
+                    Box(modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { openDateTimePicker() }) {
+                        OutlinedTextField(
+                            value = displayDateTime,
+                            onValueChange = {},
+                            readOnly = true,
+                            enabled = false,
+                            label = { Text(stringResource(R.string.answer_type_date_time)) },
+                            trailingIcon = {
+                                IconButton(onClick = { openDateTimePicker() }) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Schedule,
+                                        contentDescription = stringResource(R.string.answer_type_date_time),
+                                        tint = MaterialTheme.colorScheme.primary
+                                    )
+                                }
+                            },
+                            colors = OutlinedTextFieldDefaults.colors(
+                                disabledTextColor = MaterialTheme.colorScheme.onSurface,
+                                disabledBorderColor = MaterialTheme.colorScheme.outline,
+                                disabledLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                disabledTrailingIconColor = MaterialTheme.colorScheme.primary,
+                            ),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                }
+
                 "nfc" -> {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedTextField(
                             value = currentAnswer,
-                            onValueChange = onAnswerChanged,
+                            onValueChange = { if (it.length <= 1000) onAnswerChanged(it) },
                             label = { Text(stringResource(R.string.nfc_tag_content)) },
                             placeholder = { Text(stringResource(R.string.scan_or_enter_nfc)) },
                             singleLine = false,
@@ -858,7 +1058,7 @@ fun AnswerQuestionItem(
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         OutlinedTextField(
                             value = currentAnswer,
-                            onValueChange = onAnswerChanged,
+                            onValueChange = { if (it.length <= 1000) onAnswerChanged(it) },
                             label = { Text(stringResource(R.string.qr_code_content)) },
                             placeholder = { Text(stringResource(R.string.scan_or_enter_qr)) },
                             singleLine = false,
@@ -917,7 +1117,7 @@ fun AnswerQuestionItem(
                         QrCodeScannerDialog(
                             onDismiss = { isQrScannerOpen = false },
                             onQrCodeScanned = { qrResult ->
-                                onAnswerChanged(qrResult)
+                                onAnswerChanged(qrResult.take(1000))
                                 isQrScannerOpen = false
                             },
                         )
@@ -929,8 +1129,9 @@ fun AnswerQuestionItem(
 
                     OutlinedTextField(
                         value = currentAnswer,
-                        onValueChange = onAnswerChanged,
+                        onValueChange = { if (it.length <= 1000) onAnswerChanged(it) },
                         label = { Text(stringResource(R.string.enter_response)) },
+                        supportingText = { Text("${currentAnswer.length} / 1000") },
                         trailingIcon = {
                             Box {
                                 IconButton(onClick = { answerTextBlockMenuExpanded = true }) {
@@ -975,7 +1176,7 @@ fun AnswerQuestionItem(
                                                     answerTextBlockMenuExpanded = false
                                                     val updatedAnswer =
                                                         if (currentAnswer.isBlank()) block.text else "$currentAnswer\n${block.text}"
-                                                    onAnswerChanged(updatedAnswer)
+                                                    onAnswerChanged(updatedAnswer.take(1000))
                                                 },
                                                 modifier = Modifier.padding(vertical = 4.dp),
                                             )
@@ -1016,8 +1217,9 @@ fun AnswerQuestionItem(
 
             OutlinedTextField(
                 value = currentNotes,
-                onValueChange = onNotesChanged,
+                onValueChange = { if (it.length <= 1000) onNotesChanged(it) },
                 label = { Text(stringResource(R.string.answer_notes_optional)) },
+                supportingText = { Text("${currentNotes.length} / 1000") },
                 trailingIcon = {
                     Box {
                         IconButton(onClick = { textBlockMenuExpanded = true }) {
@@ -1062,7 +1264,7 @@ fun AnswerQuestionItem(
                                             textBlockMenuExpanded = false
                                             val updatedNotes =
                                                 if (currentNotes.isBlank()) block.text else "$currentNotes\n${block.text}"
-                                            onNotesChanged(updatedNotes)
+                                            onNotesChanged(updatedNotes.take(1000))
                                         },
                                         modifier = Modifier.padding(vertical = 4.dp),
                                     )

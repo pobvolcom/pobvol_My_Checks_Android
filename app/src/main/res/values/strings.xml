@@ -119,6 +119,8 @@
     <string name="answer_type_header">Section Header / Checkpoint</string>
     <string name="answer_type_text">Text</string>
     <string name="answer_type_number">Number</string>
+    <string name="answer_type_date">Date</string>
+    <string name="answer_type_date_time">Date &amp; Time</string>
     <string name="answer_type_checkbox">Checkbox</string>
     <string name="answer_type_combobox">Combobox</string>
     <string name="answer_type_multiselect">Multi-select</string>

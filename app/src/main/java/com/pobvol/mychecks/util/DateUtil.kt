@@ -91,6 +91,48 @@ object DateUtil {
         return dateStr
     }
 
+    fun formatDateTimeForDisplay(dateTimeStr: String, preferredLang: String): String {
+        if (dateTimeStr.isBlank()) return dateTimeStr
+        val clean = dateTimeStr.trim()
+        val parts = clean.split(Regex("[- ]"))
+        if (parts.size >= 5) {
+            val year = parts[0]
+            val month = parts[1]
+            val day = parts[2]
+            val hourStr = parts[3]
+            val minute = parts[4]
+
+            val isEn = preferredLang.startsWith("en", ignoreCase = true)
+            val formattedDate = when {
+                preferredLang.startsWith("de", ignoreCase = true) -> "$day.$month.$year"
+                preferredLang.startsWith("es", ignoreCase = true) || preferredLang.startsWith(
+                    "fr",
+                    ignoreCase = true
+                ) -> "$day/$month/$year"
+
+                else -> "$month/$day/$year"
+            }
+
+            val formattedTime = if (isEn) {
+                val h = hourStr.toIntOrNull() ?: 0
+                val amPm = if (h >= 12) "PM" else "AM"
+                val h12 = when {
+                    h == 0 -> 12
+                    h > 12 -> h - 12
+                    else -> h
+                }
+                String.format(Locale.US, "%d:%s %s", h12, minute, amPm)
+            } else {
+                "$hourStr:$minute"
+            }
+
+            return "$formattedDate $formattedTime"
+        } else if (parts.size >= 3) {
+            return formatDateForDisplay(clean, preferredLang)
+        }
+        return dateTimeStr
+    }
+
     fun getCurrentDateForLanguage(preferredLang: String): String {
         val pattern = when {
             preferredLang.startsWith("de", ignoreCase = true) -> "dd.MM.yyyy"

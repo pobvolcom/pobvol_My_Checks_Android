@@ -438,6 +438,8 @@ fun getAnswerTypeLabel(type: String): String {
         "header" -> stringResource(R.string.answer_type_header)
         "text" -> stringResource(R.string.answer_type_text)
         "number" -> stringResource(R.string.answer_type_number)
+        "date" -> stringResource(R.string.answer_type_date)
+        "date_time", "datetime" -> stringResource(R.string.answer_type_date_time)
         "checkbox" -> stringResource(R.string.answer_type_checkbox)
         "combobox" -> stringResource(R.string.answer_type_combobox)
         "multiselect" -> stringResource(R.string.answer_type_multiselect)

@@ -157,17 +157,21 @@ abstract class AppDatabase : RoomDatabase() {
                             db.execSQL("INSERT OR IGNORE INTO languages (language, title) VALUES ('es', 'Español')")
                             db.execSQL("INSERT OR IGNORE INTO languages (language, title) VALUES ('fr', 'French')")
 
+                            db.execSQL("INSERT OR IGNORE INTO answer_types (type, title) VALUES ('text', 'Text')")
+                            db.execSQL("INSERT OR IGNORE INTO answer_types (type, title) VALUES ('number', 'Number')")
+                            db.execSQL("INSERT OR IGNORE INTO answer_types (type, title) VALUES ('date', 'Date')")
+                            db.execSQL("INSERT OR IGNORE INTO answer_types (type, title) VALUES ('date_time', 'Date & Time')")
                             db.execSQL("INSERT OR IGNORE INTO answer_types (type, title) VALUES ('checkbox', 'Checkbox')")
                             db.execSQL("INSERT OR IGNORE INTO answer_types (type, title) VALUES ('combobox', 'Combobox')")
                             db.execSQL("INSERT OR IGNORE INTO answer_types (type, title) VALUES ('multiselect', 'Multi-select')")
-                            db.execSQL("INSERT OR IGNORE INTO answer_types (type, title) VALUES ('number', 'Number')")
-                            db.execSQL("INSERT OR IGNORE INTO answer_types (type, title) VALUES ('text', 'Text')")
                             db.execSQL("INSERT OR IGNORE INTO answer_types (type, title) VALUES ('nfc', 'NFC')")
                             db.execSQL("INSERT OR IGNORE INTO answer_types (type, title) VALUES ('qr-code', 'QR-Code')")
+                            db.execSQL("INSERT OR IGNORE INTO answer_types (type, title) VALUES ('header', 'Section Header / Checkpoint')")
 
                             db.execSQL("INSERT OR IGNORE INTO categories (category, title) VALUES ('HEALTH', 'Health')")
                             db.execSQL("INSERT OR IGNORE INTO categories (category, title) VALUES ('UVV', 'UVV')")
                             db.execSQL("INSERT OR IGNORE INTO categories (category, title) VALUES ('PERSONAL', 'Personal')")
+                            db.execSQL("INSERT OR IGNORE INTO categories (category, title) VALUES ('DEMO', 'Demo')")
 
                         }
 

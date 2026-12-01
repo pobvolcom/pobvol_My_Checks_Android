@@ -121,6 +121,8 @@
     <string name="answer_type_header">Abschnitt / Kontrollpunkt</string>
     <string name="answer_type_text">Text</string>
     <string name="answer_type_number">Zahl</string>
+    <string name="answer_type_date">Datum</string>
+    <string name="answer_type_date_time">Datum &amp; Uhrzeit</string>
     <string name="answer_type_checkbox">Kontrollkästchen</string>
     <string name="answer_type_combobox">Auswahlliste</string>
     <string name="answer_type_multiselect">Mehrfachauswahl</string>

@@ -119,6 +119,8 @@
     <string name="answer_type_header">En-tête de section</string>
     <string name="answer_type_text">Texte</string>
     <string name="answer_type_number">Nombre</string>
+    <string name="answer_type_date">Date</string>
+    <string name="answer_type_date_time">Date et heure</string>
     <string name="answer_type_checkbox">Case à cocher</string>
     <string name="answer_type_combobox">Boîte combinée</string>
     <string name="answer_type_multiselect">Sélection multiple</string>

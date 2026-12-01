@@ -110,6 +110,15 @@ class MainViewModel(
     private val _textBlockToEdit = MutableStateFlow<TextBlockEntity?>(null)
     private val _textBlockToDelete = MutableStateFlow<TextBlockEntity?>(null)
 
+    init {
+        viewModelScope.launch {
+            val settings = settingsRepository.userSettings.first()
+            if (settings.userName.isBlank()) {
+                _isSettingsDialogVisible.value = true
+            }
+        }
+    }
+
     val uiState: StateFlow<ChecklistUiState> = combine(
         repository.getAllChecklists(),
         _checklistSearchQuery,

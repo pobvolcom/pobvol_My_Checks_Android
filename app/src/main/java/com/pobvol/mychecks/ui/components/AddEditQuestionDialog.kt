@@ -66,7 +66,18 @@ fun AddEditQuestionDialog(
     var typeExpanded by remember { mutableStateOf(false) }
 
     val answerTypes =
-        listOf("header", "text", "number", "checkbox", "combobox", "multiselect", "nfc", "qr-code")
+        listOf(
+            "header",
+            "text",
+            "number",
+            "date",
+            "date_time",
+            "checkbox",
+            "combobox",
+            "multiselect",
+            "nfc",
+            "qr-code"
+        )
 
     AlertDialog(
         onDismissRequest = onDismiss,

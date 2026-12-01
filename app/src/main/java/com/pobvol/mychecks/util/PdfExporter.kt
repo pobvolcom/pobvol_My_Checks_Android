@@ -194,7 +194,7 @@ object PdfExporter {
     }
 
     private fun drawMultiLineText(
-        canvas: Canvas,
+        getCanvas: () -> Canvas,
         text: String,
         startX: Float,
         startY: Float,
@@ -221,9 +221,9 @@ object PdfExporter {
                     if (currentLine.isNotEmpty()) {
                         if (currentY > bottomLimit) {
                             onPageOverflow()
-                            currentY = 50f
+                            currentY = 90f
                         }
-                        canvas.drawText(currentLine.toString(), startX, currentY, paint)
+                        getCanvas().drawText(currentLine.toString(), startX, currentY, paint)
                         currentY += lineHeight
                         currentLine = StringBuilder()
                     }
@@ -236,9 +236,9 @@ object PdfExporter {
                         } else {
                             if (currentY > bottomLimit) {
                                 onPageOverflow()
-                                currentY = 50f
+                                currentY = 90f
                             }
-                            canvas.drawText(subWord.toString(), startX, currentY, paint)
+                            getCanvas().drawText(subWord.toString(), startX, currentY, paint)
                             currentY += lineHeight
                             subWord = StringBuilder(char.toString())
                         }
@@ -253,9 +253,9 @@ object PdfExporter {
                     } else {
                         if (currentY > bottomLimit) {
                             onPageOverflow()
-                            currentY = 50f
+                            currentY = 90f
                         }
-                        canvas.drawText(currentLine.toString(), startX, currentY, paint)
+                        getCanvas().drawText(currentLine.toString(), startX, currentY, paint)
                         currentY += lineHeight
                         currentLine = StringBuilder(word)
                     }
@@ -265,9 +265,9 @@ object PdfExporter {
             if (currentLine.isNotEmpty()) {
                 if (currentY > bottomLimit) {
                     onPageOverflow()
-                    currentY = 50f
+                    currentY = 90f
                 }
-                canvas.drawText(currentLine.toString(), startX, currentY, paint)
+                getCanvas().drawText(currentLine.toString(), startX, currentY, paint)
                 currentY += lineHeight
             }
         }
@@ -390,7 +390,7 @@ object PdfExporter {
             }
         }
 
-        fun startNewPage() {
+        fun startNewPage(): Float {
             drawFooter()
             pdfDocument.finishPage(page)
             pageNum++
@@ -476,7 +476,7 @@ object PdfExporter {
             paint.textAlign = Paint.Align.LEFT
 
             y += 24f
-
+            return y
         }
 
         // Inspection Header Details (Page 1)
@@ -521,7 +521,7 @@ object PdfExporter {
         if (settings.pdfIncludeChecklistDescription && descriptionText.isNotBlank()) {
             //hasHeaderContent = true
             y = drawMultiLineText(
-                canvas = canvas,
+                getCanvas = { canvas },
                 text = descriptionText,
                 startX = startX,
                 startY = y,
@@ -541,9 +541,11 @@ object PdfExporter {
 
         if (settings.pdfIncludeNotes && !submission.notes.isNullOrBlank()) {
             hasHeaderContent = true
+            val cappedNotes =
+                if (submission.notes.length > 1000) submission.notes.take(997) + "..." else submission.notes
             y = drawMultiLineText(
-                canvas = canvas,
-                text = submission.notes,
+                getCanvas = { canvas },
+                text = cappedNotes,
                 startX = startX,
                 startY = y,
                 paint = paint,
@@ -653,19 +655,42 @@ object PdfExporter {
 
             val answerEntity = answersMap[q.id]
             val answerValueRaw = answerEntity?.value ?: context.getString(R.string.pdf_no_answer)
-            val answerValue = if (q.type.lowercase() == "checkbox") {
-                if (answerValueRaw.equals("true", ignoreCase = true) || answerValueRaw.equals("yes", ignoreCase = true) || answerValueRaw.equals("ja", ignoreCase = true)) {
-                    context.getString(R.string.pdf_yes)
-                } else if (answerValueRaw.equals("false", ignoreCase = true) || answerValueRaw.equals("no", ignoreCase = true) || answerValueRaw.equals("nein", ignoreCase = true)) {
-                    context.getString(R.string.pdf_no)
-                } else {
-                    answerValueRaw
+            val answerValueFormatted = when (q.type.lowercase()) {
+                "checkbox" -> {
+                    if (answerValueRaw.equals(
+                            "true",
+                            ignoreCase = true
+                        ) || answerValueRaw.equals(
+                            "yes",
+                            ignoreCase = true
+                        ) || answerValueRaw.equals("ja", ignoreCase = true)
+                    ) {
+                        context.getString(R.string.pdf_yes)
+                    } else if (answerValueRaw.equals(
+                            "false",
+                            ignoreCase = true
+                        ) || answerValueRaw.equals(
+                            "no",
+                            ignoreCase = true
+                        ) || answerValueRaw.equals("nein", ignoreCase = true)
+                    ) {
+                        context.getString(R.string.pdf_no)
+                    } else {
+                        answerValueRaw
+                    }
                 }
-            } else if (q.type.lowercase() == "number") {
-                DateUtil.formatNumberForPdf(answerValueRaw, settings.preferredLanguage)
-            } else {
-                answerValueRaw
+
+                "number" -> DateUtil.formatNumberForPdf(answerValueRaw, settings.preferredLanguage)
+                "date" -> DateUtil.formatDateForDisplay(answerValueRaw, settings.preferredLanguage)
+                "date_time", "datetime" -> DateUtil.formatDateTimeForDisplay(
+                    answerValueRaw,
+                    settings.preferredLanguage
+                )
+
+                else -> answerValueRaw
             }
+            val answerValue =
+                if (answerValueFormatted.length > 1000) answerValueFormatted.take(997) + "..." else answerValueFormatted
 
             val linePadding = if (qIndex > 0) 6f else 0f
             val answerLineHeight = 16f
@@ -678,8 +703,30 @@ object PdfExporter {
             val hasValue = settings.pdfIncludeAnswerValue
             val hasNotes = settings.pdfIncludeAnswerNotes && !answerEntity?.notes.isNullOrBlank()
             val qType = q.type.lowercase()
+
+            val maxAvailableLineWidth = (endX - 12f) - (startX + 40f)
+            val isShortTextOnRight = if (qType == "text" && hasValue && answerValue.isNotBlank()) {
+                val noNewLines = !answerValue.contains("\n") && !answerValue.contains("\r")
+                if (noNewLines) {
+                    paint.textSize = 10f
+                    paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+                    val titleWidth = if (hasTitle) paint.measureText(q.title) else 0f
+                    paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
+                    val ansWidth = paint.measureText(answerValue)
+                    (titleWidth + ansWidth + 30f) <= maxAvailableLineWidth
+                } else false
+            } else false
+
             val isRightAlignedType =
-                qType in listOf("number", "combobox", "multiselect", "checkbox")
+                qType in listOf(
+                    "number",
+                    "combobox",
+                    "multiselect",
+                    "checkbox",
+                    "date",
+                    "date_time",
+                    "datetime"
+                ) || isShortTextOnRight
 
 
             // Calculate Left Block Height (Title + Description + Left Answer + Notes + Picture)
@@ -775,7 +822,9 @@ object PdfExporter {
 
             if (blockHeight > linePadding) {
                 if (y + blockHeight > bottomLimit) {
-                    startNewPage()
+                    if (y > 140f && blockHeight <= (bottomLimit - 50f)) {
+                        startNewPage()
+                    }
                 }
 
                 val startY = y
@@ -811,7 +860,7 @@ object PdfExporter {
                     paint.color = Color.DKGRAY
                     val descContent = "    ${q.description}"
                     leftY = drawMultiLineText(
-                        canvas = canvas,
+                        getCanvas = { canvas },
                         text = descContent,
                         startX = startX + 40f,
                         startY = leftY,
@@ -829,7 +878,7 @@ object PdfExporter {
                     paint.color = Color.BLACK
                     val answerContent = "    $answerValue"
                     leftY = drawMultiLineText(
-                        canvas = canvas,
+                        getCanvas = { canvas },
                         text = answerContent,
                         startX = startX + 40f,
                         startY = leftY,
@@ -846,9 +895,12 @@ object PdfExporter {
                     paint.textSize = 10f
                     paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.ITALIC)
                     paint.color = Color.DKGRAY
-                    val notesContent = "    ${answerEntity.notes}"
+                    val notesRaw = answerEntity.notes ?: ""
+                    val notesText =
+                        if (notesRaw.length > 1000) notesRaw.take(997) + "..." else notesRaw
+                    val notesContent = "    $notesText"
                     leftY = drawMultiLineText(
-                        canvas = canvas,
+                        getCanvas = { canvas },
                         text = notesContent,
                         startX = startX + 40f,
                         startY = leftY,

@@ -554,6 +554,7 @@ fun SubmissionDetailScreen(
                                 val current = answersMap[question.id] ?: AnswerInput()
                                 answersMap[question.id] = current.copy(pictureSize = size)
                             },
+                            preferredLang = uiState.userSettings.preferredLanguage,
                         )
                     }
                 }
