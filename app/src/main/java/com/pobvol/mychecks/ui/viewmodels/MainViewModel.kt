@@ -161,6 +161,7 @@ class MainViewModel(
         _textBlockToEdit,
         _textBlockToDelete,
         _scannedNfcTag,
+        questionRepository.getAllChecklistQuestions(),
     ) { flows ->
         @Suppress("UNCHECKED_CAST")
         val checklists = flows[0] as List<ChecklistEntity>
@@ -220,6 +221,9 @@ class MainViewModel(
         val textBlockToDelete = flows[39] as TextBlockEntity?
         val scannedNfcTag = flows[40] as String?
 
+        @Suppress("UNCHECKED_CAST")
+        val allQuestionsList = flows[41] as List<ChecklistQuestionEntity>
+
         val targetLangCode = normalizeLanguage(userSettings.preferredLanguage)
         val effectiveChecklists =
             checklists.filter { normalizeLanguage(it.language) == targetLangCode }
@@ -265,6 +269,60 @@ class MainViewModel(
                 submission.checklistid in languageChecklistIds
             }
 
+            val matchesOverviewFields = if (submissionQuery.isNotBlank()) {
+                val overviewQs = allQuestionsList.filter {
+                    it.checklistid == submission.checklistid &&
+                            !it.displayInOverview.equals("NO", ignoreCase = true) &&
+                            !it.displayInOverview.equals("false", ignoreCase = true) &&
+                            !it.displayInOverview.equals("0", ignoreCase = true)
+                }
+                overviewQs.any { q ->
+                    val ans =
+                        answers.find { it.submissionid == submission.id && it.questionid == q.id }
+                    val rawVal = ans?.value ?: ""
+                    if (rawVal.isNotBlank()) {
+                        val formattedVal = when (q.type.lowercase()) {
+                            "checkbox" -> if (rawVal.equals(
+                                    "true",
+                                    ignoreCase = true
+                                ) || rawVal.equals("yes", ignoreCase = true) || rawVal.equals(
+                                    "ja",
+                                    ignoreCase = true
+                                )
+                            ) "✓" else rawVal
+
+                            "date" -> DateUtil.formatDateForDisplay(
+                                rawVal,
+                                userSettings.preferredLanguage
+                            )
+
+                            "date_time", "datetime" -> DateUtil.formatDateTimeForDisplay(
+                                rawVal,
+                                userSettings.preferredLanguage
+                            )
+
+                            "number" -> DateUtil.formatNumberForPdf(
+                                rawVal,
+                                userSettings.preferredLanguage
+                            )
+
+                            else -> rawVal
+                        }
+                        val titleMatches = (q.displayInOverview.equals(
+                            "TITLE_VALUE",
+                            ignoreCase = true
+                        ) || q.displayInOverview.equals(
+                            "1",
+                            ignoreCase = true
+                        )) && q.title.contains(submissionQuery, ignoreCase = true)
+                        titleMatches || rawVal.contains(
+                            submissionQuery,
+                            ignoreCase = true
+                        ) || formattedVal.contains(submissionQuery, ignoreCase = true)
+                    } else false
+                }
+            } else false
+
             val matchesSearch = submissionQuery.isBlank() ||
                     submission.inspector?.contains(submissionQuery, ignoreCase = true) == true ||
                     submission.notes?.contains(submissionQuery, ignoreCase = true) == true ||
@@ -272,7 +330,8 @@ class MainViewModel(
                     (checklistMap[submission.checklistid]?.title?.contains(
                         submissionQuery,
                         ignoreCase = true
-                    ) == true)
+                    ) == true) ||
+                    matchesOverviewFields
 
             val matchesStatus =
                 selectedStatus == null || selectedStatus.equals("All", ignoreCase = true) ||
@@ -300,6 +359,7 @@ class MainViewModel(
             isAddEditQuestionDialogVisible = isAddEditQuestionDialogVisible,
             questionToEdit = questionToEdit,
             questionToDelete = questionToDelete,
+            allQuestions = allQuestionsList,
             userMessage = userMessage,
             userSettings = userSettings,
             categories = categories,
@@ -719,8 +779,7 @@ class MainViewModel(
                 repository.insertChecklist(newChecklist)
                 if (!templateChecklistId.isNullOrBlank()) {
                     val templateQuestions =
-                        questionRepository.getChecklistQuestionsByChecklistId(templateChecklistId)
-                            .first()
+                        questionRepository.getQuestionsListByChecklistId(templateChecklistId)
                     templateQuestions.forEach { q ->
                         questionRepository.insertChecklistQuestion(
                             ChecklistQuestionEntity(
@@ -765,7 +824,7 @@ class MainViewModel(
             )
             repository.insertChecklist(newChecklist)
             val sourceQuestions =
-                questionRepository.getChecklistQuestionsByChecklistId(sourceChecklist.id).first()
+                questionRepository.getQuestionsListByChecklistId(sourceChecklist.id)
             sourceQuestions.forEach { q ->
                 questionRepository.insertChecklistQuestion(
                     ChecklistQuestionEntity(
@@ -796,6 +855,7 @@ class MainViewModel(
         minValue: Double? = null,
         maxValue: Double? = null,
         pos: String? = null,
+        displayInOverview: String = "NO",
     ) {
         val checklist = _selectedChecklistForQuestions.value ?: return
         val currentEdit = _questionToEdit.value
@@ -803,7 +863,7 @@ class MainViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             if (currentEdit == null) {
                 val currentQuestions =
-                    questionRepository.getChecklistQuestionsByChecklistId(checklist.id).first()
+                    questionRepository.getQuestionsListByChecklistId(checklist.id)
                 val nextSortNo = (currentQuestions.maxOfOrNull { it.sortno } ?: 0) + 1
                 val newQuestion = ChecklistQuestionEntity(
                     checklistid = checklist.id,
@@ -816,6 +876,7 @@ class MainViewModel(
                     minValue = minValue,
                     maxValue = maxValue,
                     pos = pos,
+                    displayInOverview = displayInOverview,
                 )
                 questionRepository.insertChecklistQuestion(newQuestion)
             } else {
@@ -828,6 +889,7 @@ class MainViewModel(
                     minValue = minValue,
                     maxValue = maxValue,
                     pos = pos,
+                    displayInOverview = displayInOverview,
                     timestamp = System.currentTimeMillis(),
                 )
                 questionRepository.updateChecklistQuestion(updated)
@@ -840,7 +902,7 @@ class MainViewModel(
     fun moveQuestionUp(question: ChecklistQuestionEntity) {
         viewModelScope.launch(Dispatchers.IO) {
             val questionsList =
-                questionRepository.getChecklistQuestionsByChecklistId(question.checklistid).first()
+                questionRepository.getQuestionsListByChecklistId(question.checklistid)
                     .sortedWith(compareBy({ it.sortno }, { it.id }))
             val index = questionsList.indexOfFirst { it.id == question.id }
             if (index > 0) {
@@ -858,7 +920,7 @@ class MainViewModel(
     fun moveQuestionDown(question: ChecklistQuestionEntity) {
         viewModelScope.launch(Dispatchers.IO) {
             val questionsList =
-                questionRepository.getChecklistQuestionsByChecklistId(question.checklistid).first()
+                questionRepository.getQuestionsListByChecklistId(question.checklistid)
                     .sortedWith(compareBy({ it.sortno }, { it.id }))
             val index = questionsList.indexOfFirst { it.id == question.id }
             if (index in 0 until questionsList.size - 1) {

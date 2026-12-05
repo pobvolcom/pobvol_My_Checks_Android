@@ -289,13 +289,17 @@ object SqlExporter {
                 append("-- Questions\n")
                 questions.forEach { q ->
                     // minValue, not min_value
-                    append("INSERT OR REPLACE INTO `checklist_questions` (`id`, `checklistid`, `title`, `description`, `type`, `options`, `required`, `sortno`, `minValue`, `maxValue`) VALUES (\n")
+                    append("INSERT OR REPLACE INTO `checklist_questions` (`id`, `checklistid`, `title`, `description`, `type`, `options`, `required`, `sortno`, `minValue`, `maxValue`, `displayInOverview`) VALUES (\n")
                     append(
                         "  '${q.id}', '${q.checklistid}', '${escapeSql(q.title)}', '${escapeSql(q.description ?: "")}', '${
                             escapeSql(
                                 q.type
                             )
-                        }', '${escapeSql(q.options ?: "")}', ${if (q.required) 1 else 0}, ${q.sortno}, ${q.minValue ?: "NULL"}, ${q.maxValue ?: "NULL"}\n);\n"
+                        }', '${escapeSql(q.options ?: "")}', ${if (q.required) 1 else 0}, ${q.sortno}, ${q.minValue ?: "NULL"}, ${q.maxValue ?: "NULL"}, '${
+                            escapeSql(
+                                q.displayInOverview
+                            )
+                        }'\n);\n"
                     )
                 }
                 append("\n")
@@ -470,12 +474,32 @@ object SqlExporter {
             } catch (_: Exception) {
             }
             try {
-                db.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)")
-                db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'ee8bd4e208ee6e06d1832714e7290206')")
+                db.execSQL("ALTER TABLE checklist_questions ADD COLUMN displayInOverview TEXT NOT NULL DEFAULT 'NO'")
             } catch (_: Exception) {
             }
             try {
-                db.execSQL("PRAGMA user_version = 8")
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_checklist_questions_checklistid ON checklist_questions (checklistid)")
+            } catch (_: Exception) {
+            }
+            try {
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_checklist_answers_submissionid ON checklist_answers (submissionid)")
+            } catch (_: Exception) {
+            }
+            try {
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_checklist_answers_questionid ON checklist_answers (questionid)")
+            } catch (_: Exception) {
+            }
+            try {
+                db.execSQL("CREATE INDEX IF NOT EXISTS index_categories_category ON categories (category)")
+            } catch (_: Exception) {
+            }
+            try {
+                db.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)")
+                db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '5ec68de4d2721f81dc14c3d98c2b8c31')")
+            } catch (_: Exception) {
+            }
+            try {
+                db.execSQL("PRAGMA user_version = 10")
             } catch (_: Exception) {
             }
             db.close()

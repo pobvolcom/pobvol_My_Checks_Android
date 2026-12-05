@@ -137,6 +137,7 @@ data class ChecklistQuestionEntity(
     val required: Boolean = true,
     val minValue: Double? = null,
     val maxValue: Double? = null,
+    val displayInOverview: String = "NO",
     val timestamp: Long = System.currentTimeMillis()
 )
 

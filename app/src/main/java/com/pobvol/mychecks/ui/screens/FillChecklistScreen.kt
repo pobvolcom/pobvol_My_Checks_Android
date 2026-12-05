@@ -6,7 +6,6 @@ package com.pobvol.mychecks.ui.screens
 
 import android.Manifest
 import android.content.pm.PackageManager
-import android.net.Uri
 import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -74,6 +73,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -1281,12 +1281,12 @@ fun AnswerQuestionItem(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            var tempCameraUri by remember { mutableStateOf<Uri?>(null) }
+            var tempCameraUri by rememberSaveable { mutableStateOf<String?>(null) }
 
             val cameraLauncher =
                 rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { success ->
-                    if (success && tempCameraUri != null) {
-                        onImageChanged(tempCameraUri.toString())
+                    if (success && !tempCameraUri.isNullOrBlank()) {
+                        onImageChanged(tempCameraUri)
                     }
                 }
 
@@ -1307,7 +1307,7 @@ fun AnswerQuestionItem(
                             "${context.packageName}.fileprovider",
                             photoFile
                         )
-                        tempCameraUri = uri
+                        tempCameraUri = uri.toString()
                         cameraLauncher.launch(uri)
                     }
                 }
@@ -1417,7 +1417,7 @@ fun AnswerQuestionItem(
                                                 "${context.packageName}.fileprovider",
                                                 photoFile
                                             )
-                                            tempCameraUri = uri
+                                            tempCameraUri = uri.toString()
                                             cameraLauncher.launch(uri)
                                         } else {
                                             permissionLauncher.launch(Manifest.permission.CAMERA)
@@ -1544,7 +1544,7 @@ fun AnswerQuestionItem(
                                             "${context.packageName}.fileprovider",
                                             photoFile
                                         )
-                                        tempCameraUri = uri
+                                        tempCameraUri = uri.toString()
                                         cameraLauncher.launch(uri)
                                     } else {
                                         permissionLauncher.launch(Manifest.permission.CAMERA)

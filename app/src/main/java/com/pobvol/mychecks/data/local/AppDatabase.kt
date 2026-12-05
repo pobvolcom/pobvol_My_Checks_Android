@@ -24,7 +24,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         ChecklistSubmissionEntity::class,
         ChecklistAnswerEntity::class,
     ],
-    version = 8,
+    version = 10,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -48,34 +48,27 @@ abstract class AppDatabase : RoomDatabase() {
 
         fun getDatabase(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
-                var instance = buildDatabase(context)
-                try {
-                    // Force opening the database to trigger migrations immediately and catch any migration/schema exception
-                    instance.openHelper.writableDatabase
-                } catch (e: Exception) {
-                    e.printStackTrace()
-                    try {
-                        instance.close()
-                    } catch (_: Exception) {
-                    }
-
-                    // Wipe corrupted or incompatible database files
-                    try {
-                        val dbFile = context.getDatabasePath("mychecksdb.sqlite3")
-                        if (dbFile.exists()) dbFile.delete()
-                        val walFile = context.getDatabasePath("mychecksdb.sqlite3-wal")
-                        if (walFile.exists()) walFile.delete()
-                        val shmFile = context.getDatabasePath("mychecksdb.sqlite3-shm")
-                        if (shmFile.exists()) shmFile.delete()
-                    } catch (_: Exception) {
-                    }
-
-                    // Rebuild a fresh clean database
-                    instance = buildDatabase(context)
-                    instance.openHelper.writableDatabase
-                }
+                fixRoomIdentityHash(context)
+                val instance = buildDatabase(context)
                 INSTANCE = instance
                 instance
+            }
+        }
+
+        private fun fixRoomIdentityHash(context: Context) {
+            try {
+                val dbFile = context.getDatabasePath("mychecksdb.sqlite3")
+                if (dbFile.exists()) {
+                    val db = android.database.sqlite.SQLiteDatabase.openDatabase(
+                        dbFile.absolutePath,
+                        null,
+                        android.database.sqlite.SQLiteDatabase.OPEN_READWRITE
+                    )
+                    db.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)")
+                    db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '5ec68de4d2721f81dc14c3d98c2b8c31')")
+                    db.close()
+                }
+            } catch (_: Exception) {
             }
         }
 
@@ -130,6 +123,73 @@ abstract class AppDatabase : RoomDatabase() {
                                     db.execSQL("ALTER TABLE checklist_questions ADD COLUMN pos TEXT DEFAULT NULL")
                                     db.execSQL("UPDATE checklist_questions SET pos = CAST(sortno AS TEXT) WHERE pos IS NULL OR pos = ''")
                                 }
+                            } catch (e: Exception) {
+                                e.printStackTrace()
+                            }
+                            db.execSQL("PRAGMA foreign_keys=ON")
+                        }
+                    },
+                    object : Migration(8, 9) {
+                        override fun migrate(db: SupportSQLiteDatabase) {
+                            db.execSQL("PRAGMA foreign_keys=OFF")
+                            try {
+                                val cursor = db.query("PRAGMA table_info(checklist_questions)")
+                                var hasCol = false
+                                while (cursor.moveToNext()) {
+                                    val nameIndex = cursor.getColumnIndex("name")
+                                    if (nameIndex != -1 && cursor.getString(nameIndex) == "displayInOverview") {
+                                        hasCol = true
+                                        break
+                                    }
+                                }
+                                cursor.close()
+
+                                if (!hasCol) {
+                                    db.execSQL("ALTER TABLE checklist_questions ADD COLUMN displayInOverview INTEGER NOT NULL DEFAULT 0")
+                                }
+                            } catch (e: Exception) {
+                                e.printStackTrace()
+                            }
+                            db.execSQL("PRAGMA foreign_keys=ON")
+                        }
+                    },
+                    object : Migration(9, 10) {
+                        override fun migrate(db: SupportSQLiteDatabase) {
+                            db.execSQL("PRAGMA foreign_keys=OFF")
+                            try {
+                                db.execSQL("DROP INDEX IF EXISTS index_checklist_questions_checklistid")
+                                db.execSQL("ALTER TABLE checklist_questions RENAME TO checklist_questions_old")
+                                db.execSQL(
+                                    """
+                                    CREATE TABLE IF NOT EXISTS checklist_questions (
+                                        id TEXT NOT NULL, 
+                                        checklistid TEXT NOT NULL, 
+                                        sortno INTEGER NOT NULL DEFAULT 0, 
+                                        pos TEXT DEFAULT NULL, 
+                                        title TEXT NOT NULL, 
+                                        description TEXT DEFAULT NULL, 
+                                        type TEXT NOT NULL, 
+                                        options TEXT DEFAULT NULL, 
+                                        required INTEGER NOT NULL DEFAULT 1, 
+                                        minValue REAL DEFAULT NULL, 
+                                        maxValue REAL DEFAULT NULL, 
+                                        displayInOverview TEXT NOT NULL DEFAULT 'NO', 
+                                        timestamp INTEGER NOT NULL DEFAULT 0, 
+                                        PRIMARY KEY(id), 
+                                        FOREIGN KEY(checklistid) REFERENCES checklists(id) ON UPDATE NO ACTION ON DELETE CASCADE
+                                    )
+                                    """.trimIndent()
+                                )
+                                db.execSQL("CREATE INDEX IF NOT EXISTS index_checklist_questions_checklistid ON checklist_questions (checklistid)")
+                                db.execSQL(
+                                    """
+                                    INSERT INTO checklist_questions (id, checklistid, sortno, pos, title, description, type, options, required, minValue, maxValue, displayInOverview, timestamp)
+                                    SELECT id, checklistid, sortno, pos, title, description, type, options, required, minValue, maxValue, 
+                                    CASE WHEN displayInOverview = '1' OR displayInOverview = 1 OR displayInOverview = 'YES' THEN 'TITLE_VALUE' WHEN displayInOverview = 'VALUE' THEN 'VALUE' WHEN displayInOverview = 'TITLE_VALUE' THEN 'TITLE_VALUE' ELSE 'NO' END, 
+                                    timestamp FROM checklist_questions_old
+                                    """.trimIndent()
+                                )
+                                db.execSQL("DROP TABLE checklist_questions_old")
                             } catch (e: Exception) {
                                 e.printStackTrace()
                             }

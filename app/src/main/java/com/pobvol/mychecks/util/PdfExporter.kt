@@ -705,7 +705,13 @@ object PdfExporter {
             val qType = q.type.lowercase()
 
             val maxAvailableLineWidth = (endX - 12f) - (startX + 40f)
-            val isShortTextOnRight = if (qType == "text" && hasValue && answerValue.isNotBlank()) {
+            val isShortTextOnRight = if (qType in listOf(
+                    "text",
+                    "qr-code",
+                    "qrcode",
+                    "nfc"
+                ) && hasValue && answerValue.isNotBlank()
+            ) {
                 val noNewLines = !answerValue.contains("\n") && !answerValue.contains("\r")
                 if (noNewLines) {
                     paint.textSize = 10f
@@ -729,7 +735,7 @@ object PdfExporter {
                 ) || isShortTextOnRight
 
 
-            // Calculate Left Block Height (Title + Description + Left Answer + Notes + Picture)
+            // Calculate Left Block Height (Title + Description + Notes + Left Answer + Picture)
             var leftBlockHeight = 0f
             if (hasTitle) leftBlockHeight += 14f
             if (hasDescription) {
@@ -737,6 +743,16 @@ object PdfExporter {
                 paint.textSize = 10f
                 leftBlockHeight += calculateMultiLineHeight(
                     "    ${q.description}",
+                    paint,
+                    endX - startX,
+                    noteLineHeight
+                )
+            }
+            if (hasNotes) {
+                paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.ITALIC)
+                paint.textSize = 10f
+                leftBlockHeight += calculateMultiLineHeight(
+                    "    ${answerEntity.notes}",
                     paint,
                     endX - startX,
                     noteLineHeight
@@ -751,16 +767,6 @@ object PdfExporter {
                     paint,
                     endX - startX,
                     answerLineHeight
-                )
-            }
-            if (hasNotes) {
-                paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.ITALIC)
-                paint.textSize = 10f
-                leftBlockHeight += calculateMultiLineHeight(
-                    "    ${answerEntity.notes}",
-                    paint,
-                    endX - startX,
-                    noteLineHeight
                 )
             }
 
@@ -872,7 +878,29 @@ object PdfExporter {
                     )
                 }
 
-                // TEXT VALUE must be printed below of the title
+                // NOTES
+                if (hasNotes) {
+                    paint.textSize = 10f
+                    paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.ITALIC)
+                    paint.color = Color.DKGRAY
+                    val notesRaw = answerEntity.notes
+                    val notesText =
+                        if (notesRaw.length > 1000) notesRaw.take(997) + "..." else notesRaw
+                    val notesContent = "    $notesText"
+                    leftY = drawMultiLineText(
+                        getCanvas = { canvas },
+                        text = notesContent,
+                        startX = startX + 40f,
+                        startY = leftY,
+                        paint = paint,
+                        maxWidth = 320f,
+                        lineHeight = noteLineHeight,
+                        bottomLimit = bottomLimit,
+                        onPageOverflow = { startNewPage() }
+                    )
+                }
+
+                // TEXT VALUE (Answer at last)
                 if (hasValue && !isRightAlignedType) {
                     paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
                     paint.color = Color.BLACK
@@ -885,28 +913,6 @@ object PdfExporter {
                         paint = paint,
                         maxWidth = 320f,
                         lineHeight = answerLineHeight,
-                        bottomLimit = bottomLimit,
-                        onPageOverflow = { startNewPage() }
-                    )
-                }
-
-                // NOTES must be printed below of question & text answers
-                if (hasNotes) {
-                    paint.textSize = 10f
-                    paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.ITALIC)
-                    paint.color = Color.DKGRAY
-                    val notesRaw = answerEntity.notes ?: ""
-                    val notesText =
-                        if (notesRaw.length > 1000) notesRaw.take(997) + "..." else notesRaw
-                    val notesContent = "    $notesText"
-                    leftY = drawMultiLineText(
-                        getCanvas = { canvas },
-                        text = notesContent,
-                        startX = startX + 40f,
-                        startY = leftY,
-                        paint = paint,
-                        maxWidth = 320f,
-                        lineHeight = noteLineHeight,
                         bottomLimit = bottomLimit,
                         onPageOverflow = { startNewPage() }
                     )

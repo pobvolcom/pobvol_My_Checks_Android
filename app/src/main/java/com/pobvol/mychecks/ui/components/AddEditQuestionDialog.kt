@@ -4,7 +4,9 @@
 
 package com.pobvol.mychecks.ui.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,8 +17,10 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Help
+import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -50,7 +54,7 @@ import com.pobvol.mychecks.ui.theme.mychecksTheme
 fun AddEditQuestionDialog(
     questionToEdit: ChecklistQuestionEntity?,
     onDismiss: () -> Unit,
-    onSave: (title: String, description: String, type: String, options: String, required: Boolean, sortno: Int, minValue: Double?, maxValue: Double?, pos: String?) -> Unit,
+    onSave: (title: String, description: String, type: String, options: String, required: Boolean, sortno: Int, minValue: Double?, maxValue: Double?, pos: String?, displayInOverview: String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     var title by remember { mutableStateOf(questionToEdit?.title ?: "") }
@@ -58,6 +62,7 @@ fun AddEditQuestionDialog(
     var type by remember { mutableStateOf(questionToEdit?.type ?: "text") }
     var options by remember { mutableStateOf(questionToEdit?.options ?: "") }
     var required by remember { mutableStateOf(questionToEdit?.required ?: true) }
+    var displayInOverview by remember { mutableStateOf(questionToEdit?.displayInOverview ?: "NO") }
     var sortnoText by remember { mutableStateOf(questionToEdit?.sortno?.let { if (it <= 0) "" else it.toString() } ?: "") }
     var minValueText by remember { mutableStateOf(questionToEdit?.minValue?.toString() ?: "") }
     var maxValueText by remember { mutableStateOf(questionToEdit?.maxValue?.toString() ?: "") }
@@ -229,6 +234,66 @@ fun AddEditQuestionDialog(
                             onCheckedChange = { required = it },
                         )
                     }
+
+                    var overviewDropdownExpanded by remember { mutableStateOf(false) }
+                    val overviewOptions = listOf(
+                        "NO" to stringResource(R.string.display_in_overview_no),
+                        "VALUE" to stringResource(R.string.display_in_overview_value),
+                        "TITLE_VALUE" to stringResource(R.string.display_in_overview_title_value)
+                    )
+                    val currentDisplayLabel = overviewOptions.find {
+                        it.first.equals(
+                            displayInOverview,
+                            ignoreCase = true
+                        )
+                    }?.second
+                        ?: stringResource(R.string.display_in_overview_no)
+
+                    Box(modifier = Modifier.fillMaxWidth()) {
+                        OutlinedTextField(
+                            value = currentDisplayLabel,
+                            onValueChange = {},
+                            readOnly = true,
+                            label = { Text(stringResource(R.string.display_in_overview_label)) },
+                            trailingIcon = {
+                                Icon(
+                                    imageVector = Icons.Rounded.ArrowDropDown,
+                                    contentDescription = null
+                                )
+                            },
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                        Box(
+                            modifier = Modifier
+                                .matchParentSize()
+                                .clickable { overviewDropdownExpanded = !overviewDropdownExpanded }
+                        )
+                        DropdownMenu(
+                            expanded = overviewDropdownExpanded,
+                            onDismissRequest = { overviewDropdownExpanded = false },
+                            modifier = Modifier.fillMaxWidth(0.8f)
+                        ) {
+                            overviewOptions.forEach { (code, label) ->
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(
+                                            text = label,
+                                            fontWeight = if (code.equals(
+                                                    displayInOverview,
+                                                    ignoreCase = true
+                                                )
+                                            ) FontWeight.Bold else FontWeight.Normal
+                                        )
+                                    },
+                                    onClick = {
+                                        displayInOverview = code
+                                        overviewDropdownExpanded = false
+                                    }
+                                )
+                            }
+                        }
+                    }
                 }
             }
         },
@@ -250,7 +315,8 @@ fun AddEditQuestionDialog(
                             sortnoVal,
                             minVal,
                             maxVal,
-                            null
+                            null,
+                            displayInOverview
                         )
                     }
                 },
@@ -277,7 +343,7 @@ fun AddEditQuestionDialogPreview() {
         AddEditQuestionDialog(
             questionToEdit = null,
             onDismiss = {},
-            onSave = { _, _, _, _, _, _, _, _, _ -> },
+            onSave = { _, _, _, _, _, _, _, _, _, _ -> },
         )
     }
 }

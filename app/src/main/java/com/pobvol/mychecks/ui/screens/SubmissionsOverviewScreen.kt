@@ -54,6 +54,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
@@ -375,9 +376,79 @@ fun SubmissionsOverviewScreen(
                             key = { it.id },
                         ) { submission ->
                             val checklistTitle = checklistMap[submission.checklistid]?.title ?: "Checklist #${submission.checklistid}"
+
+                            val overviewQuestions =
+                                remember(submission.checklistid, uiState.allQuestions) {
+                                    uiState.allQuestions.filter {
+                                        it.checklistid == submission.checklistid &&
+                                                !it.displayInOverview.equals(
+                                                    "NO",
+                                                    ignoreCase = true
+                                                ) &&
+                                                !it.displayInOverview.equals(
+                                                    "false",
+                                                    ignoreCase = true
+                                                ) &&
+                                                !it.displayInOverview.equals("0", ignoreCase = true)
+                                    }
+                                }
+
+                            val overviewItemsText = remember(
+                                submission.id,
+                                overviewQuestions,
+                                uiState.answers,
+                                uiState.userSettings.preferredLanguage
+                            ) {
+                                val itemStrings = overviewQuestions.mapNotNull { q ->
+                                    val answer =
+                                        uiState.answers.find { it.submissionid == submission.id && it.questionid == q.id }
+                                    val rawValue = answer?.value
+                                    if (!rawValue.isNullOrBlank()) {
+                                        val formattedValue = when (q.type.lowercase()) {
+                                            "checkbox" -> if (rawValue.equals(
+                                                    "true",
+                                                    ignoreCase = true
+                                                ) || rawValue.equals(
+                                                    "yes",
+                                                    ignoreCase = true
+                                                ) || rawValue.equals("ja", ignoreCase = true)
+                                            ) "✓" else rawValue
+
+                                            "date" -> DateUtil.formatDateForDisplay(
+                                                rawValue,
+                                                uiState.userSettings.preferredLanguage
+                                            )
+
+                                            "date_time", "datetime" -> DateUtil.formatDateTimeForDisplay(
+                                                rawValue,
+                                                uiState.userSettings.preferredLanguage
+                                            )
+
+                                            "number" -> DateUtil.formatNumberForPdf(
+                                                rawValue,
+                                                uiState.userSettings.preferredLanguage
+                                            )
+
+                                            else -> rawValue
+                                        }
+                                        if (q.displayInOverview.equals(
+                                                "TITLE_VALUE",
+                                                ignoreCase = true
+                                            ) || q.displayInOverview.equals("1", ignoreCase = true)
+                                        ) {
+                                            "${q.title}: $formattedValue"
+                                        } else {
+                                            formattedValue
+                                        }
+                                    } else null
+                                }
+                                itemStrings.joinToString(" / ")
+                            }
+
                             SubmissionItem(
                                 submission = submission,
                                 checklistTitle = checklistTitle,
+                                overviewText = overviewItemsText,
                                 preferredLang = uiState.userSettings.preferredLanguage,
                                 hasPdfFile = submission.id in existingPdfIds,
                                 onExportPdfClick = { onExportPdfClick(submission) },
@@ -470,6 +541,7 @@ fun SubmissionsOverviewScreen(
 fun SubmissionItem(
     submission: ChecklistSubmissionEntity,
     checklistTitle: String,
+    overviewText: String = "",
     preferredLang: String = "en",
     hasPdfFile: Boolean = false,
     onExportPdfClick: () -> Unit = {},
@@ -612,6 +684,26 @@ fun SubmissionItem(
                         modifier = Modifier.padding(top = 0.dp),
                         lineHeight = MaterialTheme.typography.bodyMedium.lineHeight * 0.9f
                     )
+                }
+
+                if (overviewText.isNotBlank()) {
+                    Spacer(modifier = Modifier.height(6.dp))
+                    Surface(
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.6f),
+                        shape = RoundedCornerShape(8.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            text = overviewText,
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+                            lineHeight = MaterialTheme.typography.bodySmall.lineHeight * 0.95f
+                        )
+                    }
                 }
 
                 // Status chip moved to the top row in both modes now

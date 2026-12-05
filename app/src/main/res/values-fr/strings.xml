@@ -116,6 +116,10 @@
     <string name="delete_category_desc">Supprimer la catégorie</string>
     <string name="move_question_up">Déplacer vers le haut</string>
     <string name="move_question_down">Déplacer vers le bas</string>
+    <string name="display_in_overview_label">Afficher dans l\'aperçu des protocoles</string>
+    <string name="display_in_overview_no">Non</string>
+    <string name="display_in_overview_value">Oui (valeur seule)</string>
+    <string name="display_in_overview_title_value">Oui (Titre : Valeur)</string>
     <string name="answer_type_header">En-tête de section</string>
     <string name="answer_type_text">Texte</string>
     <string name="answer_type_number">Nombre</string>
