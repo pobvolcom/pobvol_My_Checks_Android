@@ -88,6 +88,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.PopupProperties
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import coil.compose.AsyncImage
@@ -140,13 +141,20 @@ fun FillChecklistScreen(
     var checkDate by remember { mutableStateOf(DateUtil.getCurrentDateForLanguage(uiState.userSettings.preferredLanguage)) }
     var status by remember { mutableStateOf("IN_PROGRESS") }
 
-    val answersMap = remember(uiState.questionsForSelectedChecklist) {
-        mutableStateMapOf<String, AnswerInput>().apply {
+    val answersMap = remember(checklist.id) {
+        mutableStateMapOf<String, AnswerInput>()
+    }
+
+    LaunchedEffect(checklist.id, uiState.questionsForSelectedChecklist) {
+        if (answersMap.isEmpty() && uiState.questionsForSelectedChecklist.isNotEmpty()) {
             uiState.questionsForSelectedChecklist.forEach { q ->
                 if (q.type.lowercase() == "combobox") {
                     val options = q.options?.split(",")?.map { it.trim() }?.filter { it.isNotBlank() } ?: emptyList()
                     if (options.isNotEmpty()) {
-                        put(q.id, AnswerInput(value = options.first()))
+                        val current = answersMap[q.id] ?: AnswerInput()
+                        if (current.value.isBlank()) {
+                            answersMap[q.id] = current.copy(value = options.first())
+                        }
                     }
                 }
             }
@@ -1143,50 +1151,54 @@ fun AnswerQuestionItem(
                                         ),
                                     )
                                 }
-                                DropdownMenu(
-                                    expanded = answerTextBlockMenuExpanded,
-                                    onDismissRequest = { answerTextBlockMenuExpanded = false },
-                                ) {
-                                    if (textBlocks.isEmpty()) {
-                                        DropdownMenuItem(
-                                            text = { Text(stringResource(R.string.no_text_blocks_recorded)) },
-                                            onClick = { answerTextBlockMenuExpanded = false },
-                                        )
-                                    } else {
-                                        textBlocks.forEachIndexed { index, block ->
-                                            if (index > 0) {
-                                                HorizontalDivider(
-                                                    modifier = Modifier.padding(
-                                                        horizontal = 8.dp,
-                                                        vertical = 4.dp
-                                                    ),
-                                                    color = MaterialTheme.colorScheme.outlineVariant,
+                                if (answerTextBlockMenuExpanded) {
+                                    DropdownMenu(
+                                        expanded = true,
+                                        onDismissRequest = { answerTextBlockMenuExpanded = false },
+                                        properties = PopupProperties(focusable = false)
+                                    ) {
+                                        if (textBlocks.isEmpty()) {
+                                            DropdownMenuItem(
+                                                text = { Text(stringResource(R.string.no_text_blocks_recorded)) },
+                                                onClick = { answerTextBlockMenuExpanded = false },
+                                            )
+                                        } else {
+                                            textBlocks.forEachIndexed { index, block ->
+                                                if (index > 0) {
+                                                    HorizontalDivider(
+                                                        modifier = Modifier.padding(
+                                                            horizontal = 8.dp,
+                                                            vertical = 4.dp
+                                                        ),
+                                                        color = MaterialTheme.colorScheme.outlineVariant,
+                                                    )
+                                                }
+                                                DropdownMenuItem(
+                                                    text = {
+                                                        Text(
+                                                            text = block.text,
+                                                            maxLines = 3,
+                                                            overflow = TextOverflow.Ellipsis,
+                                                            style = MaterialTheme.typography.bodyMedium,
+                                                        )
+                                                    },
+                                                    onClick = {
+                                                        answerTextBlockMenuExpanded = false
+                                                        val updatedAnswer =
+                                                            if (currentAnswer.isBlank()) block.text else "$currentAnswer\n${block.text}"
+                                                        onAnswerChanged(updatedAnswer.take(1000))
+                                                    },
+                                                    modifier = Modifier.padding(vertical = 4.dp),
                                                 )
                                             }
-                                            DropdownMenuItem(
-                                                text = {
-                                                    Text(
-                                                        text = block.text,
-                                                        maxLines = 3,
-                                                        overflow = TextOverflow.Ellipsis,
-                                                        style = MaterialTheme.typography.bodyMedium,
-                                                    )
-                                                },
-                                                onClick = {
-                                                    answerTextBlockMenuExpanded = false
-                                                    val updatedAnswer =
-                                                        if (currentAnswer.isBlank()) block.text else "$currentAnswer\n${block.text}"
-                                                    onAnswerChanged(updatedAnswer.take(1000))
-                                                },
-                                                modifier = Modifier.padding(vertical = 4.dp),
-                                            )
                                         }
                                     }
                                 }
                             }
                         },
                         singleLine = false,
-                        maxLines = 3,
+                        minLines = 3,
+                        maxLines = 8,
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -1220,6 +1232,9 @@ fun AnswerQuestionItem(
                 onValueChange = { if (it.length <= 1000) onNotesChanged(it) },
                 label = { Text(stringResource(R.string.answer_notes_optional)) },
                 supportingText = { Text("${currentNotes.length} / 1000") },
+                singleLine = false,
+                minLines = 2,
+                maxLines = 6,
                 trailingIcon = {
                     Box {
                         IconButton(onClick = { textBlockMenuExpanded = true }) {
@@ -1231,50 +1246,51 @@ fun AnswerQuestionItem(
                                 ),
                             )
                         }
-                        DropdownMenu(
-                            expanded = textBlockMenuExpanded,
-                            onDismissRequest = { textBlockMenuExpanded = false },
-                        ) {
-                            if (textBlocks.isEmpty()) {
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.no_text_blocks_recorded)) },
-                                    onClick = { textBlockMenuExpanded = false },
-                                )
-                            } else {
-                                textBlocks.forEachIndexed { index, block ->
-                                    if (index > 0) {
-                                        HorizontalDivider(
-                                            modifier = Modifier.padding(
-                                                horizontal = 8.dp,
-                                                vertical = 4.dp
-                                            ),
-                                            color = MaterialTheme.colorScheme.outlineVariant,
+                        if (textBlockMenuExpanded) {
+                            DropdownMenu(
+                                expanded = true,
+                                onDismissRequest = { textBlockMenuExpanded = false },
+                                properties = PopupProperties(focusable = false)
+                            ) {
+                                if (textBlocks.isEmpty()) {
+                                    DropdownMenuItem(
+                                        text = { Text(stringResource(R.string.no_text_blocks_recorded)) },
+                                        onClick = { textBlockMenuExpanded = false },
+                                    )
+                                } else {
+                                    textBlocks.forEachIndexed { index, block ->
+                                        if (index > 0) {
+                                            HorizontalDivider(
+                                                modifier = Modifier.padding(
+                                                    horizontal = 8.dp,
+                                                    vertical = 4.dp
+                                                ),
+                                                color = MaterialTheme.colorScheme.outlineVariant,
+                                            )
+                                        }
+                                        DropdownMenuItem(
+                                            text = {
+                                                Text(
+                                                    text = block.text,
+                                                    maxLines = 3,
+                                                    overflow = TextOverflow.Ellipsis,
+                                                    style = MaterialTheme.typography.bodyMedium,
+                                                )
+                                            },
+                                            onClick = {
+                                                textBlockMenuExpanded = false
+                                                val updatedNotes =
+                                                    if (currentNotes.isBlank()) block.text else "$currentNotes\n${block.text}"
+                                                onNotesChanged(updatedNotes.take(1000))
+                                            },
+                                            modifier = Modifier.padding(vertical = 4.dp),
                                         )
                                     }
-                                    DropdownMenuItem(
-                                        text = {
-                                            Text(
-                                                text = block.text,
-                                                maxLines = 3,
-                                                overflow = TextOverflow.Ellipsis,
-                                                style = MaterialTheme.typography.bodyMedium,
-                                            )
-                                        },
-                                        onClick = {
-                                            textBlockMenuExpanded = false
-                                            val updatedNotes =
-                                                if (currentNotes.isBlank()) block.text else "$currentNotes\n${block.text}"
-                                            onNotesChanged(updatedNotes.take(1000))
-                                        },
-                                        modifier = Modifier.padding(vertical = 4.dp),
-                                    )
                                 }
                             }
                         }
                     }
                 },
-                minLines = 1,
-                maxLines = 3,
                 shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.fillMaxWidth(),
             )

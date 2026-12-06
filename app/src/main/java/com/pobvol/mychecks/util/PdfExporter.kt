@@ -435,8 +435,18 @@ object PdfExporter {
                 paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
                 paint.textSize = 11f
                 paint.color = Color.DKGRAY
-                canvas.drawText(descriptionText, startX, y, paint)
-                y += 20f
+                y = drawMultiLineText(
+                    getCanvas = { canvas },
+                    text = descriptionText,
+                    startX = startX,
+                    startY = y,
+                    paint = paint,
+                    maxWidth = endX - startX,
+                    lineHeight = 16f,
+                    bottomLimit = bottomLimit,
+                    onPageOverflow = {}
+                )
+                y += 10f
             }
 
             // Questions section
@@ -627,8 +637,27 @@ object PdfExporter {
                 val headerText = "$computedPos ${q.title}"
 
                 val headerHeight = if (!q.description.isNullOrBlank()) 36f else 24f
-                if (y + headerHeight > bottomLimit) {
-                    startNewPage()
+
+                // Orphan Checkpoint Header Prevention: Ensure Checkpoint Header + Next Question fit together
+                var nextItemRequiredHeight = 24f
+                if (qIndex + 1 <= sortedQuestions.lastIndex) {
+                    val nextQ = sortedQuestions[qIndex + 1]
+                    if (nextQ.type.lowercase() != "header") {
+                        val nextHasPic =
+                            settings.pdfIncludeAnswerPicture && !answersMap[nextQ.id]?.imagePath.isNullOrBlank()
+                        val nextPicH = if (nextHasPic) 100f else 0f
+                        val nextIsLast = (qIndex + 1 == sortedQuestions.lastIndex)
+                        val nextSigH = if (nextIsLast) 70f else 0f
+                        nextItemRequiredHeight = 24f + nextPicH + nextSigH
+                    }
+                }
+
+                val totalHeaderNeeded = headerHeight + nextItemRequiredHeight
+
+                if (y + totalHeaderNeeded > bottomLimit) {
+                    if (y > 140f) {
+                        startNewPage()
+                    }
                 }
 
                 val bgPaint = Paint().apply {
@@ -826,9 +855,14 @@ object PdfExporter {
             val questionRowContentHeight = maxOf(leftBlockHeight, rightBlockHeight)
             val blockHeight = questionRowContentHeight + linePadding
 
+            val isLastQuestion = (qIndex == sortedQuestions.lastIndex)
+            val signatureBlockHeight = 70f
+            val totalRequiredHeight =
+                if (isLastQuestion) blockHeight + signatureBlockHeight else blockHeight
+
             if (blockHeight > linePadding) {
-                if (y + blockHeight > bottomLimit) {
-                    if (y > 140f && blockHeight <= (bottomLimit - 50f)) {
+                if (y + totalRequiredHeight > bottomLimit) {
+                    if (y > 140f && totalRequiredHeight <= (bottomLimit - 50f)) {
                         startNewPage()
                     }
                 }

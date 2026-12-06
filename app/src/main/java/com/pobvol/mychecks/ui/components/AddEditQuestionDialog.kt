@@ -4,9 +4,7 @@
 
 package com.pobvol.mychecks.ui.components
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,10 +15,8 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Help
-import androidx.compose.material.icons.rounded.ArrowDropDown
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -63,7 +59,7 @@ fun AddEditQuestionDialog(
     var options by remember { mutableStateOf(questionToEdit?.options ?: "") }
     var required by remember { mutableStateOf(questionToEdit?.required ?: true) }
     var displayInOverview by remember { mutableStateOf(questionToEdit?.displayInOverview ?: "NO") }
-    var sortnoText by remember { mutableStateOf(questionToEdit?.sortno?.let { if (it <= 0) "" else it.toString() } ?: "") }
+    var sortnoText by remember { mutableStateOf(questionToEdit?.sortno?.toString() ?: "") }
     var minValueText by remember { mutableStateOf(questionToEdit?.minValue?.toString() ?: "") }
     var maxValueText by remember { mutableStateOf(questionToEdit?.maxValue?.toString() ?: "") }
 
@@ -139,7 +135,9 @@ fun AddEditQuestionDialog(
 
                 OutlinedTextField(
                     value = sortnoText,
-                    onValueChange = { sortnoText = it.filter { char -> char.isDigit() } },
+                    onValueChange = { input ->
+                        if (input.length <= 5) sortnoText = input.filter { char -> char.isDigit() }
+                    },
                     label = { Text(stringResource(R.string.sort_order_optional)) },
                     placeholder = { Text(stringResource(R.string.sort_order_placeholder)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -249,30 +247,26 @@ fun AddEditQuestionDialog(
                     }?.second
                         ?: stringResource(R.string.display_in_overview_no)
 
-                    Box(modifier = Modifier.fillMaxWidth()) {
+                    ExposedDropdownMenuBox(
+                        expanded = overviewDropdownExpanded,
+                        onExpandedChange = { overviewDropdownExpanded = !overviewDropdownExpanded },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
                         OutlinedTextField(
                             value = currentDisplayLabel,
                             onValueChange = {},
                             readOnly = true,
                             label = { Text(stringResource(R.string.display_in_overview_label)) },
-                            trailingIcon = {
-                                Icon(
-                                    imageVector = Icons.Rounded.ArrowDropDown,
-                                    contentDescription = null
-                                )
-                            },
+                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = overviewDropdownExpanded) },
                             shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                        Box(
                             modifier = Modifier
-                                .matchParentSize()
-                                .clickable { overviewDropdownExpanded = !overviewDropdownExpanded }
+                                .menuAnchor(MenuAnchorType.PrimaryNotEditable, true)
+                                .fillMaxWidth(),
                         )
-                        DropdownMenu(
+
+                        ExposedDropdownMenu(
                             expanded = overviewDropdownExpanded,
                             onDismissRequest = { overviewDropdownExpanded = false },
-                            modifier = Modifier.fillMaxWidth(0.8f)
                         ) {
                             overviewOptions.forEach { (code, label) ->
                                 DropdownMenuItem(
@@ -289,7 +283,7 @@ fun AddEditQuestionDialog(
                                     onClick = {
                                         displayInOverview = code
                                         overviewDropdownExpanded = false
-                                    }
+                                    },
                                 )
                             }
                         }

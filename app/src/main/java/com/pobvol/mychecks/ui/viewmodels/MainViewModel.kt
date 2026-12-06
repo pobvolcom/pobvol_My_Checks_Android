@@ -808,8 +808,10 @@ class MainViewModel(
                 )
                 repository.updateChecklist(updated)
             }
-            _isAddEditChecklistDialogVisible.value = false
-            _checklistToEdit.value = null
+            withContext(Dispatchers.Main) {
+                _isAddEditChecklistDialogVisible.value = false
+                _checklistToEdit.value = null
+            }
         }
     }
 
@@ -861,10 +863,11 @@ class MainViewModel(
         val currentEdit = _questionToEdit.value
         val effectiveRequired = !type.equals("header", ignoreCase = true) && required
         viewModelScope.launch(Dispatchers.IO) {
+            val questionsList = questionRepository.getQuestionsListByChecklistId(checklist.id)
+                .sortedWith(compareBy({ it.sortno }, { it.id }))
+                .toMutableList()
+
             if (currentEdit == null) {
-                val currentQuestions =
-                    questionRepository.getQuestionsListByChecklistId(checklist.id)
-                val nextSortNo = (currentQuestions.maxOfOrNull { it.sortno } ?: 0) + 1
                 val newQuestion = ChecklistQuestionEntity(
                     checklistid = checklist.id,
                     title = title,
@@ -872,15 +875,20 @@ class MainViewModel(
                     type = type,
                     options = options.ifBlank { null },
                     required = effectiveRequired,
-                    sortno = nextSortNo,
+                    sortno = 0,
                     minValue = minValue,
                     maxValue = maxValue,
                     pos = pos,
                     displayInOverview = displayInOverview,
                 )
-                questionRepository.insertChecklistQuestion(newQuestion)
+                if (sortno > 0) {
+                    val targetIndex = (sortno - 1).coerceIn(0, questionsList.size)
+                    questionsList.add(targetIndex, newQuestion)
+                } else {
+                    questionsList.add(newQuestion)
+                }
             } else {
-                val updated = currentEdit.copy(
+                val updatedQuestion = currentEdit.copy(
                     title = title,
                     description = description.ifBlank { null },
                     type = type,
@@ -892,10 +900,32 @@ class MainViewModel(
                     displayInOverview = displayInOverview,
                     timestamp = System.currentTimeMillis(),
                 )
-                questionRepository.updateChecklistQuestion(updated)
+                val existingIndex = questionsList.indexOfFirst { it.id == currentEdit.id }
+                if (existingIndex >= 0) {
+                    questionsList.removeAt(existingIndex)
+                }
+                if (sortno > 0) {
+                    val targetIndex = (sortno - 1).coerceIn(0, questionsList.size)
+                    questionsList.add(targetIndex, updatedQuestion)
+                } else {
+                    val insertIndex = if (existingIndex >= 0) existingIndex.coerceIn(
+                        0,
+                        questionsList.size
+                    ) else questionsList.size
+                    questionsList.add(insertIndex, updatedQuestion)
+                }
             }
-            _isAddEditQuestionDialogVisible.value = false
-            _questionToEdit.value = null
+
+            // Re-index all questions sequentially (1, 2, 3...) and save to DB in 1 single batch
+            val updatedQuestions = questionsList.mapIndexed { index, q ->
+                q.copy(sortno = index + 1)
+            }
+            questionRepository.insertChecklistQuestions(updatedQuestions)
+
+            withContext(Dispatchers.Main) {
+                _isAddEditQuestionDialogVisible.value = false
+                _questionToEdit.value = null
+            }
         }
     }
 
@@ -904,15 +934,15 @@ class MainViewModel(
             val questionsList =
                 questionRepository.getQuestionsListByChecklistId(question.checklistid)
                     .sortedWith(compareBy({ it.sortno }, { it.id }))
+                    .toMutableList()
             val index = questionsList.indexOfFirst { it.id == question.id }
             if (index > 0) {
-                val prev = questionsList[index - 1]
-                val newQuestionsList = questionsList.toMutableList()
-                val tempSortno = prev.sortno
-                newQuestionsList[index - 1] = prev.copy(sortno = question.sortno)
-                newQuestionsList[index] = question.copy(sortno = tempSortno)
-                questionRepository.updateChecklistQuestion(newQuestionsList[index - 1])
-                questionRepository.updateChecklistQuestion(newQuestionsList[index])
+                val item = questionsList.removeAt(index)
+                questionsList.add(index - 1, item)
+                val updatedQuestions = questionsList.mapIndexed { i, q ->
+                    q.copy(sortno = i + 1)
+                }
+                questionRepository.updateChecklistQuestions(updatedQuestions)
             }
         }
     }
@@ -922,15 +952,15 @@ class MainViewModel(
             val questionsList =
                 questionRepository.getQuestionsListByChecklistId(question.checklistid)
                     .sortedWith(compareBy({ it.sortno }, { it.id }))
+                    .toMutableList()
             val index = questionsList.indexOfFirst { it.id == question.id }
             if (index in 0 until questionsList.size - 1) {
-                val next = questionsList[index + 1]
-                val newQuestionsList = questionsList.toMutableList()
-                val tempSortno = next.sortno
-                newQuestionsList[index + 1] = next.copy(sortno = question.sortno)
-                newQuestionsList[index] = question.copy(sortno = tempSortno)
-                questionRepository.updateChecklistQuestion(newQuestionsList[index + 1])
-                questionRepository.updateChecklistQuestion(newQuestionsList[index])
+                val item = questionsList.removeAt(index)
+                questionsList.add(index + 1, item)
+                val updatedQuestions = questionsList.mapIndexed { i, q ->
+                    q.copy(sortno = i + 1)
+                }
+                questionRepository.updateChecklistQuestions(updatedQuestions)
             }
         }
     }
@@ -1075,16 +1105,23 @@ class MainViewModel(
                 if (existingAnswer != null) {
                     var imagePathToUse = existingAnswer.imagePath
                     if (!newAnswerInput.imageUri.isNullOrBlank() && newAnswerInput.imageUri != existingAnswer.imagePath) {
-                        val savedFileName = SqlExporter.savePictureToMyChecks(
-                            context,
-                            finalSubmission.id,
-                            existingAnswer.id,
-                            Uri.parse(newAnswerInput.imageUri)
-                        )
-                        if (savedFileName != null) {
-                            imagePathToUse = savedFileName
+                        if (newAnswerInput.imageUri.startsWith("content://") || newAnswerInput.imageUri.startsWith(
+                                "file://"
+                            )
+                        ) {
+                            val savedFileName = SqlExporter.savePictureToMyChecks(
+                                context,
+                                finalSubmission.id,
+                                existingAnswer.id,
+                                Uri.parse(newAnswerInput.imageUri)
+                            )
+                            if (savedFileName != null) {
+                                imagePathToUse = savedFileName
+                            }
+                        } else {
+                            imagePathToUse = newAnswerInput.imageUri
                         }
-                    } else if (newAnswerInput.imageUri == null && existingAnswer.imagePath != null && newAnswerInput.imagePath == null) {
+                    } else if (newAnswerInput.imageUri.isNullOrBlank() && newAnswerInput.imagePath.isNullOrBlank() && existingAnswer.imagePath != null) {
                         imagePathToUse = null
                     }
                     if (normalizedVal != existingAnswer.value || newAnswerInput.notes != existingAnswer.notes || imagePathToUse != existingAnswer.imagePath || newAnswerInput.pictureSize != existingAnswer.pictureSize) {
@@ -1277,8 +1314,10 @@ class MainViewModel(
                 )
                 textBlockRepository.updateTextBlock(updated)
             }
-            _isAddEditTextBlockDialogVisible.value = false
-            _textBlockToEdit.value = null
+            withContext(Dispatchers.Main) {
+                _isAddEditTextBlockDialogVisible.value = false
+                _textBlockToEdit.value = null
+            }
         }
     }
 

@@ -147,8 +147,14 @@ interface ChecklistQuestionDAO {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertChecklistQuestion(question: ChecklistQuestionEntity): Long
 
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertChecklistQuestions(questions: List<ChecklistQuestionEntity>)
+
     @Update
     suspend fun updateChecklistQuestion(question: ChecklistQuestionEntity)
+
+    @Update
+    suspend fun updateChecklistQuestions(questions: List<ChecklistQuestionEntity>)
 
     @Delete
     suspend fun deleteChecklistQuestion(question: ChecklistQuestionEntity)

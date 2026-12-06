@@ -114,27 +114,31 @@ fun SubmissionDetailScreen(
                 .ifBlank { DateUtil.getCurrentDateForLanguage(uiState.userSettings.preferredLanguage) })
     }
 
-    val existingAnswersMap = remember(submission.id, uiState.answers) {
-        uiState.answers.filter { it.submissionid == submission.id }.associate {
-            it.questionid to AnswerInput(
-                value = it.value,
-                notes = it.notes ?: "",
-                imagePath = it.imagePath,
-                pictureSize = it.pictureSize,
-            )
-        }
+    val answersMap = remember(submission.id) {
+        mutableStateMapOf<String, AnswerInput>()
     }
 
-    val answersMap = remember(submission.id, uiState.questionsForSelectedChecklist) {
-        mutableStateMapOf<String, AnswerInput>().apply {
-            putAll(existingAnswersMap)
+    LaunchedEffect(submission.id, uiState.answers, uiState.questionsForSelectedChecklist) {
+        if (answersMap.isEmpty()) {
+            val existingMap =
+                uiState.answers.filter { it.submissionid == submission.id }.associate {
+                    it.questionid to AnswerInput(
+                        value = it.value,
+                        notes = it.notes ?: "",
+                        imageUri = it.imagePath,
+                        imagePath = it.imagePath,
+                        pictureSize = it.pictureSize,
+                    )
+                }
+            answersMap.putAll(existingMap)
+
             uiState.questionsForSelectedChecklist.forEach { q ->
                 if (q.type.lowercase() == "combobox") {
                     val options = q.options?.split(",")?.map { it.trim() }?.filter { it.isNotBlank() } ?: emptyList()
                     if (options.isNotEmpty()) {
-                        val current = this[q.id] ?: AnswerInput()
+                        val current = answersMap[q.id] ?: AnswerInput()
                         if (current.value.isBlank()) {
-                            this[q.id] = current.copy(value = options.first())
+                            answersMap[q.id] = current.copy(value = options.first())
                         }
                     }
                 }
