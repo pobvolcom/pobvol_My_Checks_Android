@@ -23,17 +23,30 @@
 
 * 📋 **Gestión de listas de verificación (*My Checklists*):**
   * Cree, duplique y filtre plantillas de inspección personalizadas por categoría (p. ej., UVV, Salud, Personal).
-  * Tipos de entrada flexibles por punto de control: texto libre, valores numéricos, casillas de verificación, listas desplegables (combobox), selección múltiple, así como escaneo de etiquetas NFC y códigos QR.
-  * Configure campos obligatorios u opcionales y reordene los puntos de control fácilmente.
+  * Tipos de entrada flexibles por punto de control: texto libre, valores numéricos, fecha, fecha y
+    hora, casillas de verificación, listas desplegables (combobox), selección múltiple, así como
+    escaneo de etiquetas NFC y códigos QR.
+  * Configure campos obligatorios u opcionales, establezca un orden de clasificación personalizado
+    con reindexación secuencial automática y configure opciones de **«Mostrar en el resumen del
+    protocolo»** (*No*, *Sí (solo valor)*, *Sí (Título: Valor)*).
 * 🔍 **Ejecución de inspecciones (*My Logs*):**
-  * Filtre y busque registros de inspección por estado (*Todos*, *Completado*, *En progreso*), plantilla o cliente.
+    * Filtre y busque registros de inspección por estado (*Todos*, *Completado*, *En progreso*),
+      plantilla, cliente o respuestas destacadas.
   * Registre datos del inspector, notas del cliente/equipo, escaneos NFC y documentación fotográfica directamente en el lugar.
-  * Genere **informes de inspección en PDF** listos para compartir, incluyendo resultados de pruebas, distintivos digitales de inspección y firmas.
+    * Muestre resúmenes destacados directamente en las tarjetas de protocolo (hasta 2 líneas
+      concatenadas).
+    * Genere **informes de inspección en PDF** listos para compartir con alineación inteligente
+      izquierda/derecha, protección contra encabezados y firmas huérfanas, distintivos digitales de
+      inspección y formato de fecha/hora de 12 horas AM/PM.
 * 📝 **Bloques de texto (*Text Blocks*):**
-  * Cree, organice e inserte textos estándar reutilizables para defectos recurrentes o confirmaciones sin fallos.
-* ⚙️ **Configuración y localización:**
+    * Cree, organice e inserte textos estándar reutilizables para defectos recurrentes o
+      confirmaciones sin fallos de forma fluida y sin interrupciones de teclado.
+* ⚙️ **Configuración, localización y actualizaciones:**
   * Interfaz multilingüe (inglés, alemán, español, francés) y soporte de temas (Sistema, Claro, Oscuro).
   * Nombre predeterminado del inspector configurable, comentarios de voz (TTS) y categorías personalizadas.
+  * Comprobador de **actualizaciones de GitHub** integrado para detectar nuevos lanzamientos, ver
+    notas de versión, descargar APK con barra de progreso e iniciar actualizaciones desde la
+    aplicación.
 * 💾 **Base de datos y copias de seguridad:**
   * Capacidad 100 % sin conexión con exportación/importación local de copias de seguridad, restablecimiento de base de datos y datos de demostración integrados.
 

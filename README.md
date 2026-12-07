@@ -23,18 +23,28 @@
 ## ✨ Key Features
 
 * 📋 **Checklist Management (*My Checklists*):**
-  * Create, duplicate, and filter custom inspection templates by category (e.g., UVV, Health, Personal).
-  * Flexible input types per checkpoint: free text, numeric values, checkboxes, comboboxes, multi-select, as well as NFC tag and QR code scanning.
-  * Configure required or optional fields and reorder checkpoints easily.
+    * Create, duplicate, and filter checklists by category (e.g., UVV, Health, Personal).
+    * Flexible input types per question: free text, numeric value, date, date_time, checkbox,
+      combobox, multi-select, as well as NFC tag and QR code scanning.
+    * Configure required or optional fields, set custom sort orders with automatic sequential
+      re-indexing, and configure **"Display in submission overview"** options (*No*, *Yes (Value
+      only)*, *Yes (Title: Value)*).
 * 🔍 **Inspection Execution (*My Logs*):**
-  * Filter and search inspection logs by status (*All*, *Completed*, *In progress*), template, or customer.
+    * Filter and search inspection logs by status (*All*, *Completed*, *In progress*), template,
+      customer, or overview question responses.
   * Record inspector details, customer/device notes, NFC scans, and photo documentation on-site.
-  * Generate ready-to-share **PDF inspection reports** including test results, digital inspection badges, and signatures.
+    * View summary highlights on submission cards with 2-line concatenated overview responses.
+    * Generate ready-to-share **PDF inspection reports** featuring smart right/left alignment,
+      orphan prevention for checkpoint headers and signatures, digital inspection badges, and
+      12-hour AM/PM date/time formatting.
 * 📝 **Text Blocks (*Text Blocks*):**
-  * Create, organize, and insert reusable standard texts for recurring defects or pass confirmations.
-* ⚙️ **Settings & Localization:**
+    * Create, organize, and insert reusable standard texts for recurring defects or pass
+      confirmations without UI interruption.
+* ⚙️ **Settings, Localization & Updates:**
   * Multi-language interface (English, German, Spanish, French) and theme support (System, Light, Dark).
   * Configurable default inspector name, Text-to-Speech (TTS) voice feedback, and custom categories.
+  * Built-in **GitHub update checker** to detect new releases, view update notes, download APKs with
+    live progress, and launch in-app updates.
 * 💾 **Database & Backup:**
   * Full offline capability with local backup export/import, database reset, and built-in demo data.
 

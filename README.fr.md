@@ -23,17 +23,30 @@
 
 * 📋 **Gestion des listes de contrôle (*My Checklists*) :**
   * Créez, dupliquez et filtrez des modèles d'inspection personnalisés par catégorie (par ex. UVV, Santé, Personnel).
-  * Types de saisie flexibles par point de contrôle : texte libre, valeurs numériques, cases à cocher, listes déroulantes (combobox), sélection multiple, ainsi que la lecture de tags NFC et de codes QR.
-  * Configurez des champs obligatoires ou facultatifs et réorganisez facilement les points de contrôle.
+  * Types de saisie flexibles par point de contrôle : texte libre, valeurs numériques, date, date et
+    heure, cases à cocher, listes déroulantes (combobox), sélection multiple, ainsi que la lecture
+    de tags NFC et de codes QR.
+  * Configurez des champs obligatoires ou facultatifs, définissez un ordre de tri personnalisé avec
+    réindexation séquentielle automatique et configurez les options **« Afficher dans l\'aperçu des
+    protocoles »** (*Non*, *Oui (valeur seule)*, *Oui (Titre : Valeur)*).
 * 🔍 **Exécution des inspections (*My Logs*) :**
-  * Filtrez et recherchez les journaux d'inspection par statut (*Tous*, *Terminé*, *En cours*), modèle ou client.
+    * Filtrez et recherchez les journaux d'inspection par statut (*Tous*, *Terminé*, *En cours*),
+      modèle, client ou réponses clés.
   * Enregistrez sur place les informations de l'inspecteur, les notes relatives au client et à l'équipement, les scans NFC et les photos justificatives.
-  * Générez des **rapports d'inspection PDF** prêts à être partagés, incluant les résultats des tests, les vignettes de contrôle numériques et les signatures.
+    * Affichez les résumés clés directement sur les cartes de protocole (jusqu'à 2 lignes
+      concaténées).
+    * Générez des **rapports d'inspection PDF** prêts à être partagés avec alignement intelligent
+      gauche/droite, protection contre les en-têtes et signatures orphelins, vignettes de contrôle
+      numériques et formatage de la date/heure sur 12 heures AM/PM.
 * 📝 **Blocs de texte (*Text Blocks*) :**
-  * Créez, organisez et insérez des textes standard réutilisables pour les défauts récurrents ou les validations sans anomalie.
-* ⚙️ **Paramètres et localisation :**
+    * Créez, organisez et insérez des textes standard réutilisables pour les défauts récurrents ou
+      les validations sans anomalie de manière fluide et sans interruption du clavier.
+* ⚙️ **Paramètres, localisation et mises à jour :**
   * Interface multilingue (anglais, allemand, espagnol, français) et prise en charge des thèmes (Système, Clair, Sombre).
   * Nom de l'inspecteur par défaut configurable, synthèse vocale (TTS) et catégories personnalisées.
+  * Vérificateur de **mises à jour GitHub** intégré pour détecter les nouvelles versions, afficher
+    les notes de version, télécharger l'APK avec une barre de progression et lancer la mise à jour
+    directement depuis l'application.
 * 💾 **Base de données et sauvegarde :**
   * Fonctionnement 100 % hors ligne avec exportation/importation locale de sauvegardes, réinitialisation de la base de données et données de démonstration intégrées.
 

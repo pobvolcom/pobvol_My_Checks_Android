@@ -120,6 +120,13 @@
     <string name="display_in_overview_no">Non</string>
     <string name="display_in_overview_value">Oui (valeur seule)</string>
     <string name="display_in_overview_title_value">Oui (Titre : Valeur)</string>
+    <string name="check_for_updates">Rechercher des mises à jour</string>
+    <string name="checking_for_updates">Recherche de mises à jour…</string>
+    <string name="update_available_title">Nouvelle version disponible (%1$s)</string>
+    <string name="no_update_available">Vous utilisez déjà la version la plus récente (%1$s).</string>
+    <string name="download_and_install">Télécharger et installer</string>
+    <string name="downloading_update">Téléchargement de la mise à jour… %1$d%%</string>
+    <string name="update_failed">Échec du téléchargement de la mise à jour.</string>
     <string name="answer_type_header">En-tête de section</string>
     <string name="answer_type_text">Texte</string>
     <string name="answer_type_number">Nombre</string>

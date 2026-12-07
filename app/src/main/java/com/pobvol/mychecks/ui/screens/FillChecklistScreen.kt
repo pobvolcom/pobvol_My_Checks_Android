@@ -60,7 +60,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -275,7 +274,7 @@ fun FillChecklistScreen(
                 ),
             )
         },
-        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+        snackbarHost = { com.pobvol.mychecks.ui.components.CustomSnackbarHost(hostState = snackbarHostState) },
     ) { innerPadding ->
         LazyColumn(
             modifier = Modifier
@@ -867,7 +866,6 @@ fun AnswerQuestionItem(
                             }
                             android.app.DatePickerDialog(
                                 context,
-                                android.R.style.Theme_Holo_Light_Dialog,
                                 { _, y, m, d ->
                                     val isoDate = String.format(
                                         Locale.US,
@@ -967,12 +965,10 @@ fun AnswerQuestionItem(
 
                             android.app.DatePickerDialog(
                                 context,
-                                android.R.style.Theme_Holo_Light_Dialog,
                                 { _, y, m, d ->
                                     try {
                                         android.app.TimePickerDialog(
                                             context,
-                                            android.R.style.Theme_Holo_Light_Dialog,
                                             { _, hr, min ->
                                                 val isoDateTime = String.format(
                                                     Locale.US,

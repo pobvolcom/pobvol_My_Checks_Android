@@ -61,6 +61,10 @@ data class ChecklistUiState(
     val isAddEditTextBlockDialogVisible: Boolean = false,
     val textBlockToEdit: TextBlockEntity? = null,
     val textBlockToDelete: TextBlockEntity? = null,
+    val isCheckingForUpdate: Boolean = false,
+    val updateInfo: com.pobvol.mychecks.util.UpdateInfo? = null,
+    val downloadProgress: Int? = null,
+    val isUpdateDialogVisible: Boolean = false,
 )
 
 data class AnswerInput(

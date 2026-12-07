@@ -56,6 +56,7 @@ import com.pobvol.mychecks.ui.screens.ChecklistQuestionsScreen
 import com.pobvol.mychecks.ui.screens.FillChecklistScreen
 import com.pobvol.mychecks.ui.screens.HelpScreen
 import com.pobvol.mychecks.ui.screens.LicenseScreen
+import com.pobvol.mychecks.ui.screens.SettingsScreen
 import com.pobvol.mychecks.ui.screens.SplashScreen
 import com.pobvol.mychecks.ui.screens.StartScreen
 import com.pobvol.mychecks.ui.screens.SubmissionDetailScreen
@@ -223,6 +224,24 @@ class MainActivity : AppCompatActivity() {
                             onBackClick = viewModel::closeHelpScreen,
                             modifier = Modifier.fillMaxSize(),
                         )
+                    } else if (uiState.isSettingsDialogVisible) {
+                        SettingsScreen(
+                            uiState = uiState,
+                            onBackClick = viewModel::dismissSettingsDialog,
+                            onOpenHelpClick = viewModel::openHelpScreen,
+                            onThemeModeSelected = viewModel::updateThemeMode,
+                            onLanguageSelected = viewModel::updatePreferredLanguage,
+                            onUserNameChanged = viewModel::updateUserName,
+                            onAudioFeedbackChanged = viewModel::updateAudioFeedback,
+                            onOpenPdfSettingsClick = viewModel::openPdfSettings,
+                            onAddCategory = viewModel::addCategory,
+                            onDeleteCategory = viewModel::deleteCategory,
+                            onCheckForUpdatesClick = viewModel::checkForAppUpdate,
+                            onDownloadAndInstallUpdate = { viewModel.downloadAndInstallUpdate(this) },
+                            onDismissUpdateDialog = viewModel::dismissUpdateDialog,
+                            onUserMessageShown = viewModel::userMessageShown,
+                            modifier = Modifier.fillMaxSize(),
+                        )
                     } else if (uiState.isTextBlocksVisible) {
                         TextBlocksScreen(
                             uiState = uiState,
@@ -284,6 +303,9 @@ class MainActivity : AppCompatActivity() {
                             onOpenHelpClick = viewModel::openHelpScreen,
                             onOpenSettingsClick = viewModel::openSettingsDialog,
                             onDismissSettingsDialog = viewModel::dismissSettingsDialog,
+                            onCheckForUpdatesClick = viewModel::checkForAppUpdate,
+                            onDownloadAndInstallUpdate = { viewModel.downloadAndInstallUpdate(this) },
+                            onDismissUpdateDialog = viewModel::dismissUpdateDialog,
                             onThemeModeSelected = viewModel::updateThemeMode,
                             onLanguageSelected = viewModel::updatePreferredLanguage,
                             onUserNameChanged = viewModel::updateUserName,
@@ -376,6 +398,9 @@ class MainActivity : AppCompatActivity() {
                             onOpenHelpClick = viewModel::openHelpScreen,
                             onOpenSettingsClick = viewModel::openSettingsDialog,
                             onDismissSettingsDialog = viewModel::dismissSettingsDialog,
+                            onCheckForUpdatesClick = viewModel::checkForAppUpdate,
+                            onDownloadAndInstallUpdate = { viewModel.downloadAndInstallUpdate(this) },
+                            onDismissUpdateDialog = viewModel::dismissUpdateDialog,
                             onSignatureCaptured = viewModel::updateSignaturePath,
                             onOpenPdfSettingsClick = viewModel::openPdfSettings,
                             onDismissPdfSettingsDialog = viewModel::closePdfSettings,
@@ -417,6 +442,9 @@ class MainActivity : AppCompatActivity() {
                             onOpenSettingsClick = viewModel::openSettingsDialog,
                             onOpenHelpClick = viewModel::openHelpScreen,
                             onDismissSettingsDialog = viewModel::dismissSettingsDialog,
+                            onCheckForUpdatesClick = viewModel::checkForAppUpdate,
+                            onDownloadAndInstallUpdate = { viewModel.downloadAndInstallUpdate(this) },
+                            onDismissUpdateDialog = viewModel::dismissUpdateDialog,
                             onSignatureCaptured = viewModel::updateSignaturePath,
                             onOpenPdfSettingsClick = viewModel::openPdfSettings,
                             onDismissPdfSettingsDialog = viewModel::closePdfSettings,

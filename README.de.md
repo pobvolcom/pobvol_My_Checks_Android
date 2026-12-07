@@ -28,18 +28,31 @@
 ## ✨ Hauptfunktionen
 
 * 📋 **Checklisten-Verwaltung (*My Checklists*):**
-  * Eigene Prüfvorlagen erstellen, duplizieren und nach Kategorien (z. B. UVV, Health, Personal) filtern.
-  * Flexible Eingabetypen pro Prüfpunkt: Freitext, Zahlenwerte, Checkboxen, Auswahllisten (Combobox), Mehrfachauswahl sowie das Scannen von NFC-Tags und QR-Codes.
-  * Pflicht- oder optionale Felder konfigurieren und Prüfpunkte einfach neu anordnen.
+    * Eigene Checklisten erstellen, duplizieren und nach Kategorien (z. B. UVV, Health, Personal)
+      filtern.
+    * Flexible Eingabetypen: Freitext, Zahl, Datum, Datum_Zeit, Checkbox, Auswahlliste (Combobox),
+      Mehrfachauswahl sowie das Scannen von NFC-Tags und QR-Codes.
+    * Pflicht- oder optionale Felder konfigurieren, benutzerdefinierte Sortierreihenfolgen mit
+      automatischer Re-Indexierung festlegen sowie Optionen für **„In Protokollübersicht anzeigen“**
+      (*Nein*, *Ja (nur Wert)*, *Ja (Titel: Wert)*) einstellen.
 * 🔍 **Prüfungsdurchführung (*My Logs*):**
-  * Prüfprotokolle nach Status (*Alle*, *Abgeschlossen*, *In Bearbeitung*), Vorlage oder Kunde filtern und durchsuchen.
-  * Prüferdaten, Notizen zu Kunde und Gerät, NFC-Scans sowie Fotodokumentationen direkt vor Ort erfassen.
-  * Versandfertige **PDF-Prüfberichte** inklusive Prüfergebnissen, digitalen Prüfplaketten und Unterschriften generieren.
+    * Prüfprotokolle nach Status (*Alle*, *Abgeschlossen*, *In Bearbeitung*), Vorlage, Kunde oder
+      hervorgehobenen Antwortfeldern filtern und durchsuchen.
+    * Prüfdaten, Notizen zu Kunde und Gerät, NFC-Scans sowie Fotodokumentationen direkt vor Ort
+      erfassen.
+    * Hervorgehobene Zusammenfassungen direkt auf den Protokollkarten anzeigen (bis zu 2 Zeilen
+      verkettet).
+    * Versandfertige **PDF-Prüfberichte** mit intelligenter Rechts-/Links-Ausrichtung, automatischem
+      Waisenschutz für Checkpoint-Köpfe und Unterschriften, digitalen Prüfplaketten und
+      12-Stunden-AM/PM-Datumsformatierung generieren.
 * 📝 **Textbausteine (*Text Blocks*):**
-  * Wiederverwendbare Standardtexte für wiederkehrende Mängel oder Bestätigungen mängelfreier Prüfungen erstellen, organisieren und einfügen.
-* ⚙️ **Einstellungen & Lokalisierung:**
+    * Wiederverwendbare Standardtexte für wiederkehrende Mängel oder Bestätigungen mängelfreier
+      Prüfungen nahtlos ohne Tastaturunterbrechung erstellen, organisieren und einfügen.
+* ⚙️ **Einstellungen, Lokalisierung & Updates:**
   * Mehrsprachige Benutzeroberfläche (Englisch, Deutsch, Spanisch, Französisch) und Design-Unterstützung (System, Hell, Dunkel).
   * Konfigurierbarer Standard-Prüfername, Sprachausgabe (TTS) und eigene Kategorien.
+  * Integrierte **GitHub-Update-Prüfung** zum Erkennen neuer Releases, Anzeigen von Release-Notes,
+    Herunterladen von APKs mit Fortschrittsanzeige und Starten von In-App-Updates.
 * 💾 **Datenbank & Backup:**
   * Vollständige Offline-Funktionalität mit lokalem Export/Import von Sicherungskopien, Zurücksetzen der Datenbank und integrierten Beispieldaten.
 

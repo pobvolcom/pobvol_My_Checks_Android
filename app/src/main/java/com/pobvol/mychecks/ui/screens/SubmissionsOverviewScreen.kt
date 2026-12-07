@@ -52,7 +52,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -80,7 +79,6 @@ import com.pobvol.mychecks.data.local.ChecklistSubmissionEntity
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.ui.components.PdfSettingsDialog
-import com.pobvol.mychecks.ui.components.SettingsDialog
 import com.pobvol.mychecks.ui.theme.mychecksTheme
 import com.pobvol.mychecks.util.DateUtil
 import kotlinx.coroutines.Dispatchers
@@ -100,6 +98,9 @@ fun SubmissionsOverviewScreen(
     onOpenHelpClick: () -> Unit = {},
     onOpenSettingsClick: () -> Unit = {},
     onDismissSettingsDialog: () -> Unit = {},
+    onCheckForUpdatesClick: () -> Unit = {},
+    onDownloadAndInstallUpdate: () -> Unit = {},
+    onDismissUpdateDialog: () -> Unit = {},
     onThemeModeSelected: (ThemeMode) -> Unit = {},
     onLanguageSelected: (String) -> Unit = {},
     onUserNameChanged: (String) -> Unit = {},
@@ -242,7 +243,7 @@ fun SubmissionsOverviewScreen(
                 ),
             )
         },
-        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
+        snackbarHost = { com.pobvol.mychecks.ui.components.CustomSnackbarHost(hostState = snackbarHostState) },
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -519,19 +520,14 @@ fun SubmissionsOverviewScreen(
             )
         }
 
-        if (uiState.isSettingsDialogVisible) {
-            SettingsDialog(
-                userSettings = uiState.userSettings,
-                languages = uiState.availableLanguages,
-                categories = uiState.categories,
-                onThemeModeSelected = onThemeModeSelected,
-                onLanguageSelected = onLanguageSelected,
-                onUserNameChanged = onUserNameChanged,
-                onAudioFeedbackChanged = onAudioFeedbackChanged,
-                onOpenPdfSettingsClick = onOpenPdfSettingsClick,
-                onAddCategory = onAddCategory,
-                onDeleteCategory = onDeleteCategory,
-                onDismissRequest = onDismissSettingsDialog,
+
+
+        if (uiState.isUpdateDialogVisible && uiState.updateInfo != null) {
+            com.pobvol.mychecks.ui.components.UpdateDialog(
+                updateInfo = uiState.updateInfo,
+                downloadProgress = uiState.downloadProgress,
+                onDownloadAndInstallClick = onDownloadAndInstallUpdate,
+                onDismissRequest = onDismissUpdateDialog,
             )
         }
     }

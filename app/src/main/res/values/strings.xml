@@ -120,6 +120,13 @@
     <string name="display_in_overview_no">No</string>
     <string name="display_in_overview_value">Yes (Value only)</string>
     <string name="display_in_overview_title_value">Yes (Title: Value)</string>
+    <string name="check_for_updates">Check for updates</string>
+    <string name="checking_for_updates">Checking for updates…</string>
+    <string name="update_available_title">New Version Available (%1$s)</string>
+    <string name="no_update_available">You are using the latest version (%1$s).</string>
+    <string name="download_and_install">Download &amp; Install</string>
+    <string name="downloading_update">Downloading update… %1$d%%</string>
+    <string name="update_failed">Failed to download update.</string>
     <string name="answer_type_header">Section Header / Checkpoint</string>
     <string name="answer_type_text">Text</string>
     <string name="answer_type_number">Number</string>

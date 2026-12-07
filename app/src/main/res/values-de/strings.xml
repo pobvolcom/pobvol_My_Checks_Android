@@ -122,6 +122,13 @@
     <string name="display_in_overview_no">Nein</string>
     <string name="display_in_overview_value">Ja (nur Wert)</string>
     <string name="display_in_overview_title_value">Ja (Titel: Wert)</string>
+    <string name="check_for_updates">Nach Updates suchen</string>
+    <string name="checking_for_updates">Suche nach Updates…</string>
+    <string name="update_available_title">Neue Version verfügbar (%1$s)</string>
+    <string name="no_update_available">Sie nutzen bereits die neueste Version (%1$s).</string>
+    <string name="download_and_install">Herunterladen &amp; Installieren</string>
+    <string name="downloading_update">Update wird heruntergeladen… %1$d%%</string>
+    <string name="update_failed">Herunterladen des Updates fehlgeschlagen.</string>
     <string name="answer_type_header">Abschnitt / Kontrollpunkt</string>
     <string name="answer_type_text">Text</string>
     <string name="answer_type_number">Zahl</string>
