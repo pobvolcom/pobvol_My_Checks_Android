@@ -757,7 +757,11 @@ class MainViewModel(
         val target = _checklistToDelete.value ?: return
         viewModelScope.launch(Dispatchers.IO) {
             repository.deleteChecklist(target)
-            _checklistToDelete.value = null
+            withContext(Dispatchers.Main) {
+                _checklistToDelete.value = null
+                _userMessage.value =
+                    context.getString(com.pobvol.mychecks.R.string.msg_checklist_deleted)
+            }
         }
     }
 
@@ -765,7 +769,11 @@ class MainViewModel(
         val target = _submissionToDelete.value ?: return
         viewModelScope.launch(Dispatchers.IO) {
             submissionRepository.deleteChecklistSubmission(target)
-            _submissionToDelete.value = null
+            withContext(Dispatchers.Main) {
+                _submissionToDelete.value = null
+                _userMessage.value =
+                    context.getString(com.pobvol.mychecks.R.string.msg_submission_deleted)
+            }
         }
     }
 
@@ -773,7 +781,11 @@ class MainViewModel(
         val target = _questionToDelete.value ?: return
         viewModelScope.launch(Dispatchers.IO) {
             questionRepository.deleteChecklistQuestion(target)
-            _questionToDelete.value = null
+            withContext(Dispatchers.Main) {
+                _questionToDelete.value = null
+                _userMessage.value =
+                    context.getString(com.pobvol.mychecks.R.string.msg_question_deleted)
+            }
         }
     }
 
@@ -830,6 +842,11 @@ class MainViewModel(
             withContext(Dispatchers.Main) {
                 _isAddEditChecklistDialogVisible.value = false
                 _checklistToEdit.value = null
+                _userMessage.value = if (currentEdit == null) {
+                    context.getString(com.pobvol.mychecks.R.string.msg_checklist_added)
+                } else {
+                    context.getString(com.pobvol.mychecks.R.string.msg_checklist_updated)
+                }
             }
         }
     }
@@ -862,7 +879,11 @@ class MainViewModel(
                     )
                 )
             }
-            _checklistToCopy.value = null
+            withContext(Dispatchers.Main) {
+                _checklistToCopy.value = null
+                _userMessage.value =
+                    context.getString(com.pobvol.mychecks.R.string.msg_checklist_copied)
+            }
         }
     }
 
@@ -944,6 +965,11 @@ class MainViewModel(
             withContext(Dispatchers.Main) {
                 _isAddEditQuestionDialogVisible.value = false
                 _questionToEdit.value = null
+                _userMessage.value = if (currentEdit == null) {
+                    context.getString(com.pobvol.mychecks.R.string.msg_question_added)
+                } else {
+                    context.getString(com.pobvol.mychecks.R.string.msg_question_updated)
+                }
             }
         }
     }
@@ -1083,9 +1109,11 @@ class MainViewModel(
                     context.getString(com.pobvol.mychecks.R.string.msg_submission_completed)
             } else {
                 _userMessage.value =
-                    context.getString(com.pobvol.mychecks.R.string.msg_submission_updated_in_progress)
+                    context.getString(com.pobvol.mychecks.R.string.msg_submission_in_progress)
             }
-            closeFillChecklist()
+            withContext(Dispatchers.Main) {
+                closeFillChecklist()
+            }
         }
     }
 
@@ -1213,7 +1241,9 @@ class MainViewModel(
                 _userMessage.value =
                     context.getString(com.pobvol.mychecks.R.string.msg_submission_updated_in_progress)
             }
-            closeEditSubmission()
+            withContext(Dispatchers.Main) {
+                closeEditSubmission()
+            }
         }
     }
 
@@ -1307,7 +1337,11 @@ class MainViewModel(
         val target = _textBlockToDelete.value ?: return
         viewModelScope.launch(Dispatchers.IO) {
             textBlockRepository.deleteTextBlock(target)
-            _textBlockToDelete.value = null
+            withContext(Dispatchers.Main) {
+                _textBlockToDelete.value = null
+                _userMessage.value =
+                    context.getString(com.pobvol.mychecks.R.string.msg_text_block_deleted)
+            }
         }
     }
 
@@ -1336,6 +1370,11 @@ class MainViewModel(
             withContext(Dispatchers.Main) {
                 _isAddEditTextBlockDialogVisible.value = false
                 _textBlockToEdit.value = null
+                _userMessage.value = if (currentEdit == null) {
+                    context.getString(com.pobvol.mychecks.R.string.msg_text_block_added)
+                } else {
+                    context.getString(com.pobvol.mychecks.R.string.msg_text_block_updated)
+                }
             }
         }
     }

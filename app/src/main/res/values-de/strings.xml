@@ -152,6 +152,9 @@
     <string name="msg_question_added">Checkpunkt/Frage erfolgreich hinzugefügt</string>
     <string name="msg_question_updated">Checkpunkt/Frage erfolgreich aktualisiert</string>
     <string name="msg_question_deleted">Checkpunkt/Frage erfolgreich gelöscht</string>
+    <string name="msg_text_block_added">Textbaustein erfolgreich hinzugefügt</string>
+    <string name="msg_text_block_updated">Textbaustein erfolgreich aktualisiert</string>
+    <string name="msg_text_block_deleted">Textbaustein erfolgreich gelöscht</string>
     <string name="help">Benutzerhilfe</string>
     <string name="check_date_label">Prüfdatum: %1$s</string>
     <string name="inspector_label">Prüfer: %1$s</string>

@@ -150,6 +150,9 @@
     <string name="msg_question_added">Pregunta agregada con éxito</string>
     <string name="msg_question_updated">Pregunta actualizada con éxito</string>
     <string name="msg_question_deleted">Pregunta eliminada con éxito</string>
+    <string name="msg_text_block_added">Bloque de texto añadido con éxito</string>
+    <string name="msg_text_block_updated">Bloque de texto actualizado con éxito</string>
+    <string name="msg_text_block_deleted">Bloque de texto eliminado con éxito</string>
     <string name="help">Ayuda al usuario</string>
     <string name="help_welcome_title">Bienvenido a My Checks</string>
     <string name="help_welcome_desc">Cree listas de verificación de forma rápida y sencilla | Registre resultados | Software Libre | Código Abierto | Teléfonos y Tabletas Android</string>

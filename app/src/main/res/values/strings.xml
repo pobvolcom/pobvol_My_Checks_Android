@@ -150,6 +150,9 @@
     <string name="msg_question_added">Question added successfully</string>
     <string name="msg_question_updated">Question updated successfully</string>
     <string name="msg_question_deleted">Question deleted successfully</string>
+    <string name="msg_text_block_added">Text block added successfully</string>
+    <string name="msg_text_block_updated">Text block updated successfully</string>
+    <string name="msg_text_block_deleted">Text block deleted successfully</string>
     <string name="help">User Help</string>
     <string name="help_welcome_title">Welcome to My Checks</string>
     <string name="help_welcome_desc">Create checklists quickly and easily | Log results | Free Software | Open Source | Android Smartphones and Tablets</string>

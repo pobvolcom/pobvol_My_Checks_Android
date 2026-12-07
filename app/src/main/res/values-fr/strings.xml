@@ -150,6 +150,9 @@
     <string name="msg_question_added">Question ajoutée avec succès</string>
     <string name="msg_question_updated">Question mise à jour avec succès</string>
     <string name="msg_question_deleted">Question supprimée avec succès</string>
+    <string name="msg_text_block_added">Bloc de texte ajouté avec succès</string>
+    <string name="msg_text_block_updated">Bloc de texte mis à jour avec succès</string>
+    <string name="msg_text_block_deleted">Bloc de texte supprimé avec succès</string>
     <string name="help">Aide Utilisateur</string>
     <string name="help_welcome_title">Bienvenue dans My Checks</string>
     <string name="help_welcome_desc">Créez des listes de contrôle rapidement et facilement | Consignez les résultats | Logiciel Libre | Open Source | Smartphones et Tablettes Android</string>
