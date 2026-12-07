@@ -5,14 +5,11 @@
 package com.pobvol.mychecks.util
 
 import android.content.ClipData
-import android.content.ContentUris
-import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
+import android.media.MediaScannerConnection
 import android.net.Uri
-import android.os.Build
 import android.os.Environment
-import android.provider.MediaStore
 import androidx.core.content.FileProvider
 import com.pobvol.mychecks.data.local.AppDatabase
 import com.pobvol.mychecks.data.local.ChecklistAnswerEntity
@@ -101,57 +98,40 @@ object SqlExporter {
         fileBytes: ByteArray,
         subFolder: String = "pobvolMyChecks/sql"
     ) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            val resolver = context.contentResolver
-            val relativePath = "${Environment.DIRECTORY_DOWNLOADS}/$subFolder"
+        val dir = File(
+            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
+            subFolder
+        )
+        if (!dir.exists()) dir.mkdirs()
 
-            val projection = arrayOf(MediaStore.MediaColumns._ID)
-            val selection = "${MediaStore.MediaColumns.DISPLAY_NAME} = ?"
-            val selectionArgs = arrayOf(fileName)
-
+        val targetFile = File(dir, fileName)
+        if (targetFile.exists()) {
             try {
-                resolver.query(
-                    MediaStore.Downloads.EXTERNAL_CONTENT_URI,
-                    projection,
-                    selection,
-                    selectionArgs,
-                    null
-                )?.use { cursor ->
-                    while (cursor.moveToNext()) {
-                        val idColumn = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns._ID)
-                        val id = cursor.getLong(idColumn)
-                        val existingUri = ContentUris.withAppendedId(
-                            MediaStore.Downloads.EXTERNAL_CONTENT_URI,
-                            id
-                        )
-                        try {
-                            resolver.delete(existingUri, null, null)
-                        } catch (_: Exception) {
-                        }
-                    }
-                }
+                targetFile.delete()
             } catch (_: Exception) {
             }
+        }
 
-            val contentValues = ContentValues().apply {
-                put(MediaStore.MediaColumns.DISPLAY_NAME, fileName)
-                put(MediaStore.MediaColumns.MIME_TYPE, "text/plain")
-                put(MediaStore.MediaColumns.RELATIVE_PATH, relativePath)
-            }
-            val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, contentValues)
-            if (uri != null) {
-                resolver.openOutputStream(uri)?.use { fos ->
-                    fos.write(fileBytes)
+        val baseName = fileName.removeSuffix(".sql").removeSuffix(".sha256")
+        dir.listFiles()?.forEach { f ->
+            if (f.name.startsWith(baseName) && (f.name.endsWith(".txt") || f.name.contains("("))) {
+                try {
+                    f.delete()
+                } catch (_: Exception) {
                 }
             }
-        } else {
-            val dir = File(
-                Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
-                subFolder
+        }
+
+        try {
+            targetFile.writeBytes(fileBytes)
+            MediaScannerConnection.scanFile(
+                context,
+                arrayOf(targetFile.absolutePath),
+                null,
+                null
             )
-            if (!dir.exists()) dir.mkdirs()
-            val file = File(dir, fileName)
-            file.writeBytes(fileBytes)
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 

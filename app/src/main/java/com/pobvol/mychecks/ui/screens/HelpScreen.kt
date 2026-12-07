@@ -27,6 +27,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -82,6 +83,20 @@ fun HelpScreen(
         }
     }
 
+    LaunchedEffect(htmlContent) {
+        try {
+            webViewRef?.loadDataWithBaseURL(
+                "file:///android_asset/help/",
+                htmlContent,
+                "text/html",
+                "UTF-8",
+                null
+            )
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
     Scaffold(
         modifier = modifier.fillMaxSize(),
         topBar = {
@@ -108,7 +123,10 @@ fun HelpScreen(
                 actions = {
                     IconButton(onClick = {
                         textZoomPercent = maxOf(70, textZoomPercent - 15)
-                        webViewRef?.settings?.textZoom = textZoomPercent
+                        try {
+                            webViewRef?.settings?.textZoom = textZoomPercent
+                        } catch (_: Exception) {
+                        }
                     }) {
                         Icon(
                             imageVector = Icons.Rounded.ZoomOut,
@@ -117,7 +135,10 @@ fun HelpScreen(
                     }
                     IconButton(onClick = {
                         textZoomPercent = minOf(200, textZoomPercent + 15)
-                        webViewRef?.settings?.textZoom = textZoomPercent
+                        try {
+                            webViewRef?.settings?.textZoom = textZoomPercent
+                        } catch (_: Exception) {
+                        }
                     }) {
                         Icon(
                             imageVector = Icons.Rounded.ZoomIn,
@@ -134,19 +155,34 @@ fun HelpScreen(
     ) { innerPadding ->
         AndroidView(
             factory = { ctx ->
-                WebView(ctx).apply {
-                    webViewClient = WebViewClient()
-                    settings.javaScriptEnabled = true
-                    settings.textZoom = textZoomPercent
-                    setBackgroundColor(Color.TRANSPARENT)
-                    loadDataWithBaseURL("file:///android_asset/help/", htmlContent, "text/html", "UTF-8", null)
-                    webViewRef = this
+                try {
+                    WebView(ctx).apply {
+                        webViewClient = WebViewClient()
+                        settings.javaScriptEnabled = true
+                        settings.textZoom = textZoomPercent
+                        setBackgroundColor(Color.TRANSPARENT)
+                        loadDataWithBaseURL(
+                            "file:///android_asset/help/",
+                            htmlContent,
+                            "text/html",
+                            "UTF-8",
+                            null
+                        )
+                        webViewRef = this
+                    }
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                    android.view.View(ctx)
                 }
             },
             update = { webView ->
-                webView.settings.textZoom = textZoomPercent
-                webView.loadDataWithBaseURL("file:///android_asset/help/", htmlContent, "text/html", "UTF-8", null)
-                webViewRef = webView
+                try {
+                    if (webView is WebView) {
+                        webView.settings.textZoom = textZoomPercent
+                    }
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
             },
             modifier = Modifier
                 .fillMaxSize()

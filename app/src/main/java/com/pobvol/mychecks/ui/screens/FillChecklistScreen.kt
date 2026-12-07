@@ -539,35 +539,53 @@ fun FillChecklistScreen(
                             }
                         }
                     } else {
-                        AnswerQuestionItem(
-                            question = question,
-                            currentAnswer = answersMap[question.id]?.value ?: "",
-                            onAnswerChanged = { value ->
+                        val onAnswerChangedForQ = remember(question.id) {
+                            { value: String ->
                                 val current = answersMap[question.id] ?: AnswerInput()
                                 answersMap[question.id] = current.copy(value = value)
-                            },
-                            currentNotes = answersMap[question.id]?.notes ?: "",
-                            onNotesChanged = { notesVal ->
+                            }
+                        }
+                        val onNotesChangedForQ = remember(question.id) {
+                            { notesVal: String ->
                                 val current = answersMap[question.id] ?: AnswerInput()
                                 answersMap[question.id] = current.copy(notes = notesVal)
-                            },
-                            currentImageUri = answersMap[question.id]?.imageUri
-                                ?: answersMap[question.id]?.imagePath,
-                            onImageChanged = { uri ->
+                            }
+                        }
+                        val onImageChangedForQ = remember(question.id) {
+                            { uri: String? ->
                                 val current = answersMap[question.id] ?: AnswerInput()
                                 answersMap[question.id] = current.copy(
                                     imageUri = uri,
                                     imagePath = if (uri == null) null else current.imagePath
                                 )
-                            },
-                            isActiveNfcTarget = (activeNfcQuestionId == question.id),
-                            onActivateNfcScan = { activeNfcQuestionId = question.id },
-                            textBlocks = uiState.textBlocks,
-                            currentPictureSize = answersMap[question.id]?.pictureSize ?: "medium",
-                            onPictureSizeChanged = { size ->
+                            }
+                        }
+                        val onActivateNfcScanForQ = remember(question.id) {
+                            {
+                                activeNfcQuestionId = question.id
+                            }
+                        }
+                        val onPictureSizeChangedForQ = remember(question.id) {
+                            { size: String ->
                                 val current = answersMap[question.id] ?: AnswerInput()
                                 answersMap[question.id] = current.copy(pictureSize = size)
-                            },
+                            }
+                        }
+
+                        AnswerQuestionItem(
+                            question = question,
+                            currentAnswer = answersMap[question.id]?.value ?: "",
+                            onAnswerChanged = onAnswerChangedForQ,
+                            currentNotes = answersMap[question.id]?.notes ?: "",
+                            onNotesChanged = onNotesChangedForQ,
+                            currentImageUri = answersMap[question.id]?.imageUri
+                                ?: answersMap[question.id]?.imagePath,
+                            onImageChanged = onImageChangedForQ,
+                            isActiveNfcTarget = (activeNfcQuestionId == question.id),
+                            onActivateNfcScan = onActivateNfcScanForQ,
+                            textBlocks = uiState.textBlocks,
+                            currentPictureSize = answersMap[question.id]?.pictureSize ?: "medium",
+                            onPictureSizeChanged = onPictureSizeChangedForQ,
                             preferredLang = uiState.userSettings.preferredLanguage,
                         )
                     }
