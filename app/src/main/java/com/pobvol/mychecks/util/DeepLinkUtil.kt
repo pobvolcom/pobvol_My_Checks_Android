@@ -40,6 +40,8 @@ object DeepLinkUtil {
         val locationParam = uri.getQueryParameter("location")
             ?: uri.getQueryParameter("standort")
             ?: uri.getQueryParameter("halle")
+            ?: uri.getQueryParameter("pruefort")
+            ?: uri.getQueryParameter("prüfort")
 
         val inspectorParam = uri.getQueryParameter("inspector")
             ?: uri.getQueryParameter("pruefer")
