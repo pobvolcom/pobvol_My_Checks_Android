@@ -162,6 +162,7 @@ data class ChecklistSubmissionEntity(
     val checklistid: String,
     val status: String,
     val inspector: String?,
+    val location: String? = null,
     val notes: String?,
     val date: String,
     val timestamp: Long = System.currentTimeMillis()

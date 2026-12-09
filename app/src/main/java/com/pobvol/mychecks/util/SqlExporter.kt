@@ -458,6 +458,10 @@ object SqlExporter {
             } catch (_: Exception) {
             }
             try {
+                db.execSQL("ALTER TABLE checklist_submissions ADD COLUMN location TEXT DEFAULT NULL")
+            } catch (_: Exception) {
+            }
+            try {
                 db.execSQL("CREATE INDEX IF NOT EXISTS index_checklist_questions_checklistid ON checklist_questions (checklistid)")
             } catch (_: Exception) {
             }
@@ -475,11 +479,11 @@ object SqlExporter {
             }
             try {
                 db.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)")
-                db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '5ec68de4d2721f81dc14c3d98c2b8c31')")
+                db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '99fd9e70e250f913a379bf9ca83784bb')")
             } catch (_: Exception) {
             }
             try {
-                db.execSQL("PRAGMA user_version = 10")
+                db.execSQL("PRAGMA user_version = 11")
             } catch (_: Exception) {
             }
             db.close()

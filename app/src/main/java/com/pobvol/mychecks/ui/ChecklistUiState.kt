@@ -65,6 +65,11 @@ data class ChecklistUiState(
     val updateInfo: com.pobvol.mychecks.util.UpdateInfo? = null,
     val downloadProgress: Int? = null,
     val isUpdateDialogVisible: Boolean = false,
+    val deepLinkPrefilledAnswers: Map<String, AnswerInput> = emptyMap(),
+    val deepLinkPrefilledInspector: String = "",
+    val deepLinkPrefilledLocation: String = "",
+    val deepLinkPrefilledNotes: String = "",
+    val deepLinkPrefilledDate: String = "",
 )
 
 data class AnswerInput(

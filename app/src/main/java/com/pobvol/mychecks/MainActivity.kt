@@ -56,6 +56,7 @@ import com.pobvol.mychecks.ui.screens.ChecklistQuestionsScreen
 import com.pobvol.mychecks.ui.screens.FillChecklistScreen
 import com.pobvol.mychecks.ui.screens.HelpScreen
 import com.pobvol.mychecks.ui.screens.LicenseScreen
+import com.pobvol.mychecks.ui.screens.PdfSettingsScreen
 import com.pobvol.mychecks.ui.screens.SettingsScreen
 import com.pobvol.mychecks.ui.screens.SplashScreen
 import com.pobvol.mychecks.ui.screens.StartScreen
@@ -142,6 +143,12 @@ class MainActivity : AppCompatActivity() {
 
             var isSplashVisible by rememberSaveable { mutableStateOf(true) }
 
+            LaunchedEffect(Unit) {
+                if (intent?.data != null) {
+                    viewModel.handleDeepLinkUri(intent.data)
+                }
+            }
+
             LaunchedEffect(uiState.userMessage, uiState.userSettings.audioFeedback) {
                 val message = uiState.userMessage
                 if (!message.isNullOrBlank() && uiState.userSettings.audioFeedback) {
@@ -224,6 +231,34 @@ class MainActivity : AppCompatActivity() {
                             onBackClick = viewModel::closeHelpScreen,
                             modifier = Modifier.fillMaxSize(),
                         )
+                    } else if (uiState.isPdfSettingsVisible) {
+                        PdfSettingsScreen(
+                            uiState = uiState,
+                            onBackClick = viewModel::closePdfSettings,
+                            onOpenHelpClick = viewModel::openHelpScreen,
+                            onPdfHeaderTitleChanged = viewModel::updatePdfHeaderTitle,
+                            onPdfDefaultLocationChanged = viewModel::updatePdfDefaultLocation,
+                            onPdfIncludeChecklistTitleChanged = viewModel::updatePdfIncludeChecklistTitle,
+                            onPdfIncludeChecklistDescriptionChanged = viewModel::updatePdfIncludeChecklistDescription,
+                            onPdfIncludeDateChanged = viewModel::updatePdfIncludeDate,
+                            onPdfIncludeInspectorChanged = viewModel::updatePdfIncludeInspector,
+                            onPdfIncludeStatusChanged = viewModel::updatePdfIncludeStatus,
+                            onPdfIncludeNotesChanged = viewModel::updatePdfIncludeNotes,
+                            onPdfIncludeTimestampChanged = viewModel::updatePdfIncludeTimestamp,
+                            onPdfIncludePageNumberChanged = viewModel::updatePdfIncludePageNumber,
+                            onPdfIncludeUnansweredQuestionsChanged = viewModel::updatePdfIncludeUnansweredQuestions,
+                            onPdfIncludeQuestionTitleChanged = viewModel::updatePdfIncludeQuestionTitle,
+                            onPdfIncludeQuestionDescriptionChanged = viewModel::updatePdfIncludeQuestionDescription,
+                            onPdfIncludeAnswerValueChanged = viewModel::updatePdfIncludeAnswerValue,
+                            onPdfIncludeAnswerNotesChanged = viewModel::updatePdfIncludeAnswerNotes,
+                            onPdfIncludeAnswerPictureChanged = viewModel::updatePdfIncludeAnswerPicture,
+                            onPdfFooterTextChanged = viewModel::updatePdfFooterText,
+                            onPdfPictureSizeSmallChanged = viewModel::updatePdfPictureSizeSmall,
+                            onPdfPictureSizeMediumChanged = viewModel::updatePdfPictureSizeMedium,
+                            onPdfPictureSizeLargeChanged = viewModel::updatePdfPictureSizeLarge,
+                            onSignatureCaptured = viewModel::updateSignaturePath,
+                            modifier = Modifier.fillMaxSize(),
+                        )
                     } else if (uiState.isSettingsDialogVisible) {
                         SettingsScreen(
                             uiState = uiState,
@@ -279,10 +314,11 @@ class MainActivity : AppCompatActivity() {
                             uiState = uiState,
                             onBackClick = viewModel::closeFillChecklist,
                             onOpenHelpClick = viewModel::openHelpScreen,
-                            onSubmit = { checklistId, inspector, notes, date, status, answers ->
+                            onSubmit = { checklistId, inspector, location, notes, date, status, answers ->
                                 viewModel.submitChecklistAnswers(
                                     checklistId = checklistId,
                                     inspector = inspector,
+                                    location = location,
                                     notes = notes,
                                     date = date,
                                     status = status,
@@ -585,6 +621,8 @@ class MainActivity : AppCompatActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        setIntent(intent)
+        viewModelRef?.handleDeepLinkUri(intent.data)
         handleNfcIntent(intent)
     }
 

@@ -1,3 +1,7 @@
+/*
+ *  My software is <a href="https://en.wikipedia.org/wiki/Free_software" target="_blank" rel="nofollow">Free Software</a>☯ and delivered as open source via <a href="https://github.com/pobvolcom/" target="_blank" rel="nofollow">GitHub</a>☯. You can download, install, operate, modify, and redistribute my software under the terms of the <a href="https://www.gnu.org/licenses/gpl-3.0" target="_blank" rel="nofollow">GNU General Public License v3</a>☯. Copyright © 2026 Volker Pobloth, pobvol Software Services, poppi66292@gmail.com. Developed with Google Android Studio and Gemini 3.5 Flash Lite and Gemini 3.6 Flash
+ */
+
 package com.pobvol.mychecks.ui.components
 
 import androidx.compose.foundation.horizontalScroll
@@ -57,6 +61,7 @@ fun AddEditChecklistDialog(
     var icon by remember(checklistToEdit) { mutableStateOf(checklistToEdit?.icon ?: "") }
     var selectedTemplateChecklist by remember { mutableStateOf<ChecklistEntity?>(null) }
     var isTitleError by remember { mutableStateOf(false) }
+    var isTitleDuplicate by remember { mutableStateOf(false) }
     var templateDropdownExpanded by remember { mutableStateOf(false) }
 
     val categoriesList = remember(availableCategories) {
@@ -85,12 +90,31 @@ fun AddEditChecklistDialog(
                     onValueChange = {
                         title = it
                         if (it.isNotBlank()) isTitleError = false
+                        isTitleDuplicate = false
                     },
                     label = { Text(stringResource(R.string.title_required)) },
-                    isError = isTitleError,
-                    supportingText = if (isTitleError) {
-                        { Text(stringResource(R.string.title_is_required)) }
-                    } else null,
+                    isError = isTitleError || isTitleDuplicate,
+                    supportingText = when {
+                        isTitleError -> {
+                            {
+                                Text(
+                                    stringResource(R.string.title_is_required),
+                                    color = MaterialTheme.colorScheme.error
+                                )
+                            }
+                        }
+
+                        isTitleDuplicate -> {
+                            {
+                                Text(
+                                    stringResource(R.string.checklist_title_exists),
+                                    color = MaterialTheme.colorScheme.error
+                                )
+                            }
+                        }
+
+                        else -> null
+                    },
                     singleLine = true,
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth()
@@ -197,11 +221,18 @@ fun AddEditChecklistDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    if (title.isBlank()) {
+                    val trimmedTitle = title.trim()
+                    val duplicate = availableChecklists.any {
+                        it.id != checklistToEdit?.id && it.title.trim()
+                            .equals(trimmedTitle, ignoreCase = true)
+                    }
+                    if (trimmedTitle.isBlank()) {
                         isTitleError = true
+                    } else if (duplicate) {
+                        isTitleDuplicate = true
                     } else {
                         onSave(
-                            title,
+                            trimmedTitle,
                             language,
                             description,
                             category,

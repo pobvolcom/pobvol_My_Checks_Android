@@ -446,14 +446,14 @@ object PdfExporter {
                     bottomLimit = bottomLimit,
                     onPageOverflow = {}
                 )
-                y += 10f
+                y += 6f
             }
 
             // Questions section
-            y += 10f
+            y += 4f
             if (y + 100f > bottomLimit) {
                 startNewPage()
-                y += 10f
+                y += 4f
             }
 
             val blueBgPaint = Paint().apply {
@@ -541,7 +541,7 @@ object PdfExporter {
                 bottomLimit = bottomLimit,
                 onPageOverflow = { startNewPage() }
             )
-            y += 10f
+            y += 6f
         }
 
         // print Notes
@@ -568,10 +568,10 @@ object PdfExporter {
 
         //----------------------------------------------------------------------
         // Questions section
-        y += 10f
+        y += 4f
         if (y + 100f > bottomLimit) {
             startNewPage()
-            y += 10f
+            y += 4f
         }
 
         val blueBgPaint = Paint().apply {
@@ -600,13 +600,44 @@ object PdfExporter {
 
         y += 24f
 
-        val sortedQuestions =
-            questions.sortedWith(compareBy({ it.sortno }, { it.id })).filter { q ->
-                val answerEntity = answersMap[q.id]
-                val hasAnswer =
-                    !answerEntity?.value.isNullOrBlank() || !answerEntity?.imagePath.isNullOrBlank()
-                q.type.lowercase() == "header" || settings.includeUnansweredQuestions || hasAnswer
+        val allSorted = questions.sortedWith(compareBy({ it.sortno }, { it.id }))
+
+        fun questionQualifies(q: ChecklistQuestionEntity): Boolean {
+            if (q.type.lowercase() == "header") return false
+            val answerEntity = answersMap[q.id]
+            val hasAnswer =
+                !answerEntity?.value.isNullOrBlank() || !answerEntity?.imagePath.isNullOrBlank()
+            return settings.includeUnansweredQuestions || hasAnswer
+        }
+
+        val validHeaderIds = mutableSetOf<String>()
+        var currentHeaderId: String? = null
+        var currentHeaderHasQualifyingQuestion = false
+
+        for (q in allSorted) {
+            if (q.type.lowercase() == "header") {
+                if (currentHeaderId != null && currentHeaderHasQualifyingQuestion) {
+                    validHeaderIds.add(currentHeaderId)
+                }
+                currentHeaderId = q.id
+                currentHeaderHasQualifyingQuestion = false
+            } else {
+                if (questionQualifies(q)) {
+                    currentHeaderHasQualifyingQuestion = true
+                }
             }
+        }
+        if (currentHeaderId != null && currentHeaderHasQualifyingQuestion) {
+            validHeaderIds.add(currentHeaderId)
+        }
+
+        val sortedQuestions = allSorted.filter { q ->
+            if (q.type.lowercase() == "header") {
+                validHeaderIds.contains(q.id)
+            } else {
+                questionQualifies(q)
+            }
+        }
 
         val hasCheckpoints = sortedQuestions.any { it.type.lowercase() == "header" }
         var checkpointIndex = 0
@@ -638,17 +669,29 @@ object PdfExporter {
 
                 val headerHeight = if (!q.description.isNullOrBlank()) 36f else 24f
 
-                // Orphan Checkpoint Header Prevention: Ensure Checkpoint Header + Next Question fit together
-                var nextItemRequiredHeight = 24f
+                // Orphan Checkpoint Header Prevention: Ensure Checkpoint Header + Next Question (and Signature) fit together
+                var nextItemRequiredHeight = 35f
                 if (qIndex + 1 <= sortedQuestions.lastIndex) {
                     val nextQ = sortedQuestions[qIndex + 1]
                     if (nextQ.type.lowercase() != "header") {
-                        val nextHasPic =
-                            settings.pdfIncludeAnswerPicture && !answersMap[nextQ.id]?.imagePath.isNullOrBlank()
-                        val nextPicH = if (nextHasPic) 100f else 0f
+                        val nextAnsObj = answersMap[nextQ.id]
+                        val nextAnsNotes = nextAnsObj?.notes ?: ""
+
+                        var nextLeftH = 20f
+                        if (!nextQ.description.isNullOrBlank()) {
+                            nextLeftH += 20f
+                        }
+                        if (settings.pdfIncludeAnswerNotes && nextAnsNotes.isNotBlank()) {
+                            nextLeftH += 16f
+                        }
+                        if (settings.pdfIncludeAnswerPicture && !nextAnsObj?.imagePath.isNullOrBlank()) {
+                            nextLeftH += 100f
+                        }
+
                         val nextIsLast = (qIndex + 1 == sortedQuestions.lastIndex)
-                        val nextSigH = if (nextIsLast) 70f else 0f
-                        nextItemRequiredHeight = 24f + nextPicH + nextSigH
+                        val nextSigH = if (nextIsLast) 110f else 0f
+
+                        nextItemRequiredHeight = maxOf(35f, nextLeftH) + 12f + nextSigH
                     }
                 }
 
@@ -856,7 +899,7 @@ object PdfExporter {
             val blockHeight = questionRowContentHeight + linePadding
 
             val isLastQuestion = (qIndex == sortedQuestions.lastIndex)
-            val signatureBlockHeight = 70f
+            val signatureBlockHeight = 110f
             val totalRequiredHeight =
                 if (isLastQuestion) blockHeight + signatureBlockHeight else blockHeight
 
@@ -1097,26 +1140,40 @@ object PdfExporter {
 
         //Print Date and Inspector Signature (Always included)
         if (true) {
-            y += 40f
-            if (y + 40 > bottomLimit) {
+            val signatureBlockHeight = 100f
+            if (y + signatureBlockHeight > bottomLimit) {
                 startNewPage()
-                y += 40f
             }
+            y += 20f
             paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
             paint.textAlign = Paint.Align.LEFT
             paint.color = Color.DKGRAY
             //----------------------------------------------
-            //print Date
+            //print Location and Date
             paint.textSize = 11f
             val footerX = 40f
             val formattedDisplayDate =
                 DateUtil.formatDateForDisplay(submission.date, settings.preferredLanguage)
-            canvas.drawText(formattedDisplayDate, footerX, y + 10f, paint)
+
+            val effectiveLocation = submission.location?.ifBlank { null }
+                ?: settings.pdfDefaultLocation.ifBlank { null }
+            val locationAndDateStr = if (effectiveLocation != null) {
+                "$effectiveLocation, $formattedDisplayDate"
+            } else {
+                formattedDisplayDate
+            }
+            val locationAndDateLabel = if (effectiveLocation != null) {
+                context.getString(R.string.location_date_label)
+            } else {
+                context.getString(R.string.date)
+            }
+
+            canvas.drawText(locationAndDateStr, footerX, y + 10f, paint)
             //print line
             canvas.drawLine(footerX, y + 16, footerX + 160f, y + 16, dividerPaint)
-            //print label Date
+            //print label Location, Date
             paint.textSize = 8f
-            canvas.drawText(context.getString(R.string.date), footerX, y + 26f, paint)
+            canvas.drawText(locationAndDateLabel, footerX, y + 26f, paint)
             //----------------------------------------------
             //print Inspectors signature
 

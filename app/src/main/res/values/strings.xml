@@ -120,6 +120,8 @@
     <string name="display_in_overview_no">No</string>
     <string name="display_in_overview_value">Yes (Value only)</string>
     <string name="display_in_overview_title_value">Yes (Title: Value)</string>
+    <string name="checklist_title_exists">A checklist with this title already exists.</string>
+    <string name="question_title_exists">A checkpoint/question with this title already exists in this checklist.</string>
     <string name="check_for_updates">Check for updates</string>
     <string name="checking_for_updates">Checking for updates…</string>
     <string name="update_available_title">New Version Available (%1$s)</string>
@@ -216,6 +218,10 @@
     <string name="pdf_include_answer_value">Include Answer Value</string>
     <string name="pdf_include_answer_picture">Include Answer Picture</string>
     <string name="pdf_footer_text_label">Footer Text / Disclaimer</string>
+    <string name="pdf_default_location_label">Default Inspection Location</string>
+    <string name="inspection_location">Inspection Location</string>
+    <string name="location">Location</string>
+    <string name="location_date_label">Location, Date</string>
     <string name="configure_pdf_settings">Configure PDF Report Layout...</string>
     <string name="checklist_analytics">Checklist Analytics</string>
     <string name="submissions_per_day">Submissions</string>

@@ -90,6 +90,11 @@ fun SubmissionDetailScreen(
     val snackbarHostState = remember { SnackbarHostState() }
 
     var inspectorName by remember(submission) { mutableStateOf(submission.inspector ?: "") }
+    var inspectionLocation by remember(submission) {
+        mutableStateOf(
+            submission.location ?: uiState.userSettings.pdfDefaultLocation
+        )
+    }
     var status by remember(submission) { mutableStateOf(submission.status) }
     var notes by remember(submission) { mutableStateOf(submission.notes ?: "") }
     val datePattern = when {
@@ -221,6 +226,7 @@ fun SubmissionDetailScreen(
                             val isoDate = DateUtil.toIsoDate(checkDate, currentLang)
                             val updatedSubmission = submission.copy(
                                 inspector = inspectorName.ifBlank { null },
+                                location = inspectionLocation.ifBlank { null },
                                 date = isoDate.ifBlank {
                                     SimpleDateFormat(
                                         "yyyy-MM-dd",
@@ -339,6 +345,16 @@ fun SubmissionDetailScreen(
                             value = inspectorName,
                             onValueChange = { inspectorName = it },
                             label = { Text(stringResource(R.string.inspector_user_name)) },
+                            singleLine = true,
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+
+                        OutlinedTextField(
+                            value = inspectionLocation,
+                            onValueChange = { inspectionLocation = it },
+                            label = { Text(stringResource(R.string.inspection_location)) },
+                            placeholder = { Text(stringResource(R.string.pdf_default_location_label)) },
                             singleLine = true,
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.fillMaxWidth(),

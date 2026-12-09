@@ -115,6 +115,12 @@ class MainViewModel(
     private val _downloadProgress = MutableStateFlow<Int?>(null)
     private val _isUpdateDialogVisible = MutableStateFlow(false)
 
+    private val _deepLinkPrefilledAnswers = MutableStateFlow<Map<String, AnswerInput>>(emptyMap())
+    private val _deepLinkPrefilledInspector = MutableStateFlow("")
+    private val _deepLinkPrefilledLocation = MutableStateFlow("")
+    private val _deepLinkPrefilledNotes = MutableStateFlow("")
+    private val _deepLinkPrefilledDate = MutableStateFlow("")
+
     init {
         viewModelScope.launch {
             val settings = settingsRepository.userSettings.first()
@@ -171,6 +177,11 @@ class MainViewModel(
         _updateInfo,
         _downloadProgress,
         _isUpdateDialogVisible,
+        _deepLinkPrefilledAnswers,
+        _deepLinkPrefilledInspector,
+        _deepLinkPrefilledLocation,
+        _deepLinkPrefilledNotes,
+        _deepLinkPrefilledDate,
     ) { flows ->
         @Suppress("UNCHECKED_CAST")
         val checklists = flows[0] as List<ChecklistEntity>
@@ -238,6 +249,13 @@ class MainViewModel(
         val updateInfo = flows[43] as com.pobvol.mychecks.util.UpdateInfo?
         val downloadProgress = flows[44] as Int?
         val isUpdateDialogVisible = flows[45] as Boolean
+
+        @Suppress("UNCHECKED_CAST")
+        val deepLinkPrefilledAnswers = flows[46] as Map<String, AnswerInput>
+        val deepLinkPrefilledInspector = flows[47] as String
+        val deepLinkPrefilledLocation = flows[48] as String
+        val deepLinkPrefilledNotes = flows[49] as String
+        val deepLinkPrefilledDate = flows[50] as String
 
         val targetLangCode = normalizeLanguage(userSettings.preferredLanguage)
         val effectiveChecklists =
@@ -407,6 +425,11 @@ class MainViewModel(
             updateInfo = updateInfo,
             downloadProgress = downloadProgress,
             isUpdateDialogVisible = isUpdateDialogVisible,
+            deepLinkPrefilledAnswers = deepLinkPrefilledAnswers,
+            deepLinkPrefilledInspector = deepLinkPrefilledInspector,
+            deepLinkPrefilledLocation = deepLinkPrefilledLocation,
+            deepLinkPrefilledNotes = deepLinkPrefilledNotes,
+            deepLinkPrefilledDate = deepLinkPrefilledDate,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -673,6 +696,10 @@ class MainViewModel(
         viewModelScope.launch { settingsRepository.updatePdfHeaderTitle(t) }
     }
 
+    fun updatePdfDefaultLocation(loc: String) {
+        viewModelScope.launch { settingsRepository.updatePdfDefaultLocation(loc) }
+    }
+
     fun updatePdfIncludeChecklistTitle(i: Boolean) {
         viewModelScope.launch { settingsRepository.updatePdfIncludeChecklistTitle(i) }
     }
@@ -853,8 +880,16 @@ class MainViewModel(
 
     fun copyChecklist(sourceChecklist: ChecklistEntity, newTitle: String) {
         viewModelScope.launch(Dispatchers.IO) {
+            val allChecklists = repository.getAllChecklists().first()
+            var uniqueTitle = newTitle.trim()
+            var copyIndex = 2
+            while (allChecklists.any { it.title.trim().equals(uniqueTitle, ignoreCase = true) }) {
+                uniqueTitle = "${newTitle.trim()} ($copyIndex)"
+                copyIndex++
+            }
+
             val newChecklist = ChecklistEntity(
-                title = newTitle,
+                title = uniqueTitle,
                 language = sourceChecklist.language,
                 description = sourceChecklist.description,
                 category = sourceChecklist.category,
@@ -1013,6 +1048,7 @@ class MainViewModel(
     fun submitChecklistAnswers(
         checklistId: String,
         inspector: String?,
+        location: String?,
         notes: String?,
         date: String = "",
         status: String = "IN_PROGRESS",
@@ -1037,6 +1073,7 @@ class MainViewModel(
                 checklistid = checklistId,
                 status = finalStatus,
                 inspector = inspector?.ifBlank { null },
+                location = location?.ifBlank { null },
                 notes = notes?.ifBlank { null },
                 date = formattedDate,
                 timestamp = System.currentTimeMillis(),
@@ -1528,6 +1565,76 @@ class MainViewModel(
     fun dismissUpdateDialog() {
         if (_downloadProgress.value == null) {
             _isUpdateDialogVisible.value = false
+        }
+    }
+
+    fun handleDeepLinkUri(uri: Uri?) {
+        val data = com.pobvol.mychecks.util.DeepLinkUtil.parseUri(uri) ?: return
+        viewModelScope.launch(Dispatchers.IO) {
+            val allChecklistsList = repository.getAllChecklists().first()
+            if (allChecklistsList.isEmpty()) return@launch
+
+            val targetChecklist = if (!data.checklistIdOrTitle.isNullOrBlank()) {
+                allChecklistsList.find {
+                    it.id.equals(data.checklistIdOrTitle, ignoreCase = true) ||
+                            it.title.contains(data.checklistIdOrTitle, ignoreCase = true)
+                } ?: allChecklistsList.first()
+            } else {
+                allChecklistsList.first()
+            }
+
+            val questionsList =
+                questionRepository.getQuestionsListByChecklistId(targetChecklist.id)
+
+            val prefilledMap = mutableMapOf<String, AnswerInput>()
+
+            questionsList.forEach { q ->
+                val qTitleLower = q.title.lowercase().trim()
+                var valueToSet: String? = null
+
+                val directMatch = data.extraParams.entries.find { (key, _) ->
+                    val keyLower = key.lowercase().trim()
+                    qTitleLower == keyLower || qTitleLower.contains(keyLower) || keyLower.contains(
+                        qTitleLower
+                    )
+                }
+
+                if (directMatch != null) {
+                    valueToSet = directMatch.value
+                } else if (!data.deviceId.isNullOrBlank() && (qTitleLower.contains("device") || qTitleLower.contains(
+                        "geraet"
+                    ) || qTitleLower.contains("gerät") || qTitleLower.contains("snr") || qTitleLower.contains(
+                        "serial"
+                    ) || qTitleLower.contains("seriennummer"))
+                ) {
+                    valueToSet = data.deviceId
+                } else if (!data.location.isNullOrBlank() && (qTitleLower.contains("location") || qTitleLower.contains(
+                        "standort"
+                    ) || qTitleLower.contains("halle") || qTitleLower.contains("bereich"))
+                ) {
+                    valueToSet = data.location
+                }
+
+                if (valueToSet != null) {
+                    prefilledMap[q.id] = AnswerInput(value = valueToSet)
+                }
+            }
+
+            if (!data.deviceId.isNullOrBlank() && prefilledMap.isEmpty()) {
+                val firstField = questionsList.firstOrNull { it.type.lowercase() != "header" }
+                if (firstField != null) {
+                    prefilledMap[firstField.id] = AnswerInput(value = data.deviceId)
+                }
+            }
+
+            withContext(Dispatchers.Main) {
+                _deepLinkPrefilledAnswers.value = prefilledMap
+                _deepLinkPrefilledInspector.value = data.inspector ?: ""
+                _deepLinkPrefilledLocation.value = data.location ?: ""
+                _deepLinkPrefilledNotes.value = data.notes ?: ""
+                _deepLinkPrefilledDate.value = data.date ?: ""
+                _selectedChecklistToAnswer.value = targetChecklist
+            }
         }
     }
 

@@ -120,6 +120,8 @@
     <string name="display_in_overview_no">Non</string>
     <string name="display_in_overview_value">Oui (valeur seule)</string>
     <string name="display_in_overview_title_value">Oui (Titre : Valeur)</string>
+    <string name="checklist_title_exists">Une liste de contrôle avec ce titre existe déjà.</string>
+    <string name="question_title_exists">Une question/point de contrôle avec ce titre existe déjà dans cette liste.</string>
     <string name="check_for_updates">Rechercher des mises à jour</string>
     <string name="checking_for_updates">Recherche de mises à jour…</string>
     <string name="update_available_title">Nouvelle version disponible (%1$s)</string>
@@ -214,6 +216,10 @@
     <string name="pdf_include_answer_value">Inclure la Valeur de la Réponse</string>
     <string name="pdf_include_answer_picture">Inclure l\'Image de la Réponse</string>
     <string name="pdf_footer_text_label">Texte de Pied de Page / Avertissement</string>
+    <string name="pdf_default_location_label">Lieu d\'inspection par défaut</string>
+    <string name="inspection_location">Lieu</string>
+    <string name="location">Lieu</string>
+    <string name="location_date_label">Lieu, Date</string>
     <string name="configure_pdf_settings">Configurer la mise en page PDF...</string>
     <string name="checklist_analytics">Analyse</string>
     <string name="submissions_per_day">Soumissions</string>

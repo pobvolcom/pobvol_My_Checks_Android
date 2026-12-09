@@ -49,6 +49,7 @@ import com.pobvol.mychecks.ui.theme.mychecksTheme
 @Composable
 fun AddEditQuestionDialog(
     questionToEdit: ChecklistQuestionEntity?,
+    existingQuestions: List<ChecklistQuestionEntity> = emptyList(),
     onDismiss: () -> Unit,
     onSave: (title: String, description: String, type: String, options: String, required: Boolean, sortno: Int, minValue: Double?, maxValue: Double?, pos: String?, displayInOverview: String) -> Unit,
     modifier: Modifier = Modifier,
@@ -64,6 +65,7 @@ fun AddEditQuestionDialog(
     var maxValueText by remember { mutableStateOf(questionToEdit?.maxValue?.toString() ?: "") }
 
     var titleError by remember { mutableStateOf(false) }
+    var titleDuplicate by remember { mutableStateOf(false) }
     var typeExpanded by remember { mutableStateOf(false) }
 
     val answerTypes =
@@ -111,13 +113,30 @@ fun AddEditQuestionDialog(
                     onValueChange = {
                         title = it
                         if (it.isNotBlank()) titleError = false
+                        titleDuplicate = false
                     },
                     label = { Text(stringResource(R.string.question_title_required)) },
-                    isError = titleError,
-                    supportingText = {
-                        if (titleError) {
-                            Text(stringResource(R.string.title_cannot_be_empty), color = MaterialTheme.colorScheme.error)
+                    isError = titleError || titleDuplicate,
+                    supportingText = when {
+                        titleError -> {
+                            {
+                                Text(
+                                    stringResource(R.string.title_cannot_be_empty),
+                                    color = MaterialTheme.colorScheme.error
+                                )
+                            }
                         }
+
+                        titleDuplicate -> {
+                            {
+                                Text(
+                                    stringResource(R.string.question_title_exists),
+                                    color = MaterialTheme.colorScheme.error
+                                )
+                            }
+                        }
+
+                        else -> null
                     },
                     singleLine = true,
                     shape = RoundedCornerShape(12.dp),
@@ -294,14 +313,21 @@ fun AddEditQuestionDialog(
         confirmButton = {
             Button(
                 onClick = {
-                    if (title.isBlank()) {
+                    val trimmedTitle = title.trim()
+                    val duplicate = existingQuestions.any {
+                        it.id != questionToEdit?.id && it.title.trim()
+                            .equals(trimmedTitle, ignoreCase = true)
+                    }
+                    if (trimmedTitle.isBlank()) {
                         titleError = true
+                    } else if (duplicate) {
+                        titleDuplicate = true
                     } else {
                         val sortnoVal = sortnoText.toIntOrNull() ?: 0
                         val minVal = minValueText.toDoubleOrNull()
                         val maxVal = maxValueText.toDoubleOrNull()
                         onSave(
-                            title,
+                            trimmedTitle,
                             description,
                             type,
                             options,

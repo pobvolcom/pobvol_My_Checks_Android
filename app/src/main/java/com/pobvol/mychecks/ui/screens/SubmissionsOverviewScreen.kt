@@ -78,7 +78,6 @@ import com.pobvol.mychecks.data.local.ChecklistEntity
 import com.pobvol.mychecks.data.local.ChecklistSubmissionEntity
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.ChecklistUiState
-import com.pobvol.mychecks.ui.components.PdfSettingsDialog
 import com.pobvol.mychecks.ui.theme.mychecksTheme
 import com.pobvol.mychecks.util.DateUtil
 import kotlinx.coroutines.Dispatchers
@@ -492,33 +491,7 @@ fun SubmissionsOverviewScreen(
             )
         }
 
-        if (uiState.isPdfSettingsVisible) {
-            PdfSettingsDialog(
-                userSettings = uiState.userSettings,
-                onPdfHeaderTitleChanged = onPdfHeaderTitleChanged,
-                onPdfIncludeChecklistTitleChanged = onPdfIncludeChecklistTitleChanged,
-                onPdfIncludeChecklistDescriptionChanged = onPdfIncludeChecklistDescriptionChanged,
-                onPdfIncludeDateChanged = onPdfIncludeDateChanged,
-                onPdfIncludeInspectorChanged = onPdfIncludeInspectorChanged,
-                onPdfIncludeStatusChanged = onPdfIncludeStatusChanged,
-                onPdfIncludeNotesChanged = onPdfIncludeNotesChanged,
-                onPdfIncludeTimestampChanged = onPdfIncludeTimestampChanged,
-                onPdfIncludePageNumberChanged = onPdfIncludePageNumberChanged,
-                onPdfIncludeUnansweredQuestionsChanged = onPdfIncludeUnansweredQuestionsChanged,
-                onPdfIncludeQuestionTitleChanged = onPdfIncludeQuestionTitleChanged,
-                onPdfIncludeQuestionDescriptionChanged = onPdfIncludeQuestionDescriptionChanged,
-                onPdfIncludeAnswerValueChanged = onPdfIncludeAnswerValueChanged,
-                onPdfIncludeAnswerNotesChanged = onPdfIncludeAnswerNotesChanged,
-                onPdfIncludeAnswerPictureChanged = onPdfIncludeAnswerPictureChanged,
-                onPdfFooterTextChanged = onPdfFooterTextChanged,
-                onPdfTemplateVersionChanged = onPdfTemplateVersionChanged,
-                onPdfPictureSizeSmallChanged = onPdfPictureSizeSmallChanged,
-                onPdfPictureSizeMediumChanged = onPdfPictureSizeMediumChanged,
-                onPdfPictureSizeLargeChanged = onPdfPictureSizeLargeChanged,
-                onSignatureCaptured = onSignatureCaptured,
-                onDismissRequest = onDismissPdfSettingsDialog,
-            )
-        }
+
 
 
 

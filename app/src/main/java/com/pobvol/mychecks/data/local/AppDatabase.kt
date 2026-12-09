@@ -24,7 +24,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         ChecklistSubmissionEntity::class,
         ChecklistAnswerEntity::class,
     ],
-    version = 10,
+    version = 11,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -48,27 +48,9 @@ abstract class AppDatabase : RoomDatabase() {
 
         fun getDatabase(context: Context): AppDatabase {
             return INSTANCE ?: synchronized(this) {
-                fixRoomIdentityHash(context)
                 val instance = buildDatabase(context)
                 INSTANCE = instance
                 instance
-            }
-        }
-
-        private fun fixRoomIdentityHash(context: Context) {
-            try {
-                val dbFile = context.getDatabasePath("mychecksdb.sqlite3")
-                if (dbFile.exists()) {
-                    val db = android.database.sqlite.SQLiteDatabase.openDatabase(
-                        dbFile.absolutePath,
-                        null,
-                        android.database.sqlite.SQLiteDatabase.OPEN_READWRITE
-                    )
-                    db.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)")
-                    db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '5ec68de4d2721f81dc14c3d98c2b8c31')")
-                    db.close()
-                }
-            } catch (_: Exception) {
             }
         }
 
@@ -195,6 +177,26 @@ abstract class AppDatabase : RoomDatabase() {
                             }
                             db.execSQL("PRAGMA foreign_keys=ON")
                         }
+                    },
+                    object : Migration(10, 11) {
+                        override fun migrate(db: SupportSQLiteDatabase) {
+                            try {
+                                val cursor = db.query("PRAGMA table_info(checklist_submissions)")
+                                var hasLocation = false
+                                while (cursor.moveToNext()) {
+                                    val nameCol = cursor.getColumnIndex("name")
+                                    if (nameCol >= 0 && cursor.getString(nameCol) == "location") {
+                                        hasLocation = true
+                                    }
+                                }
+                                cursor.close()
+                                if (!hasLocation) {
+                                    db.execSQL("ALTER TABLE checklist_submissions ADD COLUMN location TEXT DEFAULT NULL")
+                                }
+                            } catch (e: Exception) {
+                                e.printStackTrace()
+                            }
+                        }
                     }
                 )
                 .fallbackToDestructiveMigration(false)
@@ -232,7 +234,6 @@ abstract class AppDatabase : RoomDatabase() {
                             db.execSQL("INSERT OR IGNORE INTO categories (category, title) VALUES ('UVV', 'UVV')")
                             db.execSQL("INSERT OR IGNORE INTO categories (category, title) VALUES ('PERSONAL', 'Personal')")
                             db.execSQL("INSERT OR IGNORE INTO categories (category, title) VALUES ('DEMO', 'Demo')")
-
                         }
 
                         override fun onOpen(db: SupportSQLiteDatabase) {

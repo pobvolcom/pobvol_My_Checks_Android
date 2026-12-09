@@ -115,16 +115,25 @@ fun FillChecklistScreen(
     uiState: ChecklistUiState,
     onBackClick: () -> Unit,
     onOpenHelpClick: () -> Unit = {},
-    onSubmit: (checklistId: String, inspector: String?, notes: String?, date: String, status: String, answers: Map<String, AnswerInput>) -> Unit,
+    onSubmit: (checklistId: String, inspector: String?, location: String?, notes: String?, date: String, status: String, answers: Map<String, AnswerInput>) -> Unit,
     onUserMessageShown: () -> Unit,
     onNfcTagConsumed: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
-    var inspectorName by remember(uiState.userSettings.userName) {
-        mutableStateOf(uiState.userSettings.userName)
+    var inspectorName by remember(
+        checklist.id,
+        uiState.deepLinkPrefilledInspector,
+        uiState.userSettings.userName
+    ) {
+        mutableStateOf(uiState.deepLinkPrefilledInspector.ifBlank { uiState.userSettings.userName })
     }
-    var notes by remember { mutableStateOf("") }
+    var inspectionLocation by remember(checklist.id, uiState.deepLinkPrefilledLocation) {
+        mutableStateOf(uiState.deepLinkPrefilledLocation.ifBlank { uiState.userSettings.pdfDefaultLocation })
+    }
+    var notes by remember(checklist.id, uiState.deepLinkPrefilledNotes) {
+        mutableStateOf(uiState.deepLinkPrefilledNotes)
+    }
     val datePattern = when {
         uiState.userSettings.preferredLanguage.startsWith("de", ignoreCase = true) -> "dd.MM.yyyy"
         uiState.userSettings.preferredLanguage.startsWith(
@@ -137,15 +146,33 @@ fun FillChecklistScreen(
 
         else -> "MM/dd/yyyy"
     }
-    var checkDate by remember { mutableStateOf(DateUtil.getCurrentDateForLanguage(uiState.userSettings.preferredLanguage)) }
+    var checkDate by remember(checklist.id, uiState.deepLinkPrefilledDate) {
+        mutableStateOf(
+            if (uiState.deepLinkPrefilledDate.isNotBlank()) {
+                DateUtil.formatDateByLanguage(
+                    uiState.deepLinkPrefilledDate,
+                    uiState.userSettings.preferredLanguage
+                )
+            } else {
+                DateUtil.getCurrentDateForLanguage(uiState.userSettings.preferredLanguage)
+            }
+        )
+    }
     var status by remember { mutableStateOf("IN_PROGRESS") }
 
     val answersMap = remember(checklist.id) {
         mutableStateMapOf<String, AnswerInput>()
     }
 
-    LaunchedEffect(checklist.id, uiState.questionsForSelectedChecklist) {
+    LaunchedEffect(
+        checklist.id,
+        uiState.questionsForSelectedChecklist,
+        uiState.deepLinkPrefilledAnswers
+    ) {
         if (answersMap.isEmpty() && uiState.questionsForSelectedChecklist.isNotEmpty()) {
+            if (uiState.deepLinkPrefilledAnswers.isNotEmpty()) {
+                answersMap.putAll(uiState.deepLinkPrefilledAnswers)
+            }
             uiState.questionsForSelectedChecklist.forEach { q ->
                 if (q.type.lowercase() == "combobox") {
                     val options = q.options?.split(",")?.map { it.trim() }?.filter { it.isNotBlank() } ?: emptyList()
@@ -251,6 +278,7 @@ fun FillChecklistScreen(
                                 onSubmit(
                                     checklist.id,
                                     inspectorName,
+                                    inspectionLocation,
                                     notes,
                                     checkDate,
                                     status,
@@ -342,6 +370,16 @@ fun FillChecklistScreen(
                             value = inspectorName,
                             onValueChange = { inspectorName = it },
                             label = { Text(stringResource(R.string.inspector_user_name)) },
+                            singleLine = true,
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+
+                        OutlinedTextField(
+                            value = inspectionLocation,
+                            onValueChange = { inspectionLocation = it },
+                            label = { Text(stringResource(R.string.inspection_location)) },
+                            placeholder = { Text(stringResource(R.string.pdf_default_location_label)) },
                             singleLine = true,
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.fillMaxWidth(),
@@ -639,6 +677,7 @@ fun FillChecklistScreen(
                                         onSubmit(
                                             checklist.id,
                                             inspectorName,
+                                            inspectionLocation,
                                             notes,
                                             checkDate,
                                             status,
@@ -1697,7 +1736,7 @@ fun FillChecklistScreenPreview() {
             ),
             onBackClick = {},
             onOpenHelpClick = {},
-            onSubmit = { _, _, _, _, _, _ -> },
+            onSubmit = { _, _, _, _, _, _, _ -> },
             onUserMessageShown = {},
         )
     }

@@ -213,6 +213,7 @@ fun ChecklistQuestionsScreen(
         if (uiState.isAddEditQuestionDialogVisible) {
             AddEditQuestionDialog(
                 questionToEdit = uiState.questionToEdit,
+                existingQuestions = uiState.questionsForSelectedChecklist,
                 onDismiss = onDismissAddEditQuestionDialog,
                 onSave = onSaveQuestion,
             )
@@ -278,15 +279,23 @@ fun QuestionItem(
                     ),
                     shape = RoundedCornerShape(12.dp),
                 )
-                AssistChip(
-                    onClick = {},
-                    label = { Text(if (question.required) stringResource(R.string.required) else stringResource(R.string.optional)) },
-                    colors = AssistChipDefaults.assistChipColors(
-                        containerColor = if (question.required) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.tertiaryContainer,
-                        labelColor = if (question.required) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onTertiaryContainer,
-                    ),
-                    shape = RoundedCornerShape(12.dp),
-                )
+                if (question.type.lowercase() != "header") {
+                    AssistChip(
+                        onClick = {},
+                        label = {
+                            Text(
+                                if (question.required) stringResource(R.string.required) else stringResource(
+                                    R.string.optional
+                                )
+                            )
+                        },
+                        colors = AssistChipDefaults.assistChipColors(
+                            containerColor = if (question.required) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.tertiaryContainer,
+                            labelColor = if (question.required) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onTertiaryContainer,
+                        ),
+                        shape = RoundedCornerShape(12.dp),
+                    )
+                }
             }
 
             if (!question.description.isNullOrBlank()) {

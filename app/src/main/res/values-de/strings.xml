@@ -122,6 +122,8 @@
     <string name="display_in_overview_no">Nein</string>
     <string name="display_in_overview_value">Ja (nur Wert)</string>
     <string name="display_in_overview_title_value">Ja (Titel: Wert)</string>
+    <string name="checklist_title_exists">Eine Checkliste mit diesem Titel existiert bereits.</string>
+    <string name="question_title_exists">Ein Checkpunkt/eine Frage mit diesem Titel existiert bereits in dieser Checkliste.</string>
     <string name="check_for_updates">Nach Updates suchen</string>
     <string name="checking_for_updates">Suche nach Updates…</string>
     <string name="update_available_title">Neue Version verfügbar (%1$s)</string>
@@ -214,6 +216,10 @@
     <string name="pdf_include_answer_value">Antwortwert einschließen</string>
     <string name="pdf_include_answer_picture">Antwortbild einschließen</string>
     <string name="pdf_footer_text_label">Fußzeilentext / Haftungsausschluss</string>
+    <string name="pdf_default_location_label">Standard-Prüfort</string>
+    <string name="inspection_location">Prüfort</string>
+    <string name="location">Ort</string>
+    <string name="location_date_label">Ort, Datum</string>
     <string name="configure_pdf_settings">PDF-Bericht Layout anpassen...</string>
     <string name="checklist_analytics">Checklisten-Analyse</string>
     <string name="submissions_per_day">Protokolle</string>
@@ -289,7 +295,7 @@ Die App wird in der Hoffnung, dass sie nützlich sein wird, aber OHNE JEGLICHE G
 Durch Klicken auf [Akzeptieren &amp; Zustimmen] bestätigen Sie, dass Sie diese Bedingungen gelesen, verstanden und akzeptiert haben.
     "</string>
     <string name="pdf_pos">Pos</string>
-    <string name="pdf_checkpoint">Checkpoint/Frage</string>
+    <string name="pdf_checkpoint">Checkpunkte/Fragen</string>
     <string name="pdf_status">Ergebnis</string>
     <string name="pdf_picture_size_label">Bildgröße im PDF</string>
     <string name="pdf_picture_size_small">Klein (100px)</string>
