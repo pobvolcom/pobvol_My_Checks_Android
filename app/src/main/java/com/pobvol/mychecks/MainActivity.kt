@@ -159,12 +159,19 @@ class MainActivity : AppCompatActivity() {
             LaunchedEffect(uiState.userSettings.preferredLanguage) {
                 val lang = uiState.userSettings.preferredLanguage
                 if (lang.isBlank()) return@LaunchedEffect
+                val prefs = getSharedPreferences("my_checks_prefs", MODE_PRIVATE)
+                prefs.edit().putString("saved_language", lang).apply()
                 val locale = Locale.forLanguageTag(lang)
                 Locale.setDefault(locale)
                 val config = Configuration(resources.configuration)
                 config.setLocale(locale)
                 @Suppress("DEPRECATION")
                 resources.updateConfiguration(config, resources.displayMetrics)
+                @Suppress("DEPRECATION")
+                applicationContext.resources.updateConfiguration(
+                    config,
+                    applicationContext.resources.displayMetrics
+                )
             }
 
             val darkTheme = when (uiState.userSettings.themeMode) {
@@ -678,9 +685,9 @@ fun LocalizedContent(
 ) {
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
-    val localizedContext = remember(languageCode, configuration, context) {
+    val (localizedContext, localizedConfig) = remember(languageCode, configuration, context) {
         if (languageCode.isBlank()) {
-            context
+            Pair(context, configuration)
         } else {
             val locale = Locale.forLanguageTag(languageCode)
             Locale.setDefault(locale)
@@ -688,23 +695,28 @@ fun LocalizedContent(
             config.setLocale(locale)
             val configContext = context.createConfigurationContext(config)
 
-            object : android.content.ContextWrapper(context) {
+            val wrappedContext = object : android.content.ContextWrapper(context) {
                 override fun getResources(): android.content.res.Resources {
                     return configContext.resources
                 }
             }
+            Pair(wrappedContext, config)
         }
     }
     val registryOwner = LocalActivityResultRegistryOwner.current
     if (registryOwner != null) {
         CompositionLocalProvider(
             LocalContext provides localizedContext,
+            LocalConfiguration provides localizedConfig,
             LocalActivityResultRegistryOwner provides registryOwner
         ) {
             content()
         }
     } else {
-        CompositionLocalProvider(LocalContext provides localizedContext) {
+        CompositionLocalProvider(
+            LocalContext provides localizedContext,
+            LocalConfiguration provides localizedConfig
+        ) {
             content()
         }
     }
