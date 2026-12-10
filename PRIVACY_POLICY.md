@@ -1,6 +1,6 @@
 # Privacy Policy for pobvol My Checks
 
-**Effective Date:** December 6, 2026
+**Effective Date:** December 8, 2026
 
 I built the app **pobvol My Checks** as a Free/Open Source Android application. This Privacy Policy
 explains how the app handles your information.
@@ -21,27 +21,22 @@ explains how the app handles your information.
 - **Device ID:** A random unique UUID is generated locally upon initial database creation. This ID
   remains on your device and is not transmitted to external servers.
 
-## 2. Network Activity & App Updates
+## 2. Network Activity & External Updates
 
-The app operates 100% offline for all inspection workflows. Network access is restricted to the
-following user-initiated actions:
+The app operates 100% offline for all inspection workflows. The app does not perform any background
+network requests.
 
-- **Optional In-App GitHub Update Checks:** When you choose to check for updates, the app connects
-  via secure HTTPS to the official GitHub API
-  (`https://api.github.com/repos/pobvolcom/pobvol_My_Checks_Android/releases/latest`) to check if a
-  newer version tag exists. If you choose to download an update, the release APK file is downloaded
-  directly from GitHub's servers to your device's local cache. No user or device data is transmitted
-  during update checks.
 - **External Web Links & QR Codes:** Tapping web links or scanned URL buttons opens the link in your
   device's default web browser at your explicit request.
+- **App Updates via Obtainium / GitHub:** App updates are managed externally by the user via
+  open-source tools like [Obtainium](https://github.com/ImranR98/Obtainium) or by downloading
+  releases directly
+  from [GitHub](https://github.com/pobvolcom/pobvol_My_Checks_Android/releases/latest).
 
 ## 3. Permissions
 
 The app requests certain device permissions solely to provide core functionality:
 
-- **INTERNET:** Used strictly for user-initiated GitHub update checks and downloading release APKs.
-- **REQUEST_INSTALL_PACKAGES:** Used strictly to trigger the Android system package installer when
-  you choose to install an app update.
 - **CAMERA:** Used strictly on-device for scanning QR codes/barcodes and taking photo attachments
   for inspection answers. Photos are stored locally.
 - **NFC:** Used strictly on-device for scanning NFC inspection tags.

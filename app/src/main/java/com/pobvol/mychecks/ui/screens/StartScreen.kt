@@ -73,9 +73,6 @@ fun StartScreen(
     onOpenSettingsClick: () -> Unit,
     onOpenHelpClick: () -> Unit,
     onDismissSettingsDialog: () -> Unit,
-    onCheckForUpdatesClick: () -> Unit = {},
-    onDownloadAndInstallUpdate: () -> Unit = {},
-    onDismissUpdateDialog: () -> Unit = {},
     onOpenPdfSettingsClick: () -> Unit = {},
     onDismissPdfSettingsDialog: () -> Unit = {},
     onOpenTextBlocksClick: () -> Unit = {},
@@ -350,14 +347,7 @@ fun StartScreen(
 
 
 
-        if (uiState.isUpdateDialogVisible && uiState.updateInfo != null) {
-            com.pobvol.mychecks.ui.components.UpdateDialog(
-                updateInfo = uiState.updateInfo,
-                downloadProgress = uiState.downloadProgress,
-                onDownloadAndInstallClick = onDownloadAndInstallUpdate,
-                onDismissRequest = onDismissUpdateDialog,
-            )
-        }
+
 
         if (uiState.isManageDatabaseDialogVisible) {
             ManageDatabaseDialog(

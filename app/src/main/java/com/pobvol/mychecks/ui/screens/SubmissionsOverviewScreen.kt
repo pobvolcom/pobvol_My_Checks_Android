@@ -97,9 +97,6 @@ fun SubmissionsOverviewScreen(
     onOpenHelpClick: () -> Unit = {},
     onOpenSettingsClick: () -> Unit = {},
     onDismissSettingsDialog: () -> Unit = {},
-    onCheckForUpdatesClick: () -> Unit = {},
-    onDownloadAndInstallUpdate: () -> Unit = {},
-    onDismissUpdateDialog: () -> Unit = {},
     onThemeModeSelected: (ThemeMode) -> Unit = {},
     onLanguageSelected: (String) -> Unit = {},
     onUserNameChanged: (String) -> Unit = {},
@@ -492,17 +489,6 @@ fun SubmissionsOverviewScreen(
         }
 
 
-
-
-
-        if (uiState.isUpdateDialogVisible && uiState.updateInfo != null) {
-            com.pobvol.mychecks.ui.components.UpdateDialog(
-                updateInfo = uiState.updateInfo,
-                downloadProgress = uiState.downloadProgress,
-                onDownloadAndInstallClick = onDownloadAndInstallUpdate,
-                onDismissRequest = onDismissUpdateDialog,
-            )
-        }
     }
 }
 

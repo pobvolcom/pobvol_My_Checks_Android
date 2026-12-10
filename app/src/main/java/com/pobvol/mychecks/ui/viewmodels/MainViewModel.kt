@@ -110,11 +110,6 @@ class MainViewModel(
     private val _textBlockToEdit = MutableStateFlow<TextBlockEntity?>(null)
     private val _textBlockToDelete = MutableStateFlow<TextBlockEntity?>(null)
 
-    private val _isCheckingForUpdate = MutableStateFlow(false)
-    private val _updateInfo = MutableStateFlow<com.pobvol.mychecks.util.UpdateInfo?>(null)
-    private val _downloadProgress = MutableStateFlow<Int?>(null)
-    private val _isUpdateDialogVisible = MutableStateFlow(false)
-
     private val _deepLinkPrefilledAnswers = MutableStateFlow<Map<String, AnswerInput>>(emptyMap())
     private val _deepLinkPrefilledInspector = MutableStateFlow("")
     private val _deepLinkPrefilledLocation = MutableStateFlow("")
@@ -173,10 +168,6 @@ class MainViewModel(
         _textBlockToDelete,
         _scannedNfcTag,
         questionRepository.getAllChecklistQuestions(),
-        _isCheckingForUpdate,
-        _updateInfo,
-        _downloadProgress,
-        _isUpdateDialogVisible,
         _deepLinkPrefilledAnswers,
         _deepLinkPrefilledInspector,
         _deepLinkPrefilledLocation,
@@ -243,19 +234,13 @@ class MainViewModel(
 
         @Suppress("UNCHECKED_CAST")
         val allQuestionsList = flows[41] as List<ChecklistQuestionEntity>
-        val isCheckingForUpdate = flows[42] as Boolean
 
         @Suppress("UNCHECKED_CAST")
-        val updateInfo = flows[43] as com.pobvol.mychecks.util.UpdateInfo?
-        val downloadProgress = flows[44] as Int?
-        val isUpdateDialogVisible = flows[45] as Boolean
-
-        @Suppress("UNCHECKED_CAST")
-        val deepLinkPrefilledAnswers = flows[46] as Map<String, AnswerInput>
-        val deepLinkPrefilledInspector = flows[47] as String
-        val deepLinkPrefilledLocation = flows[48] as String
-        val deepLinkPrefilledNotes = flows[49] as String
-        val deepLinkPrefilledDate = flows[50] as String
+        val deepLinkPrefilledAnswers = flows[42] as Map<String, AnswerInput>
+        val deepLinkPrefilledInspector = flows[43] as String
+        val deepLinkPrefilledLocation = flows[44] as String
+        val deepLinkPrefilledNotes = flows[45] as String
+        val deepLinkPrefilledDate = flows[46] as String
 
         val targetLangCode = normalizeLanguage(userSettings.preferredLanguage)
         val effectiveChecklists =
@@ -421,10 +406,6 @@ class MainViewModel(
             isManageDatabaseDialogVisible = isManageDbVisible,
             isSettingsDialogVisible = isSettingsDialogVisible,
             isPdfSettingsVisible = isPdfSettingsVisible,
-            isCheckingForUpdate = isCheckingForUpdate,
-            updateInfo = updateInfo,
-            downloadProgress = downloadProgress,
-            isUpdateDialogVisible = isUpdateDialogVisible,
             deepLinkPrefilledAnswers = deepLinkPrefilledAnswers,
             deepLinkPrefilledInspector = deepLinkPrefilledInspector,
             deepLinkPrefilledLocation = deepLinkPrefilledLocation,
@@ -1516,55 +1497,6 @@ class MainViewModel(
                 e.printStackTrace()
                 _userMessage.value = "Failed to clear cache"
             }
-        }
-    }
-
-    fun checkForAppUpdate() {
-        viewModelScope.launch(Dispatchers.IO) {
-            _isCheckingForUpdate.value = true
-            val info =
-                com.pobvol.mychecks.util.UpdateManager.checkForUpdate(com.pobvol.mychecks.BuildConfig.VERSION_NAME)
-            withContext(Dispatchers.Main) {
-                _isCheckingForUpdate.value = false
-                if (info != null) {
-                    _updateInfo.value = info
-                    _isUpdateDialogVisible.value = true
-                } else {
-                    val msg = String.format(
-                        context.getString(com.pobvol.mychecks.R.string.no_update_available),
-                        com.pobvol.mychecks.BuildConfig.VERSION_NAME
-                    )
-                    _userMessage.value = msg
-                }
-            }
-        }
-    }
-
-    fun downloadAndInstallUpdate(context: Context) {
-        val info = _updateInfo.value ?: return
-        viewModelScope.launch(Dispatchers.IO) {
-            val file = com.pobvol.mychecks.util.UpdateManager.downloadApk(
-                context,
-                info.apkDownloadUrl
-            ) { progress ->
-                _downloadProgress.value = progress
-            }
-            withContext(Dispatchers.Main) {
-                _downloadProgress.value = null
-                if (file != null) {
-                    _isUpdateDialogVisible.value = false
-                    com.pobvol.mychecks.util.UpdateManager.promptInstallApk(context, file)
-                } else {
-                    _userMessage.value =
-                        context.getString(com.pobvol.mychecks.R.string.update_failed)
-                }
-            }
-        }
-    }
-
-    fun dismissUpdateDialog() {
-        if (_downloadProgress.value == null) {
-            _isUpdateDialogVisible.value = false
         }
     }
 

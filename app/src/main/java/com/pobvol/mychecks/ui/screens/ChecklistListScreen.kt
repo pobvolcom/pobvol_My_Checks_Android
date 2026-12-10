@@ -96,9 +96,6 @@ fun ChecklistListScreen(
     onOpenHelpClick: () -> Unit = {},
     onOpenSettingsClick: () -> Unit = {},
     onDismissSettingsDialog: () -> Unit = {},
-    onCheckForUpdatesClick: () -> Unit = {},
-    onDownloadAndInstallUpdate: () -> Unit = {},
-    onDismissUpdateDialog: () -> Unit = {},
     onOpenPdfSettingsClick: () -> Unit = {},
     onDismissPdfSettingsDialog: () -> Unit = {},
     onThemeModeSelected: (ThemeMode) -> Unit = {},
@@ -428,17 +425,6 @@ fun ChecklistListScreen(
                 onCopy = { newTitle ->
                     onConfirmCopyChecklist(uiState.checklistToCopy, newTitle)
                 }
-            )
-        }
-
-
-
-        if (uiState.isUpdateDialogVisible && uiState.updateInfo != null) {
-            com.pobvol.mychecks.ui.components.UpdateDialog(
-                updateInfo = uiState.updateInfo,
-                downloadProgress = uiState.downloadProgress,
-                onDownloadAndInstallClick = onDownloadAndInstallUpdate,
-                onDismissRequest = onDismissUpdateDialog,
             )
         }
 
