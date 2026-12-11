@@ -42,6 +42,7 @@ data class UserSettings(
     val pdfPictureSizeLarge: Int = 300,
     val signaturePath: String = "",
     val pdfDefaultLocation: String = "",
+    val pdfNotesBold: Boolean = false,
 )
 
 interface SettingsRepository {
@@ -50,6 +51,7 @@ interface SettingsRepository {
     suspend fun updatePreferredLanguage(language: String)
     suspend fun updateUserName(userName: String)
     suspend fun updatePdfDefaultLocation(location: String)
+    suspend fun updatePdfNotesBold(bold: Boolean)
     suspend fun updatePdfHeaderTitle(title: String)
     suspend fun updatePdfIncludeChecklistTitle(include: Boolean)
     suspend fun updatePdfIncludeChecklistDescription(include: Boolean)

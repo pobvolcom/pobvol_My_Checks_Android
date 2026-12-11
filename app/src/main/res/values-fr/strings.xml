@@ -211,6 +211,7 @@
     <string name="pdf_include_date">Inclure la Date d\'Inspection</string>
     <string name="pdf_include_status">Inclure le Statut</string>
     <string name="pdf_include_notes">Inclure les Notes de Soumission</string>
+    <string name="pdf_notes_bold_label">Imprimer les notes du rapport en gras</string>
     <string name="pdf_include_page_number">Inclure le Numéro de Page</string>
     <string name="pdf_include_question_title">Inclure le Titre de la Question</string>
     <string name="pdf_include_answer_value">Inclure la Valeur de la Réponse</string>

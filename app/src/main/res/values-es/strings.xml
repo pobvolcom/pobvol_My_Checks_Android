@@ -211,6 +211,7 @@
     <string name="pdf_include_date">Incluir Fecha de Inspección</string>
     <string name="pdf_include_status">Incluir Estado</string>
     <string name="pdf_include_notes">Incluir Notas de Envío</string>
+    <string name="pdf_notes_bold_label">Imprimir notas del protocolo en negrita</string>
     <string name="pdf_include_page_number">Incluir Número de Página</string>
     <string name="pdf_include_question_title">Incluir Título de Pregunta</string>
     <string name="pdf_include_answer_value">Incluir Valor de Respuesta</string>

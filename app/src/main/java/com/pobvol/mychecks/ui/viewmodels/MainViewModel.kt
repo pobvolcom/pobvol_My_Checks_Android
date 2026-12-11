@@ -705,6 +705,10 @@ class MainViewModel(
         viewModelScope.launch { settingsRepository.updatePdfIncludeNotes(i) }
     }
 
+    fun updatePdfNotesBold(b: Boolean) {
+        viewModelScope.launch { settingsRepository.updatePdfNotesBold(b) }
+    }
+
     fun updatePdfIncludeTimestamp(i: Boolean) {
         viewModelScope.launch { settingsRepository.updatePdfIncludeTimestamp(i) }
     }

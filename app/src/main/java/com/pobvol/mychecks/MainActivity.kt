@@ -251,6 +251,7 @@ class MainActivity : AppCompatActivity() {
                             onPdfIncludeInspectorChanged = viewModel::updatePdfIncludeInspector,
                             onPdfIncludeStatusChanged = viewModel::updatePdfIncludeStatus,
                             onPdfIncludeNotesChanged = viewModel::updatePdfIncludeNotes,
+                            onPdfNotesBoldChanged = viewModel::updatePdfNotesBold,
                             onPdfIncludeTimestampChanged = viewModel::updatePdfIncludeTimestamp,
                             onPdfIncludePageNumberChanged = viewModel::updatePdfIncludePageNumber,
                             onPdfIncludeUnansweredQuestionsChanged = viewModel::updatePdfIncludeUnansweredQuestions,

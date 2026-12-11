@@ -211,6 +211,7 @@
     <string name="pdf_include_date">Prüfdatum einschließen</string>
     <string name="pdf_include_status">Status einschließen</string>
     <string name="pdf_include_notes">Notizen einschließen</string>
+    <string name="pdf_notes_bold_label">Protokoll-Notizen fett drucken</string>
     <string name="pdf_include_page_number">Seitenzahl einschließen</string>
     <string name="pdf_include_question_title">Fragentitel einschließen</string>
     <string name="pdf_include_answer_value">Antwortwert einschließen</string>

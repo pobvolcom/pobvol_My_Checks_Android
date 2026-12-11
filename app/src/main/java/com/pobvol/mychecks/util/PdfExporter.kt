@@ -545,14 +545,18 @@ object PdfExporter {
         }
 
         // print Notes
-        paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
-        paint.textSize = 11f
-        paint.color = Color.DKGRAY
-
         if (settings.pdfIncludeNotes && !submission.notes.isNullOrBlank()) {
             hasHeaderContent = true
             val cappedNotes =
                 if (submission.notes.length > 1000) submission.notes.take(997) + "..." else submission.notes
+
+            paint.typeface = Typeface.create(
+                Typeface.DEFAULT,
+                if (settings.pdfNotesBold) Typeface.BOLD else Typeface.NORMAL
+            )
+            paint.textSize = 11f
+            paint.color = if (settings.pdfNotesBold) Color.BLACK else Color.DKGRAY
+
             y = drawMultiLineText(
                 getCanvas = { canvas },
                 text = cappedNotes,
@@ -689,7 +693,7 @@ object PdfExporter {
                         }
 
                         val nextIsLast = (qIndex + 1 == sortedQuestions.lastIndex)
-                        val nextSigH = if (nextIsLast) 110f else 0f
+                        val nextSigH = if (nextIsLast) 75f else 0f
 
                         nextItemRequiredHeight = maxOf(35f, nextLeftH) + 12f + nextSigH
                     }
@@ -899,7 +903,7 @@ object PdfExporter {
             val blockHeight = questionRowContentHeight + linePadding
 
             val isLastQuestion = (qIndex == sortedQuestions.lastIndex)
-            val signatureBlockHeight = 110f
+            val signatureBlockHeight = 75f
             val totalRequiredHeight =
                 if (isLastQuestion) blockHeight + signatureBlockHeight else blockHeight
 
@@ -1140,11 +1144,11 @@ object PdfExporter {
 
         //Print Date and Inspector Signature (Always included)
         if (true) {
-            val signatureBlockHeight = 100f
+            val signatureBlockHeight = 70f
             if (y + signatureBlockHeight > bottomLimit) {
                 startNewPage()
             }
-            y += 20f
+            y += 15f
             paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.NORMAL)
             paint.textAlign = Paint.Align.LEFT
             paint.color = Color.DKGRAY

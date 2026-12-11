@@ -72,6 +72,7 @@ fun PdfSettingsScreen(
     onPdfIncludeInspectorChanged: (Boolean) -> Unit = {},
     onPdfIncludeStatusChanged: (Boolean) -> Unit = {},
     onPdfIncludeNotesChanged: (Boolean) -> Unit = {},
+    onPdfNotesBoldChanged: (Boolean) -> Unit = {},
     onPdfIncludeTimestampChanged: (Boolean) -> Unit = {},
     onPdfIncludePageNumberChanged: (Boolean) -> Unit = {},
     onPdfIncludeUnansweredQuestionsChanged: (Boolean) -> Unit = {},
@@ -199,6 +200,11 @@ fun PdfSettingsScreen(
                             stringResource(R.string.pdf_include_notes),
                             userSettings.pdfIncludeNotes,
                             onPdfIncludeNotesChanged,
+                        )
+                        PdfSwitchRow(
+                            stringResource(R.string.pdf_notes_bold_label),
+                            userSettings.pdfNotesBold,
+                            onPdfNotesBoldChanged,
                         )
                     }
                 }

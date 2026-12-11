@@ -213,6 +213,7 @@
     <string name="pdf_include_date">Include Inspection Date</string>
     <string name="pdf_include_status">Include Status</string>
     <string name="pdf_include_notes">Include Submission Notes</string>
+    <string name="pdf_notes_bold_label">Print Submission Notes in Bold</string>
     <string name="pdf_include_page_number">Include Page Number</string>
     <string name="pdf_include_question_title">Include Question Title</string>
     <string name="pdf_include_answer_value">Include Answer Value</string>

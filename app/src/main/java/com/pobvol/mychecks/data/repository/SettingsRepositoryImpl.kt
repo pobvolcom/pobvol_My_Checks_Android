@@ -53,6 +53,7 @@ class SettingsRepositoryImpl(
         val PDF_PICTURE_SIZE_LARGE = intPreferencesKey("pdf_picture_size_large")
         val SIGNATURE_PATH = stringPreferencesKey("signature_path")
         val PDF_DEFAULT_LOCATION = stringPreferencesKey("pdf_default_location")
+        val PDF_NOTES_BOLD = booleanPreferencesKey("pdf_notes_bold")
     }
 
     override val userSettings: Flow<UserSettings> = context.dataStore.data
@@ -113,6 +114,7 @@ class SettingsRepositoryImpl(
             val pdfPictureSizeLarge = preferences[PreferencesKeys.PDF_PICTURE_SIZE_LARGE] ?: 300
             val signaturePath = preferences[PreferencesKeys.SIGNATURE_PATH] ?: ""
             val pdfDefaultLocation = preferences[PreferencesKeys.PDF_DEFAULT_LOCATION] ?: ""
+            val pdfNotesBold = preferences[PreferencesKeys.PDF_NOTES_BOLD] ?: false
 
             UserSettings(
                 themeMode = themeMode,
@@ -143,6 +145,7 @@ class SettingsRepositoryImpl(
                 pdfPictureSizeLarge = pdfPictureSizeLarge,
                 signaturePath = signaturePath,
                 pdfDefaultLocation = pdfDefaultLocation,
+                pdfNotesBold = pdfNotesBold,
             )
         }
 
@@ -326,6 +329,12 @@ class SettingsRepositoryImpl(
     override suspend fun updatePdfDefaultLocation(location: String) {
         context.dataStore.edit { preferences ->
             preferences[PreferencesKeys.PDF_DEFAULT_LOCATION] = location
+        }
+    }
+
+    override suspend fun updatePdfNotesBold(bold: Boolean) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.PDF_NOTES_BOLD] = bold
         }
     }
 
