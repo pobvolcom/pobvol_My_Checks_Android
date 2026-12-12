@@ -14,7 +14,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -47,6 +49,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.painter.Painter
@@ -65,6 +68,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
@@ -79,7 +83,9 @@ import com.mikepenz.markdown.m3.markdownColor
 import com.mikepenz.markdown.m3.markdownTypography
 import com.mikepenz.markdown.model.ImageData
 import com.mikepenz.markdown.model.ImageTransformer
+import com.mikepenz.markdown.model.ImageWidth
 import com.mikepenz.markdown.model.MarkdownTypography
+import com.mikepenz.markdown.model.PlaceholderConfig
 import com.mikepenz.markdown.model.State
 import com.mikepenz.markdown.model.rememberMarkdownState
 import com.pobvol.mychecks.R
@@ -147,7 +153,7 @@ fun HelpScreen(
     }
 
     val markdownContent = remember(assetFileName, isInPreview) {
-        try {
+        val raw = try {
             context.assets.open(assetFileName).bufferedReader().use { it.readText() }
                 .replace("\r\n", "\n")
                 .replace("\r", "\n")
@@ -158,6 +164,7 @@ fun HelpScreen(
                 "# Help\n\nError loading help content."
             }
         }
+        preprocessHtmlImages(raw)
     }
 
     val markdownState = rememberMarkdownState(
@@ -224,19 +231,63 @@ fun HelpScreen(
         object : ImageTransformer {
             @Composable
             override fun transform(link: String): ImageData? {
-                val resolvedUri = resolveHelpImageUri(link)
-                val base = Coil2ImageTransformerImpl.transform(resolvedUri) ?: return null
+                val parsed = parseHelpImageLink(link)
+                val base = Coil2ImageTransformerImpl.transform(parsed.uri) ?: return null
+                var sizedModifier = base.modifier
+                    .padding(vertical = 4.dp)
+                    .clip(RoundedCornerShape(8.dp))
+                when {
+                    parsed.widthDp != null -> {
+                        sizedModifier = sizedModifier.width(parsed.widthDp.dp)
+                    }
+
+                    parsed.widthFraction != null -> {
+                        sizedModifier = sizedModifier.fillMaxWidth(parsed.widthFraction)
+                    }
+                }
                 return base.copy(
-                    modifier = base.modifier
-                        .padding(vertical = 4.dp)
-                        .clip(RoundedCornerShape(8.dp))
-                        .clickable { zoomedImageUri = resolvedUri },
+                    modifier = sizedModifier.clickable { zoomedImageUri = parsed.uri },
                 )
             }
 
             @Composable
             override fun intrinsicSize(painter: Painter): Size {
                 return Coil2ImageTransformerImpl.intrinsicSize(painter)
+            }
+
+            override fun placeholderConfig(
+                link: String,
+                density: Density,
+                containerSize: Size,
+                imageWidth: ImageWidth,
+                imageSize: Size,
+                imageSizeChanged: ((link: String, Size) -> Unit)?,
+            ): PlaceholderConfig {
+                val parsed = parseHelpImageLink(link)
+                val targetWidthDp = when {
+                    parsed.widthDp != null -> parsed.widthDp
+                    parsed.widthFraction != null && containerSize.isSpecified -> {
+                        with(density) { containerSize.width.toDp().value * parsed.widthFraction }
+                    }
+
+                    else -> null
+                }
+                if (targetWidthDp != null && targetWidthDp > 0f) {
+                    val targetHeightDp = if (imageSize.isSpecified && imageSize.width > 0f) {
+                        targetWidthDp * (imageSize.height / imageSize.width)
+                    } else {
+                        targetWidthDp
+                    }
+                    return PlaceholderConfig(Size(targetWidthDp, targetHeightDp))
+                }
+                return super.placeholderConfig(
+                    link = link,
+                    density = density,
+                    containerSize = containerSize,
+                    imageWidth = imageWidth,
+                    imageSize = imageSize,
+                    imageSizeChanged = imageSizeChanged,
+                )
             }
         }
     }
@@ -434,6 +485,69 @@ private fun TextStyle.scaleFont(scale: Float): TextStyle = copy(
     fontSize = if (fontSize.isSpecified) fontSize * scale else fontSize,
     lineHeight = if (lineHeight.isSpecified) lineHeight * scale else lineHeight,
 )
+
+private val HTML_IMG_TAG_REGEX = Regex("""<img\s+([^>]*?)/?>""", RegexOption.IGNORE_CASE)
+private val HTML_ATTR_REGEX =
+    Regex("""([a-zA-Z0-9_-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'=<>`]+))""")
+
+private data class ParsedHelpImageLink(
+    val uri: String,
+    val widthDp: Float?,
+    val widthFraction: Float?,
+)
+
+private fun preprocessHtmlImages(markdown: String): String {
+    return HTML_IMG_TAG_REGEX.replace(markdown) { match ->
+        val attrs = HashMap<String, String>()
+        HTML_ATTR_REGEX.findAll(match.groupValues[1]).forEach { attrMatch ->
+            val key = attrMatch.groupValues[1].lowercase()
+            val value = attrMatch.groupValues[2].ifEmpty {
+                attrMatch.groupValues[3].ifEmpty { attrMatch.groupValues[4] }
+            }
+            attrs[key] = value
+        }
+        val src = attrs["src"]?.trim() ?: return@replace match.value
+        val alt = attrs["alt"].orEmpty()
+        val widthAttr = attrs["width"]?.trim()?.lowercase()
+        val sizeFragment = when {
+            widthAttr == null -> ""
+            widthAttr.endsWith("%") -> {
+                val pct = widthAttr.removeSuffix("%").toFloatOrNull()
+                if (pct != null && pct in 1f..100f) "#widthPct=$pct" else ""
+            }
+
+            else -> {
+                val px = widthAttr.removeSuffix("px").toFloatOrNull()
+                if (px != null && px > 0f) "#width=$px" else ""
+            }
+        }
+        "![$alt]($src$sizeFragment)"
+    }
+}
+
+private fun parseHelpImageLink(link: String): ParsedHelpImageLink {
+    val rawPath = link.substringBefore('#')
+    val fragment = link.substringAfter('#', missingDelimiterValue = "")
+    var widthDp: Float? = null
+    var widthFraction: Float? = null
+    when {
+        fragment.startsWith("width=") -> {
+            widthDp = fragment.removePrefix("width=").toFloatOrNull()?.takeIf { it > 0f }
+        }
+
+        fragment.startsWith("widthPct=") -> {
+            val pct = fragment.removePrefix("widthPct=").toFloatOrNull()
+            if (pct != null && pct in 1f..100f) {
+                widthFraction = pct / 100f
+            }
+        }
+    }
+    return ParsedHelpImageLink(
+        uri = resolveHelpImageUri(rawPath),
+        widthDp = widthDp,
+        widthFraction = widthFraction,
+    )
+}
 
 private fun resolveHelpImageUri(link: String): String {
     val trimmed = link.trim()

@@ -3,7 +3,7 @@
 
 # My Checks - Aide utilisateur
 
-![pobvol My Checks](./images/pobvol_my_checks.png)
+<img src="./images/pobvol_my_checks.png" width="100" alt="pobvol My Checks">
 
 Avec l'application Android **pobvol My Checks**, vous pouvez facilement et rapidement créer des
 listes de contrôle personnalisées avec des points de contrôle et des questions, et ensuite

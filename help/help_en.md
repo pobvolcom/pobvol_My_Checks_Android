@@ -3,7 +3,7 @@
 
 # My Checks - User Help
 
-![pobvol My Checks](./images/pobvol_my_checks.png)
+<img src="./images/pobvol_my_checks.png" width="100" alt="pobvol My Checks">
 
 With the Android app **pobvol My Checks**, you can easily and quickly create custom checklists with
 checkpoints and questions, and then record, analyze, and output the results of inspections and other
