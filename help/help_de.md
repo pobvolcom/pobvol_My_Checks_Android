@@ -28,9 +28,6 @@ programmiert werden. Deutsch, Englisch, Spanisch und Französisch werden unterst
 
 ## Dashboard & Navigation
 
-<img src="./images/de/dashboard.jpg" width="100%" alt="Dashboard">
-
-
 Das Dashboard ist Ihr Startpunkt.
 
 Navigieren Sie mit den Karten zu Ihren Checklisten und Protokollen.
@@ -45,6 +42,8 @@ Beispiel-Checklisten und -Protokollen laden. Beachten Sie, dass dabei bestehende
 werden – erstellen Sie bei Bedarf vorher eine Sicherungskopie.
 
 [Nach oben ↑](#my-checks---benutzerhilfe)
+
+<img src="./images/de/dashboard.jpg" width="100%" alt="Dashboard">
 
 ---
 
@@ -67,11 +66,10 @@ vorgelesen.
 
 ## Meine Checklisten
 
-<img src="./images/de/my-checklists.jpg" width="100%" alt="Meine Checklisten">
-
-
 Klicken Sie im Dashboard auf die Karte "Meine Checklisten" und öffnen Sie damit den entsprechenden
 Bildschirm.
+
+<img src="./images/de/my-checklists.jpg" width="100%" alt="Meine Checklisten">
 
 **Checkliste hinzufügen**: Neue Checklisten erstellen Sie recht schnell. Klicken Sie einfach auf den
 **`+`** Button in der unteren rechten Ecke. Es öffnet sich der Dialog "Checkliste hinzufügen".
@@ -103,14 +101,13 @@ ein Fenster, in welchem Sie die Löschung bestätigen müssen. Das Löschen eine
 automatisch die zugehörigen Fragen. Bitte beachten Sie: Checklisten, zu denen bereits ein Protokoll
 erfasst wurde, können nicht gelöscht werden.
 
-<img src="./images/de/charts.jpg" width="100%" alt="Statistik-Diagramme">
-
-
 **Chart anzeigen**: Wurden zu einer Checkliste mindestens 3 Protokolle erfasst, wird das
 Chart-Symbol (📋) angezeigt. Mit diesem Icon öffnen Sie den Chart-Bildschirm. Dieser zeigt in einem
 ersten Chart, wie viele Prüfberichte pro Tag erfasst wurden. Enthält die Checkliste eine
 Nummernfrage, zeigt ein zweites Chart die Kurve für den ersten Nummernwert. Enthält die Checkliste
 zwei Nummernfragen, zeigt ein drittes Chart die Kurven für die ersten beiden Nummernwerte.
+
+<img src="./images/de/charts.jpg" width="100%" alt="Statistik-Diagramme">
 
 **Prüfungsprotokolle anzeigen und Prüfung hinzufügen**: Tippen Sie auf eine Checkliste, öffnet sich
 der Bildschirm "Meine Protokolle". Dieser listet die erfassten Protokolle für die gewählte
@@ -122,35 +119,40 @@ Checkliste. Hier können Sie auch Protokolle hinzufügen.
 
 ## Checkpunkte / Fragen
 
+Auf diesem Bildschirm verwalten Sie die Checkpunkte und Fragen einer Checkliste.
+
 <img src="./images/de/checkpoints-questions.jpg" width="100%" alt="Checkpunkte / Fragen">
 
-
-Auf diesem Bildschirm verwalten Sie die Checkpunkte und Fragen einer Checkliste. Dazu werden
-folgende
-Antworttypen unterstützt: Text, Zahl, Datum, Datum & Uhrzeit, Kontrollkästchen, einfache
-Auswahlliste,
-Mehrfachauswahlliste, NFC und QR-Code.
+Dazu werden folgende Antworttypen unterstützt: Text, Zahl, Datum, Datum & Uhrzeit, Kontrollkästchen,
+einfache Auswahlliste, Mehrfachauswahlliste, NFC und QR-Code.
 
 - **Text**: Flexible Texteingaben. Kurze Texteingaben werden im PDF rechtsbündig ausgegeben. Längere
   Texteingaben und Eingaben über mehrere Zeilen werden linksbündig ausgegeben.
+-
 - **Zahl**: Eingabe von numerischen Werten. Sie können einen Minimum- und einen Maximumwert
   zuordnen. Diese dürfen dann bei der Eingabe nicht unter- bzw. überschritten werden.
+-
 - **Datum**: Auswahl eines Datums über den Kalender-Dialog im sprachabhängigen Datumsformat.
 - **Datum & Uhrzeit (Datum_Zeit)**: Auswahl von Datum und Uhrzeit über Kalender- und Uhrzeit-Dialog
   im sprachabhängigen Format.
+-
 - **Kontrollkästchen**: Ja/Nein-Umschalter.
+-
 - **Auswahlliste**: Mögliche Optionen müssen kommagetrennt erfasst werden. Eine Option wird dann
   beim Ausfüllen der Checkliste ausgewählt. Man kann auch Hintergrundfarben (grün, gelb oder rot)
   angeben, indem man Farbtags in Klammern einfügt, wie zum Beispiel
   `ohne erkennbare Mängel [grün], Reparatur erforderlich [rot]` oder `Mängel beseitigt [gelb]`. Im
   PDF-Export wird die ausgewählte Option mit einem farblich hervorgehobenen Hintergrundfeld
   gedruckt.
+-
 - **Mehrfachauswahl**: Mögliche Optionen müssen kommagetrennt erfasst werden. Eine oder mehrere
   Optionen werden dann beim Ausfüllen der Checkliste ausgewählt. Man kann auch Hintergrundfarben
   (grün, gelb oder rot) angeben, indem man Farbtags in Klammern einfügt, wie zum Beispiel
   `Option 1 [grün], Option 2 [rot]` oder `Option 3 [gelb]`. Im PDF-Export wird die ausgewählte
   Option mit einem farblich hervorgehobenen Hintergrundfeld gedruckt.
+-
 - **NFC**: Physische NFC-Tags auslesen und die Daten übernehmen.
+-
 - **QR-Code**: QR-Codes mit der Kamera scannen und den enthaltenen Wert in das Antwortfeld
   übernehmen.
 
@@ -182,11 +184,12 @@ ein Fenster, in welchem Sie die Löschung bestätigen müssen.
 
 ## Meine Protokolle
 
+Klicken Sie im Dashboard auf die Karte "Meine Protokolle" und öffnen Sie damit den entsprechenden
+Bildschirm.
+
 <img src="./images/de/my-logs.jpg" width="100%" alt="Meine Protokolle">
 
-
-Klicken Sie im Dashboard auf die Karte "Meine Protokolle" und öffnen Sie damit den entsprechenden
-Bildschirm. Sehen Sie aufgezeichnete Protokolle an, filtern Sie die Liste, bearbeiten Sie Ihre
+Sehen Sie aufgezeichnete Protokolle an, filtern Sie die Liste, bearbeiten Sie Ihre
 Antworten und erstellen Sie sofort Ihren DIN A4 PDF-Bericht.
 
 **Einstellungen**: Klicken Sie auf das Zahnrad-Symbol (⚙), öffnet sich der Dialog
@@ -211,9 +214,6 @@ Fenster "Protokoll bearbeiten" und Sie können Ihre Eingaben anpassen.
 in welchem Sie die Löschung bestätigen müssen. Das Löschen eines Protokolls löscht alle zugehörigen
 Antworten.
 
-<img src="./images/de/pdf.jpg" width="100%" alt="PDF-Bericht">
-
-
 **PDF anzeigen**: Tippen Sie in einer Karte auf das PDF-Symbol, öffnet sich ein PDF-Viewer und zeigt
 das erzeugte PDF an. Dieses können Sie dann drucken oder teilen. Sollten Sie eine neue Version des
 PDFs benötigen, tippen Sie in einer Karte auf das Ändern-Symbol (✏️). In dem Fenster "Protokoll
@@ -223,23 +223,28 @@ bevor Sie auf das PDF-Icon klicken.
 
 [Nach oben ↑](#my-checks---benutzerhilfe)
 
+<img src="./images/de/pdf.jpg" width="100%" alt="PDF-Bericht">
+
 ---
 
 ## Prüfungen durchführen und Ergebnisse erfassen
 
 Klicken Sie im Dashboard auf die Karte "Meine Checklisten" und öffnen Sie damit den entsprechenden
-Bildschirm. Mit einem Klick auf eine Checklistenkarte starten Sie die Erfassung einer Prüfung. Es
-öffnet sich das Formular "Checkliste ausfüllen".
+Bildschirm. Mit einem Klick auf eine Checklistenkarte öffnen Sie dann den Bildschirm "Meine
+Protokolle".
+Hier starten Sie die Erfassung einer Prüfung mit einem Klick auf das "+"-Zeichen unten rechts.
+Es öffnet sich das Formular "Checkliste ausfüllen".
+
+<img src="./images/de/fill-out-checklist.jpg" width="100%" alt="Checkliste ausfüllen">
 
 - **Prüfer**: Der Prüfer wurde automatisch aus den Einstellungen ausgefüllt. Sie können diesen
   ändern.
 - **Prüfdatum**: Das Datum wurde mit dem aktuellen Datum vorbelegt. Sie können dieses ändern.
+- **Prüfort**: Der Ort wurde automatisch aus den Einstellungen ausgefüllt. Sie können diesen
+  ändern.
 - **Notizen**: Wenn Sie mögen, können Sie zusätzliche Angaben zur Prüfung in den Notizen eintragen.
   Nutzen Sie diese Möglichkeit, da die Notizen in der Protokollübersicht angezeigt werden. Das
   erleichtert Ihnen das Auffinden einer Prüfung.
-
-<img src="./images/de/fill-out-checklist.jpg" width="100%" alt="Checkliste ausfüllen">
-
 - **Checkpunkte/Fragen**: Beantworten Sie nun alle erforderlichen Checklistenfragen. Sie können die
   Bearbeitung jederzeit speichern und später weitermachen. Nutzen Sie dazu den Speichern-Button im
   Kopfbereich des Formulars. Zusätzlich finden Sie einen Speicherbutton auch am Ende der Liste.
@@ -394,5 +399,3 @@ verantwortlich. Externe Links sind mit diesem Symbol gekennzeichnet: ☯
 Copyright © 2026 Volker Pobloth, pobvol Software Services. Alle Rechte vorbehalten.
 
 [Nach oben ↑](#my-checks---benutzerhilfe)
-
-
