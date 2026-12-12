@@ -42,10 +42,10 @@ und [Protokollen](#meine-protokolle).
 
 - die Lizenzvereinbarung,
 - die [Datenbankverwaltung](#datenbankverwaltung),
-- [Ihre Einstellungen](#ihre-einstellungen),
+- die [Einstellungen](#ihre-einstellungen),
 - den [PDF-Designer](#pdf-designer),
 - Ihre [Textbausteine](#textbausteine),
-- die Benutzerhilfe,
+- diese Benutzerhilfe,
 - und Sie können die App schließen.
 
 [Nach oben ↑](#my-checks---benutzerhilfe)
@@ -317,30 +317,38 @@ Es öffnet sich das Formular "Checkliste ausfüllen".
 
 - **Prüfer**: Der Prüfer wurde automatisch aus den Einstellungen ausgefüllt. Sie können diesen
   ändern.
+
 - **Prüfdatum**: Das Datum wurde mit dem aktuellen Datum vorbelegt. Sie können dieses ändern.
+
 - **Prüfort**: Der Ort wurde automatisch aus den Einstellungen ausgefüllt. Sie können diesen
   ändern.
+
 - **Notizen**: Wenn Sie mögen, können Sie zusätzliche Angaben zur Prüfung in den Notizen eintragen.
   Nutzen Sie diese Möglichkeit, da die Notizen in der Protokollübersicht angezeigt werden. Das
   erleichtert Ihnen das Auffinden einer Prüfung.
+
 - **Checkpunkte/Fragen**: Beantworten Sie nun alle erforderlichen Checklistenfragen. Sie können die
   Bearbeitung jederzeit speichern und später weitermachen. Nutzen Sie dazu den Speichern-Button im
   Kopfbereich des Formulars. Zusätzlich finden Sie einen Speicherbutton auch am Ende der Liste.
   Sollten noch nicht alle erforderlichen Fragen beantwortet sein, wird der Status mit "In
   Bearbeitung" vorbelegt. Wenn alle erforderlichen Checkpunkte/Fragen beantwortet wurden, wird der
   Status beim Speichern automatisch auf "Abgeschlossen" geändert.
+
 - **NFC Tags**: Für NFC-Fragen tippen Sie auf den NFC-Button und halten einen NFC-Tag an die
   Rückseite Ihres Geräts, damit dieser gescannt werden kann. Wenn alles geklappt hat, wurden die
   Daten in das Antwortfeld übernommen. Bitte beachten Sie, dass dazu auf Ihrem Gerät NFC
   eingeschaltet sein muss.
+
 - **QR-Codes**: Für QR-Code-Fragen tippen Sie auf den Button "QR-Code scannen". Damit öffnet sich
   der Kamerascanner und Sie können den Code aufnehmen. Wenn alles geklappt hat, wurden die Daten in
   das Antwortfeld übernommen. Bitte beachten Sie, dass die App dazu Kamera-Berechtigungen benötigt.
+
 - **Bild hinzufügen**: Tippen Sie auf das Icon "Bild aufnehmen" oder das Icon "Bild hochladen", um
   ein Foto zu einer Antwort hinzuzufügen. Bilder werden in dem abgesicherten App-Ordner
   (`/data/data/com.pobvol.mychecks`) gespeichert. Legen Sie über die Icons "S", "M", "L" fest, in
   welcher Größe ein Bild im PDF-Dokument ausgegeben werden soll (Standard: S = 100px, M = 200px, L =
   300px). Das können Sie pro Bild / Antwort individuell festlegen.
+
 - **PDF- und SQL-Dateien**: PDF- und SQL-Dateien werden für vollständig ausgefüllte Checklisten
   automatisch erstellt, sobald alle erforderlichen Daten erfasst wurden. Der Status wird automatisch
   auf "Abgeschlossen" gesetzt. Eine PDF-Datei wird im Ordner `Download/pobvolMyChecks/pdf`
@@ -427,14 +435,21 @@ einen PC oder in die Cloud übertragen. **Die App pobvol My Checks überträgt k
 ## Technik / Architektur
 
 - **Entwicklungssprache**: Kotlin
+
 - **UI Framework**: Jetpack Compose & Material 3 (mit Edge-to-Edge-Unterstützung)
+
 - **Datenbank**: Room Persistence Library (SQLite mit automatischen Schema-Migrationen & Cascade
   Deletes)
+
 - **Dokumentenerstellung**: Android `PdfDocument` API (A4-Vektor-Rendering)
+
 - **Bildverarbeitung**: Coil Compose
+
 - **Berechtigungen & Hardware**: Camera Contracts, NFC Foreground Dispatch und Scoped Storage
   MediaStore APIs
+
 - **Unterstützte Geräte**: Android Smartphones und Tablets
+
 - **Unterstützte Sprachen**: Deutsch, Englisch, Spanisch und Französisch
 
 [Nach oben ↑](#my-checks---benutzerhilfe)
