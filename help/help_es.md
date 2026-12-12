@@ -37,6 +37,11 @@ Utiliza el icono del menú en la parte superior izquierda para abrir un menú. A
 acuerdo de licencia, la gestión de bases de datos, tus configuraciones, el diseñador de PDF, tus
 módulos de texto y la ayuda del usuario. También puedes cerrar la app aquí.
 
+**Consejo – Base de datos de demostración:** Para probar la aplicación, puedes cargar una base de
+datos de demostración integrada con listas de control y registros de ejemplo desde el menú superior
+izquierdo en **Gestionar base de datos** → **Cargar datos de demostración**. Ten en cuenta que esto
+sobrescribe los datos existentes; crea antes una copia de seguridad si es necesario.
+
 [Inicio ↑](#my-checks---ayuda-del-usuario)
 
 ---

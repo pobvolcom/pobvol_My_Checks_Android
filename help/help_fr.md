@@ -36,6 +36,12 @@ contrôle et journaux, et accédez aux paramètres et à l'aide depuis la barre 
 Via l'icône du menu en haut à gauche, vous pouvez consulter le contrat de licence, gérer vos propres
 blocs de texte, gérer la base de données et quitter l'application.
 
+**Astuce – Base de données de démonstration :** Pour découvrir l'application, vous pouvez charger
+une base de données de démonstration intégrée contenant des listes de contrôle et des journaux
+d'exemple via le menu en haut à gauche sous **Gérer la base de données** → **Charger les données de
+démo**. Veuillez noter que cela écrase les données existantes : créez d'abord une sauvegarde si
+nécessaire.
+
 [Haut ↑](#my-checks---aide-utilisateur)
 
 ---

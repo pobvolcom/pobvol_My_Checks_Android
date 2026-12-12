@@ -38,6 +38,10 @@ Use the menu icon at the top left to open a menu. Here you have access to the li
 database management, your settings, the PDF designer, your text modules, and user help. You can also
 close the app here.
 
+**Tip – Demo Database:** To try out the app, you can load a built-in demo database with sample
+checklists and logs via the top-left menu under **Manage database** → **Load Demo Data**. Please
+note that this overwrites existing data—create a backup first if needed.
+
 [Top ↑](#my-checks---user-help)
 
 ---

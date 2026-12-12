@@ -38,6 +38,11 @@ Navigieren Sie mit den Karten zu Ihren Checklisten und Protokollen.
 Lizenzvereinbarung, die Datenbankverwaltung, Ihre Einstellungen, den PDF-Designer, Ihre
 Textbausteine und die Benutzerhilfe. Sie können hier auch die App schließen.
 
+**Tipp – Demodatenbank:** Zum Ausprobieren der App können Sie über das Menü oben links unter
+**Datenbank verwalten** → **Demo-Daten laden** eine integrierte Demodatenbank mit
+Beispiel-Checklisten und -Protokollen laden. Beachten Sie, dass dabei bestehende Daten überschrieben
+werden – erstellen Sie bei Bedarf vorher eine Sicherungskopie.
+
 [Nach oben ↑](#my-checks---benutzerhilfe)
 
 ---
