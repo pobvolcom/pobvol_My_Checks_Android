@@ -6,57 +6,143 @@
 <img src="./images/pobvol_my_checks.png" width="100" alt="pobvol My Checks">
 
 With the Android app **pobvol My Checks**, you can easily and quickly create custom checklists with
-checkpoints and questions, and then record and output the results of inspections and other
-activities in PDF reports. All captured data is automatically backed up in SQL files. Data
+checkpoints and questions, and then record the results of inspections and other activities and
+output them as PDF reports. All captured data is automatically backed up in SQL files. Data
 structures do not need to be programmed in databases with great effort. German, English, Spanish,
 and French are supported.
 
 ## Contents
 
-- 🔗 [Dashboard & Navigation](#dashboard--navigation)
-- 🔗 [Settings](#settings)
+- 🔗 [Dashboard](#dashboard)
+- 🔗 [Database Management](#database-management)
+- 🔗 [Your Settings](#your-settings)
+- 🔗 [PDF Designer](#pdf-designer)
+- 🔗 [Text Blocks](#text-blocks)
 - 🔗 [My Checklists](#my-checklists)
 - 🔗 [Checkpoints / Questions](#checkpoints--questions)
-- 🔗 [My Logs & PDF and SQL Export](#my-logs)
+- 🔗 [My Logs](#my-logs)
 - 🔗 [Performing Inspections & Recording Results](#performing-inspections--recording-results)
 - 🔗 [Deep Links](#deep-links)
-- 🔗 [Privacy, Data Security & Export](#privacy-data-security--export)
+- 🔗 [Data Security](#data-security)
 - 🔗 [Technology / Architecture](#technology--architecture)
-- 🔗 [Copyright](#copyright)
+- 🔗 [License and Copyright](#license-and-copyright)
 
 ---
 
-## Dashboard & Navigation
-
-![Dashboard Screen](./images/en/dashboard.png)
+## Dashboard
 
 The dashboard is your starting point.
 
-Use the cards to navigate to your checklists and protocols.
+<img src="./images/en/dashboard.png" alt="Dashboard">
 
-Use the menu icon at the top left to open a menu. Here you have access to the license agreement,
-database management, your settings, the PDF designer, your text modules, and user help. You can also
-close the app here.
+Use the cards to navigate to your [Checklists](#my-checklists) and [Logs](#my-logs).
 
-**Tip – Demo Database:** To try out the app, you can load a built-in demo database with sample
-checklists and logs via the top-left menu under **Manage database** → **Load Demo Data**. Please
-note that this overwrites existing data—create a backup first if needed.
+Tap the menu icon at the top left to open a menu. Here you have access to
+
+- the license agreement,
+- [Database Management](#database-management),
+- your [Settings](#your-settings),
+- the [PDF Designer](#pdf-designer),
+- your [Text Blocks](#text-blocks),
+- this user help (use the zoom icons in the top right to adjust the font size; tap any screenshot to
+  open and zoom it full-screen),
+- and you can close the app.
 
 [Top ↑](#my-checks---user-help)
 
 ---
 
-## Settings
+## Database Management
 
-Click the menu icon in the dashboard and select "Settings" from the menu. The "General Settings"
-dialog will open.
+Tap the menu icon on the dashboard and select "Manage database" from the menu.
+The "Manage Database" dialog opens.
+
+**Create Database Copy**: Save a copy of the database in the folder
+`/Download/pobvolMyChecks/dbbackup` with the name `'yyyy-mm-dd-time-mychecks-dbbackup.sqlite3'`.
+
+**Import Database**: Import a copy of the database from the folder
+`/Download/pobvolMyChecks/dbbackup` with the name `'yyyy-mm-dd-time-mychecks-dbbackup.sqlite3'`.
+Warning! This overwrites your data. If you still need your current data, create a database copy
+first.
+
+**Load Demo Data**: To try out the app, you can load a built-in demo database with sample checklists
+and logs.
+Warning! This overwrites your data. If you still need your current data, create a database copy
+first.
+
+**Reset Database**: Reset the database to its default factory state.
+Warning! This overwrites your data. If you still need your current data, create a database copy
+first.
+
+**Clear App Cache**: Clear the app cache. This does not delete any settings or relevant data.
+
+[Top ↑](#my-checks---user-help)
+
+---
+
+## Your Settings
+
+Tap the menu icon on the dashboard and select "Settings" from the menu.
+The "General Settings" dialog opens.
 
 Customize the appearance, preferred language, and categories to suit your needs.
 
-Enter your name in the Inspector field. Your name will then be included in the logs and output in
-the PDF.
+Enter your name in the Inspector / My Name field. Your name will then be pre-filled in your logs and
+output in the PDF.
 
-If you like, turn on Narrator (TTS). App messages will then be read to you.
+If you like, enable Voice Feedback (TTS). App messages will then be read aloud to you.
+
+[Top ↑](#my-checks---user-help)
+
+---
+
+## PDF Designer
+
+Tap the menu icon on the dashboard and select "PDF Designer" from the menu.
+The "PDF Report Designer" dialog opens. Alternatively, you can also open it via the gear icon (⚙) on
+the [My Logs](#my-logs) screen.
+
+- **Header Design**: Set the PDF header title and your **Default Inspection Location** (this is
+  automatically pre-filled when filling out new checklists). Use the switches to control whether the
+  checklist title, description, status, and submission notes (optionally printed in bold) appear in
+  the PDF.
+
+- **Answer Design**: Use the switches to decide whether unanswered questions, question titles,
+  question descriptions, answer values, answer notes, and answer pictures are included in the PDF
+  report.
+
+- **Picture Size in PDF**: Adjust the pixel widths for sizes **S**, **M**, and **L** to your
+  preferences (default: S = 75px, M = 150px, L = 300px).
+
+- **Footer Design & Signature**: Enter custom footer text / disclaimer and choose whether timestamp,
+  page numbers, inspection date, and inspector name are printed. Use the **Capture Signature**
+  button to draw and save your personal signature so you can sign completed PDF reports later.
+
+[Top ↑](#my-checks---user-help)
+
+---
+
+## Text Blocks
+
+Tap the menu icon on the dashboard and select "My Text Blocks" from the menu.
+The "Text Blocks" screen opens.
+
+<img src="./images/en/text-blocks.png" alt="Text Blocks">
+
+Here you manage reusable standard texts for your inspections.
+
+**Add Text Block**: Simply tap the **`+`** button in the lower right corner. The "Add Text Block"
+dialog opens. Enter the text in the field and tap "Save" to store your text block and display it in
+the overview.
+
+**Adjust Order**: A sort number is displayed for each entry (e.g., `#1`, `#2`). This controls the
+position in the list. Use the Up (↑) / Down (↓) arrows to change the order of the texts. Any change
+automatically adjusts the sort numbers of the other entries.
+
+**Edit Text Block**: Tap the edit icon (✏️) on an entry to open the "Edit Text Block" dialog and
+modify the text.
+
+**Delete Text Block**: Tap the delete icon (🗑️) on an entry to open a confirmation window.
 
 [Top ↑](#my-checks---user-help)
 
@@ -64,44 +150,52 @@ If you like, turn on Narrator (TTS). App messages will then be read to you.
 
 ## My Checklists
 
-![My Checklists](./images/en/my-checklists.png)
-
 Tap the "My Checklists" card on the dashboard to open this screen.
 
-**Add Checklist**: Create new checklists quickly. Tap the **`+`** button in the bottom right corner
-to open the "Add Checklist" dialog. Enter a title, assign a category, and optionally provide a short
-description. Tap "Add" to save your new checklist, creating it and displaying it in the overview.
+<img src="./images/en/my-checklists.png" alt="My Checklists">
+
+**Add Checklist**: Create new checklists quickly. Simply tap the **`+`** button in the lower right
+corner to open the "Add Checklist" dialog. Enter a title for your new checklist, assign a category,
+and optionally add a short description. Optionally, under *Copy questions from checklist*, you can
+directly adopt the checkpoints of an existing checklist as a template. Tap "Add" to save your
+entries, create your new checklist, and display it in the overview.
 
 **Search Checklists**: Tap the search icon (🔍) in the top bar to find checklists by title,
 description, or category.
 
-**Filter by Category**: Filter the list by tapping a category (Health, UVV, etc.). Tap All to clear
-the filter.
+**Filter Checklists by Category**: Filter the list by tapping a category (Health, UVV, etc.).
+Tapping All clears the filter.
 
-**Edit Checklist**: Tap the edit icon (✏️) on a checklist card to open "Edit Checklist". Here you
-can adjust title, category, and description.
+**Edit Checklist**: Tap the edit icon (✏️) on a checklist card to open the "Edit Checklist" window.
+Here you can adjust the title, category, and description.
 
-**Copy Checklist**: In a checklist card, tap the copy icon (📄) to open the "Copy Checklist" dialog.
-Adjust the title and select **[Duplicate]**. The new checklist is created as a copy of the selected
-checklist and displayed in the overview.
+**Copy Checklist**: Tap the copy icon (📄) on a checklist card to open the "Duplicate Checklist"
+window. Adjust the title and select **[Duplicate]**. The new checklist is created as a copy of the
+selected checklist and displayed in the overview.
 
 **Checkpoints / Questions**: Tap the question icon (💬) on a checklist card to open the
-"Checkpoints/Questions" screen. Here you manage checkpoints and questions for the selected
-checklist. Find more details in chapter [Checkpoints / Questions](#checkpoints--questions).
+"Checkpoints/Questions" screen. Here you manage the checkpoints and questions for the selected
+checklist. Find more details below in the
+chapter [Checkpoints / Questions](#checkpoints--questions).
 
-**Delete Checklist**: Tap the delete icon (🗑️) to open a confirmation window. Deleting a checklist
-automatically deletes its questions. Please note: Checklists with recorded logs cannot be deleted.
+**Delete Checklist**: Tap the delete icon (🗑️) on a checklist card to open a confirmation window.
+Deleting a checklist automatically deletes its associated questions. Please note: Checklists for
+which a log has already been recorded cannot be deleted.
 
-![Charts](./images/en/charts.png)
+**View Logs and Add Inspection**: Tap a checklist card to open the "My Logs" screen, which lists the
+recorded logs for the selected checklist. Tap the **`+`** button in the lower right corner to add a
+log. For more details, see the
+chapter [Performing Inspections & Recording Results](#performing-inspections--recording-results).
 
-**Show Chart**: If at least 3 logs have been recorded for a checklist, the chart symbol (📋) is
-displayed. With this icon you open the chart screen. This shows in a first chart how many test
-reports were recorded per day. If the checklist contains a number question, a second chart shows the
-curve for the first number value. If the checklist contains two number questions, a third chart
-shows the curves for the first two number values.
+**Show Chart**: Once at least 3 logs have been recorded for a checklist, the chart icon (📈) is
+displayed. Tap it to open the chart screen. The first chart shows how many inspection reports were
+recorded per day. If the checklist contains a numeric question, a second chart shows the curve for
+the first numeric value. If the checklist contains two numeric questions, a third chart shows the
+curves for the first two numeric values. You can narrow the displayed period using the time filters
+(**All**, **1 month**, **6 months**) and directly export and share the charts as a PDF via the PDF
+icon.
 
-**View and Add Exam Logs**: Tap on a checklist card to open the "My Logs" screen. This lists the
-recorded logs for the selected checklist. You can also add logs here.
+<img src="./images/en/charts.png" alt="Charts">
 
 [Top ↑](#my-checks---user-help)
 
@@ -109,49 +203,63 @@ recorded logs for the selected checklist. You can also add logs here.
 
 ## Checkpoints / Questions
 
-![Checkpoints / Questions](./images/en/checkpoints-questions.png)
+On this screen, you manage the checkpoints and questions of a checklist.
 
-On this screen, you manage the checkpoints/questions of a checklist. The app supports the following
-response types: text, number, date, date & time (date_time), checkbox, simple picklist, multiple
-selection list, NFC, and QR code.
+<img src="./images/en/checkpoints-questions.png" alt="Checkpoints / Questions">
 
-- **Text**: Flexible text input.
-- **Number**: Input of numeric values. You can set a minimum and a maximum value. These must not be
-  under- or exceeded when entering.
-- **Date**: Select a date via the calendar picker in the language-specific date format.
-- **Date & Time (date_time)**: Select both date and time via the calendar and time picker in the
+The following response types are supported: Section Header / Checkpoint, Text, Number, Date, Date &
+Time, Checkbox, Combobox (single-select), Multi-select, NFC, and QR Code.
+
+- **Section Header / Checkpoint**: Serves as a heading to visually organize longer checklists into
+  thematic sections (requires no input when filling out).
+
+- **Text**: Flexible text input. Short text entries are right-aligned in the PDF. Longer text
+  entries and multi-line inputs are left-aligned.
+
+- **Number**: Input of numeric values. You can assign a minimum and a maximum value that must not be
+  undercut or exceeded during entry.
+
+- **Date**: Select a date via the calendar dialog in the language-specific date format.
+
+- **Date & Time (date_time)**: Select date and time via the calendar and time picker in the
   language-specific format.
+
 - **Checkbox**: Yes/No toggle.
-- **Selection list**: Possible options must be entered separated by commas. An option is then
-  selected when filling out the checklist. You can also choose background colors (green, yellow, or
-  red) by inserting color tags in brackets, such as
+
+- **Combobox (Selection list)**: Possible options must be entered separated by commas. One option is
+  then selected when filling out the checklist. You can also specify background colors (green,
+  yellow, or red) by adding color tags in brackets, such as
   `without recognizable defects [green], repair required [red]` or `defects eliminated [yellow]`. In
-  the PDF export, the selected option will be printed with a highlighted background box.
-- **Multiple selection**: Possible options must be entered separated by commas. One or more options
-  are then selected when filling out the checklist. You can also specify background colors (green,
-  yellow, or red) by adding color tags in brackets, such as `option 1 [green], option 2 [red]` or
-  `option 3 [yellow]`. In the PDF export, the selected options are printed with a highlighted
+  the PDF export, the selected option is printed with a color-highlighted background box.
+
+- **Multi-select**: Possible options must be entered separated by commas. One or more options are
+  then selected when filling out the checklist. You can also specify background colors (green,
+  yellow, or red) by adding color tags in brackets, such as `Option 1 [green], Option 2 [red]` or
+  `Option 3 [yellow]`. In the PDF export, the selected options are printed with a color-highlighted
   background box.
+
 - **NFC**: Read physical NFC tags and transfer the data.
-- **QR code**: Scan QR codes with the camera and transfer the contained value to the answer field.
 
-**Add checkpoint/question**: Tap the **`+`** button in the lower right corner. The dialog "Add
-checkpoint/question" opens. In the Title field, enter a name for your new checkpoint/question and
-choose a response type. Depending on the type of answer, further information is required or
-possible. If you like, enter a short description. You can also enter the sort number, or let the app
-assign it automatically. New checkpoints/questions are automatically marked as required. Change this
-setting if the question does not need to be answered. With the "Save" button, your entries are saved
-and displayed in the overview.
+- **QR Code**: Scan QR codes with the camera and transfer the contained value into the answer field.
 
-**Adjust order**: The sort number is displayed for each entry (e.g., `#1`, `#2`). This controls the
+**Add Checkpoint/Question**: Simply tap the **`+`** button in the lower right corner. The "Add
+Checkpoint/Question" dialog opens. Enter a name for your new checkpoint/question in the Title field
+and select an answer type. Depending on the answer type, additional details are required or
+optional. You may also enter a short description and a sort number, although the app assigns the
+sort number automatically. New checkpoints/questions are automatically marked as required; change
+this setting if answering is optional. Use **Display in submission overview** (*No*, *Yes (Value
+only)*, or *Yes (Title: Value)*) to choose whether the answer is shown directly on the log cards.
+Tap "Save" to store your entries and display them in the overview.
+
+**Adjust Order**: A sort number is displayed for each entry (e.g., `#1`, `#2`). This controls the
 position in the list. Use the Up (↑) / Down (↓) arrows to adjust the order of the questions. A
-change automatically updates the sort numbers of other entries.
+change automatically updates the sort numbers of the other entries.
 
-**Edit checkpoint/question**: Tap the edit icon (✏️) to open the "Edit Checkpoint/Question" dialog.
-Here you can adjust the title, description, sort number, response type, and whether the entry is
-required or optional.
+**Edit Checkpoint/Question**: Tap the edit icon (✏️) on an entry to open the "Edit Question" dialog.
+Here you can adjust the title, description, sort number, answer type, display in submission
+overview, and whether the entry is required or optional.
 
-**Delete checkpoint/question**: Tap the delete icon (🗑️) to open a confirmation dialog.
+**Delete Checkpoint/Question**: Tap the delete icon (🗑️) on an entry to open a confirmation window.
 
 [Top ↑](#my-checks---user-help)
 
@@ -159,35 +267,41 @@ required or optional.
 
 ## My Logs
 
-![My Logs](./images/en/my-logs.png)
+Tap the "My Logs" card on the dashboard to open this screen.
 
-Tap the "My Logs" card on the dashboard to open the corresponding screen. View recorded logs, filter
-the list, edit your answers, and create your A4 PDF report immediately.
+<img src="./images/en/my-logs.png" alt="My Logs">
 
-**Settings**: Tap the gear icon (⚙) to open the "PDF Report Designer". Customize the layout of the
+View recorded logs, filter the list, edit your answers, and immediately generate your A4 PDF report.
+
+**Settings**: Tap the gear icon (⚙) to open the "PDF Report Designer". Customize the layout of your
 PDF reports (header, footer, page breaks, date, and status display). For images, you can adjust your
-values for S, M, L to your liking. By default, 100px is used for S, 200px for M, and 300px for L.
+values for S, M, and L to suit your needs. By default, 75px is used for S, 150px for M, and 300px
+for L.
 
-**Add logs**: Tap the **`+`** button in the bottom right corner. For more information, see the
+**Add Log**: Simply tap the **`+`** button in the lower right corner. For more information, see the
 chapter [Performing Inspections & Recording Results](#performing-inspections--recording-results).
 
-**Find logs**: Tap the search icon (🔍) in the top bar to find logs by date, title, or notes.
+**Search Logs**: Tap the search icon (🔍) in the top bar to find logs by date, title, or notes.
 
-**Filter logs by status**: Filter the list by tapping a status (Completed, In Progress). Tapping All
-removes the filter.
+**Filter Logs by Status**: Filter the list by tapping a status (Signed, Completed, In process).
+Tapping All clears the filter.
 
-**Edit log**: On a card, tap the edit icon (✏️) to open the "Edit Log" window and adjust your
+**Edit Log**: Tap the edit icon (✏️) on a card to open the "Edit Submission" window and adjust your
 entries.
 
-**Delete log**: Tap the delete icon (🗑️) on a card to open a confirmation dialog. Deleting a log
-deletes all related answers.
+**Delete Log**: Tap the delete icon (🗑️) on a card to open a confirmation window. Deleting a log
+removes all associated answers. Please note: Logs that have already been signed cannot be deleted.
 
-![PDF Report](./images/en/pdf.png)
+**Sign PDF**: For completed logs, the sign icon (✍️) is shown. Tap it to sign the PDF report with
+the signature saved in the [PDF Designer](#pdf-designer). The status changes to **Signed** and the
+PDF file is automatically regenerated.
 
-**View PDF**: Tap the PDF icon to open a PDF viewer and display the generated PDF. You can print or
-share it. If you need a new version of the PDF, tap the edit icon (✏️) on a card and save the log
-again. When all required questions have been answered, a new PDF file is created. Wait until the app
-message is no longer visible before tapping the PDF icon.
+**View PDF**: Tap the PDF icon on a card to open a PDF viewer displaying the generated PDF, which
+you can print or share. If you need a new version of the PDF, tap the edit icon (✏️) on a card and
+save the log again. When all required questions are answered, a new PDF file is created. Wait until
+the app message disappears before tapping the PDF icon.
+
+<img src="./images/en/pdf.png" alt="PDF Report">
 
 [Top ↑](#my-checks---user-help)
 
@@ -195,34 +309,53 @@ message is no longer visible before tapping the PDF icon.
 
 ## Performing Inspections & Recording Results
 
-Tap the "My Checklists" card on the dashboard and select a checklist card to start recording an
-inspection. The "Fill out checklist" form opens.
+Tap the "My Checklists" card on the dashboard to open the checklists screen, then tap a checklist
+card to open "My Logs". Start recording an inspection by tapping the "+" button in the bottom right
+corner. The "Fill Out Checklist" form opens.
 
-- **Reviewer**: The reviewer name is automatically filled in from the settings. You can change it.
-- **Inspection date**: Preset with the current date. You can change this.
-- **Status**: Preset to "In Progress" and automatically updated to "Completed" when all required
-  questions are answered.
-- **Notes**: Add additional information about the inspection. Notes are displayed in the log
-  overview, making it easier to find an inspection.
+<img src="./images/en/fill-out-checklist.png" alt="Fill Out Checklist">
 
-![Fill checklist](./images/en/fill-out-checklist.png)
+- **Inspector**: Automatically pre-filled from your settings; you can change it.
+
+- **Inspection Date**: Pre-filled with the current date; you can change it.
+
+- **Inspection Location**: Automatically pre-filled from your PDF Designer settings; you can change
+  it.
+
+- **Notes**: Optionally add extra information about the inspection. Notes are shown in the log
+  overview, making it easier to find specific inspections later.
 
 - **Checkpoints/Questions**: Answer all required checklist questions. You can save your progress at
   any time and continue later using the Save button in the header or at the bottom of the list. If
-  not all required questions are answered, the status remains "In Progress". Once all required
-  checkpoints/questions are answered, the status is automatically changed to "Completed" when
-  saving.
+  not all required questions are answered yet, the status is set to "In process". Once all required
+  checkpoints/questions are answered, saving automatically changes the status to "Completed".
+
+- **Answer Notes & Text Blocks**: For every checkpoint/question, you can also enter optional
+  **Answer Notes** (up to 1,000 characters), which can be printed in the PDF if enabled. For both
+  text answers and answer notes, tap the text-block icon on the right side of the input field to
+  insert saved standard texts from your [Text Blocks](#text-blocks) directly.
+
 - **NFC Tags**: For NFC questions, tap the NFC button and hold an NFC tag against the back of your
-  device so that it can be scanned. Please note that NFC must be enabled on your device.
-- **QR Codes**: For QR code questions, tap the "Scan QR code" button to open the camera scanner and
-  capture the code. Camera permissions are required.
-- **Add Image**: Tap the "Take Photo" or "Upload Image" icon to add a photo to an answer. Images are
-  stored in the secure app folder (`/data/data/com.pobvol.mychecks`). Use "S", "M", "L" to specify
-  the image width in the PDF document (default: S = 100px, M = 200px, L = 300px), individually per
-  answer.
-- **PDF and SQL Files**: PDF and SQL files are automatically created for fully completed checklists
-  as soon as all required data is saved. PDF files are saved in `Download/pobvolMyChecks/pdf` and
-  SQL files (along with checksum files and copied images) in `Download/pobvolMyChecks/sql`.
+  device to scan it. Once scanned, the data is inserted into the answer field. Please ensure NFC is
+  enabled on your device.
+
+- **QR Codes**: For QR code questions, tap the "Scan QR Code" button to open the camera scanner and
+  capture the code. Once scanned, the value is inserted into the answer field. Camera permission is
+  required.
+
+- **Open Link in Browser**: If a text, NFC, or QR code answer contains a web address (URL), an
+  **Open Link in Browser** button appears automatically so you can launch the page directly.
+
+- **Add Picture**: Tap the "Camera" or "Upload" icon to attach a photo to an answer. Pictures are
+  saved in the folder `/Download/pobvolMyChecks/pictures`. Use the "S", "M", and "L" buttons to
+  choose the image size in the PDF document (default: S = 75px, M = 150px, L = 300px) individually
+  for each image/answer.
+
+- **PDF and SQL Files**: PDF and SQL files are automatically generated for completed checklists as
+  soon as all required data is saved. The status is automatically set to "Completed". The PDF file
+  is saved in `Download/pobvolMyChecks/pdf` and the SQL file in `Download/pobvolMyChecks/sql`. For
+  each SQL file, a corresponding checksum file is also saved in the `sql` folder, and any attached
+  images are copied there as well.
 
 [Top ↑](#my-checks---user-help)
 
@@ -230,8 +363,8 @@ inspection. The "Fill out checklist" form opens.
 
 ## Deep Links
 
-With **Deep Links**, you can launch a specific checklist directly from outside the app (for example,
-from an HTML task list opened in a browser or via a QR code) and automatically pre-fill fields.
+With **Deep Links**, you can launch a specific checklist directly from outside the app (e.g., from
+an HTML task list in a browser or via a QR code) and automatically pre-fill fields.
 
 **Format:**
 
@@ -242,48 +375,55 @@ pobvolmychecks://fill?checklist=UVV&inspector=Max&location=Hall%201&notes=Ladder
 *(The scheme `mychecks://fill?...` is also supported. Values containing spaces or special characters
 must be URL-encoded.)*
 
-- **Select checklist**: `checklist` (or `checklistId`, `id`, `title`) – matches by ID or part of the
-  title.
-- **Pre-fill header fields**: `inspector`, `location`, `date`, `notes`, `deviceId` (`device`, `snr`,
+- **Select checklist**: `checklist` (or `checklistId`, `id`, `title`) – searches by ID or part of
+  the title.
+
+- **Pre-fill header data**: `inspector`, `location`, `date`, `notes`, `deviceId` (`device`, `snr`,
   `serial`).
-- **Pre-fill custom checkpoints/questions**: Any additional query parameter whose name matches (or
-  is contained in) a question's title automatically pre-fills that answer field.
-- **Practical tip**: Spreadsheet apps like Excel or Google Sheets block custom URL schemes for
-  security reasons. Opening generated HTML files in a browser or scanning QR codes works best (a
-  sample Excel test plan and PowerShell generator are included in the GitHub repository under
+
+- **Pre-fill custom checkpoints**: Any additional parameter whose name matches (or is contained in)
+  a checkpoint's title automatically pre-fills its answer field.
+
+- **Practical tip**: Spreadsheets like Excel or Google Sheets block custom URL schemes for security
+  reasons. Use HTML files opened in a browser or QR codes instead (an example with an Excel test
+  plan and PowerShell script is included in the GitHub repository under
   `middleware/deep_link_test`).
 
 [Top ↑](#my-checks---user-help)
 
 ---
 
-## Privacy, Data Security & Export
+## Data Security
 
-**Data is only stored on your device. The app itself does not transfer any data to the cloud or to
+**Data is stored only on your device. The app itself does not transfer any data to the cloud or to
 third-party servers.**
 
-Your **personal settings** are located in a secure area of the app
+Your **personal settings** are stored in a protected area of the app
 (`/data/data/com.pobvol.mychecks/shared_prefs`).
 
-**Checklists, logs, and text blocks** are stored in a local Android SQLite database in the secure
-area of the app (`/data/data/com.pobvol.mychecks/databases`). A small demo database is included. You
-can create a backup copy of the database at any time via the start screen (menu item "Manage
-database") and import it again, load the demo database, or reset the database to its original state.
-Please note that your data will be overwritten by import/demo/reset actions—always create a backup
-first. Database copies are saved in `Download/pobvolMyChecks/dbbackup`.
+**Checklists, logs, and text blocks** are stored in a local Android SQLite database, also inside the
+protected area of the app (`/data/data/com.pobvol.mychecks/databases`). A small demo database is
+included with the app. At any time, you can use the start screen (menu item "Manage database") to
+create a backup copy of the database and re-import it, activate the demo database, or reset the
+database to its factory state. Please note that these actions overwrite your current data—always
+create a backup copy first. Database backups are stored in your **Download** folder, subfolder
+`pobvolMyChecks/dbbackup`.
 
-The app automatically creates **PDF files** as soon as an inspection is completed and saved. PDF
-files are stored in `Download/pobvolMyChecks/pdf`. You can delete PDFs you no longer need; they will
-be recreated if you save the log again.
+**PDF files** are created automatically by the app as soon as an inspection is completed and the log
+is saved. You can find them in your **Download** folder, subfolder `pobvolMyChecks/pdf`. You can
+delete PDFs you no longer need; they are recreated whenever you save the log again.
 
-**Pictures** added to your answers are stored in `Download/pobvolMyChecks/pictures` and used when
-creating PDFs. Deleting images from this folder means they will not appear in newly generated PDFs.
+**Pictures** attached to your answers are stored in your **Download** folder, subfolder
+`pobvolMyChecks/pictures`. The app uses them when regenerating a PDF. You can delete pictures you no
+longer need, but deleted pictures will no longer appear in newly generated PDFs.
 
-**SQL files** are automatically created as soon as a completed log is saved and stored in
-`Download/pobvolMyChecks/sql`, together with checksum files and copies of attached images.
+**SQL files** are created automatically by the app as soon as an inspection is completed and saved.
+They are stored in your **Download** folder, subfolder `pobvolMyChecks/sql`, together with a
+checksum file for each SQL file and copies of the used pictures. SQL files are recreated whenever
+you save a completed log again.
 
-Data in your Download folder can be synced to a PC or cloud using a separate app (e.g., Autosync).
-**The app pobvol My Checks does not transmit any data.**
+Data stored in your Download folder can be synced to a PC or the cloud using another app (such as
+Autosync). **The app pobvol My Checks does not transmit any data.**
 
 [Top ↑](#my-checks---user-help)
 
@@ -291,52 +431,59 @@ Data in your Download folder can be synced to a PC or cloud using a separate app
 
 ## Technology / Architecture
 
-- **Language**: Kotlin
+- **Programming Language**: Kotlin
+
 - **UI Framework**: Jetpack Compose & Material 3 (with Edge-to-Edge support)
-- **Database**: Room Persistence Library (SQLite)
+
+- **Database**: Room Persistence Library (SQLite with automatic schema migrations & cascade deletes)
+
 - **Document Generation**: Android `PdfDocument` API (A4 vector rendering)
+
 - **Image Processing**: Coil Compose
-- **Permissions & Hardware**: Camera contracts, NFC foreground dispatch, and Scoped Storage
+
+- **Permissions & Hardware**: Camera Contracts, NFC Foreground Dispatch, and Scoped Storage
   MediaStore APIs
+
 - **Supported Devices**: Android Smartphones and Tablets
+
 - **Supported Languages**: German, English, Spanish, and French
 
 [Top ↑](#my-checks---user-help)
 
 ---
 
-## Copyright
+## License and Copyright
 
-The app **pobvol My Checks** is [Free Software](https://en.wikipedia.org/wiki/Free_software)☯,
-delivered as open source. The app was developed with Google Android Studio and Gemini 3.5 Flash Lite
-and Gemini 3.6 Flash. The source code is published
-at [GitHub](https://github.com/pobvolcom/pobvol_My_Checks_Android)☯.
+The app **pobvol My Checks** is [Free Software](https://en.wikipedia.org/wiki/Free_software)☯ and is
+delivered as open source. Developed with Google Android Studio as well as Gemini 3.5 Flash Lite and
+Gemini 3.6 Flash. The source code is published
+on [GitHub](https://github.com/pobvolcom/pobvol_My_Checks_Android)☯.
 
 **LICENSE GRANT**
 
 ![GPLv3 or later](./images/gplv3-or-later.png)
 
-You can download, install, operate, modify, and redistribute this software under the terms of
+You can download, install, operate, modify, and redistribute the app under the terms of
 the [GNU General Public License v3](https://www.gnu.org/licenses/gpl-3.0)☯.
 
 **DISCLAIMER**
 
-The App is provided in the hope that it will be useful, but WITHOUT WARRANTY OF ANY KIND; even
-without the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. The Developer
-is not liable for any loss of data or erroneous logs.
+The app is provided in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the
+implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. The developer is not liable
+for data loss or erroneous logs.
 
 **CONSENT**
 
-By clicking [Accept & Agree] at the first start, you confirmed that you have read, understood and
-accepted these Terms.
+By clicking [Accept & Agree] on first launch, you confirmed that you have read, understood, and
+accepted these terms.
 
 **EXTERNAL LINKS**
 
-The content of linked sites is always the responsibility of the respective provider or operator of
-the sites. External links are marked with this symbol: ☯
+The respective provider or operator of linked pages is always responsible for their content.
+External links are marked with this symbol: ☯
 
 **COPYRIGHT**
 
-Copyright © 2026 Volker Pobloth, pobvol Software Services
+Copyright © 2026 Volker Pobloth, pobvol Software Services. All rights reserved.
 
 [Top ↑](#my-checks---user-help)

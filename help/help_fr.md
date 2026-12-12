@@ -5,56 +5,96 @@
 
 <img src="./images/pobvol_my_checks.png" width="100" alt="pobvol My Checks">
 
-Avec l'application Android **pobvol My Checks**, vous pouvez facilement et rapidement créer des
-listes de contrôle personnalisées avec des points de contrôle et des questions, et ensuite
-enregistrer, et exporter les résultats des inspections dans des rapports PDF. Toutes les
-données sont sauvegardées automatiquement dans des fichiers SQL. Langues prises en charge :
-allemand, anglais, espagnol et français.
+Avec l'application Android **pobvol My Checks**, vous pouvez créer facilement et rapidement vos
+propres listes de contrôle avec des points de contrôle et des questions, puis consigner les
+résultats d'inspections et d'autres activités et les éditer sous forme de rapports PDF. Toutes les
+données saisies sont automatiquement sauvegardées dans des fichiers SQL. Aucune programmation
+complexe de structures de base de données n'est nécessaire. L'allemand, l'anglais, l'espagnol et le
+français sont pris en charge.
 
 ## Sommaire
 
-- 🔗 [Tableau de bord & Navigation](#tableau-de-bord--navigation)
-- 🔗 [Paramètres](#paramètres)
-- 🔗 [Mes Listes de Contrôle](#mes-listes-de-contrôle)
+- 🔗 [Tableau de bord](#tableau-de-bord)
+- 🔗 [Gestion de la base de données](#gestion-de-la-base-de-données)
+- 🔗 [Vos paramètres](#vos-paramètres)
+- 🔗 [Concepteur PDF](#concepteur-pdf)
+- 🔗 [Blocs de texte](#blocs-de-texte)
+- 🔗 [Mes listes de contrôle](#mes-listes-de-contrôle)
 - 🔗 [Points de contrôle / Questions](#points-de-contrôle--questions)
-- 🔗 [Mes Journaux](#mes-journaux)
-- 🔗 [Effectuer des Inspections](#effectuer-des-inspections)
+- 🔗 [Mes journaux](#mes-journaux)
+-
+
+🔗 [Effectuer des inspections et consigner les résultats](#effectuer-des-inspections-et-consigner-les-résultats)
 - 🔗 [Deep Links](#deep-links)
-- 🔗 [Sécurité des données & Export](#sécurité-des-données--export)
+- 🔗 [Sécurité des données](#sécurité-des-données)
 - 🔗 [Technologie / Architecture](#technologie--architecture)
-- 🔗 [Copyright](#copyright)
+- 🔗 [Licence et Copyright](#licence-et-copyright)
 
 ---
 
-## Tableau de bord & Navigation
+## Tableau de bord
 
-![Tableau de bord](./images/fr/dashboard.png)
+Le tableau de bord est votre point de départ.
 
-Le tableau de bord est votre point de départ. Utilisez les cartes pour accéder à vos listes de
-contrôle et journaux, et accédez aux paramètres et à l'aide depuis la barre du haut.
+<img src="./images/fr/dashboard.png" alt="Tableau de bord">
 
-Via l'icône du menu en haut à gauche, vous pouvez consulter le contrat de licence, gérer vos propres
-blocs de texte, gérer la base de données et quitter l'application.
+Utilisez les cartes pour accéder à vos [Listes de contrôle](#mes-listes-de-contrôle) et
+[Journaux](#mes-journaux).
 
-**Astuce – Base de données de démonstration :** Pour découvrir l'application, vous pouvez charger
-une base de données de démonstration intégrée contenant des listes de contrôle et des journaux
-d'exemple via le menu en haut à gauche sous **Gérer la base de données** → **Charger les données de
-démo**. Veuillez noter que cela écrase les données existantes : créez d'abord une sauvegarde si
-nécessaire.
+L'icône du menu en haut à gauche ouvre un menu donnant accès à
+
+- le contrat de licence,
+- la [Gestion de la base de données](#gestion-de-la-base-de-données),
+- vos [Paramètres](#vos-paramètres),
+- le [Concepteur PDF](#concepteur-pdf),
+- vos [Blocs de texte](#blocs-de-texte),
+- cette aide utilisateur (utilisez les icônes de loupe en haut à droite pour ajuster la taille du
+  texte ; appuyez sur une capture d'écran pour l'agrandir en plein écran),
+- et vous pouvez également fermer l'application.
 
 [Haut ↑](#my-checks---aide-utilisateur)
 
 ---
 
-## Paramètres
+## Gestion de la base de données
 
-Cliquez sur l'icône du menu dans le tableau de bord et sélectionnez « Paramètres » dans le menu. La
-boîte de dialogue « Paramètres généraux » s'ouvrira.
+Appuyez sur l'icône du menu dans le tableau de bord et sélectionnez « Gérer la base de données ».
+La boîte de dialogue « Gérer la Base de Données » s'ouvre.
+
+**Créer une copie de la base de données** : Enregistrez une copie de la base de données dans le
+dossier `/Download/pobvolMyChecks/dbbackup` sous le nom
+`'yyyy-mm-dd-time-mychecks-dbbackup.sqlite3'`.
+
+**Importer la base de données** : Importez une copie de la base de données depuis le dossier
+`/Download/pobvolMyChecks/dbbackup` portant le nom `'yyyy-mm-dd-time-mychecks-dbbackup.sqlite3'`.
+Attention ! Cette opération écrase vos données. Si vous en avez encore besoin, créez d'abord une
+copie de la base de données.
+
+**Charger les données de démo** : Pour découvrir l'application, vous pouvez charger une base de
+données de démonstration intégrée contenant des listes de contrôle et des journaux d'exemple.
+Attention ! Cette opération écrase vos données. Si vous en avez encore besoin, créez d'abord une
+copie de la base de données.
+
+**Réinitialiser la base de données** : Réinitialise la base de données à son état d'origine.
+Attention ! Cette opération écrase vos données. Si vous en avez encore besoin, créez d'abord une
+copie de la base de données.
+
+**Vider le cache de l'application** : Supprime le cache de l'application. Aucun paramètre ni aucune
+donnée importante n'est supprimé.
+
+[Haut ↑](#my-checks---aide-utilisateur)
+
+---
+
+## Vos paramètres
+
+Appuyez sur l'icône du menu dans le tableau de bord et sélectionnez « Paramètres ».
+La boîte de dialogue « Paramètres généraux » s'ouvre.
 
 Personnalisez l'apparence, la langue préférée et les catégories selon vos besoins.
 
-Entrez votre nom dans le champ Inspecteur. Votre nom sera ensuite inclus dans les journaux et publié
-dans le PDF.
+Saisissez votre nom dans le champ Inspecteur / Nom d'utilisateur. Votre nom sera automatiquement
+repris dans les journaux et imprimé dans le PDF.
 
 Si vous le souhaitez, activez la synthèse vocale (TTS). Les messages de l'application vous seront
 alors lus à voix haute.
@@ -63,55 +103,107 @@ alors lus à voix haute.
 
 ---
 
-## Mes Listes de Contrôle
+## Concepteur PDF
 
-![Mes Listes de Contrôle](./images/fr/my-checklists.png)
+Appuyez sur l'icône du menu dans le tableau de bord et sélectionnez « Concepteur PDF ».
+La boîte de dialogue « Concepteur de Rapport PDF » s'ouvre. Vous pouvez également y accéder via
+l'icône d'engrenage (⚙) sur l'écran [Mes journaux](#mes-journaux).
 
-Cliquez sur la carte « Mes listes de contrôle » dans le tableau de bord pour ouvrir l'écran
+- **Design d'En-tête** : Définissez le titre d'en-tête PDF ainsi que votre **Lieu d'inspection par
+  défaut** (pré-rempli automatiquement lors de nouvelles inspections). Des interrupteurs permettent
+  d'afficher ou masquer le titre de la liste, la description, le statut et les notes de soumission
+  (éventuellement imprimées en gras).
+
+- **Design des Réponses** : Choisissez via des interrupteurs d'inclure ou non les questions sans
+  réponse, les titres de questions, les descriptions de questions, les valeurs de réponse, les notes
+  de réponse et les images de réponse dans le rapport PDF.
+
+- **Taille d'image dans le PDF** : Ajustez les tailles en pixels pour **S**, **M** et **L** selon
+  vos préférences (par défaut : S = 75px, M = 150px, L = 300px).
+
+- **Design de Pied de Page & Signature** : Saisissez un texte de pied de page / avertissement et
+  choisissez d'imprimer ou non l'horodatage, les numéros de page, la date d'inspection et le nom de
+  l'inspecteur. Le bouton **Capturer la signature** vous permet de dessiner et d'enregistrer votre
+  signature personnelle pour signer ultérieurement vos rapports PDF terminés.
+
+[Haut ↑](#my-checks---aide-utilisateur)
+
+---
+
+## Blocs de texte
+
+Appuyez sur l'icône du menu dans le tableau de bord et sélectionnez « Mes blocs de texte ».
+L'écran « Blocs de texte » s'ouvre.
+
+<img src="./images/fr/text-blocks.png" alt="Blocs de texte">
+
+Vous gérez ici des textes standards réutilisables pour vos inspections.
+
+**Ajouter un bloc de texte** : Appuyez sur le bouton **`+`** en bas à droite. La boîte de dialogue
+« Ajouter un bloc de texte » s'ouvre. Saisissez le texte puis appuyez sur « Enregistrer » pour le
+sauvegarder et l'afficher dans la liste.
+
+**Ajuster l'ordre** : Un numéro de tri s'affiche pour chaque entrée (par exemple `#1`, `#2`) et
+détermine sa position dans la liste. Utilisez les flèches haut (↑) / bas (↓) pour réorganiser les
+textes ; les numéros de tri des autres entrées sont automatiquement mis à jour.
+
+**Modifier un bloc de texte** : Appuyez sur l'icône Modifier (✏️) pour ouvrir « Modifier le bloc de
+texte » et adapter son contenu.
+
+**Supprimer un bloc de texte** : Appuyez sur l'icône Supprimer (🗑️) et confirmez la suppression.
+
+[Haut ↑](#my-checks---aide-utilisateur)
+
+---
+
+## Mes listes de contrôle
+
+Appuyez sur la carte « Listes de contrôle » dans le tableau de bord pour ouvrir l'écran
 correspondant.
 
-**Ajouter une liste de contrôle** : Vous pouvez créer de nouvelles listes rapidement. Cliquez sur le
-bouton **`+`** en bas à droite. La boîte de dialogue « Ajouter une liste de contrôle » s'ouvre. Dans
-le champ Titre, saisissez un nom pour votre nouvelle liste, attribuez une catégorie et, si vous le
-souhaitez, entrez une courte description. Le bouton « Ajouter » enregistre vos entrées et affiche
-votre nouvelle liste dans la vue d'ensemble.
+<img src="./images/fr/my-checklists.png" alt="Mes listes de contrôle">
 
-**Trouver des listes de contrôle** : Appuyez sur l'icône de recherche (🔍) dans la barre supérieure
-pour trouver des listes de contrôle par titre, description ou catégorie.
+**Ajouter une liste de contrôle** : Créez de nouvelles listes très rapidement. Appuyez sur le bouton
+**`+`** en bas à droite pour ouvrir « Ajouter une liste de contrôle ». Saisissez un titre, attribuez
+une catégorie et, si vous le souhaitez, ajoutez une courte description. En option, sous *Copier les
+questions d'une liste existante*, vous pouvez reprendre directement les points de contrôle d'une
+autre liste comme modèle. Appuyez sur « Ajouter » pour enregistrer et afficher la nouvelle liste.
 
-**Filtrer les listes de contrôle par catégorie** : Filtrez la liste en cliquant sur une catégorie
-(Santé, UVV, etc.). Cliquer sur Tous supprime le filtre.
+**Rechercher des listes** : Appuyez sur l'icône de recherche (🔍) dans la barre supérieure pour
+rechercher par titre, description ou catégorie.
 
-**Modifier une liste de contrôle** : Dans une carte de liste de contrôle, appuyez sur l'icône
-Modifier (✏️) pour ouvrir la fenêtre « Modifier la liste de contrôle » et personnaliser le titre, la
-catégorie et la description.
+**Filtrer par catégorie** : Filtrez la liste en appuyant sur une catégorie (Santé, UVV, etc.).
+Appuyer sur Tous annule le filtre.
 
-**Copier la liste de contrôle** : Dans une carte, appuyez sur l'icône de copie (📄) pour ouvrir la
-boîte de dialogue « Copier la liste de contrôle ». Ajustez le titre et sélectionnez **[Dupliquer]**.
-La nouvelle liste de contrôle est créée comme copie de la liste sélectionnée et affichée dans
-l'aperçu.
+**Modifier une liste** : Sur une carte, appuyez sur l'icône Modifier (✏️) pour ouvrir « Modifier la
+liste » et ajuster le titre, la catégorie et la description.
 
-**Points de contrôle / Questions** : Dans une carte, appuyez sur l'icône question (💬) pour ouvrir
-l'écran « Points de contrôle / Questions ». Vous y gérez les points de contrôle et questions de la
-liste sélectionnée. Voir le
-chapitre [Points de contrôle / Questions](#points-de-contrôle--questions).
+**Dupliquer une liste** : Sur une carte, appuyez sur l'icône Copier (📄) pour ouvrir « Dupliquer la
+liste de contrôle ». Ajustez le titre puis sélectionnez **[Dupliquer]**. La nouvelle liste est créée
+comme copie de la liste choisie.
 
-**Supprimer une liste de contrôle** : Dans une carte, appuyez sur l'icône supprimer (🗑️) et
-confirmez la suppression. Supprimer une liste de contrôle supprime automatiquement les questions
-associées. Remarque : les listes de contrôle qui possèdent déjà des journaux enregistrés ne peuvent
-pas être supprimées.
+**Points de contrôle / Questions** : Sur une carte, appuyez sur l'icône Question (💬) pour ouvrir
+l'écran « Questions de la liste » et gérer les points de contrôle de cette liste. Plus de détails
+dans le chapitre [Points de contrôle / Questions](#points-de-contrôle--questions).
 
-![Graphiques](./images/fr/charts.png)
+**Supprimer une liste** : Sur une carte, appuyez sur l'icône Supprimer (🗑️) et confirmez. La
+suppression d'une liste supprime automatiquement les questions associées. Remarque : une liste qui
+possède déjà un journal enregistré ne peut pas être supprimée.
 
-**Afficher le graphique** : Si au moins 3 journaux ont été enregistrés pour une liste de contrôle,
-le symbole du graphique (📋) s'affiche. Un premier graphique montre le nombre de rapports enregistrés
-par jour. Si la liste contient une question numérique, un second graphique montre la courbe pour la
-première valeur numérique. Si elle contient deux questions numériques, un troisième graphique montre
-les courbes des deux premières valeurs numériques.
+**Consulter les journaux et ajouter une inspection** : Appuyez sur une liste de contrôle pour ouvrir
+les journaux enregistrés pour cette liste. Appuyez sur le bouton **`+`** en bas à droite pour
+ajouter un journal. Voir le
+chapitre [Effectuer des inspections et consigner les résultats](#effectuer-des-inspections-et-consigner-les-résultats).
 
-**Consulter et ajouter des journaux d'examen** : Touchez une carte de liste de contrôle pour ouvrir
-l'écran « Mes journaux », qui liste les rapports enregistrés pour cette liste et permet d'en ajouter
-de nouveaux.
+**Afficher le graphique** : Dès qu'au moins 3 journaux ont été enregistrés pour une liste, l'icône
+de graphique (📈) apparaît. Elle ouvre l'écran d'analyse : un premier graphique indique le nombre de
+rapports par jour ; si la liste contient une question numérique, un deuxième graphique trace la
+courbe de la première valeur numérique ; si elle en contient deux, un troisième graphique affiche
+les courbes des deux premières valeurs. Les filtres de période (**Tous**, **1 mois**, **6 mois**)
+permettent de restreindre la plage affichée, et l'icône PDF permet d'exporter et de partager
+directement les graphiques en PDF.
+
+<img src="./images/fr/charts.png" alt="Graphiques">
 
 [Haut ↑](#my-checks---aide-utilisateur)
 
@@ -119,119 +211,164 @@ de nouveaux.
 
 ## Points de contrôle / Questions
 
-![Points de contrôle / Questions](./images/fr/checkpoints-questions.png)
+Sur cet écran, vous gérez les points de contrôle et les questions d'une liste de contrôle.
 
-Sur cet écran, vous gérez les points de contrôle/questions d'une liste de contrôle. Les types de
-réponses suivants sont pris en charge : texte, numéro, date, date et heure (date_time), case à
-cocher, liste de choix simple, liste de sélection multiple, NFC et code QR.
+<img src="./images/fr/checkpoints-questions.png" alt="Points de contrôle / Questions">
 
-- **Texte** : Saisie de texte flexible.
-- **Numéro** : Saisie de valeurs numériques. Vous pouvez définir une valeur minimale et maximale à
-  respecter lors de la saisie.
-- **Date** : Sélection d'une date via le sélecteur de calendrier au format adapté à la langue.
+Les types de réponse suivants sont pris en charge : En-tête de section, Texte, Nombre, Date, Date et
+heure, Case à cocher, Boîte combinée (liste de sélection simple), Sélection multiple, NFC et Code
+QR.
+
+- **En-tête de section** : Sert de titre pour structurer visuellement les longues listes de contrôle
+  en sections thématiques (aucune saisie requise lors du remplissage).
+
+- **Texte** : Saisie de texte flexible. Les textes courts sont alignés à droite dans le PDF ; les
+  textes longs ou sur plusieurs lignes sont alignés à gauche.
+
+- **Nombre** : Saisie de valeurs numériques. Vous pouvez définir une valeur minimale et une valeur
+  maximale à ne pas dépasser lors de la saisie.
+
+- **Date** : Sélection d'une date via le calendrier au format adapté à la langue.
+
 - **Date et heure (date_time)** : Sélection de la date et de l'heure via les sélecteurs de
   calendrier et d'heure au format adapté à la langue.
-- **Case à cocher** : Bascule Oui/Non.
-- **Liste de sélection** : Les options possibles doivent être saisies séparées par des virgules. Une
-  option est sélectionnée lors du remplissage de la liste. Vous pouvez choisir des couleurs
-  d'arrière-plan (vert, jaune ou rouge) en ajoutant des balises entre crochets, par exemple
-  `sans défauts reconnaissables [vert], réparation requise [rouge]` ou `défauts éliminés [jaune]`.
-  Dans l'export PDF, l'option sélectionnée est imprimée sur un fond coloré.
+
+- **Case à cocher** : Interrupteur Oui/Non.
+
+- **Boîte combinée (Liste de sélection)** : Les options possibles doivent être saisies séparées par
+  des virgules. Une option est ensuite sélectionnée lors du remplissage. Vous pouvez également
+  définir des couleurs d'arrière-plan (vert, jaune ou rouge) avec des balises entre crochets, par
+  exemple `sans défauts reconnaissables [vert], réparation requise [rouge]` ou
+  `défauts éliminés [jaune]`. Dans le PDF, l'option choisie est imprimée sur un fond coloré.
+
 - **Sélection multiple** : Les options possibles doivent être saisies séparées par des virgules. Une
-  ou plusieurs options peuvent être sélectionnées lors du remplissage. Vous pouvez également
-  spécifier des couleurs d'arrière-plan entre crochets, par exemple
-  `option 1 [vert], option 2 [rouge]` ou `option 3 [jaune]`.
-- **NFC** : Lire les étiquettes NFC physiques et transférer les données.
-- **Code QR** : Scanner les codes QR avec la caméra et insérer la valeur dans le champ de réponse.
+  ou plusieurs options peuvent être choisies lors du remplissage. Vous pouvez aussi indiquer des
+  couleurs d'arrière-plan entre crochets, par exemple `Option 1 [vert], Option 2 [rouge]` ou
+  `Option 3 [jaune]`. Dans le PDF, les options sélectionnées sont imprimées sur un fond coloré.
 
-**Ajouter un point de contrôle/question** : Cliquez sur le bouton **`+`** en bas à droite pour
-ouvrir la boîte de dialogue « Ajouter un point de contrôle/question ». Saisissez un titre,
-choisissez un type de réponse, ajoutez éventuellement une description et un numéro de tri (attribué
-automatiquement par défaut). Les nouvelles questions sont marquées comme obligatoires par défaut ;
-vous pouvez les rendre facultatives. Cliquez sur « Enregistrer » pour valider.
+- **NFC** : Lit les balises NFC physiques et transfère les données.
 
-**Ajuster l'ordre** : Le numéro de tri s'affiche pour chaque entrée (par exemple `#1`, `#2`).
+- **Code QR** : Scanne les codes QR avec la caméra et transfère la valeur dans le champ de réponse.
+
+**Ajouter un point de contrôle/question** : Appuyez sur le bouton **`+`** en bas à droite pour
+ouvrir « Ajouter une question ». Saisissez un titre et choisissez un type de réponse. Selon le type,
+d'autres informations sont requises ou facultatives. Vous pouvez saisir une courte description et un
+numéro de tri (attribué automatiquement sinon). Les nouvelles questions sont marquées comme requises
+par défaut ; modifiez ce réglage si la réponse est facultative. L'option **Afficher dans l'aperçu
+des protocoles** (*Non*, *Oui (valeur seule)* ou *Oui (Titre : Valeur)*) détermine si la réponse
+s'affiche directement sur les cartes des journaux. Appuyez sur « Enregistrer » pour valider.
+
+**Ajuster l'ordre** : Un numéro de tri s'affiche pour chaque entrée (par exemple `#1`, `#2`).
 Utilisez les flèches haut (↑) / bas (↓) pour réorganiser les questions ; les numéros des autres
 entrées sont mis à jour automatiquement.
 
 **Modifier un point de contrôle/question** : Appuyez sur l'icône Modifier (✏️) pour ajuster le
-titre, la description, le numéro de tri, le type de réponse ou le caractère obligatoire/optionnel.
+titre, la description, l'ordre de tri, le type de réponse, l'affichage dans l'aperçu des protocoles
+ainsi que le caractère requis ou optionnel.
 
-**Supprimer un point de contrôle/question** : Appuyez sur l'icône supprimer (🗑️) et confirmez la
+**Supprimer un point de contrôle/question** : Appuyez sur l'icône Supprimer (🗑️) et confirmez la
 suppression.
 
 [Haut ↑](#my-checks---aide-utilisateur)
 
 ---
 
-## Mes Journaux
+## Mes journaux
 
-![Mes Journaux](./images/fr/my-logs.png)
+Appuyez sur la carte « Soumissions » dans le tableau de bord pour ouvrir l'écran correspondant.
 
-Cliquez sur la carte « Mes journaux » dans le tableau de bord pour ouvrir l'écran correspondant.
+<img src="./images/fr/my-logs.png" alt="Mes journaux">
+
 Consultez les journaux enregistrés, filtrez la liste, modifiez vos réponses et créez immédiatement
-votre rapport PDF A4.
+votre rapport PDF au format A4.
 
-**Paramètres** : Cliquez sur l'icône d'engrenage (⚙) pour ouvrir le « Concepteur de rapports PDF ».
-Personnalisez la mise en page des rapports PDF (en-tête, pied de page, sauts de page, affichage de
-la date et du statut). Pour les images, vous pouvez ajuster vos valeurs pour S, M et L selon vos
-préférences (par défaut : S = 100px, M = 200px, L = 300px).
+**Paramètres** : Appuyez sur l'icône d'engrenage (⚙) pour ouvrir le « Concepteur de Rapport PDF ».
+Personnalisez la mise en page des rapports PDF (en-tête, pied de page, sauts de page, date et
+statut). Pour les images, ajustez les valeurs S, M et L selon vos souhaits (par défaut : 75px pour
+S, 150px pour M et 300px pour L).
 
-**Ajouter un journal** : Cliquez sur le bouton **`+`** en bas à droite. Pour plus d'informations,
-voir le chapitre [Effectuer des Inspections](#effectuer-des-inspections).
+**Ajouter un journal** : Appuyez sur le bouton **`+`** en bas à droite. Pour plus d'informations,
+voir le
+chapitre [Effectuer des inspections et consigner les résultats](#effectuer-des-inspections-et-consigner-les-résultats).
 
 **Rechercher des journaux** : Appuyez sur l'icône de recherche (🔍) dans la barre supérieure pour
-rechercher des journaux par date, titre ou notes.
+rechercher par date, titre ou remarques.
 
-**Filtrer par statut** : Filtrez la liste en appuyant sur un statut (Terminé, En cours). Cliquer sur
-Tout retire le filtre.
+**Filtrer par statut** : Filtrez la liste en appuyant sur un statut (Signé, Terminé, En cours).
+Appuyer sur Tous annule le filtre.
 
-**Modifier un journal** : Sur une carte, appuyez sur l'icône Modifier (✏️) pour ouvrir la fenêtre
-d'édition et ajuster vos entrées.
+**Modifier un journal** : Sur une carte, appuyez sur l'icône Modifier (✏️) pour ouvrir « Modifier la
+soumission » et adapter vos saisies.
 
-**Supprimer un journal** : Appuyez sur l'icône supprimer (🗑️) sur une carte et confirmez la
-suppression. La suppression d'un journal supprime toutes les réponses associées.
+**Supprimer un journal** : Sur une carte, appuyez sur l'icône Supprimer (🗑️) et confirmez la
+suppression. Supprimer un journal efface toutes les réponses associées. Remarque : les journaux déjà
+signés ne peuvent plus être supprimés.
 
-![Rapport PDF](./images/fr/pdf.png)
+**Signer PDF** : Pour les journaux terminés, l'icône de signature (✍️) est affichée. Appuyez dessus
+pour apposer sur le rapport PDF la signature enregistrée dans le [Concepteur PDF](#concepteur-pdf).
+Le statut passe alors à **Signé** et le fichier PDF est automatiquement régénéré.
 
-**Voir le PDF** : Appuyez sur l'icône PDF d'une carte pour ouvrir le document généré dans un lecteur
-PDF afin de l'imprimer ou de le partager. Pour régénérer le PDF, modifiez et enregistrez à nouveau
-le journal (toutes les questions obligatoires doivent être répondues). Attendez la disparition du
-message de l'application avant d'appuyer sur l'icône PDF.
+**Voir le PDF** : Sur une carte, appuyez sur l'icône PDF pour ouvrir le document généré dans une
+visionneuse PDF afin de l'imprimer ou de le partager. Pour générer une nouvelle version du PDF,
+modifiez le journal (✏️) et enregistrez-le à nouveau. Lorsque toutes les questions requises sont
+remplies, un nouveau PDF est créé. Attendez la disparition du message de l'application avant
+d'appuyer sur l'icône PDF.
+
+<img src="./images/fr/pdf-report-fr.png" alt="Rapport PDF">
 
 [Haut ↑](#my-checks---aide-utilisateur)
 
 ---
 
-## Effectuer des Inspections
+## Effectuer des inspections et consigner les résultats
 
-Cliquez sur la carte « Mes listes de contrôle » dans le tableau de bord puis sur une liste de
-contrôle pour démarrer une inspection. Le formulaire « Remplir la liste de contrôle » s'ouvre.
+Appuyez sur la carte « Listes de contrôle » dans le tableau de bord, puis sur une carte de liste
+pour ouvrir ses journaux. Démarrez la saisie d'une inspection en appuyant sur le bouton « + » en bas
+à droite. Le formulaire « Remplir la liste » s'ouvre.
 
-- **Inspecteur** : Le nom est pré-rempli automatiquement depuis les paramètres et reste modifiable.
-- **Date d'inspection** : Pré-remplie avec la date du jour et modifiable.
-- **Statut** : Pré-rempli sur « En cours » et passe automatiquement à « Terminé » lorsque toutes les
-  questions obligatoires sont répondues.
-- **Notes** : Ajoutez des informations complémentaires ; elles s'affichent dans l'aperçu des
-  journaux pour faciliter la recherche.
+<img src="./images/fr/fill-out-checklist.png" alt="Remplir la liste de contrôle">
 
-![Remplir la liste de contrôle](./images/fr/fill-out-checklist.png)
+- **Inspecteur** : Pré-rempli automatiquement depuis vos paramètres ; modifiable.
 
-- **Points de contrôle / Questions** : Répondez à toutes les questions obligatoires. Vous pouvez
-  enregistrer votre avancée à tout moment avec le bouton Enregistrer en haut ou en bas du
-  formulaire. Si des questions obligatoires restent vides, le statut reste « En cours » ; dès que
-  toutes sont remplies, il passe automatiquement à « Terminé » lors de l'enregistrement.
-- **Tags NFC** : Appuyez sur le bouton NFC et placez un tag NFC à l'arrière de votre appareil (le
-  NFC doit être activé sur l'appareil).
-- **Codes QR** : Appuyez sur « Scanner le code QR » pour ouvrir la caméra et capturer le code
-  (autorisation caméra requise).
-- **Ajouter une image** : Appuyez sur « Prendre une photo » ou « Télécharger l'image » pour joindre
-  une photo à une réponse. Les images sont stockées dans le dossier sécurisé de l'application
-  (`/data/data/com.pobvol.mychecks`). Utilisez « S », « M », « L » pour choisir la taille dans le
-  PDF (par défaut : S = 100px, M = 200px, L = 300px) pour chaque image.
-- **Fichiers PDF et SQL** : Les fichiers PDF et SQL sont créés automatiquement dès qu'une liste
-  complétée est enregistrée, respectivement dans `Download/pobvolMyChecks/pdf` et
-  `Download/pobvolMyChecks/sql` (avec les fichiers de somme de contrôle et les copies d'images).
+- **Date du contrôle** : Pré-remplie avec la date du jour ; modifiable.
+
+- **Lieu** : Pré-rempli automatiquement depuis le Concepteur PDF ; modifiable.
+
+- **Remarques** : Ajoutez si vous le souhaitez des informations complémentaires sur l'inspection.
+  Elles s'affichent dans l'aperçu des journaux pour retrouver facilement une inspection.
+
+- **Points de contrôle / Questions** : Répondez à toutes les questions requises. Vous pouvez
+  enregistrer votre avancement à tout moment et continuer plus tard via le bouton Enregistrer en
+  haut ou en bas du formulaire. Tant que toutes les questions requises ne sont pas remplies, le
+  statut reste « En cours » ; dès qu'elles sont toutes complétées, le statut passe automatiquement à
+  « Terminé » lors de l'enregistrement.
+
+- **Remarques de réponse & blocs de texte** : Pour chaque point de contrôle / question, vous pouvez
+  ajouter des **Remarques de réponse** facultatives (jusqu'à 1 000 caractères), imprimées dans le
+  PDF si l'option est activée. Pour les réponses texte comme pour les remarques de réponse, appuyez
+  sur l'icône de blocs de texte à droite du champ pour insérer directement un texte standard issu de
+  vos [Blocs de texte](#blocs-de-texte).
+
+- **Balises NFC** : Pour les questions NFC, appuyez sur le bouton NFC et approchez une balise NFC de
+  l'arrière de votre appareil pour la lire. Assurez-vous que le NFC est activé sur votre appareil.
+
+- **Codes QR** : Pour les questions Code QR, appuyez sur « Scanner le code QR » pour ouvrir la
+  caméra et capturer le code. L'autorisation d'accès à la caméra est requise.
+
+- **Ouvrir le lien dans le navigateur** : Si une réponse texte, NFC ou Code QR contient une adresse
+  web (URL), le bouton **Ouvrir le lien dans le navigateur** s'affiche automatiquement pour ouvrir
+  la page directement.
+
+- **Ajouter une image** : Appuyez sur « Caméra » ou « Télécharger » pour joindre une photo à une
+  réponse. Les images sont enregistrées dans le dossier `/Download/pobvolMyChecks/pictures`.
+  Choisissez via « S », « M » et « L » la taille d'affichage dans le PDF (par défaut : S = 75px, M =
+  150px, L = 300px) individuellement pour chaque image/réponse.
+
+- **Fichiers PDF et SQL** : Les fichiers PDF et SQL sont créés automatiquement pour les listes
+  entièrement remplies dès que toutes les données requises sont enregistrées, et le statut passe à
+  « Terminé ». Le fichier PDF est enregistré dans `Download/pobvolMyChecks/pdf` et le fichier SQL
+  dans `Download/pobvolMyChecks/sql` (accompagné de son fichier de somme de contrôle et d'une copie
+  des images jointes).
 
 [Haut ↑](#my-checks---aide-utilisateur)
 
@@ -239,9 +376,9 @@ contrôle pour démarrer une inspection. Le formulaire « Remplir la liste de co
 
 ## Deep Links
 
-Grâce aux **Deep Links**, vous pouvez lancer directement une liste de contrôle depuis l'extérieur de
-l'application (par exemple depuis une liste de tâches HTML ouverte dans un navigateur ou via un code
-QR) et pré-remplir automatiquement des champs.
+Grâce aux **Deep Links**, vous pouvez lancer une liste de contrôle directement depuis l'extérieur de
+l'application (par exemple depuis une liste de tâches HTML dans un navigateur ou via un code QR) et
+pré-remplir automatiquement des champs.
 
 **Format :**
 
@@ -254,12 +391,16 @@ des caractères spéciaux doivent être encodées en URL.)*
 
 - **Sélectionner la liste de contrôle** : `checklist` (ou `checklistId`, `id`, `title`) – recherche
   par identifiant ou partie du titre.
-- **Pré-remplir les champs d'en-tête** : `inspector`, `location`, `date`, `notes`, `deviceId`
+
+- **Pré-remplir les données d'en-tête** : `inspector`, `location`, `date`, `notes`, `deviceId`
   (`device`, `snr`, `serial`).
-- **Pré-remplir des points de contrôle/questions** : Tout paramètre supplémentaire dont le nom
-  correspond au titre d'une question pré-remplit automatiquement le champ de réponse.
+
+- **Pré-remplir des points de contrôle personnalisés** : Tout paramètre supplémentaire dont le nom
+  correspond au titre d'un point de contrôle (ou y est contenu) pré-remplit automatiquement son
+  champ de réponse.
+
 - **Conseil pratique** : Les tableurs comme Excel ou Google Sheets bloquent les schémas URL
-  personnalisés pour des raisons de sécurité. Privilégiez l'ouverture de fichiers HTML dans un
+  personnalisés pour des raisons de sécurité. Privilégiez les fichiers HTML ouverts dans un
   navigateur ou les codes QR (un exemple avec Excel et PowerShell est disponible sur GitHub dans
   `middleware/deep_link_test`).
 
@@ -267,22 +408,40 @@ des caractères spéciaux doivent être encodées en URL.)*
 
 ---
 
-## Sécurité des données & Export
+## Sécurité des données
 
-Toutes les données sont stockées localement sur votre appareil. Vos paramètres personnels sont
-stockés dans une zone sécurisée de l'application (`/data/data/com.pobvol.mychecks/shared_prefs`).
-Les catégories, blocs de texte, listes de contrôle, points de contrôle/questions, journaux
-d'inspection et réponses sont stockés dans une base de données locale Android SQLite
-(`/data/data/com.pobvol.mychecks/databases`).
+**Les données sont stockées uniquement sur votre appareil. L'application elle-même ne transfère
+aucune donnée vers le cloud ni vers des serveurs tiers.**
 
-**Sauvegarde et export des données** : Vous pouvez créer une copie de sauvegarde de la base de
-données à tout moment via l'écran d'accueil (menu « Gérer la base de données »). L'application crée
-automatiquement des fichiers PDF et SQL dès qu'un contrôle est terminé. Les copies de la base de
-données, les fichiers PDF, les images et les fichiers SQL se trouvent dans votre dossier de
-téléchargement, sous-dossier `pobvolMyChecks` (`dbbackup`, `pdf`, `pictures`, `sql`). Vous pouvez
-copier ces données sur un PC ou un autre appareil pour les sauvegarder.
+Vos **paramètres personnels** résident dans une zone protégée de l'application
+(`/data/data/com.pobvol.mychecks/shared_prefs`).
 
-**L'application ne transfère aucune donnée vers le cloud ou vers des serveurs tiers.**
+**Les listes de contrôle, les journaux et les blocs de texte** sont stockés dans une base de données
+locale Android SQLite, également dans la zone protégée de l'application
+(`/data/data/com.pobvol.mychecks/databases`). Une petite base de données de démonstration est
+incluse. Depuis l'écran d'accueil (menu « Gérer la base de données »), vous pouvez à tout moment
+créer une copie de sauvegarde, la réimporter, activer la base de démonstration ou réinitialiser la
+base à l'état d'origine. Attention : ces opérations écrasent vos données actuelles ; créez toujours
+une sauvegarde au préalable. Les sauvegardes se trouvent dans votre dossier **Download**,
+sous-dossier `pobvolMyChecks/dbbackup`.
+
+L'application crée automatiquement des **fichiers PDF** dès qu'une inspection est terminée et
+enregistrée, dans votre dossier **Download**, sous-dossier `pobvolMyChecks/pdf`. Vous pouvez
+supprimer les PDF dont vous n'avez plus besoin ; ils seront recréés si vous enregistrez à nouveau le
+journal.
+
+Les **images** jointes à vos réponses se trouvent dans votre dossier **Download**, sous-dossier
+`pobvolMyChecks/pictures`, et sont utilisées lors de la régénération d'un PDF. Vous pouvez supprimer
+les images inutiles, mais les images supprimées ne figureront plus dans les nouveaux PDF générés.
+
+L'application crée automatiquement des **fichiers SQL** dès qu'un journal terminé est enregistré,
+dans votre dossier **Download**, sous-dossier `pobvolMyChecks/sql`, avec un fichier de somme de
+contrôle pour chaque SQL et des copies des images utilisées. Les fichiers SQL sont régénérés à
+chaque nouvel enregistrement d'un journal terminé.
+
+Les données situées dans votre dossier de téléchargement peuvent être synchronisées vers un PC ou le
+cloud avec une autre application (par ex. Autosync). **L'application pobvol My Checks ne transmet
+aucune donnée.**
 
 [Haut ↑](#my-checks---aide-utilisateur)
 
@@ -291,35 +450,59 @@ copier ces données sur un PC ou un autre appareil pour les sauvegarder.
 ## Technologie / Architecture
 
 - **Langage de développement** : Kotlin
-- **Framework UI** : Jetpack Compose & Material 3 (avec support Edge-to-Edge)
-- **Base de données** : Room Persistence Library (SQLite avec migrations automatiques de schéma &
-  suppression en cascade)
+
+- **Framework UI** : Jetpack Compose & Material 3 (avec prise en charge Edge-to-Edge)
+
+- **Base de données** : Room Persistence Library (SQLite avec migrations automatiques de schéma et
+  suppressions en cascade)
+
 - **Création de documents** : API `PdfDocument` Android (rendu vectoriel A4)
-- **Traitement d'image** : Coil Compose
-- **Autorisations & Matériel** : Contrats caméra, dispatch NFC au premier plan et API Scoped Storage
+
+- **Traitement d'images** : Coil Compose
+
+- **Autorisations & Matériel** : Camera Contracts, NFC Foreground Dispatch et APIs Scoped Storage
   MediaStore
+
 - **Appareils pris en charge** : Smartphones et tablettes Android
+
 - **Langues prises en charge** : Allemand, anglais, espagnol et français
 
 [Haut ↑](#my-checks---aide-utilisateur)
 
 ---
 
-## Copyright
+## Licence et Copyright
+
+L'application **pobvol My Checks** est un
+[Logiciel Libre](https://fr.wikipedia.org/wiki/Logiciel_libre)☯ livré en open source. Développée
+avec Google Android Studio ainsi que Gemini 3.5 Flash Lite et Gemini 3.6 Flash. Le code source est
+publié sur [GitHub](https://github.com/pobvolcom/pobvol_My_Checks_Android)☯.
+
+**OCTROI DE LICENCE**
 
 ![GPLv3 ou ultérieure](./images/gplv3-or-later.png)
 
-L'application **pobvol My Checks** est
-un [Logiciel Libre](https://en.wikipedia.org/wiki/Free_software)☯ et open source
-sur [GitHub](https://github.com/pobvolcom/pobvol_My_Checks_Android)☯. Vous pouvez télécharger,
-installer, utiliser, modifier et redistribuer ce logiciel selon les termes de
-la [GNU General Public License v3](https://www.gnu.org/licenses/gpl-3.0)☯. Copyright © 2026 Volker
-Pobloth, pobvol Software Services. Développé avec Google Android Studio ainsi que Gemini 3.5 Flash
-Lite et Gemini 3.6 Flash.
+Vous pouvez télécharger, installer, utiliser, modifier et redistribuer l'application selon les
+termes de la [GNU General Public License v3](https://www.gnu.org/licenses/gpl-3.0)☯.
+
+**EXCLUSION DE GARANTIE**
 
 L'application est fournie dans l'espoir qu'elle soit utile, mais SANS AUCUNE GARANTIE ; même sans la
-garantie implicite de MARCHANDABILITÉ ou d'ADÉQUATION À UN BUT PARTICULIER. Le contenu des sites
-liés est toujours sous la responsabilité du fournisseur ou opérateur concerné des sites. Les liens
-externes sont marqués de ce symbole : ☯
+garantie implicite de QUALITÉ MARCHANDE ou d'ADÉQUATION À UN USAGE PARTICULIER. Le développeur n'est
+pas responsable des pertes de données ou des journaux erronés.
+
+**CONSENTEMENT**
+
+En cliquant sur [Accepter & Approuver] lors du premier démarrage, vous avez confirmé avoir lu,
+compris et accepté ces conditions.
+
+**LIENS EXTERNES**
+
+Le contenu des sites liés relève toujours de la responsabilité de leur fournisseur ou exploitant
+respectif. Les liens externes sont signalés par ce symbole : ☯
+
+**COPYRIGHT**
+
+Copyright © 2026 Volker Pobloth, pobvol Software Services. Tous droits réservés.
 
 [Haut ↑](#my-checks---aide-utilisateur)
