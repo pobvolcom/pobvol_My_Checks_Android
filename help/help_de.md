@@ -60,16 +60,23 @@ Es öffnet sich der Dialog "Datenbank verwalten".
 
 **Datenbank-Kopie erstellen**: Speichern Sie eine Kopie der Datenbank im Ordner
 /Download/pobvolMyChecks/dbbackup mit dem Namen <yyyy-mm-dd-time-mychecks-dbbackup.sqlite3>.
+
 **Datenbank importieren**: Importieren Sie eine Kopie der Datenbank aus dem Ordner
 /Download/pobvolMyChecks/dbbackup mit dem Namen <yyyy-mm-dd-time-mychecks-dbbackup.sqlite3>.
 Achtung! Sie überschreiben Ihre Daten. Wenn Sie Ihre Daten noch benötigen, erstellen Sie vorher eine
-Datenbank-Kopie.  
+Datenbank-Kopie.
+
 **Demo-Daten laden**: Zum Ausprobieren der App können Sie eine integrierte Demodatenbank mit
-Beispiel-Checklisten und -Protokollen laden. Achtung! Sie überschreiben Ihre Daten. Wenn Sie Ihre
-Daten noch benötigen, erstellen Sie vorher eine Datenbank-Kopie. **Datenbank zurücksetzen**: Setzen
-Sie die Datenbank auf den Auslieferungsstand zurück. Achtung! Sie überschreiben Ihre Daten. Wenn Sie
-Ihre Daten noch benötigen, erstellen Sie vorher eine Datenbank-Kopie. **App-Cache leeren**: Löschen
-Sie den App-Cache. Sie löschen damit keine Einstellungen oder relevante Daten.
+Beispiel-Checklisten und -Protokollen laden.
+Achtung! Sie überschreiben Ihre Daten. Wenn Sie Ihre Daten noch benötigen, erstellen Sie vorher eine
+Datenbank-Kopie.
+
+**Datenbank zurücksetzen**: Setzen Sie die Datenbank auf den Auslieferungsstand zurück.
+Achtung! Sie überschreiben Ihre Daten. Wenn Sie Ihre Daten noch benötigen, erstellen Sie vorher eine
+Datenbank-Kopie.
+
+**App-Cache leeren**: Löschen Sie den App-Cache. Sie löschen damit keine Einstellungen oder
+relevante Daten.
 
 [Nach oben ↑](#my-checks---benutzerhilfe)
 
