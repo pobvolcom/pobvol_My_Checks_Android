@@ -50,7 +50,7 @@ werden – erstellen Sie bei Bedarf vorher eine Sicherungskopie.
 
 ## Einstellungen
 
-Klicken Sie im Dashboard auf auf das Menü-Symbol und wählen Sie im Menü "Einstellungen".
+Klicken Sie im Dashboard auf das Menü-Symbol und wählen Sie im Menü "Einstellungen".
 Es öffnet sich der Dialog "Allgemeine Einstellungen".
 
 Passen Sie das Erscheinungsbild, die bevorzugte Sprache und die Kategorien an Ihre Bedürfnisse an.
