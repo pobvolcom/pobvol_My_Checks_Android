@@ -101,6 +101,13 @@ ein Fenster, in welchem Sie die Löschung bestätigen müssen. Das Löschen eine
 automatisch die zugehörigen Fragen. Bitte beachten Sie: Checklisten, zu denen bereits ein Protokoll
 erfasst wurde, können nicht gelöscht werden.
 
+**Prüfungsprotokolle anzeigen und Prüfung hinzufügen**: Tippen Sie auf eine Checkliste, öffnet sich
+der Bildschirm "Meine Protokolle". Dieser listet die erfassten Protokolle für die gewählte
+Checkliste. Klicken Sie auf den **`+`** Button in der unteren rechten Ecke um ein Protokoll
+hinzuzufügen.
+Weitere Informationen finden Sie im
+Kapitel [Prüfungen durchführen und Ergebnisse erfassen](#prüfungen-durchführen-und-ergebnisse-erfassen).
+
 **Chart anzeigen**: Wurden zu einer Checkliste mindestens 3 Protokolle erfasst, wird das
 Chart-Symbol (📋) angezeigt. Mit diesem Icon öffnen Sie den Chart-Bildschirm. Dieser zeigt in einem
 ersten Chart, wie viele Prüfberichte pro Tag erfasst wurden. Enthält die Checkliste eine
@@ -108,10 +115,6 @@ Nummernfrage, zeigt ein zweites Chart die Kurve für den ersten Nummernwert. Ent
 zwei Nummernfragen, zeigt ein drittes Chart die Kurven für die ersten beiden Nummernwerte.
 
 <img src="./images/de/charts.jpg" width="100%" alt="Statistik-Diagramme">
-
-**Prüfungsprotokolle anzeigen und Prüfung hinzufügen**: Tippen Sie auf eine Checkliste, öffnet sich
-der Bildschirm "Meine Protokolle". Dieser listet die erfassten Protokolle für die gewählte
-Checkliste. Hier können Sie auch Protokolle hinzufügen.
 
 [Nach oben ↑](#my-checks---benutzerhilfe)
 
@@ -128,31 +131,32 @@ einfache Auswahlliste, Mehrfachauswahlliste, NFC und QR-Code.
 
 - **Text**: Flexible Texteingaben. Kurze Texteingaben werden im PDF rechtsbündig ausgegeben. Längere
   Texteingaben und Eingaben über mehrere Zeilen werden linksbündig ausgegeben.
--
+
 - **Zahl**: Eingabe von numerischen Werten. Sie können einen Minimum- und einen Maximumwert
   zuordnen. Diese dürfen dann bei der Eingabe nicht unter- bzw. überschritten werden.
--
+
 - **Datum**: Auswahl eines Datums über den Kalender-Dialog im sprachabhängigen Datumsformat.
+
 - **Datum & Uhrzeit (Datum_Zeit)**: Auswahl von Datum und Uhrzeit über Kalender- und Uhrzeit-Dialog
   im sprachabhängigen Format.
--
+
 - **Kontrollkästchen**: Ja/Nein-Umschalter.
--
+
 - **Auswahlliste**: Mögliche Optionen müssen kommagetrennt erfasst werden. Eine Option wird dann
   beim Ausfüllen der Checkliste ausgewählt. Man kann auch Hintergrundfarben (grün, gelb oder rot)
   angeben, indem man Farbtags in Klammern einfügt, wie zum Beispiel
   `ohne erkennbare Mängel [grün], Reparatur erforderlich [rot]` oder `Mängel beseitigt [gelb]`. Im
   PDF-Export wird die ausgewählte Option mit einem farblich hervorgehobenen Hintergrundfeld
   gedruckt.
--
+
 - **Mehrfachauswahl**: Mögliche Optionen müssen kommagetrennt erfasst werden. Eine oder mehrere
   Optionen werden dann beim Ausfüllen der Checkliste ausgewählt. Man kann auch Hintergrundfarben
   (grün, gelb oder rot) angeben, indem man Farbtags in Klammern einfügt, wie zum Beispiel
   `Option 1 [grün], Option 2 [rot]` oder `Option 3 [gelb]`. Im PDF-Export wird die ausgewählte
   Option mit einem farblich hervorgehobenen Hintergrundfeld gedruckt.
--
+
 - **NFC**: Physische NFC-Tags auslesen und die Daten übernehmen.
--
+
 - **QR-Code**: QR-Codes mit der Kamera scannen und den enthaltenen Wert in das Antwortfeld
   übernehmen.
 
