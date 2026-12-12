@@ -14,7 +14,10 @@ programmiert werden. Deutsch, Englisch, Spanisch und Französisch werden unterst
 ## Inhalt
 
 - 🔗 [Dashboard](#dashboard)
+- 🔗 [Datenbankverwaltung](#datenbankverwaltung)
 - 🔗 [Ihre Einstellungen](#ihre-einstellungen)
+- 🔗 [PDF-Designer](#pdf-designer)
+- 🔗 [Textbausteine](#textbausteine)
 - 🔗 [Meine Checklisten](#meine-checklisten)
 - 🔗 [Checkpunkte / Fragen](#checkpunkte--fragen)
 - 🔗 [Meine Protokolle](#meine-protokolle)
@@ -30,7 +33,7 @@ programmiert werden. Deutsch, Englisch, Spanisch und Französisch werden unterst
 
 Das Dashboard ist Ihr Startpunkt.
 
-<img src="./images/de/dashboard.jpg" width="100%" alt="Dashboard">
+<img src="./images/de/dashboard.jpg" alt="Dashboard">
 
 Navigieren Sie mit den Karten zu Ihren [Checklisten](#Meine-Checklisten)
 und [Protokollen](#meine-protokolle).
@@ -133,7 +136,7 @@ ein Fenster, in welchem Sie die Löschung bestätigen müssen.
 Klicken Sie im Dashboard auf die Karte "Meine Checklisten" und öffnen Sie damit den entsprechenden
 Bildschirm.
 
-<img src="./images/de/my-checklists.jpg" width="100%" alt="Meine Checklisten">
+<img src="./images/de/my-checklists.jpg" alt="Meine Checklisten">
 
 **Checkliste hinzufügen**: Neue Checklisten erstellen Sie recht schnell. Klicken Sie einfach auf den
 **`+`** Button in der unteren rechten Ecke. Es öffnet sich der Dialog "Checkliste hinzufügen".
@@ -178,7 +181,7 @@ ersten Chart, wie viele Prüfberichte pro Tag erfasst wurden. Enthält die Check
 Nummernfrage, zeigt ein zweites Chart die Kurve für den ersten Nummernwert. Enthält die Checkliste
 zwei Nummernfragen, zeigt ein drittes Chart die Kurven für die ersten beiden Nummernwerte.
 
-<img src="./images/de/charts.jpg" width="100%" alt="Statistik-Diagramme">
+<img src="./images/de/charts.jpg" alt="Statistik-Diagramme">
 
 [Nach oben ↑](#my-checks---benutzerhilfe)
 
@@ -188,7 +191,7 @@ zwei Nummernfragen, zeigt ein drittes Chart die Kurven für die ersten beiden Nu
 
 Auf diesem Bildschirm verwalten Sie die Checkpunkte und Fragen einer Checkliste.
 
-<img src="./images/de/checkpoints-questions.jpg" width="100%" alt="Checkpunkte / Fragen">
+<img src="./images/de/checkpoints-questions.jpg" alt="Checkpunkte / Fragen">
 
 Dazu werden folgende Antworttypen unterstützt: Text, Zahl, Datum, Datum & Uhrzeit, Kontrollkästchen,
 einfache Auswahlliste, Mehrfachauswahlliste, NFC und QR-Code.
@@ -255,7 +258,7 @@ ein Fenster, in welchem Sie die Löschung bestätigen müssen.
 Klicken Sie im Dashboard auf die Karte "Meine Protokolle" und öffnen Sie damit den entsprechenden
 Bildschirm.
 
-<img src="./images/de/my-logs.jpg" width="100%" alt="Meine Protokolle">
+<img src="./images/de/my-logs.jpg" alt="Meine Protokolle">
 
 Sehen Sie aufgezeichnete Protokolle an, filtern Sie die Liste, bearbeiten Sie Ihre
 Antworten und erstellen Sie sofort Ihren DIN A4 PDF-Bericht.
@@ -291,7 +294,7 @@ bevor Sie auf das PDF-Icon klicken.
 
 [Nach oben ↑](#my-checks---benutzerhilfe)
 
-<img src="./images/de/pdf.jpg" width="100%" alt="PDF-Bericht">
+<img src="./images/de/pdf.jpg" alt="PDF-Bericht">
 
 ---
 
@@ -303,7 +306,7 @@ Protokolle".
 Hier starten Sie die Erfassung einer Prüfung mit einem Klick auf das "+"-Zeichen unten rechts.
 Es öffnet sich das Formular "Checkliste ausfüllen".
 
-<img src="./images/de/fill-out-checklist.jpg" width="100%" alt="Checkliste ausfüllen">
+<img src="./images/de/fill-out-checklist.jpg" alt="Checkliste ausfüllen">
 
 - **Prüfer**: Der Prüfer wurde automatisch aus den Einstellungen ausgefüllt. Sie können diesen
   ändern.
