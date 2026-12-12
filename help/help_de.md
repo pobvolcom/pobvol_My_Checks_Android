@@ -346,7 +346,7 @@ Es öffnet sich das Formular "Checkliste ausfüllen".
 - **Bild hinzufügen**: Tippen Sie auf das Icon "Bild aufnehmen" oder das Icon "Bild hochladen", um
   ein Foto zu einer Antwort hinzuzufügen. Bilder werden in dem abgesicherten App-Ordner
   (`/data/data/com.pobvol.mychecks`) gespeichert. Legen Sie über die Icons "S", "M", "L" fest, in
-  welcher Größe ein Bild im PDF-Dokument ausgegeben werden soll (Standard: S = 100px, M = 200px, L =
+  welcher Größe ein Bild im PDF-Dokument ausgegeben werden soll (Standard: S = 75px, M = 150px, L =
   300px). Das können Sie pro Bild / Antwort individuell festlegen.
 
 - **PDF- und SQL-Dateien**: PDF- und SQL-Dateien werden für vollständig ausgefüllte Checklisten
@@ -376,11 +376,14 @@ Sonderzeichen müssen URL-codiert werden.)*
 
 - **Checkliste auswählen**: `checklist` (oder `checklistId`, `id`, `title`) – sucht nach ID oder
   Titelbestandteil.
+
 - **Kopfdaten vorbelegen**: `prüfer` (`pruefer`, `inspector`), `prüfort` (`pruefort`, `standort`,
   `halle`, `location`), `datum` (`date`), `notizen` (`notes`, `bemerkung`, `hinweis`),
   `seriennummer` (`deviceId`, `device`, `snr`, `serial`).
+
 - **Eigene Checkpunkte vorbelegen**: Jeder zusätzliche Parameter, dessen Name dem Titel eines
   Checkpunkts entspricht (oder darin enthalten ist), belegt dessen Antwortfeld automatisch vor.
+
 - **Praxistipp**: Tabellenkalkulationen wie Excel oder Google Sheets blockieren benutzerdefinierte
   URL-Schemas aus Sicherheitsgründen. Nutzen Sie stattdessen HTML-Dateien im Browser oder QR-Codes
   (ein Beispiel mit Excel-Testplan und PowerShell-Skript befindet sich im GitHub-Repository unter
