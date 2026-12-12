@@ -44,14 +44,15 @@ usuario:** [Español](help/help_es.md) | [English](help/help_en.md) | [Deutsch](
 * 📝 **Bloques de texto (*Text Blocks*):**
     * Cree, organice e inserte textos estándar reutilizables para defectos recurrentes o
       confirmaciones sin fallos de forma fluida y sin interrupciones de teclado.
-* ⚙️ **Configuración, localización y actualizaciones:**
+* ⚙️ **Configuración y localización:**
   * Interfaz multilingüe (inglés, alemán, español, francés) y soporte de temas (Sistema, Claro, Oscuro).
   * Nombre predeterminado del inspector configurable, comentarios de voz (TTS) y categorías personalizadas.
-  * Comprobador de **actualizaciones de GitHub** integrado para detectar nuevos lanzamientos, ver
-    notas de versión, descargar APK con barra de progreso e iniciar actualizaciones desde la
-    aplicación.
 * 💾 **Base de datos y copias de seguridad:**
   * Capacidad 100 % sin conexión con exportación/importación local de copias de seguridad, restablecimiento de base de datos y datos de demostración integrados.
+* 🔗 **Deep Links:**
+  * Abra listas de verificación directamente mediante `pobvolmychecks://fill?...` (o
+    `mychecks://fill?...`) con inspector, ubicación, fecha, notas y respuestas coincidentes
+    precompletadas.
 
 ---
 

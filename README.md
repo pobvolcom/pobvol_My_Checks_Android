@@ -43,13 +43,14 @@ Help:** [English](help/help_en.md) | [Deutsch](help/help_de.md) | [Español](hel
 * 📝 **Text Blocks (*Text Blocks*):**
     * Create, organize, and insert reusable standard texts for recurring defects or pass
       confirmations without UI interruption.
-* ⚙️ **Settings, Localization & Updates:**
+* ⚙️ **Settings & Localization:**
   * Multi-language interface (English, German, Spanish, French) and theme support (System, Light, Dark).
   * Configurable default inspector name, Text-to-Speech (TTS) voice feedback, and custom categories.
-  * Built-in **GitHub update checker** to detect new releases, view update notes, download APKs with
-    live progress, and launch in-app updates.
 * 💾 **Database & Backup:**
   * Full offline capability with local backup export/import, database reset, and built-in demo data.
+* 🔗 **Deep Links:**
+    * Launch specific checklists directly via `pobvolmychecks://fill?...` (or `mychecks://fill?...`)
+      with pre-filled inspector, location, date, notes, and matching checkpoint answers.
 
 ---
 

@@ -7,37 +7,22 @@
 
 Mit der Android-App **pobvol My Checks** können Sie ganz einfach und schnell eigene Checklisten mit
 Kontrollpunkten und Fragen erstellen und anschließend die Ergebnisse von Prüfungen und anderen
-Aktivitäten festhalten, analysieren und in PDF-Protokollen ausgeben. Alle erfassten Daten werden
+Aktivitäten festhalten und in PDF-Protokollen ausgeben. Alle erfassten Daten werden
 automatisch in SQL-Dateien gesichert. Datenstrukturen müssen nicht mit großem Aufwand in Datenbanken
 programmiert werden. Deutsch, Englisch, Spanisch und Französisch werden unterstützt.
 
 ## Inhalt
 
-- 🔗 [Screenshots](#screenshots)
 - 🔗 [Dashboard & Navigation](#dashboard--navigation)
 - 🔗 [Einstellungen](#einstellungen)
 - 🔗 [Meine Checklisten](#meine-checklisten)
 - 🔗 [Checkpunkte / Fragen](#checkpunkte--fragen)
 - 🔗 [Meine Protokolle](#meine-protokolle)
 - 🔗 [Prüfungen durchführen und Ergebnisse erfassen](#prüfungen-durchführen-und-ergebnisse-erfassen)
+- 🔗 [Deeplinks](#deeplinks)
 - 🔗 [Datensicherheit](#datensicherheit)
 - 🔗 [Technik / Architektur](#technik--architektur)
 - 🔗 [Lizenz und Copyright](#lizenz-und-copyright)
-
----
-
-## Screenshots
-
-![Startbildschirm](./images/de/start.jpg)
-![Dashboard](./images/de/dashboard.jpg)
-![Meine Checklisten](./images/de/my-checklists.jpg)
-![Checkpunkte / Fragen](./images/de/checkpoints-questions.jpg)
-![Checkliste ausfüllen](./images/de/fill-out-checklist.jpg)
-![Meine Protokolle](./images/de/my-logs.jpg)
-![PDF-Bericht](./images/de/pdf.jpg)
-![Statistik-Diagramme](./images/de/charts.jpg)
-
-[Nach oben ↑](#my-checks---benutzerhilfe)
 
 ---
 
@@ -45,11 +30,13 @@ programmiert werden. Deutsch, Englisch, Spanisch und Französisch werden unterst
 
 ![Dashboard](./images/de/dashboard.jpg)
 
-Das Dashboard ist Ihr Startpunkt. Navigieren Sie mit den Karten zu Ihren Checklisten und Protokollen
-und greifen Sie über die obere Leiste auf Einstellungen und Hilfe zu.
+Das Dashboard ist Ihr Startpunkt.
 
-Über das Menüsymbol oben links sehen Sie die Lizenzvereinbarung, verwalten Ihre eigenen Textblöcke,
-verwalten die Datenbank und schließen die App.
+Navigieren Sie mit den Karten zu Ihren Checklisten und Protokollen.
+
+Über das Menüsymbol oben links öffnen Sie ein Menü. Hier haben Sie Zugriff auf die
+Lizenzvereinbarung, die Datenbankverwaltung, Ihre Einstellungen, den PDF-Designer, Ihre
+Textbausteine und die Benutzerhilfe. Sie können hier auch die App schließen.
 
 [Nach oben ↑](#my-checks---benutzerhilfe)
 
@@ -260,6 +247,36 @@ Bildschirm. Mit einem Klick auf eine Checklistenkarte starten Sie die Erfassung 
   gespeichert. Eine SQL-Datei wird im Ordner `Download/pobvolMyChecks/sql` gespeichert. Für jede
   SQL-Datei wird zusätzlich eine Datei mit der entsprechenden Checksumme im sql-Ordner gespeichert.
   Wurden Bilder hinzugefügt, werden diese ebenfalls in den sql-Ordner kopiert.
+
+[Nach oben ↑](#my-checks---benutzerhilfe)
+
+---
+
+## Deeplinks
+
+Über **Deeplinks** können Sie eine bestimmte Checkliste direkt von außen (z. B. aus einer
+HTML-Aufgabenliste im Browser oder über einen QR-Code) starten und Felder automatisch vorbelegen.
+
+**Aufbau:**
+
+```text
+pobvolmychecks://fill?checklist=UVV&prüfer=Max&prüfort=Halle%201&notizen=Leiter%2012
+```
+
+*(Alternativ wird auch das Schema `mychecks://fill?...` unterstützt. Werte mit Leer- oder
+Sonderzeichen müssen URL-codiert werden.)*
+
+- **Checkliste auswählen**: `checklist` (oder `checklistId`, `id`, `title`) – sucht nach ID oder
+  Titelbestandteil.
+- **Kopfdaten vorbelegen**: `prüfer` (`pruefer`, `inspector`), `prüfort` (`pruefort`, `standort`,
+  `halle`, `location`), `datum` (`date`), `notizen` (`notes`, `bemerkung`, `hinweis`),
+  `seriennummer` (`deviceId`, `device`, `snr`, `serial`).
+- **Eigene Checkpunkte vorbelegen**: Jeder zusätzliche Parameter, dessen Name dem Titel eines
+  Checkpunkts entspricht (oder darin enthalten ist), belegt dessen Antwortfeld automatisch vor.
+- **Praxistipp**: Tabellenkalkulationen wie Excel oder Google Sheets blockieren benutzerdefinierte
+  URL-Schemas aus Sicherheitsgründen. Nutzen Sie stattdessen HTML-Dateien im Browser oder QR-Codes
+  (ein Beispiel mit Excel-Testplan und PowerShell-Skript befindet sich im GitHub-Repository unter
+  `middleware/deep_link_test`).
 
 [Nach oben ↑](#my-checks---benutzerhilfe)
 

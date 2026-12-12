@@ -6,38 +6,23 @@
 <img src="./images/pobvol_my_checks.png" width="100" alt="pobvol My Checks">
 
 With the Android app **pobvol My Checks**, you can easily and quickly create custom checklists with
-checkpoints and questions, and then record, analyze, and output the results of inspections and other
+checkpoints and questions, and then record and output the results of inspections and other
 activities in PDF reports. All captured data is automatically backed up in SQL files. Data
 structures do not need to be programmed in databases with great effort. German, English, Spanish,
 and French are supported.
 
 ## Contents
 
-- 🔗 [Screenshots](#screenshots)
 - 🔗 [Dashboard & Navigation](#dashboard--navigation)
 - 🔗 [Settings](#settings)
 - 🔗 [My Checklists](#my-checklists)
 - 🔗 [Checkpoints / Questions](#checkpoints--questions)
 - 🔗 [My Logs & PDF and SQL Export](#my-logs)
 - 🔗 [Performing Inspections & Recording Results](#performing-inspections--recording-results)
+- 🔗 [Deep Links](#deep-links)
 - 🔗 [Privacy, Data Security & Export](#privacy-data-security--export)
 - 🔗 [Technology / Architecture](#technology--architecture)
 - 🔗 [Copyright](#copyright)
-
----
-
-## Screenshots
-
-![Dashboard](./images/en/dashboard.png)
-![My Checklists](./images/en/my-checklists.png)
-![Checkpoints / Questions](./images/en/checkpoints-questions.png)
-![Fill out Checklist](./images/en/fill-out-checklist.png)
-![My Logs](./images/en/my-logs.png)
-![PDF Report](./images/en/pdf.png)
-![Charts](./images/en/charts.png)
-![Text Blocks](./images/en/text-blocks.png)
-
-[Top ↑](#my-checks---user-help)
 
 ---
 
@@ -45,11 +30,13 @@ and French are supported.
 
 ![Dashboard Screen](./images/en/dashboard.png)
 
-The dashboard is your starting point. Use the cards to navigate to your checklists and logs, and
-access settings and help via the top bar.
+The dashboard is your starting point.
 
-With the menu icon in the upper left corner you can view the license agreement, manage your own text
-blocks, manage the database, and exit the app.
+Use the cards to navigate to your checklists and protocols.
+
+Use the menu icon at the top left to open a menu. Here you have access to the license agreement,
+database management, your settings, the PDF designer, your text modules, and user help. You can also
+close the app here.
 
 [Top ↑](#my-checks---user-help)
 
@@ -228,6 +215,35 @@ inspection. The "Fill out checklist" form opens.
 - **PDF and SQL Files**: PDF and SQL files are automatically created for fully completed checklists
   as soon as all required data is saved. PDF files are saved in `Download/pobvolMyChecks/pdf` and
   SQL files (along with checksum files and copied images) in `Download/pobvolMyChecks/sql`.
+
+[Top ↑](#my-checks---user-help)
+
+---
+
+## Deep Links
+
+With **Deep Links**, you can launch a specific checklist directly from outside the app (for example,
+from an HTML task list opened in a browser or via a QR code) and automatically pre-fill fields.
+
+**Format:**
+
+```text
+pobvolmychecks://fill?checklist=UVV&inspector=Max&location=Hall%201&notes=Ladder%2012
+```
+
+*(The scheme `mychecks://fill?...` is also supported. Values containing spaces or special characters
+must be URL-encoded.)*
+
+- **Select checklist**: `checklist` (or `checklistId`, `id`, `title`) – matches by ID or part of the
+  title.
+- **Pre-fill header fields**: `inspector`, `location`, `date`, `notes`, `deviceId` (`device`, `snr`,
+  `serial`).
+- **Pre-fill custom checkpoints/questions**: Any additional query parameter whose name matches (or
+  is contained in) a question's title automatically pre-fills that answer field.
+- **Practical tip**: Spreadsheet apps like Excel or Google Sheets block custom URL schemes for
+  security reasons. Opening generated HTML files in a browser or scanning QR codes works best (a
+  sample Excel test plan and PowerShell generator are included in the GitHub repository under
+  `middleware/deep_link_test`).
 
 [Top ↑](#my-checks---user-help)
 

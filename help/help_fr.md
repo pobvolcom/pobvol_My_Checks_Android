@@ -7,37 +7,22 @@
 
 Avec l'application Android **pobvol My Checks**, vous pouvez facilement et rapidement créer des
 listes de contrôle personnalisées avec des points de contrôle et des questions, et ensuite
-enregistrer, analyser et exporter les résultats des inspections dans des rapports PDF. Toutes les
+enregistrer, et exporter les résultats des inspections dans des rapports PDF. Toutes les
 données sont sauvegardées automatiquement dans des fichiers SQL. Langues prises en charge :
 allemand, anglais, espagnol et français.
 
 ## Sommaire
 
-- 🔗 [Captures d'écran](#captures-décran)
 - 🔗 [Tableau de bord & Navigation](#tableau-de-bord--navigation)
 - 🔗 [Paramètres](#paramètres)
 - 🔗 [Mes Listes de Contrôle](#mes-listes-de-contrôle)
 - 🔗 [Points de contrôle / Questions](#points-de-contrôle--questions)
 - 🔗 [Mes Journaux](#mes-journaux)
 - 🔗 [Effectuer des Inspections](#effectuer-des-inspections)
+- 🔗 [Deep Links](#deep-links)
 - 🔗 [Sécurité des données & Export](#sécurité-des-données--export)
 - 🔗 [Technologie / Architecture](#technologie--architecture)
 - 🔗 [Copyright](#copyright)
-
----
-
-## Captures d'écran
-
-![Tableau de bord](./images/fr/dashboard.png)
-![Mes Listes de Contrôle](./images/fr/my-checklists.png)
-![Points de contrôle / Questions](./images/fr/checkpoints-questions.png)
-![Remplir la liste de contrôle](./images/fr/fill-out-checklist.png)
-![Mes Journaux](./images/fr/my-logs.png)
-![Rapport PDF](./images/fr/pdf.png)
-![Graphiques](./images/fr/charts.png)
-![Blocs de texte](./images/fr/text-blocks.png)
-
-[Haut ↑](#my-checks---aide-utilisateur)
 
 ---
 
@@ -238,6 +223,36 @@ contrôle pour démarrer une inspection. Le formulaire « Remplir la liste de co
 - **Fichiers PDF et SQL** : Les fichiers PDF et SQL sont créés automatiquement dès qu'une liste
   complétée est enregistrée, respectivement dans `Download/pobvolMyChecks/pdf` et
   `Download/pobvolMyChecks/sql` (avec les fichiers de somme de contrôle et les copies d'images).
+
+[Haut ↑](#my-checks---aide-utilisateur)
+
+---
+
+## Deep Links
+
+Grâce aux **Deep Links**, vous pouvez lancer directement une liste de contrôle depuis l'extérieur de
+l'application (par exemple depuis une liste de tâches HTML ouverte dans un navigateur ou via un code
+QR) et pré-remplir automatiquement des champs.
+
+**Format :**
+
+```text
+pobvolmychecks://fill?checklist=UVV&inspector=Max&location=Hall%201&notes=Echelle%2012
+```
+
+*(Le schéma `mychecks://fill?...` est également pris en charge. Les valeurs contenant des espaces ou
+des caractères spéciaux doivent être encodées en URL.)*
+
+- **Sélectionner la liste de contrôle** : `checklist` (ou `checklistId`, `id`, `title`) – recherche
+  par identifiant ou partie du titre.
+- **Pré-remplir les champs d'en-tête** : `inspector`, `location`, `date`, `notes`, `deviceId`
+  (`device`, `snr`, `serial`).
+- **Pré-remplir des points de contrôle/questions** : Tout paramètre supplémentaire dont le nom
+  correspond au titre d'une question pré-remplit automatiquement le champ de réponse.
+- **Conseil pratique** : Les tableurs comme Excel ou Google Sheets bloquent les schémas URL
+  personnalisés pour des raisons de sécurité. Privilégiez l'ouverture de fichiers HTML dans un
+  navigateur ou les codes QR (un exemple avec Excel et PowerShell est disponible sur GitHub dans
+  `middleware/deep_link_test`).
 
 [Haut ↑](#my-checks---aide-utilisateur)
 

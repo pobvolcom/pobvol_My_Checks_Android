@@ -50,13 +50,14 @@
 * 📝 **Textbausteine (*Text Blocks*):**
     * Wiederverwendbare Standardtexte für wiederkehrende Mängel oder Bestätigungen mängelfreier
       Prüfungen nahtlos ohne Tastaturunterbrechung erstellen, organisieren und einfügen.
-* ⚙️ **Einstellungen, Lokalisierung & Updates:**
+* ⚙️ **Einstellungen & Lokalisierung:**
   * Mehrsprachige Benutzeroberfläche (Englisch, Deutsch, Spanisch, Französisch) und Design-Unterstützung (System, Hell, Dunkel).
   * Konfigurierbarer Standard-Prüfername, Sprachausgabe (TTS) und eigene Kategorien.
-  * Integrierte **GitHub-Update-Prüfung** zum Erkennen neuer Releases, Anzeigen von Release-Notes,
-    Herunterladen von APKs mit Fortschrittsanzeige und Starten von In-App-Updates.
 * 💾 **Datenbank & Backup:**
   * Vollständige Offline-Funktionalität mit lokalem Export/Import von Sicherungskopien, Zurücksetzen der Datenbank und integrierten Beispieldaten.
+* 🔗 **Deeplinks:**
+    * Checklisten direkt per `pobvolmychecks://fill?...` (oder `mychecks://fill?...`) öffnen und
+      Prüfer, Prüfort, Datum, Notizen sowie passende Checkpunkte automatisch vorbelegen.
 
 ---
 

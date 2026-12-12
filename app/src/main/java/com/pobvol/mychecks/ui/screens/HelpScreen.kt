@@ -11,10 +11,13 @@ import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -87,6 +90,7 @@ import com.mikepenz.markdown.model.ImageWidth
 import com.mikepenz.markdown.model.MarkdownTypography
 import com.mikepenz.markdown.model.PlaceholderConfig
 import com.mikepenz.markdown.model.State
+import com.mikepenz.markdown.model.markdownPadding
 import com.mikepenz.markdown.model.rememberMarkdownState
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.repository.ThemeMode
@@ -94,6 +98,7 @@ import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
 import kotlinx.coroutines.launch
 import org.intellij.markdown.MarkdownElementTypes
+import org.intellij.markdown.MarkdownTokenTypes
 import org.intellij.markdown.ast.ASTNode
 import java.net.URLDecoder
 
@@ -175,7 +180,8 @@ fun HelpScreen(
 
     val headingIndexBySlug = remember(parsedState) {
         val successState = parsedState as? State.Success ?: return@remember emptyMap()
-        buildHeadingIndexBySlug(successState.node.children, successState.content)
+        val visibleNodes = filterVisibleMarkdownNodes(successState.node.children)
+        buildHeadingIndexBySlug(visibleNodes, successState.content)
     }
 
     val helpUriHandler =
@@ -292,8 +298,15 @@ fun HelpScreen(
         }
     }
 
+    val scale = textZoomPercent / 100f
     val colors = markdownColor(darkTheme = darkTheme)
-    val typography = scaledMarkdownTypography(scale = textZoomPercent / 100f)
+    val typography = scaledMarkdownTypography(scale = scale)
+    val padding = markdownPadding(
+        block = (12 * scale).dp,
+        list = (8 * scale).dp,
+        listItemTop = (4 * scale).dp,
+        listItemBottom = (4 * scale).dp,
+    )
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -347,6 +360,7 @@ fun HelpScreen(
                 state = parsedState,
                 colors = colors,
                 typography = typography,
+                padding = padding,
                 imageTransformer = assetImageTransformer,
                 modifier = Modifier
                     .fillMaxSize()
@@ -360,18 +374,38 @@ fun HelpScreen(
                     }
                 },
                 success = { state, components, successModifier ->
-                    val nodes = remember(state.node) { state.node.children }
+                    val nodes = remember(state.node) {
+                        filterVisibleMarkdownNodes(state.node.children)
+                    }
                     LazyColumn(
                         state = listState,
                         modifier = successModifier.fillMaxSize(),
-                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
+                        verticalArrangement = Arrangement.spacedBy((14 * scale).dp),
                     ) {
                         items(
                             items = nodes,
                             key = { node -> node.startOffset },
                             contentType = { node -> node.type },
                         ) { node ->
-                            MarkdownElement(node, components, state.content)
+                            if (isHeadingNode(node) && node !== nodes.firstOrNull()) {
+                                Column {
+                                    Spacer(Modifier.height((6 * scale).dp))
+                                    MarkdownElement(
+                                        node = node,
+                                        components = components,
+                                        content = state.content,
+                                        includeSpacer = false,
+                                    )
+                                }
+                            } else {
+                                MarkdownElement(
+                                    node = node,
+                                    components = components,
+                                    content = state.content,
+                                    includeSpacer = false,
+                                )
+                            }
                         }
                     }
                 },
@@ -568,6 +602,25 @@ private fun resolveHelpImageUri(link: String): String {
         }
     }
     return ANDROID_ASSET_BASE_URI + segments.joinToString("/")
+}
+
+private fun filterVisibleMarkdownNodes(nodes: List<ASTNode>): List<ASTNode> =
+    nodes.filter {
+        it.type != MarkdownTokenTypes.EOL && it.type != MarkdownTokenTypes.WHITE_SPACE
+    }
+
+private fun isHeadingNode(node: ASTNode): Boolean = when (node.type) {
+    MarkdownElementTypes.ATX_1,
+    MarkdownElementTypes.ATX_2,
+    MarkdownElementTypes.ATX_3,
+    MarkdownElementTypes.ATX_4,
+    MarkdownElementTypes.ATX_5,
+    MarkdownElementTypes.ATX_6,
+    MarkdownElementTypes.SETEXT_1,
+    MarkdownElementTypes.SETEXT_2,
+        -> true
+
+    else -> false
 }
 
 private fun buildHeadingIndexBySlug(nodes: List<ASTNode>, content: String): Map<String, Int> {

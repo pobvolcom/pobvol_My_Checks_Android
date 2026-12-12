@@ -6,37 +6,22 @@
 <img src="./images/pobvol_my_checks.png" width="100" alt="pobvol My Checks">
 
 Con la aplicación de Android **pobvol My Checks**, puede crear rápida y fácilmente listas de control
-personalizadas con puntos de control y preguntas, y luego registrar, analizar y exportar los
+personalizadas con puntos de control y preguntas, y luego registrar, y exportar los
 resultados de inspecciones en informes PDF. Todos los datos se respaldan automáticamente en archivos
 SQL. Idiomas admitidos: alemán, inglés, español y francés.
 
 ## Contenido
 
-- 🔗 [Capturas de pantalla](#capturas-de-pantalla)
 - 🔗 [Panel y Navegación](#panel-y-navegación)
 - 🔗 [Configuración](#configuración)
 - 🔗 [Mis Listas de Control](#mis-listas-de-control)
 - 🔗 [Puntos de control / Preguntas](#puntos-de-control--preguntas)
 - 🔗 [Mis Registros](#mis-registros)
 - 🔗 [Realizar Inspecciones](#realizar-inspecciones)
+- 🔗 [Deep Links](#deep-links)
 - 🔗 [Seguridad de Datos y Exportación](#seguridad-de-datos-y-exportación)
 - 🔗 [Tecnología / Arquitectura](#tecnología--arquitectura)
 - 🔗 [Copyright](#copyright)
-
----
-
-## Capturas de pantalla
-
-![Panel](./images/es/dashboard.png)
-![Mis Listas de Control](./images/es/my-checklists.png)
-![Puntos de control / Preguntas](./images/es/checkpoints-questions.png)
-![Rellenar lista de control](./images/es/fill-out-checklist.png)
-![Mis Registros](./images/es/my-logs.png)
-![Informe PDF](./images/es/pdf.png)
-![Gráficos](./images/es/charts.png)
-![Bloques de texto](./images/es/text-blocks.png)
-
-[Inicio ↑](#my-checks---ayuda-del-usuario)
 
 ---
 
@@ -44,11 +29,13 @@ SQL. Idiomas admitidos: alemán, inglés, español y francés.
 
 ![Panel](./images/es/dashboard.png)
 
-El panel de control es tu punto de partida. Usa las tarjetas para navegar hasta tus listas de
-control y registros, y accede a Configuración y Ayuda desde la barra superior.
+El panel es tu punto de partida.
 
-Con el icono del menú en la esquina superior izquierda puedes ver el acuerdo de licencia, gestionar
-tus propios bloques de texto, gestionar la base de datos y cerrar la app.
+Utiliza las tarjetas para acceder a tus listas de comprobación y protocolos.
+
+Utiliza el icono del menú en la parte superior izquierda para abrir un menú. Aquí tienes acceso al
+acuerdo de licencia, la gestión de bases de datos, tus configuraciones, el diseñador de PDF, tus
+módulos de texto y la ayuda del usuario. También puedes cerrar la app aquí.
 
 [Inicio ↑](#my-checks---ayuda-del-usuario)
 
@@ -238,6 +225,36 @@ control para iniciar una inspección. Se abre el formulario "Rellenar lista de c
 - **Archivos PDF y SQL**: Los archivos PDF y SQL se crean automáticamente al guardar una lista
   completada. Los PDF se guardan en `Download/pobvolMyChecks/pdf` y los SQL (con sus sumas de
   comprobación y copias de imágenes) en `Download/pobvolMyChecks/sql`.
+
+[Inicio ↑](#my-checks---ayuda-del-usuario)
+
+---
+
+## Deep Links
+
+Con los **Deep Links** puede iniciar una lista de control directamente desde fuera de la app (por
+ejemplo, desde una lista de tareas HTML en el navegador o mediante un código QR) y rellenar campos
+automáticamente.
+
+**Formato:**
+
+```text
+pobvolmychecks://fill?checklist=UVV&inspector=Max&location=Nave%201&notes=Escalera%2012
+```
+
+*(También se admite el esquema `mychecks://fill?...`. Los valores con espacios o caracteres
+especiales deben ir codificados en URL.)*
+
+- **Seleccionar lista de control**: `checklist` (o `checklistId`, `id`, `title`) – busca por ID o
+  parte del título.
+- **Precompletar campos de cabecera**: `inspector`, `location`, `date`, `notes`, `deviceId`
+  (`device`, `snr`, `serial`).
+- **Precompletar puntos de control/preguntas**: Cualquier parámetro adicional cuyo nombre coincida
+  con el título de una pregunta rellena automáticamente ese campo de respuesta.
+- **Consejo práctico**: Las hojas de cálculo como Excel o Google Sheets bloquean los esquemas URL
+  personalizados por motivos de seguridad. Es preferible usar archivos HTML en el navegador o
+  códigos QR (en el repositorio de GitHub hay un ejemplo con Excel y PowerShell en
+  `middleware/deep_link_test`).
 
 [Inicio ↑](#my-checks---ayuda-del-usuario)
 

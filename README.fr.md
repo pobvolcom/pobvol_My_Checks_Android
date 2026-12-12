@@ -44,14 +44,15 @@ utilisateur :** [Français](help/help_fr.md) | [English](help/help_en.md) | [Deu
 * 📝 **Blocs de texte (*Text Blocks*) :**
     * Créez, organisez et insérez des textes standard réutilisables pour les défauts récurrents ou
       les validations sans anomalie de manière fluide et sans interruption du clavier.
-* ⚙️ **Paramètres, localisation et mises à jour :**
+* ⚙️ **Paramètres et localisation :**
   * Interface multilingue (anglais, allemand, espagnol, français) et prise en charge des thèmes (Système, Clair, Sombre).
   * Nom de l'inspecteur par défaut configurable, synthèse vocale (TTS) et catégories personnalisées.
-  * Vérificateur de **mises à jour GitHub** intégré pour détecter les nouvelles versions, afficher
-    les notes de version, télécharger l'APK avec une barre de progression et lancer la mise à jour
-    directement depuis l'application.
 * 💾 **Base de données et sauvegarde :**
   * Fonctionnement 100 % hors ligne avec exportation/importation locale de sauvegardes, réinitialisation de la base de données et données de démonstration intégrées.
+* 🔗 **Deep Links :**
+  * Ouvrez directement une liste de contrôle via `pobvolmychecks://fill?...` (ou
+    `mychecks://fill?...`) avec l'inspecteur, le lieu, la date, les notes et les réponses
+    correspondantes pré-remplies.
 
 ---
 
