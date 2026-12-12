@@ -28,7 +28,7 @@ programmiert werden. Deutsch, Englisch, Spanisch und Französisch werden unterst
 
 ## Dashboard & Navigation
 
-<img src="./images/de/dashboard.jpg" alt="Dashboard">
+<img src="./images/de/dashboard.jpg" width="100%" alt="Dashboard">
 
 
 Das Dashboard ist Ihr Startpunkt.
@@ -103,7 +103,7 @@ ein Fenster, in welchem Sie die Löschung bestätigen müssen. Das Löschen eine
 automatisch die zugehörigen Fragen. Bitte beachten Sie: Checklisten, zu denen bereits ein Protokoll
 erfasst wurde, können nicht gelöscht werden.
 
-<img src="./images/de/charts.jpg" alt="Statistik-Diagramme">
+<img src="./images/de/charts.jpg" width="100%" alt="Statistik-Diagramme">
 
 
 **Chart anzeigen**: Wurden zu einer Checkliste mindestens 3 Protokolle erfasst, wird das
@@ -122,7 +122,7 @@ Checkliste. Hier können Sie auch Protokolle hinzufügen.
 
 ## Checkpunkte / Fragen
 
-<img src="./images/de/checkpoints-questions.jpg" alt="Checkpunkte / Fragen">
+<img src="./images/de/checkpoints-questions.jpg" width="100%" alt="Checkpunkte / Fragen">
 
 
 Auf diesem Bildschirm verwalten Sie die Checkpunkte und Fragen einer Checkliste. Dazu werden
@@ -182,7 +182,7 @@ ein Fenster, in welchem Sie die Löschung bestätigen müssen.
 
 ## Meine Protokolle
 
-<img src="./images/de/my-logs.jpg" alt="Meine Protokolle">
+<img src="./images/de/my-logs.jpg" width="100%" alt="Meine Protokolle">
 
 
 Klicken Sie im Dashboard auf die Karte "Meine Protokolle" und öffnen Sie damit den entsprechenden
@@ -211,7 +211,7 @@ Fenster "Protokoll bearbeiten" und Sie können Ihre Eingaben anpassen.
 in welchem Sie die Löschung bestätigen müssen. Das Löschen eines Protokolls löscht alle zugehörigen
 Antworten.
 
-<img src="./images/de/pdf.jpg" alt="PDF-Bericht">
+<img src="./images/de/pdf.jpg" width="100%" alt="PDF-Bericht">
 
 
 **PDF anzeigen**: Tippen Sie in einer Karte auf das PDF-Symbol, öffnet sich ein PDF-Viewer und zeigt
@@ -238,7 +238,7 @@ Bildschirm. Mit einem Klick auf eine Checklistenkarte starten Sie die Erfassung 
   Nutzen Sie diese Möglichkeit, da die Notizen in der Protokollübersicht angezeigt werden. Das
   erleichtert Ihnen das Auffinden einer Prüfung.
 
-<img src="./images/de/fill-out-checklist.jpg" alt="Checkliste ausfüllen">
+<img src="./images/de/fill-out-checklist.jpg" width="100%" alt="Checkliste ausfüllen">
 
 - **Checkpunkte/Fragen**: Beantworten Sie nun alle erforderlichen Checklistenfragen. Sie können die
   Bearbeitung jederzeit speichern und später weitermachen. Nutzen Sie dazu den Speichern-Button im
