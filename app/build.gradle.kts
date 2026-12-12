@@ -58,7 +58,10 @@ android {
         }
     }
 
-    val releaseStoreFile = file("my-release-key.jks")
+    val releaseStoreFile = localProperties.getProperty("MYCHECKS_STORE_FILE")?.let { path ->
+        val candidate = file(path)
+        if (candidate.isDirectory) File(candidate, "my-release-key.jks") else candidate
+    }?.takeIf { it.exists() } ?: file("my-release-key.jks")
     if (releaseStoreFile.exists()) {
         signingConfigs {
             create("release") {
@@ -116,7 +119,6 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.datastore.preferences)
-    implementation(libs.androidx.junit.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
@@ -133,7 +135,6 @@ dependencies {
     implementation(libs.mikepenz.markdown.renderer.coil2)
     implementation(libs.mikepenz.markdown.renderer.m3)
     testImplementation(libs.androidx.core)
-    testImplementation(libs.androidx.junit)
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
     androidTestImplementation(platform(libs.androidx.compose.bom))

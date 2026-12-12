@@ -28,7 +28,7 @@ programmiert werden. Deutsch, Englisch, Spanisch und Französisch werden unterst
 
 ## Dashboard & Navigation
 
-![Dashboard](./images/de/dashboard.jpg)
+<img src="./images/de/dashboard.jpg" width="100%" alt="Dashboard">
 
 Das Dashboard ist Ihr Startpunkt.
 

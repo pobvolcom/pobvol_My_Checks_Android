@@ -463,12 +463,6 @@ object PdfExporter {
                 isAntiAlias = true
             }
 
-            val greenLinePaint = Paint().apply {
-                color = "#008000".toColorInt()
-                strokeWidth = 3f
-                isAntiAlias = true
-            }
-
             val tableHeaderRect = RectF(startX, y, endX, y + 20f)
             canvas.drawRect(tableHeaderRect, blueBgPaint)
 
@@ -491,9 +485,7 @@ object PdfExporter {
         }
 
         // Inspection Header Details (Page 1)
-        var hasHeaderContent = false
         if (settings.pdfHeaderTitle.isNotBlank()) {
-            hasHeaderContent = true
             paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
             paint.textSize = 16f
             paint.color = Color.BLACK
@@ -511,11 +503,10 @@ object PdfExporter {
         if (settings.pdfIncludeStatus) {
             val translatedStatus =
                 getLocalizedStatus(context, submission.status, settings.preferredLanguage)
-            headerTitleParts.add("(" + translatedStatus + ")")
+            headerTitleParts.add("($translatedStatus)")
         }
 
         if (settings.pdfIncludeChecklistTitle && headerTitleParts.isNotEmpty()) {
-            hasHeaderContent = true
             paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
             paint.textSize = 14f
             paint.color = Color.BLACK
@@ -530,7 +521,6 @@ object PdfExporter {
 
         val descriptionText = headerDescriptionParts.joinToString(" ").trim()
         if (settings.pdfIncludeChecklistDescription && descriptionText.isNotBlank()) {
-            //hasHeaderContent = true
             y = drawMultiLineText(
                 getCanvas = { canvas },
                 text = descriptionText,
@@ -547,7 +537,6 @@ object PdfExporter {
 
         // print Notes
         if (settings.pdfIncludeNotes && !submission.notes.isNullOrBlank()) {
-            hasHeaderContent = true
             val cappedNotes =
                 if (submission.notes.length > 1000) submission.notes.take(997) + "..." else submission.notes
 
@@ -940,7 +929,7 @@ object PdfExporter {
                 }
 
                 // QUESTION DESCRIPTION
-                if (hasDescription && !q.description.isNullOrBlank()) {
+                if (hasDescription && q.description.isNotBlank()) {
                     paint.textSize = 10f
                     paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.ITALIC)
                     paint.color = Color.DKGRAY
@@ -1067,7 +1056,6 @@ object PdfExporter {
                                             HighlightColor.GREEN -> "#D4EDDA".toColorInt()
                                             HighlightColor.YELLOW -> "#FFF3CD".toColorInt()
                                             HighlightColor.RED -> "#F8D7DA".toColorInt()
-                                            else -> Color.TRANSPARENT
                                         }
                                         style = Paint.Style.FILL
                                     }
@@ -1108,7 +1096,6 @@ object PdfExporter {
                                     HighlightColor.GREEN -> "#D4EDDA".toColorInt()
                                     HighlightColor.YELLOW -> "#FFF3CD".toColorInt()
                                     HighlightColor.RED -> "#F8D7DA".toColorInt()
-                                    else -> Color.TRANSPARENT
                                 }
                                 style = Paint.Style.FILL
                             }
@@ -1183,7 +1170,7 @@ object PdfExporter {
             paint.textSize = 11f
             val inspX = footerX + 220f
 
-            if (!settings.signaturePath.isBlank() && submission.status.equals(
+            if (settings.signaturePath.isNotBlank() && submission.status.equals(
                     "SIGNED",
                     ignoreCase = true
                 )

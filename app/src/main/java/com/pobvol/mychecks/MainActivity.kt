@@ -625,7 +625,10 @@ class MainActivity : AppCompatActivity() {
 
     private fun handleNfcIntent(intent: Intent) {
         val action = intent.action
-        if (NfcAdapter.ACTION_TAG_DISCOVERED == action ||
+
+        @Suppress("DEPRECATION")
+        val isTagDiscovered = NfcAdapter.ACTION_TAG_DISCOVERED == action
+        if (isTagDiscovered ||
             NfcAdapter.ACTION_TECH_DISCOVERED == action ||
             NfcAdapter.ACTION_NDEF_DISCOVERED == action) {
 
@@ -639,7 +642,7 @@ class MainActivity : AppCompatActivity() {
             }
 
             if (!rawMsgs.isNullOrEmpty()) {
-                val msgs = rawMsgs.mapNotNull { it as? NdefMessage }
+                val msgs = rawMsgs.filterIsInstance<NdefMessage>()
                 for (msg in msgs) {
                     for (record in msg.records) {
                         if (record.tnf == NdefRecord.TNF_WELL_KNOWN && record.type.contentEquals(
