@@ -1,3 +1,7 @@
+/*
+ *  My software is <a href="https://en.wikipedia.org/wiki/Free_software" target="_blank" rel="nofollow">Free Software</a>☯ and delivered as open source via <a href="https://github.com/pobvolcom/" target="_blank" rel="nofollow">GitHub</a>☯. You can download, install, operate, modify, and redistribute my software under the terms of the <a href="https://www.gnu.org/licenses/gpl-3.0" target="_blank" rel="nofollow">GNU General Public License v3</a>☯. Copyright © 2026 Volker Pobloth, pobvol Software Services, poppi66292@gmail.com. Developed with Google Android Studio and Gemini 3.5 Flash Lite and Gemini 3.6 Flash
+ */
+
 package com.pobvol.mychecks.ui.components
 
 import android.graphics.Bitmap
@@ -39,6 +43,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
+import androidx.core.graphics.createBitmap
 import com.pobvol.mychecks.R
 import java.io.File
 import java.io.FileOutputStream
@@ -136,10 +141,9 @@ fun SignatureCaptureDialog(
 
                     val bitmapWidth = 600f
                     val bitmapHeight = 200f
-                    val bitmap = Bitmap.createBitmap(
+                    val bitmap = createBitmap(
                         bitmapWidth.toInt(),
-                        bitmapHeight.toInt(),
-                        Bitmap.Config.ARGB_8888
+                        bitmapHeight.toInt()
                     )
                     val canvas = AndroidCanvas(bitmap)
                     canvas.drawColor(android.graphics.Color.WHITE)

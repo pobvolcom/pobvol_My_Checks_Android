@@ -70,7 +70,7 @@ import com.pobvol.mychecks.ui.components.AddEditChecklistDialog
 import com.pobvol.mychecks.ui.components.ChecklistItem
 import com.pobvol.mychecks.ui.components.CopyChecklistDialog
 import com.pobvol.mychecks.ui.components.DeleteChecklistConfirmationDialog
-import com.pobvol.mychecks.ui.theme.mychecksTheme
+import com.pobvol.mychecks.ui.theme.MyChecksTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -79,19 +79,20 @@ fun ChecklistListScreen(
     onSearchQueryChange: (String) -> Unit,
     onCategoryFilterChange: (String?) -> Unit,
     onAddClick: () -> Unit,
-    onSelectChecklist: (ChecklistEntity) -> Unit = {},
     onQuestionsClick: (ChecklistEntity) -> Unit,
     onEditClick: (ChecklistEntity) -> Unit,
     onDeleteClick: (ChecklistEntity) -> Unit,
-    onCopyClick: (ChecklistEntity) -> Unit = {},
-    onChartClick: (ChecklistEntity) -> Unit = {},
     onDismissAddEditDialog: () -> Unit,
     onSaveChecklist: (title: String, language: String, description: String, category: String, icon: String, templateChecklistId: String?) -> Unit,
     onDismissDeleteDialog: () -> Unit,
     onConfirmDelete: () -> Unit,
+    onUserMessageShown: () -> Unit,
+    modifier: Modifier = Modifier,
+    onSelectChecklist: (ChecklistEntity) -> Unit = {},
+    onCopyClick: (ChecklistEntity) -> Unit = {},
+    onChartClick: (ChecklistEntity) -> Unit = {},
     onDismissCopyDialog: () -> Unit = {},
     onConfirmCopyChecklist: (sourceChecklist: ChecklistEntity, newTitle: String) -> Unit = { _, _ -> },
-    onUserMessageShown: () -> Unit,
     onBackClick: () -> Unit = {},
     onOpenHelpClick: () -> Unit = {},
     onOpenSettingsClick: () -> Unit = {},
@@ -125,7 +126,6 @@ fun ChecklistListScreen(
     onAddCategory: (String) -> Unit = {},
     onDeleteCategory: (CategoryEntity) -> Unit = {},
     onSignatureCaptured: (String) -> Unit = {},
-    modifier: Modifier = Modifier
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     var isSearchActive by remember { mutableStateOf(false) }
@@ -202,7 +202,7 @@ fun ChecklistListScreen(
                         )
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surface
                 )
             )
@@ -505,7 +505,7 @@ private fun EmptyStateView(
 @Preview(showBackground = true)
 @Composable
 fun ChecklistListScreenPreview() {
-    mychecksTheme {
+    MyChecksTheme {
         ChecklistListScreen(
             uiState = ChecklistUiState(
                 checklists = listOf(

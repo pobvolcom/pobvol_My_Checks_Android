@@ -40,7 +40,7 @@ import androidx.compose.ui.unit.dp
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.CategoryEntity
 import com.pobvol.mychecks.data.local.ChecklistEntity
-import com.pobvol.mychecks.ui.theme.mychecksTheme
+import com.pobvol.mychecks.ui.theme.MyChecksTheme
 
 @Composable
 fun AddEditChecklistDialog(
@@ -261,7 +261,7 @@ fun AddEditChecklistDialog(
 @Preview
 @Composable
 fun AddChecklistDialogPreview() {
-    mychecksTheme {
+    MyChecksTheme {
         AddEditChecklistDialog(
             checklistToEdit = null,
             onDismiss = {},
@@ -273,7 +273,7 @@ fun AddChecklistDialogPreview() {
 @Preview
 @Composable
 fun EditChecklistDialogPreview() {
-    mychecksTheme {
+    MyChecksTheme {
         AddEditChecklistDialog(
             checklistToEdit = ChecklistEntity(
                 id = "1",

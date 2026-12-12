@@ -61,18 +61,18 @@ import com.pobvol.mychecks.ui.components.DeleteTextBlockConfirmationDialog
 fun TextBlocksScreen(
     uiState: ChecklistUiState,
     onBackClick: () -> Unit,
-    onOpenHelpClick: () -> Unit = {},
     onAddTextBlockClick: () -> Unit,
     onEditTextBlockClick: (TextBlockEntity) -> Unit,
     onDeleteTextBlockClick: (TextBlockEntity) -> Unit,
-    onMoveTextBlockUp: (TextBlockEntity) -> Unit = {},
-    onMoveTextBlockDown: (TextBlockEntity) -> Unit = {},
     onDismissAddEditDialog: () -> Unit,
     onSaveTextBlock: (text: String, sortno: Int) -> Unit,
     onDismissDeleteDialog: () -> Unit,
     onConfirmDeleteTextBlock: () -> Unit,
     onUserMessageShown: () -> Unit,
     modifier: Modifier = Modifier,
+    onOpenHelpClick: () -> Unit = {},
+    onMoveTextBlockUp: (TextBlockEntity) -> Unit = {},
+    onMoveTextBlockDown: (TextBlockEntity) -> Unit = {},
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -111,7 +111,7 @@ fun TextBlocksScreen(
                         )
                     }*/
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surface,
                 ),
             )

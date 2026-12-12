@@ -21,16 +21,26 @@ val localProperties = Properties().apply {
 
 android {
     namespace = "com.pobvol.mychecks"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "com.pobvol.mychecks"
         minSdk = 24
         targetSdk = 37
-        versionCode = 48
-        versionName = "26.1112.1"
+        versionCode = 50
+        versionName = "26.1212.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    sourceSets {
+        getByName("main") {
+            assets.directories.add("../help")
+        }
     }
 
     compileOptions {
@@ -40,6 +50,12 @@ android {
     buildFeatures {
         compose = true
         buildConfig = true
+    }
+
+    bundle {
+        language {
+            enableSplit = false
+        }
     }
 
     val releaseStoreFile = file("my-release-key.jks")
@@ -114,6 +130,8 @@ dependencies {
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.serialization.core)
     implementation(libs.material)
+    implementation(libs.mikepenz.markdown.renderer.coil2)
+    implementation(libs.mikepenz.markdown.renderer.m3)
     testImplementation(libs.androidx.core)
     testImplementation(libs.androidx.junit)
     testImplementation(libs.junit)

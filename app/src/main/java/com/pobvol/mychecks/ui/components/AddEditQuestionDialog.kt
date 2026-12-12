@@ -19,11 +19,12 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenu
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MenuAnchorType
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -43,16 +44,16 @@ import androidx.compose.ui.unit.dp
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.ChecklistQuestionEntity
 import com.pobvol.mychecks.ui.screens.getAnswerTypeLabel
-import com.pobvol.mychecks.ui.theme.mychecksTheme
+import com.pobvol.mychecks.ui.theme.MyChecksTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddEditQuestionDialog(
     questionToEdit: ChecklistQuestionEntity?,
-    existingQuestions: List<ChecklistQuestionEntity> = emptyList(),
     onDismiss: () -> Unit,
     onSave: (title: String, description: String, type: String, options: String, required: Boolean, sortno: Int, minValue: Double?, maxValue: Double?, pos: String?, displayInOverview: String) -> Unit,
     modifier: Modifier = Modifier,
+    existingQuestions: List<ChecklistQuestionEntity> = emptyList(),
 ) {
     var title by remember { mutableStateOf(questionToEdit?.title ?: "") }
     var description by remember { mutableStateOf(questionToEdit?.description ?: "") }
@@ -178,7 +179,7 @@ fun AddEditQuestionDialog(
                         trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = typeExpanded) },
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
-                            .menuAnchor(MenuAnchorType.PrimaryNotEditable, true)
+                            .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, true)
                             .fillMaxWidth(),
                     )
 
@@ -279,7 +280,7 @@ fun AddEditQuestionDialog(
                             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = overviewDropdownExpanded) },
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier
-                                .menuAnchor(MenuAnchorType.PrimaryNotEditable, true)
+                                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, true)
                                 .fillMaxWidth(),
                         )
 
@@ -359,7 +360,7 @@ fun AddEditQuestionDialog(
 @Preview(showBackground = true)
 @Composable
 fun AddEditQuestionDialogPreview() {
-    mychecksTheme {
+    MyChecksTheme {
         AddEditQuestionDialog(
             questionToEdit = null,
             onDismiss = {},

@@ -45,9 +45,9 @@ import com.pobvol.mychecks.ui.ChecklistUiState
 fun LicenseScreen(
     uiState: ChecklistUiState,
     onAcceptClick: () -> Unit,
+    modifier: Modifier = Modifier,
     onLanguageSelected: (String) -> Unit = {},
     onBackClick: (() -> Unit)? = null,
-    modifier: Modifier = Modifier,
 ) {
     if (onBackClick != null) {
         BackHandler(onBack = onBackClick)
@@ -73,7 +73,7 @@ fun LicenseScreen(
                         }
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surface,
                 ),
             )

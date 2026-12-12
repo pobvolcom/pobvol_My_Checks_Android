@@ -1,4 +1,7 @@
-🌐 **Language:** [English](README.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md)
+🌐
+**Language:** [English](README.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md)  
+📖 **User
+Help:** [English](help/help_en.md) | [Deutsch](help/help_de.md) | [Español](help/help_es.md) | [Français](help/help_fr.md)
 
 ---
 
@@ -9,14 +12,14 @@
 ![Privacy: 100% Offline](https://img.shields.io/badge/Privacy-100%25%20Local%20%26%20Offline-success)
 
 
-<img src="images/pobvol_my_checks.png" width="100" alt="Logo"> **My Checks** is a mobile application for creating, managing, and executing digital checklists, safety inspections, and equipment checks (such as UVV inspections), complete with automated PDF report generation. The app is Free Software, published and delivered as open source via GitHub. The app was developed with Google Android Studio and Gemini 3.5 Flash Lite and Gemini 3.6 Flash.
+<img src="help/images/pobvol_my_checks.png" width="100" alt="Logo"> **My Checks** is a mobile application for creating, managing, and executing digital checklists, safety inspections, and equipment checks (such as UVV inspections), complete with automated PDF report generation. The app is Free Software, published and delivered as open source via GitHub. The app was developed with Google Android Studio and Gemini 3.5 Flash Lite and Gemini 3.6 Flash.
 
 ---
 
 ## 📸 Screenshots
 
-<img src="images/en/dashboard.png" width="40%" alt="Dashboard"> <img src="images/en/my-checklists.png" width="40%" alt="Checklists">
-<img src="images/en/fill-out-checklist.png" width="40%" alt="Inspection Execution"> <img src="images/en/pdf.png" width="40%" alt="PDF Report">
+<img src="help/images/en/dashboard.png" width="40%" alt="Dashboard"> <img src="help/images/en/my-checklists.png" width="40%" alt="Checklists">
+<img src="help/images/en/fill-out-checklist.png" width="40%" alt="Inspection Execution"> <img src="help/images/en/pdf.png" width="40%" alt="PDF Report">
 
 ---
 
@@ -52,7 +55,7 @@
 
 ## 💾 Database schema
 
-<img src="images/sqlite-db-schema-pobvol-my-checks.jpg" alt="DB Schema">
+<img src="help/images/sqlite-db-schema-pobvol-my-checks.jpg" alt="DB Schema">
 
 The image precisely visualizes the relationships and structure of the SQLite database – from checklists to checkpoints/questions, logs, answers, photos, to text modules and look-up tables.
 

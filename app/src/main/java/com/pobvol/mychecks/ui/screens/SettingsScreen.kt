@@ -55,16 +55,16 @@ import com.pobvol.mychecks.ui.components.LanguageSelector
 fun SettingsScreen(
     uiState: ChecklistUiState,
     onBackClick: () -> Unit,
-    onOpenHelpClick: () -> Unit = {},
     onThemeModeSelected: (ThemeMode) -> Unit,
     onLanguageSelected: (String) -> Unit,
     onUserNameChanged: (String) -> Unit,
     onAudioFeedbackChanged: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    onOpenHelpClick: () -> Unit = {},
     onOpenPdfSettingsClick: () -> Unit = {},
     onAddCategory: (String) -> Unit = {},
     onDeleteCategory: (CategoryEntity) -> Unit = {},
     onUserMessageShown: () -> Unit = {},
-    modifier: Modifier = Modifier,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     BackHandler(onBack = onBackClick)
@@ -102,7 +102,7 @@ fun SettingsScreen(
                         )
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surface,
                 ),
             )

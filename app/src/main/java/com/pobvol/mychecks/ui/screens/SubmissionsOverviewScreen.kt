@@ -60,12 +60,14 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -78,7 +80,7 @@ import com.pobvol.mychecks.data.local.ChecklistEntity
 import com.pobvol.mychecks.data.local.ChecklistSubmissionEntity
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.ChecklistUiState
-import com.pobvol.mychecks.ui.theme.mychecksTheme
+import com.pobvol.mychecks.ui.theme.MyChecksTheme
 import com.pobvol.mychecks.util.DateUtil
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -91,9 +93,15 @@ import java.util.Locale
 fun SubmissionsOverviewScreen(
     uiState: ChecklistUiState,
     onSearchQueryChange: (String) -> Unit,
+    onBackClick: () -> Unit,
+    onEditSubmissionClick: (ChecklistSubmissionEntity) -> Unit,
+    onDeleteSubmissionClick: (ChecklistSubmissionEntity) -> Unit,
+    onDismissDeleteSubmissionDialog: () -> Unit,
+    onConfirmDeleteSubmission: () -> Unit,
+    onUserMessageShown: () -> Unit,
+    modifier: Modifier = Modifier,
     onStatusFilterChange: (String?) -> Unit = {},
     onClearChecklistFilter: () -> Unit = {},
-    onBackClick: () -> Unit,
     onOpenHelpClick: () -> Unit = {},
     onOpenSettingsClick: () -> Unit = {},
     onDismissSettingsDialog: () -> Unit = {},
@@ -131,12 +139,6 @@ fun SubmissionsOverviewScreen(
     onExportPdfClick: (ChecklistSubmissionEntity) -> Unit = {},
     onSignPdfClick: (ChecklistSubmissionEntity) -> Unit = {},
     onExportSqlClick: (ChecklistSubmissionEntity) -> Unit = {},
-    onEditSubmissionClick: (ChecklistSubmissionEntity) -> Unit,
-    onDeleteSubmissionClick: (ChecklistSubmissionEntity) -> Unit,
-    onDismissDeleteSubmissionDialog: () -> Unit,
-    onConfirmDeleteSubmission: () -> Unit,
-    onUserMessageShown: () -> Unit,
-    modifier: Modifier = Modifier,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     val checklistMap = remember(uiState.checklists) {
@@ -145,7 +147,7 @@ fun SubmissionsOverviewScreen(
 
     val context = LocalContext.current
     var existingPdfIds by remember { mutableStateOf<Set<String>>(emptySet()) }
-    var pdfCheckTrigger by remember { mutableStateOf(0) }
+    var pdfCheckTrigger by remember { mutableIntStateOf(0) }
 
     LaunchedEffect(uiState.submissions, pdfCheckTrigger) {
         if (uiState.submissions.isNotEmpty()) {
@@ -234,7 +236,7 @@ fun SubmissionsOverviewScreen(
                         )
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surface,
                 ),
             )
@@ -466,8 +468,9 @@ fun SubmissionsOverviewScreen(
                                         .padding(vertical = 8.dp),
                                 ) {
                                     Text(
-                                        text = stringResource(
-                                            R.string.load_more_submissions,
+                                        text = pluralStringResource(
+                                            R.plurals.load_more_submissions,
+                                            uiState.submissions.size,
                                             uiState.submissions.size,
                                             uiState.totalMatchingSubmissionsCount
                                         )
@@ -496,15 +499,15 @@ fun SubmissionsOverviewScreen(
 fun SubmissionItem(
     submission: ChecklistSubmissionEntity,
     checklistTitle: String,
+    onEditClick: () -> Unit,
+    onDeleteClick: () -> Unit,
+    modifier: Modifier = Modifier,
     overviewText: String = "",
     preferredLang: String = "en",
     hasPdfFile: Boolean = false,
     onExportPdfClick: () -> Unit = {},
     onSignPdfClick: () -> Unit = {},
     onExportSqlClick: () -> Unit = {},
-    onEditClick: () -> Unit,
-    onDeleteClick: () -> Unit,
-    modifier: Modifier = Modifier,
 ) {
     Card(
         modifier = modifier
@@ -778,7 +781,7 @@ private fun formatSubmissionTimestamp(timestamp: Long): String {
 @Preview(showBackground = true)
 @Composable
 fun SubmissionsOverviewScreenPreview() {
-    mychecksTheme {
+    MyChecksTheme {
         SubmissionsOverviewScreen(
             uiState = ChecklistUiState(
                 submissions = listOf(

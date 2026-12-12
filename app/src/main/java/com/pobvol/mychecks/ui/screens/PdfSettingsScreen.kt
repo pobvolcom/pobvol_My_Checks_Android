@@ -63,6 +63,7 @@ import java.io.File
 fun PdfSettingsScreen(
     uiState: ChecklistUiState,
     onBackClick: () -> Unit,
+    modifier: Modifier = Modifier,
     onOpenHelpClick: () -> Unit = {},
     onPdfHeaderTitleChanged: (String) -> Unit = {},
     onPdfDefaultLocationChanged: (String) -> Unit = {},
@@ -86,7 +87,6 @@ fun PdfSettingsScreen(
     onPdfPictureSizeMediumChanged: (Int) -> Unit = {},
     onPdfPictureSizeLargeChanged: (Int) -> Unit = {},
     onSignatureCaptured: (String) -> Unit = {},
-    modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
     val userSettings = uiState.userSettings
@@ -118,7 +118,7 @@ fun PdfSettingsScreen(
                         )
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surface,
                 ),
             )

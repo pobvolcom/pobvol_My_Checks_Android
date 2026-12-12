@@ -60,7 +60,7 @@ import com.pobvol.mychecks.data.local.ChecklistQuestionEntity
 import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.ui.components.AddEditQuestionDialog
 import com.pobvol.mychecks.ui.components.DeleteQuestionConfirmationDialog
-import com.pobvol.mychecks.ui.theme.mychecksTheme
+import com.pobvol.mychecks.ui.theme.MyChecksTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -68,18 +68,18 @@ fun ChecklistQuestionsScreen(
     checklist: ChecklistEntity,
     uiState: ChecklistUiState,
     onBackClick: () -> Unit,
-    onOpenHelpClick: () -> Unit = {},
     onAddQuestionClick: () -> Unit,
     onEditQuestionClick: (ChecklistQuestionEntity) -> Unit,
     onDeleteQuestionClick: (ChecklistQuestionEntity) -> Unit,
-    onMoveQuestionUp: (ChecklistQuestionEntity) -> Unit = {},
-    onMoveQuestionDown: (ChecklistQuestionEntity) -> Unit = {},
     onDismissAddEditQuestionDialog: () -> Unit,
     onSaveQuestion: (title: String, description: String, type: String, options: String, required: Boolean, sortno: Int, minValue: Double?, maxValue: Double?, pos: String?, displayInOverview: String) -> Unit,
     onDismissDeleteQuestionDialog: () -> Unit,
     onConfirmDeleteQuestion: () -> Unit,
     onUserMessageShown: () -> Unit,
     modifier: Modifier = Modifier,
+    onOpenHelpClick: () -> Unit = {},
+    onMoveQuestionUp: (ChecklistQuestionEntity) -> Unit = {},
+    onMoveQuestionDown: (ChecklistQuestionEntity) -> Unit = {},
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -129,7 +129,7 @@ fun ChecklistQuestionsScreen(
                     }*/
 
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surface,
                 ),
             )
@@ -390,7 +390,7 @@ fun QuestionItem(
 @Preview(showBackground = true)
 @Composable
 fun ChecklistQuestionsScreenPreview() {
-    mychecksTheme {
+    MyChecksTheme {
         ChecklistQuestionsScreen(
             checklist = ChecklistEntity(
                 id = "1",

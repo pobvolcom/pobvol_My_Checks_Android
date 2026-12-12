@@ -4,8 +4,11 @@
 
 package com.pobvol.mychecks.ui.viewmodels
 
+import android.app.Application
 import android.content.Context
 import android.net.Uri
+import androidx.core.net.toUri
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -51,8 +54,11 @@ class MainViewModel(
     private val submissionRepository: ChecklistSubmissionRepository,
     private val answerRepository: ChecklistAnswerRepository,
     private val textBlockRepository: TextBlockRepository,
-    private val context: Context,
-) : ViewModel() {
+    application: Application,
+) : AndroidViewModel(application) {
+
+    private val context: Context
+        get() = getApplication<Application>()
 
     private val _checklistSearchQuery = MutableStateFlow("")
     private val _submissionSearchQuery = MutableStateFlow("")
@@ -1089,7 +1095,7 @@ class MainViewModel(
                             context,
                             submission.id,
                             answer.id,
-                            Uri.parse(answerInput.imageUri)
+                            answerInput.imageUri.toUri()
                         )
                         if (savedFileName != null) {
                             val updatedAnswer = answer.copy(imagePath = savedFileName)
@@ -1182,7 +1188,7 @@ class MainViewModel(
                                 context,
                                 finalSubmission.id,
                                 existingAnswer.id,
-                                Uri.parse(newAnswerInput.imageUri)
+                                newAnswerInput.imageUri.toUri()
                             )
                             if (savedFileName != null) {
                                 imagePathToUse = savedFileName
@@ -1218,7 +1224,7 @@ class MainViewModel(
                             context,
                             finalSubmission.id,
                             newAnswer.id,
-                            Uri.parse(newAnswerInput.imageUri)
+                            newAnswerInput.imageUri.toUri()
                         )
                         if (savedFileName != null) {
                             val updatedNewAnswer =
@@ -1611,7 +1617,7 @@ class MainViewModel(
         private val submissionRepository: ChecklistSubmissionRepository,
         private val answerRepository: ChecklistAnswerRepository,
         private val textBlockRepository: TextBlockRepository,
-        private val context: Context,
+        private val application: Application,
     ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
@@ -1625,7 +1631,7 @@ class MainViewModel(
                 submissionRepository,
                 answerRepository,
                 textBlockRepository,
-                context,
+                application,
             ) as T
         }
     }

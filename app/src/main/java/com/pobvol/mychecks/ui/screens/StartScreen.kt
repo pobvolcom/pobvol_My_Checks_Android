@@ -53,8 +53,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pobvol.mychecks.R
@@ -62,7 +65,7 @@ import com.pobvol.mychecks.data.local.CategoryEntity
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.ui.components.ManageDatabaseDialog
-import com.pobvol.mychecks.ui.theme.mychecksTheme
+import com.pobvol.mychecks.ui.theme.MyChecksTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -73,13 +76,15 @@ fun StartScreen(
     onOpenSettingsClick: () -> Unit,
     onOpenHelpClick: () -> Unit,
     onDismissSettingsDialog: () -> Unit,
+    onThemeModeSelected: (ThemeMode) -> Unit,
+    onLanguageSelected: (String) -> Unit,
+    onUserNameChanged: (String) -> Unit,
+    onUserMessageShown: () -> Unit,
+    modifier: Modifier = Modifier,
     onOpenPdfSettingsClick: () -> Unit = {},
     onDismissPdfSettingsDialog: () -> Unit = {},
     onOpenTextBlocksClick: () -> Unit = {},
     onOpenLicenseClick: () -> Unit = {},
-    onThemeModeSelected: (ThemeMode) -> Unit,
-    onLanguageSelected: (String) -> Unit,
-    onUserNameChanged: (String) -> Unit,
     onAudioFeedbackChanged: (Boolean) -> Unit = {},
     onPdfHeaderTitleChanged: (String) -> Unit = {},
     onPdfIncludeChecklistTitleChanged: (Boolean) -> Unit = {},
@@ -112,8 +117,6 @@ fun StartScreen(
     onOpenManageDatabaseClick: () -> Unit = {},
     onDismissManageDatabaseDialog: () -> Unit = {},
     onCloseAppClick: () -> Unit = {},
-    onUserMessageShown: () -> Unit,
-    modifier: Modifier = Modifier,
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     var showImportWarningDialog by remember { mutableStateOf(false) }
@@ -247,9 +250,20 @@ fun StartScreen(
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                         )*/
+                        val appName = stringResource(R.string.app_name)
+                        val versionStyle = SpanStyle(
+                            fontSize = MaterialTheme.typography.bodyLarge.fontSize,
+                            fontWeight = FontWeight.Normal,
+                        )
                         Text(
-                            text = "${stringResource(R.string.app_name)} v${com.pobvol.mychecks.BuildConfig.VERSION_NAME}",
-                            fontWeight = FontWeight.Bold,
+                            text = buildAnnotatedString {
+                                withStyle(SpanStyle(fontWeight = FontWeight.Bold)) {
+                                    append(appName)
+                                }
+                                withStyle(versionStyle) {
+                                    append(" v${com.pobvol.mychecks.BuildConfig.VERSION_NAME}")
+                                }
+                            },
                         )
                     }
                 },
@@ -469,7 +483,7 @@ fun StartOptionBox(
 @Preview(showBackground = true)
 @Composable
 fun StartScreenPreview() {
-    mychecksTheme {
+    MyChecksTheme {
         StartScreen(
             uiState = ChecklistUiState(),
             onOpenChecklistsClick = {},

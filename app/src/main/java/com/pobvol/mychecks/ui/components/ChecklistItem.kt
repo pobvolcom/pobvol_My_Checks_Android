@@ -36,7 +36,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.ChecklistEntity
-import com.pobvol.mychecks.ui.theme.mychecksTheme
+import com.pobvol.mychecks.ui.theme.MyChecksTheme
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -44,14 +44,14 @@ import java.util.Locale
 @Composable
 fun ChecklistItem(
     checklist: ChecklistEntity,
-    submissionCount: Int = 0,
-    onSelectChecklist: (ChecklistEntity) -> Unit = {},
     onQuestionsClick: (ChecklistEntity) -> Unit,
     onEditClick: (ChecklistEntity) -> Unit,
     onDeleteClick: (ChecklistEntity) -> Unit,
+    modifier: Modifier = Modifier,
+    submissionCount: Int = 0,
+    onSelectChecklist: (ChecklistEntity) -> Unit = {},
     onCopyClick: (ChecklistEntity) -> Unit = {},
     onChartClick: (ChecklistEntity) -> Unit = {},
-    modifier: Modifier = Modifier,
 ) {
     Card(
         modifier = modifier
@@ -210,7 +210,7 @@ private fun formatTimestamp(timestamp: Long): String {
 @Preview(showBackground = true)
 @Composable
 fun ChecklistItemPreview() {
-    mychecksTheme {
+    MyChecksTheme {
         ChecklistItem(
             checklist = ChecklistEntity(
                 id = "1",

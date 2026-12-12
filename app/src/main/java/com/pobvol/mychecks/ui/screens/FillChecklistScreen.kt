@@ -98,7 +98,7 @@ import com.pobvol.mychecks.data.local.TextBlockEntity
 import com.pobvol.mychecks.ui.AnswerInput
 import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.ui.components.QrCodeScannerDialog
-import com.pobvol.mychecks.ui.theme.mychecksTheme
+import com.pobvol.mychecks.ui.theme.MyChecksTheme
 import com.pobvol.mychecks.util.DateUtil
 import com.pobvol.mychecks.util.PdfExporter
 import com.pobvol.mychecks.util.UrlUtil
@@ -114,11 +114,11 @@ fun FillChecklistScreen(
     checklist: ChecklistEntity,
     uiState: ChecklistUiState,
     onBackClick: () -> Unit,
-    onOpenHelpClick: () -> Unit = {},
     onSubmit: (checklistId: String, inspector: String?, location: String?, notes: String?, date: String, status: String, answers: Map<String, AnswerInput>) -> Unit,
     onUserMessageShown: () -> Unit,
-    onNfcTagConsumed: () -> Unit = {},
     modifier: Modifier = Modifier,
+    onOpenHelpClick: () -> Unit = {},
+    onNfcTagConsumed: () -> Unit = {},
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
     var inspectorName by remember(
@@ -297,7 +297,7 @@ fun FillChecklistScreen(
                         Text(stringResource(R.string.save))
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surface,
                 ),
             )
@@ -712,6 +712,7 @@ fun AnswerQuestionItem(
     onAnswerChanged: (String) -> Unit,
     currentNotes: String,
     onNotesChanged: (String) -> Unit,
+    modifier: Modifier = Modifier,
     currentImageUri: String? = null,
     onImageChanged: (String?) -> Unit = {},
     isActiveNfcTarget: Boolean = false,
@@ -720,7 +721,6 @@ fun AnswerQuestionItem(
     currentPictureSize: String = "medium",
     onPictureSizeChanged: (String) -> Unit = {},
     preferredLang: String = "en",
-    modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
 
@@ -1704,7 +1704,7 @@ fun AnswerQuestionItem(
 @Preview(showBackground = true)
 @Composable
 fun FillChecklistScreenPreview() {
-    mychecksTheme {
+    MyChecksTheme {
         FillChecklistScreen(
             checklist = ChecklistEntity(
                 id = "1",

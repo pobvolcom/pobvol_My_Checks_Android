@@ -66,7 +66,7 @@ import com.pobvol.mychecks.data.local.ChecklistQuestionEntity
 import com.pobvol.mychecks.data.local.ChecklistSubmissionEntity
 import com.pobvol.mychecks.ui.AnswerInput
 import com.pobvol.mychecks.ui.ChecklistUiState
-import com.pobvol.mychecks.ui.theme.mychecksTheme
+import com.pobvol.mychecks.ui.theme.MyChecksTheme
 import com.pobvol.mychecks.util.DateUtil
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -81,11 +81,11 @@ fun SubmissionDetailScreen(
     checklist: ChecklistEntity?,
     uiState: ChecklistUiState,
     onBackClick: () -> Unit,
-    onOpenHelpClick: () -> Unit = {},
     onSaveSubmission: (updatedSubmission: ChecklistSubmissionEntity, updatedAnswers: Map<String, AnswerInput>) -> Unit,
     onUserMessageShown: () -> Unit,
-    onNfcTagConsumed: () -> Unit = {},
     modifier: Modifier = Modifier,
+    onOpenHelpClick: () -> Unit = {},
+    onNfcTagConsumed: () -> Unit = {},
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
 
@@ -269,7 +269,7 @@ fun SubmissionDetailScreen(
                      */
 
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surface,
                 ),
             )
@@ -671,7 +671,7 @@ fun SubmissionDetailScreen(
 @Preview(showBackground = true)
 @Composable
 fun SubmissionDetailScreenPreview() {
-    mychecksTheme {
+    MyChecksTheme {
         SubmissionDetailScreen(
             submission = ChecklistSubmissionEntity(
                 id = "1",

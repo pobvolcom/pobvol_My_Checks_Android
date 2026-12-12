@@ -4,7 +4,6 @@
 
 package com.pobvol.mychecks.ui.screens
 
-import android.content.res.Configuration
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,7 +12,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import com.pobvol.mychecks.R
 import kotlinx.coroutines.delay
@@ -28,18 +26,13 @@ fun SplashScreen(
         onTimeout()
     }
 
-    val configuration = LocalConfiguration.current
-    val isLandscape = configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-    val splashRes =
-        if (isLandscape) R.drawable.pobvol_my_checks_start_landscape else R.drawable.pobvol_my_checks_start
-
     Box(
         modifier = modifier
             .fillMaxSize(),
         contentAlignment = Alignment.Center,
     ) {
         Image(
-            painter = painterResource(id = splashRes),
+            painter = painterResource(id = R.drawable.pobvol_my_checks_start),
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop,

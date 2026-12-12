@@ -1,4 +1,7 @@
-🌐 **Langue :** [English](README.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md)
+🌐
+**Langue :** [English](README.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md)  
+📖 **Aide
+utilisateur :** [Français](help/help_fr.md) | [English](help/help_en.md) | [Deutsch](help/help_de.md) | [Español](help/help_es.md)
 
 ---
 
@@ -8,14 +11,14 @@
 ![Platform: Android](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
 ![Privacy: 100% Offline](https://img.shields.io/badge/Privacy-100%25%20Local%20%26%20Offline-success)
 
-<img src="images/pobvol_my_checks.png" width="100" alt="Logo"> **My Checks** est une application mobile permettant de créer, gérer et exécuter des listes de contrôle numériques, des inspections de sécurité et des vérifications d'équipements (telles que les contrôles UVV), avec génération automatique de rapports PDF. L'application est un logiciel libre, publié et distribué en open source via GitHub. L'application a été développée avec Google Android Studio ainsi que Gemini 3.5 Flash Lite et Gemini 3.6 Flash.
+<img src="help/images/pobvol_my_checks.png" width="100" alt="Logo"> **My Checks** est une application mobile permettant de créer, gérer et exécuter des listes de contrôle numériques, des inspections de sécurité et des vérifications d'équipements (telles que les contrôles UVV), avec génération automatique de rapports PDF. L'application est un logiciel libre, publié et distribué en open source via GitHub. L'application a été développée avec Google Android Studio ainsi que Gemini 3.5 Flash Lite et Gemini 3.6 Flash.
 
 ---
 
 ## 📸 Captures d'écran
 
-<img src="images/en/dashboard.png" width="40%" alt="Dashboard"> <img src="images/en/my-checklists.png" width="40%" alt="My Checklists">
-<img src="images/en/fill-out-checklist.png" width="40%" alt="Inspection Execution"> <img src="images/en/pdf.png" width="40%" alt="PDF Report">
+<img src="help/images/en/dashboard.png" width="40%" alt="Dashboard"> <img src="help/images/en/my-checklists.png" width="40%" alt="My Checklists">
+<img src="help/images/en/fill-out-checklist.png" width="40%" alt="Inspection Execution"> <img src="help/images/en/pdf.png" width="40%" alt="PDF Report">
 
 ---
 
@@ -54,7 +57,7 @@
 
 ## 💾 Graphique de base de données
 
-<img src="images/sqlite-db-schema-pobvol-my-checks.jpg" alt="DB Schema">
+<img src="help/images/sqlite-db-schema-pobvol-my-checks.jpg" alt="DB Schema">
 
 L'image visualise précisément les relations et la structure de la base de données SQLite – des listes de contrôle aux points de contrôle/questions, en passant par les journaux, les réponses, les photos, les modules textuels et les tableaux de recherche.
 

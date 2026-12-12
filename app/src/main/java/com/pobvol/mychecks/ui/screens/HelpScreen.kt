@@ -4,56 +4,126 @@
 
 package com.pobvol.mychecks.ui.screens
 
-import android.graphics.Color
-import android.webkit.WebView
-import android.webkit.WebViewClient
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ZoomIn
 import androidx.compose.material.icons.rounded.ZoomOut
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.unit.isSpecified
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil.compose.AsyncImage
+import com.mikepenz.markdown.coil2.Coil2ImageTransformerImpl
+import com.mikepenz.markdown.compose.MarkdownElement
+import com.mikepenz.markdown.m3.Markdown
+import com.mikepenz.markdown.m3.markdownColor
+import com.mikepenz.markdown.m3.markdownTypography
+import com.mikepenz.markdown.model.ImageData
+import com.mikepenz.markdown.model.ImageTransformer
+import com.mikepenz.markdown.model.MarkdownTypography
+import com.mikepenz.markdown.model.State
+import com.mikepenz.markdown.model.rememberMarkdownState
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.ChecklistUiState
-import com.pobvol.mychecks.ui.theme.mychecksTheme
+import com.pobvol.mychecks.ui.theme.MyChecksTheme
+import kotlinx.coroutines.launch
+import org.intellij.markdown.MarkdownElementTypes
+import org.intellij.markdown.ast.ASTNode
+import java.net.URLDecoder
 
-@OptIn(ExperimentalMaterial3Api::class)
+private const val ANDROID_ASSET_BASE_URI = "file:///android_asset/"
+
+private val PREVIEW_SAMPLE_MARKDOWN = """
+    🌐 **Language:** [English](help_en.md) | [Deutsch](help_de.md) | [Español](help_es.md) | [Français](help_fr.md)
+
+    # My Checks - User Help
+
+    With the Android app **pobvol My Checks**, you can easily and quickly create custom checklists with checkpoints and questions, and then record, analyze, and output the results in PDF reports.
+
+    ## Contents
+
+    - 🔗 [Dashboard & Navigation](#dashboard--navigation)
+    - 🔗 [Settings](#settings)
+    - 🔗 [My Checklists](#my-checklists)
+
+    ---
+
+    ## Dashboard & Navigation
+
+    The dashboard is your starting point. Use the cards to navigate to your checklists and logs, and access settings and help via the top bar.
+""".trimIndent()
+
 @Composable
 fun HelpScreen(
     uiState: ChecklistUiState,
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
+    val isInPreview = LocalInspectionMode.current
+    val defaultUriHandler = LocalUriHandler.current
+    val coroutineScope = rememberCoroutineScope()
+    val listState = rememberLazyListState()
 
     BackHandler(onBack = onBackClick)
 
@@ -63,39 +133,116 @@ fun HelpScreen(
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
     }
 
-    var textZoomPercent by remember { mutableStateOf(135) }
-    var webViewRef by remember { mutableStateOf<WebView?>(null) }
+    val initialLang =
+        uiState.userSettings.preferredLanguage.takeIf { it.isNotBlank() }?.lowercase() ?: "en"
+    var activeLanguage by remember(initialLang) { mutableStateOf(initialLang) }
+    var textZoomPercent by remember { mutableIntStateOf(100) }
+    var zoomedImageUri by remember { mutableStateOf<String?>(null) }
 
-    val currentLang = uiState.userSettings.preferredLanguage.takeIf { it.isNotBlank() } ?: "en"
-    val assetFileName = when (currentLang.lowercase()) {
-        "de" -> "help/help_de.html"
-        "es" -> "help/help_es.html"
-        "fr" -> "help/help_fr.html"
-        else -> "help/help_en.html"
+    val assetFileName = when (activeLanguage) {
+        "de" -> "help_de.md"
+        "es" -> "help_es.md"
+        "fr" -> "help_fr.md"
+        else -> "help_en.md"
     }
 
-    val htmlContent = remember(darkTheme, currentLang) {
+    val markdownContent = remember(assetFileName, isInPreview) {
         try {
             context.assets.open(assetFileName).bufferedReader().use { it.readText() }
-                .replace("<body>", if (darkTheme) "<body class=\"dark\">" else "<body class=\"light\">")
+                .replace("\r\n", "\n")
+                .replace("\r", "\n")
         } catch (_: Exception) {
-            "<html><body><h1>Help</h1><p>Error loading help content.</p></body></html>"
+            if (isInPreview) {
+                PREVIEW_SAMPLE_MARKDOWN
+            } else {
+                "# Help\n\nError loading help content."
+            }
         }
     }
 
-    LaunchedEffect(htmlContent) {
-        try {
-            webViewRef?.loadDataWithBaseURL(
-                "file:///android_asset/help/",
-                htmlContent,
-                "text/html",
-                "UTF-8",
-                null
-            )
-        } catch (e: Exception) {
-            e.printStackTrace()
+    val markdownState = rememberMarkdownState(
+        content = markdownContent,
+        retainState = true,
+    )
+    val parsedState by markdownState.state.collectAsStateWithLifecycle()
+
+    val headingIndexBySlug = remember(parsedState) {
+        val successState = parsedState as? State.Success ?: return@remember emptyMap()
+        buildHeadingIndexBySlug(successState.node.children, successState.content)
+    }
+
+    val helpUriHandler =
+        remember(headingIndexBySlug, defaultUriHandler, coroutineScope, listState) {
+            object : UriHandler {
+                override fun openUri(uri: String) {
+                    val trimmed = uri.trim()
+                    when {
+                        trimmed.startsWith("#") -> {
+                            val rawAnchor = trimmed.removePrefix("#")
+                            val decodedAnchor = runCatching {
+                                URLDecoder.decode(rawAnchor, Charsets.UTF_8.name())
+                            }.getOrDefault(rawAnchor).lowercase()
+                            val targetIndex = headingIndexBySlug[decodedAnchor]
+                                ?: if (decodedAnchor.startsWith("my-checks")) 0 else null
+                            if (targetIndex != null) {
+                                coroutineScope.launch {
+                                    listState.animateScrollToItem(targetIndex)
+                                }
+                            }
+                        }
+
+                        trimmed.removePrefix("./").lowercase() in setOf(
+                            "help_en.md",
+                            "help_de.md",
+                            "help_es.md",
+                            "help_fr.md",
+                        ) -> {
+                            val nextLang = trimmed.removePrefix("./")
+                                .lowercase()
+                                .removePrefix("help_")
+                                .removeSuffix(".md")
+                            if (nextLang != activeLanguage) {
+                                activeLanguage = nextLang
+                                coroutineScope.launch {
+                                    listState.scrollToItem(0)
+                                }
+                            }
+                        }
+
+                        else -> {
+                            try {
+                                defaultUriHandler.openUri(trimmed)
+                            } catch (_: Exception) {
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+    val assetImageTransformer = remember {
+        object : ImageTransformer {
+            @Composable
+            override fun transform(link: String): ImageData? {
+                val resolvedUri = resolveHelpImageUri(link)
+                val base = Coil2ImageTransformerImpl.transform(resolvedUri) ?: return null
+                return base.copy(
+                    modifier = base.modifier
+                        .padding(vertical = 4.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .clickable { zoomedImageUri = resolvedUri },
+                )
+            }
+
+            @Composable
+            override fun intrinsicSize(painter: Painter): Size {
+                return Coil2ImageTransformerImpl.intrinsicSize(painter)
+            }
         }
     }
+
+    val colors = markdownColor(darkTheme = darkTheme)
+    val typography = scaledMarkdownTypography(scale = textZoomPercent / 100f)
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -104,7 +251,7 @@ fun HelpScreen(
                 title = {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Text(
                             text = stringResource(R.string.help),
@@ -123,10 +270,6 @@ fun HelpScreen(
                 actions = {
                     IconButton(onClick = {
                         textZoomPercent = maxOf(70, textZoomPercent - 15)
-                        try {
-                            webViewRef?.settings?.textZoom = textZoomPercent
-                        } catch (_: Exception) {
-                        }
                     }) {
                         Icon(
                             imageVector = Icons.Rounded.ZoomOut,
@@ -134,11 +277,7 @@ fun HelpScreen(
                         )
                     }
                     IconButton(onClick = {
-                        textZoomPercent = minOf(200, textZoomPercent + 15)
-                        try {
-                            webViewRef?.settings?.textZoom = textZoomPercent
-                        } catch (_: Exception) {
-                        }
+                        textZoomPercent = minOf(190, textZoomPercent + 15)
                     }) {
                         Icon(
                             imageVector = Icons.Rounded.ZoomIn,
@@ -146,55 +285,232 @@ fun HelpScreen(
                         )
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                )
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                ),
             )
         },
-        snackbarHost = { com.pobvol.mychecks.ui.components.CustomSnackbarHost(hostState = snackbarHostState) }
     ) { innerPadding ->
-        AndroidView(
-            factory = { ctx ->
-                try {
-                    WebView(ctx).apply {
-                        webViewClient = WebViewClient()
-                        settings.javaScriptEnabled = true
-                        settings.textZoom = textZoomPercent
-                        setBackgroundColor(Color.TRANSPARENT)
-                        loadDataWithBaseURL(
-                            "file:///android_asset/help/",
-                            htmlContent,
-                            "text/html",
-                            "UTF-8",
-                            null
-                        )
-                        webViewRef = this
+        CompositionLocalProvider(LocalUriHandler provides helpUriHandler) {
+            Markdown(
+                state = parsedState,
+                colors = colors,
+                typography = typography,
+                imageTransformer = assetImageTransformer,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
+                loading = { loadingModifier ->
+                    Box(
+                        modifier = loadingModifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        CircularProgressIndicator()
                     }
-                } catch (e: Exception) {
-                    e.printStackTrace()
-                    android.view.View(ctx)
-                }
-            },
-            update = { webView ->
-                try {
-                    if (webView is WebView) {
-                        webView.settings.textZoom = textZoomPercent
+                },
+                success = { state, components, successModifier ->
+                    val nodes = remember(state.node) { state.node.children }
+                    LazyColumn(
+                        state = listState,
+                        modifier = successModifier.fillMaxSize(),
+                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
+                    ) {
+                        items(
+                            items = nodes,
+                            key = { node -> node.startOffset },
+                            contentType = { node -> node.type },
+                        ) { node ->
+                            MarkdownElement(node, components, state.content)
+                        }
                     }
-                } catch (e: Exception) {
-                    e.printStackTrace()
-                }
-            },
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
+                },
+            )
+        }
+    }
+
+    zoomedImageUri?.let { imageUri ->
+        HelpImageLightboxDialog(
+            imageUri = imageUri,
+            onDismiss = { zoomedImageUri = null },
         )
     }
+}
+
+@Composable
+private fun HelpImageLightboxDialog(
+    imageUri: String,
+    onDismiss: () -> Unit,
+) {
+    var scale by remember(imageUri) { mutableFloatStateOf(1f) }
+    var offset by remember(imageUri) { mutableStateOf(Offset.Zero) }
+
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(Color.Black.copy(alpha = 0.92f))
+                .pointerInput(imageUri) {
+                    detectTransformGestures { _, pan, zoom, _ ->
+                        val nextScale = (scale * zoom).coerceIn(1f, 4f)
+                        scale = nextScale
+                        offset = if (nextScale > 1f) {
+                            offset + pan
+                        } else {
+                            Offset.Zero
+                        }
+                    }
+                },
+        ) {
+            AsyncImage(
+                model = imageUri,
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp)
+                    .graphicsLayer(
+                        scaleX = scale,
+                        scaleY = scale,
+                        translationX = offset.x,
+                        translationY = offset.y,
+                    ),
+            )
+            IconButton(
+                onClick = onDismiss,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(16.dp)
+                    .background(Color.Black.copy(alpha = 0.55f), CircleShape),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Close,
+                    contentDescription = stringResource(R.string.close),
+                    tint = Color.White,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun scaledMarkdownTypography(scale: Float): MarkdownTypography {
+    val base = MaterialTheme.typography
+    val bodyScaled = base.bodyLarge.scaleFont(scale)
+    val linkColor = MaterialTheme.colorScheme.primary
+    return markdownTypography(
+        h1 = base.headlineMedium.copy(fontWeight = FontWeight.Bold).scaleFont(scale),
+        h2 = base.headlineSmall.copy(fontWeight = FontWeight.SemiBold).scaleFont(scale),
+        h3 = base.titleLarge.copy(fontWeight = FontWeight.SemiBold).scaleFont(scale),
+        h4 = base.titleMedium.copy(fontWeight = FontWeight.SemiBold).scaleFont(scale),
+        h5 = base.titleSmall.copy(fontWeight = FontWeight.SemiBold).scaleFont(scale),
+        h6 = base.labelLarge.copy(fontWeight = FontWeight.Medium).scaleFont(scale),
+        text = bodyScaled,
+        code = base.bodyMedium.copy(fontFamily = FontFamily.Monospace).scaleFont(scale),
+        inlineCode = bodyScaled.copy(
+            fontFamily = FontFamily.Monospace,
+            fontSize = TextUnit.Unspecified,
+        ),
+        quote = base.bodyMedium.copy(fontStyle = FontStyle.Italic).scaleFont(scale),
+        paragraph = bodyScaled,
+        ordered = bodyScaled,
+        bullet = bodyScaled,
+        list = bodyScaled,
+        textLink = TextLinkStyles(
+            style = SpanStyle(
+                color = linkColor,
+                fontWeight = FontWeight.SemiBold,
+                textDecoration = TextDecoration.Underline,
+            ),
+        ),
+        table = bodyScaled,
+        alertTitle = bodyScaled.copy(fontWeight = FontWeight.Bold),
+    )
+}
+
+private fun TextStyle.scaleFont(scale: Float): TextStyle = copy(
+    fontSize = if (fontSize.isSpecified) fontSize * scale else fontSize,
+    lineHeight = if (lineHeight.isSpecified) lineHeight * scale else lineHeight,
+)
+
+private fun resolveHelpImageUri(link: String): String {
+    val trimmed = link.trim()
+    if (trimmed.startsWith("http://") ||
+        trimmed.startsWith("https://") ||
+        trimmed.startsWith("file://") ||
+        trimmed.startsWith("content://")
+    ) {
+        return trimmed
+    }
+
+    val segments = ArrayDeque<String>()
+    trimmed.split('/').forEach { segment ->
+        when (segment) {
+            "", "." -> Unit
+            ".." -> if (segments.isNotEmpty()) segments.removeLast()
+            else -> segments.addLast(segment)
+        }
+    }
+    return ANDROID_ASSET_BASE_URI + segments.joinToString("/")
+}
+
+private fun buildHeadingIndexBySlug(nodes: List<ASTNode>, content: String): Map<String, Int> {
+    val result = LinkedHashMap<String, Int>()
+    val seenCounts = HashMap<String, Int>()
+    nodes.forEachIndexed { index, node ->
+        val headingText = extractHeadingText(node, content) ?: return@forEachIndexed
+        val baseSlug = toGitHubSlug(headingText)
+        if (baseSlug.isEmpty()) return@forEachIndexed
+        val count = seenCounts.getOrDefault(baseSlug, 0)
+        seenCounts[baseSlug] = count + 1
+        val uniqueSlug = if (count == 0) baseSlug else "$baseSlug-$count"
+        result.putIfAbsent(uniqueSlug, index)
+    }
+    return result
+}
+
+private fun extractHeadingText(node: ASTNode, content: String): String? {
+    return when (node.type) {
+        MarkdownElementTypes.ATX_1,
+        MarkdownElementTypes.ATX_2,
+        MarkdownElementTypes.ATX_3,
+        MarkdownElementTypes.ATX_4,
+        MarkdownElementTypes.ATX_5,
+        MarkdownElementTypes.ATX_6,
+            -> content.substring(node.startOffset, node.endOffset)
+            .trim()
+            .trimStart('#')
+            .trimEnd('#')
+            .trim()
+
+        MarkdownElementTypes.SETEXT_1,
+        MarkdownElementTypes.SETEXT_2,
+            -> content.substring(node.startOffset, node.endOffset)
+            .lineSequence()
+            .firstOrNull()
+            ?.trim()
+
+        else -> null
+    }
+}
+
+private fun toGitHubSlug(heading: String): String {
+    val sb = StringBuilder(heading.length)
+    for (ch in heading.lowercase()) {
+        when {
+            ch.isLetterOrDigit() || ch == '-' || ch == '_' -> sb.append(ch)
+            ch == ' ' -> sb.append('-')
+        }
+    }
+    return sb.toString()
 }
 
 @Preview(showBackground = true)
 @Composable
 fun HelpScreenPreview() {
-    mychecksTheme {
+    MyChecksTheme {
         HelpScreen(
             uiState = ChecklistUiState(),
             onBackClick = {},

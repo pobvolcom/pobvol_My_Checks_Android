@@ -8,6 +8,6 @@
         <item name="windowActionBar">false</item>
         <item name="android:windowBackground">@drawable/pobvol_my_checks_start</item>
         <item name="android:windowSplashScreenBackground">#04244D</item>
-        <item name="android:windowSplashScreenAnimatedIcon">@drawable/ic_launcher_512</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/app_icon_512</item>
     </style>
 </resources>

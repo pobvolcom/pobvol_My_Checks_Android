@@ -1,4 +1,7 @@
-🌐 **Sprache:** [English](README.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md)
+🌐
+**Sprache:** [English](README.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md)  
+📖
+**Benutzerhilfe:** [Deutsch](help/help_de.md) | [English](help/help_en.md) | [Español](help/help_es.md) | [Français](help/help_fr.md)
 
 ---
 
@@ -9,19 +12,18 @@
 ![Privacy: 100% Offline](https://img.shields.io/badge/Privacy-100%25%20Local%20%26%20Offline-success)
 
 
-<img src="images/pobvol_my_checks.png" width="100" alt="Logo"> **My Checks** ist eine mobile Anwendung zum Erstellen und Verwalten digitaler Checklisten, mit denen Sie die Ergebnisse von Inspektionen und Prüfungen (wie z. B. UVV-Prüfungen, Blutdruck, etc.) erfassen und sich diese als PDF-Bericht ausgeben lassen. Die App ist Freie Software und wird als Open Source über GitHub veröffentlicht und bereitgestellt. Die App wurde mit Google Android Studio sowie Gemini 3.5 Flash Lite und Gemini 3.6 Flash entwickelt.
+<img src="help/images/pobvol_my_checks.png" width="100" alt="Logo"> **My Checks** ist eine mobile Anwendung zum Erstellen und Verwalten digitaler Checklisten, mit denen Sie die Ergebnisse von Inspektionen und Prüfungen (wie z. B. UVV-Prüfungen, Blutdruck, etc.) erfassen und sich diese als PDF-Bericht ausgeben lassen. Die App ist Freie Software und wird als Open Source über GitHub veröffentlicht und bereitgestellt. Die App wurde mit Google Android Studio sowie Gemini 3.5 Flash Lite und Gemini 3.6 Flash entwickelt.
 
 
 ## 📸 Screenshots
 
+<img src="help/images/de/start.jpg" width="40%" alt="Launcher"> <img src="help/images/de/dashboard.jpg" width="40%" alt="Dashboard"> 
 
-<img src="images/de/start.jpg" width="40%" alt="Launcher"> <img src="images/de/dashboard.jpg" width="40%" alt="Dashboard"> 
+<img src="help/images/de/my-checklists.jpg" width="40%" alt="Checklisten"> <img src="help/images/de/fill-out-checklist.jpg" width="40%" alt="Fill-out"> 
 
-<img src="images/de/my-checklists.jpg" width="40%" alt="Checklisten"> <img src="images/de/fill-out-checklist.jpg" width="40%" alt="Fill-out"> 
+<img src="help/images/de/my-logs.jpg" width="40%" alt="Logs"> <img src="help/images/de/pdf.jpg" width="40%" alt="PDF">
 
-<img src="images/de/my-logs.jpg" width="40%" alt="Logs"> <img src="images/de/pdf.jpg" width="40%" alt="PDF">
-
-<img src="images/de/charts.jpg" width="40%" alt="Charts"> 
+<img src="help/images/de/charts.jpg" width="40%" alt="Charts"> 
 
 ---
 
@@ -60,7 +62,7 @@
 
 ## 💾 Datenbankdiagramm
 
-<img src="images/sqlite-db-schema-pobvol-my-checks.jpg" alt="DB Schema">
+<img src="help/images/sqlite-db-schema-pobvol-my-checks.jpg" alt="DB Schema">
 
 Das Bild visualisiert genau die Beziehungen und Struktur der SQLite-Datenbank – von Checklisten über Checkpunkten / Fragen, Protokollen, Antworten, Fotos bis hin zu Textbausteinen und Nachschlagetabellen.
 

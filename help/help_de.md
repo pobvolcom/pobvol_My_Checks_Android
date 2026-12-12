@@ -1,0 +1,362 @@
+🌐
+**Sprache:** [English](help_en.md) | [Deutsch](help_de.md) | [Español](help_es.md) | [Français](help_fr.md)
+
+# My Checks - Benutzerhilfe
+
+![pobvol My Checks](./images/pobvol_my_checks.png)
+
+Mit der Android-App **pobvol My Checks** können Sie ganz einfach und schnell eigene Checklisten mit
+Kontrollpunkten und Fragen erstellen und anschließend die Ergebnisse von Prüfungen und anderen
+Aktivitäten festhalten, analysieren und in PDF-Protokollen ausgeben. Alle erfassten Daten werden
+automatisch in SQL-Dateien gesichert. Datenstrukturen müssen nicht mit großem Aufwand in Datenbanken
+programmiert werden. Deutsch, Englisch, Spanisch und Französisch werden unterstützt.
+
+## Inhalt
+
+- 🔗 [Screenshots](#screenshots)
+- 🔗 [Dashboard & Navigation](#dashboard--navigation)
+- 🔗 [Einstellungen](#einstellungen)
+- 🔗 [Meine Checklisten](#meine-checklisten)
+- 🔗 [Checkpunkte / Fragen](#checkpunkte--fragen)
+- 🔗 [Meine Protokolle](#meine-protokolle)
+- 🔗 [Prüfungen durchführen und Ergebnisse erfassen](#prüfungen-durchführen-und-ergebnisse-erfassen)
+- 🔗 [Datensicherheit](#datensicherheit)
+- 🔗 [Technik / Architektur](#technik--architektur)
+- 🔗 [Lizenz und Copyright](#lizenz-und-copyright)
+
+---
+
+## Screenshots
+
+![Startbildschirm](./images/de/start.jpg)
+![Dashboard](./images/de/dashboard.jpg)
+![Meine Checklisten](./images/de/my-checklists.jpg)
+![Checkpunkte / Fragen](./images/de/checkpoints-questions.jpg)
+![Checkliste ausfüllen](./images/de/fill-out-checklist.jpg)
+![Meine Protokolle](./images/de/my-logs.jpg)
+![PDF-Bericht](./images/de/pdf.jpg)
+![Statistik-Diagramme](./images/de/charts.jpg)
+
+[Nach oben ↑](#my-checks---benutzerhilfe)
+
+---
+
+## Dashboard & Navigation
+
+![Dashboard](./images/de/dashboard.jpg)
+
+Das Dashboard ist Ihr Startpunkt. Navigieren Sie mit den Karten zu Ihren Checklisten und Protokollen
+und greifen Sie über die obere Leiste auf Einstellungen und Hilfe zu.
+
+Über das Menüsymbol oben links sehen Sie die Lizenzvereinbarung, verwalten Ihre eigenen Textblöcke,
+verwalten die Datenbank und schließen die App.
+
+[Nach oben ↑](#my-checks---benutzerhilfe)
+
+---
+
+## Einstellungen
+
+Klicken Sie im Dashboard oder in der Checklisten-Übersicht auf das Zahnrad-Symbol (⚙). Es öffnet
+sich der Dialog "Allgemeine Einstellungen".
+
+Passen Sie das Erscheinungsbild, die bevorzugte Sprache und die Kategorien an Ihre Bedürfnisse an.
+
+Tragen Sie Ihren Namen in das Feld Prüfer ein. Ihr Name wird damit in die Protokolle übernommen und
+im PDF ausgegeben.
+
+Wenn Sie mögen, schalten Sie die Sprachausgabe (TTS) ein. App-Nachrichten werden Ihnen dann
+vorgelesen.
+
+[Nach oben ↑](#my-checks---benutzerhilfe)
+
+---
+
+## Meine Checklisten
+
+![Meine Checklisten](./images/de/my-checklists.jpg)
+
+Klicken Sie im Dashboard auf die Karte "Meine Checklisten" und öffnen Sie damit den entsprechenden
+Bildschirm.
+
+**Checkliste hinzufügen**: Neue Checklisten erstellen Sie recht schnell. Klicken Sie einfach auf den
+**`+`** Button in der unteren rechten Ecke. Es öffnet sich der Dialog "Checkliste hinzufügen".
+Tragen Sie im Feld Titel einen Namen für Ihre neue Checkliste ein, ordnen Sie eine Kategorie zu und
+wenn Sie mögen, geben Sie eine kurze Beschreibung ein. Mit dem Button "Hinzufügen" werden Ihre
+Eingaben gespeichert, Ihre neue Checkliste wird erstellt und in der Übersicht angezeigt.
+
+**Checklisten suchen**: Tippen Sie auf das Suchsymbol (🔍) in der oberen Leiste, um Checklisten nach
+Titel, Beschreibung oder Kategorie zu finden.
+
+**Checklisten nach Kategorie filtern**: Filtern Sie die Liste, indem Sie auf eine Kategorie tippen
+(Health, UVV, usw.). Ein Klick auf Alle hebt den Filter wieder auf.
+
+**Checkliste bearbeiten**: Tippen Sie in einer Checklistenkarte auf das Ändern-Symbol (✏️), öffnet
+sich das Fenster "Checkliste bearbeiten". Hier können Sie den Titel, die Kategorie und die
+Beschreibung anpassen.
+
+**Checkliste kopieren**: Tippen Sie in einer Checklistenkarte auf das Kopieren-Symbol (📄), öffnet
+sich das Fenster "Checkliste kopieren". Passen Sie den Titel an und wählen Sie **[Duplizieren]**.
+Die neue Checkliste wird als Kopie der gewählten Checkliste erstellt und in der Übersicht angezeigt.
+
+**Checkpunkte / Fragen**: Tippen Sie in einer Checklistenkarte auf das Frage-Symbol (💬), öffnet sich
+der Bildschirm "Checkpunkte/Fragen". Hier verwalten Sie die Checkpunkte und Fragen für die gewählte
+Checkliste. Wie das geht, finden Sie etwas weiter unten im
+Kapitel [Checkpunkte / Fragen](#checkpunkte--fragen).
+
+**Checkliste löschen**: Tippen Sie in einer Checklistenkarte auf das Lösch-Symbol (🗑️), öffnet sich
+ein Fenster, in welchem Sie die Löschung bestätigen müssen. Das Löschen einer Checkliste löscht
+automatisch die zugehörigen Fragen. Bitte beachten Sie: Checklisten, zu denen bereits ein Protokoll
+erfasst wurde, können nicht gelöscht werden.
+
+![Statistik-Diagramme](./images/de/charts.jpg)
+
+**Chart anzeigen**: Wurden zu einer Checkliste mindestens 3 Protokolle erfasst, wird das
+Chart-Symbol (📋) angezeigt. Mit diesem Icon öffnen Sie den Chart-Bildschirm. Dieser zeigt in einem
+ersten Chart, wie viele Prüfberichte pro Tag erfasst wurden. Enthält die Checkliste eine
+Nummernfrage, zeigt ein zweites Chart die Kurve für den ersten Nummernwert. Enthält die Checkliste
+zwei Nummernfragen, zeigt ein drittes Chart die Kurven für die ersten beiden Nummernwerte.
+
+**Prüfungsprotokolle anzeigen und Prüfung hinzufügen**: Tippen Sie auf eine Checkliste, öffnet sich
+der Bildschirm "Meine Protokolle". Dieser listet die erfassten Protokolle für die gewählte
+Checkliste. Hier können Sie auch Protokolle hinzufügen.
+
+[Nach oben ↑](#my-checks---benutzerhilfe)
+
+---
+
+## Checkpunkte / Fragen
+
+![Checkpunkte / Fragen](./images/de/checkpoints-questions.jpg)
+
+Auf diesem Bildschirm verwalten Sie die Checkpunkte/Fragen einer Checkliste. Dazu werden folgende
+Antworttypen unterstützt: Text, Zahl, Kontrollkästchen, einfache Auswahlliste, Mehrfachauswahlliste,
+NFC und QR-Code.
+
+- **Text**: Flexible Texteingaben.
+- **Zahl**: Eingabe von numerischen Werten. Sie können einen Minimum- und einen Maximumwert
+  zuordnen. Diese dürfen dann bei der Eingabe nicht unter- bzw. überschritten werden.
+- **Kontrollkästchen**: Ja/Nein-Umschalter.
+- **Auswahlliste**: Mögliche Optionen müssen kommagetrennt erfasst werden. Eine Option wird dann
+  beim Ausfüllen der Checkliste ausgewählt. Man kann auch Hintergrundfarben (grün, gelb oder rot)
+  angeben, indem man Farbtags in Klammern einfügt, wie zum Beispiel
+  `ohne erkennbare Mängel [grün], Reparatur erforderlich [rot]` oder `Mängel beseitigt [gelb]`. Im
+  PDF-Export wird die ausgewählte Option mit einem farblich hervorgehobenen Hintergrundfeld
+  gedruckt.
+- **Mehrfachauswahl**: Mögliche Optionen müssen kommagetrennt erfasst werden. Eine oder mehrere
+  Optionen werden dann beim Ausfüllen der Checkliste ausgewählt. Man kann auch Hintergrundfarben
+  (grün, gelb oder rot) angeben, indem man Farbtags in Klammern einfügt, wie zum Beispiel
+  `Option 1 [grün], Option 2 [rot]` oder `Option 3 [gelb]`. Im PDF-Export wird die ausgewählte
+  Option mit einem farblich hervorgehobenen Hintergrundfeld gedruckt.
+- **NFC**: Physische NFC-Tags auslesen und die Daten übernehmen.
+- **QR-Code**: QR-Codes mit der Kamera scannen und den enthaltenen Wert in das Antwortfeld
+  übernehmen.
+
+**Checkpunkt/Frage hinzufügen**: Klicken Sie einfach auf den **`+`** Button in der unteren rechten
+Ecke. Es öffnet sich der Dialog "Checkpunkt/Frage hinzufügen". Tragen Sie im Feld Titel einen Namen
+für Ihren neuen Checkpunkt/Frage ein und ordnen Sie einen Antworttyp zu. Abhängig vom Antworttyp
+sind weitere Angaben erforderlich oder möglich. Wenn Sie mögen, geben Sie eine kurze Beschreibung
+ein. Sie können auch die Sortiernummer eintragen, das macht die App aber für Sie automatisch. Neue
+Checkpunkte/Fragen werden automatisch als erforderlich markiert. Ändern Sie diese Einstellung, wenn
+die Frage nicht unbedingt beantwortet werden muss. Mit dem Button "Speichern" werden Ihre Eingaben
+gespeichert und in der Übersicht angezeigt.
+
+**Reihenfolge anpassen**: Zu jedem Eintrag wird die Sortiernummer angezeigt (z. B. `#1`, `#2`).
+Damit wird die Position in der Liste gesteuert. Verwenden Sie die Aufwärts- (↑) / Abwärts-Pfeile
+(↓), um die Reihenfolge der Fragen anzupassen. Eine Änderung bewirkt, dass die Sortiernummern
+anderer Einträge automatisch angepasst werden.
+
+**Checkpunkt/Frage bearbeiten**: Tippen Sie bei einem Eintrag auf das Ändern-Symbol (✏️), öffnet
+sich der Dialog "Checkpunkt/Frage bearbeiten". Hier können Sie den Titel, die Beschreibung, die
+Sortiernummer und den Antworttyp anpassen. Natürlich können Sie auch anpassen, ob der Eintrag
+erforderlich oder optional ist.
+
+**Checkpunkt/Frage löschen**: Tippen Sie bei einem Eintrag auf das Lösch-Symbol (🗑️), öffnet sich
+ein Fenster, in welchem Sie die Löschung bestätigen müssen.
+
+[Nach oben ↑](#my-checks---benutzerhilfe)
+
+---
+
+## Meine Protokolle
+
+![Meine Protokolle](./images/de/my-logs.jpg)
+
+Klicken Sie im Dashboard auf die Karte "Meine Protokolle" und öffnen Sie damit den entsprechenden
+Bildschirm. Sehen Sie aufgezeichnete Protokolle an, filtern Sie die Liste, bearbeiten Sie Ihre
+Antworten und erstellen Sie sofort Ihren DIN A4 PDF-Bericht.
+
+**Einstellungen**: Klicken Sie auf das Zahnrad-Symbol (⚙), öffnet sich der Dialog
+"PDF-Berichts-Designer". Passen Sie das Layout der PDF-Berichte (Kopfzeile, Fußzeile,
+Seitenumbrüche, Datums- und Statusanzeige) an. Für Bilder können Sie Ihre Werte für S, M, L an Ihre
+Wünsche anpassen. Standardmäßig wird 100px für S, 200px für M und 300px für L verwendet.
+
+**Protokoll hinzufügen**: Klicken Sie dazu einfach auf den **`+`** Button in der unteren rechten
+Ecke. Weitere Informationen finden Sie im
+Kapitel [Prüfungen durchführen und Ergebnisse erfassen](#prüfungen-durchführen-und-ergebnisse-erfassen).
+
+**Protokolle suchen**: Tippen Sie auf das Suchsymbol (🔍) in der oberen Leiste, um Protokolle nach
+Datum, Titel oder Notizen zu finden.
+
+**Protokolle nach Status filtern**: Filtern Sie die Liste, indem Sie auf einen Status tippen
+(Abgeschlossen, In Bearbeitung). Ein Klick auf Alle hebt den Filter wieder auf.
+
+**Protokoll bearbeiten**: Tippen Sie in einer Karte auf das Ändern-Symbol (✏️), öffnet sich das
+Fenster "Protokoll bearbeiten" und Sie können Ihre Eingaben anpassen.
+
+**Protokoll löschen**: Tippen Sie in einer Karte auf das Lösch-Symbol (🗑️), öffnet sich ein Fenster,
+in welchem Sie die Löschung bestätigen müssen. Das Löschen eines Protokolls löscht alle zugehörigen
+Antworten.
+
+![PDF-Bericht](./images/de/pdf.jpg)
+
+**PDF anzeigen**: Tippen Sie in einer Karte auf das PDF-Symbol, öffnet sich ein PDF-Viewer und zeigt
+das erzeugte PDF an. Dieses können Sie dann drucken oder teilen. Sollten Sie eine neue Version des
+PDFs benötigen, tippen Sie in einer Karte auf das Ändern-Symbol (✏️). In dem Fenster "Protokoll
+bearbeiten" speichern Sie das Protokoll erneut. Wenn alle erforderlichen Fragen beantwortet wurden,
+wird damit eine neue PDF-Datei erstellt. Warten Sie bis die App-Nachricht nicht mehr sichtbar ist,
+bevor Sie auf das PDF-Icon klicken.
+
+[Nach oben ↑](#my-checks---benutzerhilfe)
+
+---
+
+## Prüfungen durchführen und Ergebnisse erfassen
+
+Klicken Sie im Dashboard auf die Karte "Meine Checklisten" und öffnen Sie damit den entsprechenden
+Bildschirm. Mit einem Klick auf eine Checklistenkarte starten Sie die Erfassung einer Prüfung. Es
+öffnet sich das Formular "Checkliste ausfüllen".
+
+- **Prüfer**: Der Prüfername wurde automatisch aus den Einstellungen ausgefüllt. Sie können diesen
+  ändern.
+- **Prüfdatum**: Das Datum wurde mit dem aktuellen Datum vorbelegt. Sie können dieses ändern.
+- **Notizen**: Wenn Sie mögen, können Sie zusätzliche Angaben zur Prüfung in den Notizen eintragen.
+  Nutzen Sie diese Möglichkeit, da die Notizen in der Protokollübersicht angezeigt werden. Das
+  erleichtert Ihnen das Auffinden einer Prüfung.
+
+![Checkliste ausfüllen](./images/de/fill-out-checklist.jpg)
+
+- **Checkpunkte/Fragen**: Beantworten Sie nun alle erforderlichen Checklistenfragen. Sie können die
+  Bearbeitung jederzeit speichern und später weitermachen. Nutzen Sie dazu den Speichern-Button im
+  Kopfbereich des Formulars. Zusätzlich finden Sie einen Speicherbutton auch am Ende der Liste.
+  Sollten noch nicht alle erforderlichen Fragen beantwortet sein, wird der Status mit "In
+  Bearbeitung" vorbelegt. Wenn alle erforderlichen Checkpunkte/Fragen beantwortet wurden, wird der
+  Status beim Speichern automatisch auf "Abgeschlossen" geändert.
+- **NFC Tags**: Für NFC-Fragen tippen Sie auf den NFC-Button und halten einen NFC-Tag an die
+  Rückseite Ihres Geräts, damit dieser gescannt werden kann. Wenn alles geklappt hat, wurden die
+  Daten in das Antwortfeld übernommen. Bitte beachten Sie, dass dazu auf Ihrem Gerät NFC
+  eingeschaltet sein muss.
+- **QR-Codes**: Für QR-Code-Fragen tippen Sie auf den Button "QR-Code scannen". Damit öffnet sich
+  der Kamerascanner und Sie können den Code aufnehmen. Wenn alles geklappt hat, wurden die Daten in
+  das Antwortfeld übernommen. Bitte beachten Sie, dass die App dazu Kamera-Berechtigungen benötigt.
+- **Bild hinzufügen**: Tippen Sie auf das Icon "Bild aufnehmen" oder das Icon "Bild hochladen", um
+  ein Foto zu einer Antwort hinzuzufügen. Bilder werden in dem abgesicherten App-Ordner
+  (`/data/data/com.pobvol.mychecks`) gespeichert. Legen Sie über die Icons "S", "M", "L" fest, in
+  welcher Größe ein Bild im PDF-Dokument ausgegeben werden soll (Standard: S = 100px, M = 200px, L =
+  300px). Das können Sie pro Bild / Antwort individuell festlegen.
+- **PDF- und SQL-Dateien**: PDF- und SQL-Dateien werden für vollständig ausgefüllte Checklisten
+  automatisch erstellt, sobald alle erforderlichen Daten erfasst wurden. Der Status wird automatisch
+  auf "Abgeschlossen" gesetzt. Eine PDF-Datei wird im Ordner `Download/pobvolMyChecks/pdf`
+  gespeichert. Eine SQL-Datei wird im Ordner `Download/pobvolMyChecks/sql` gespeichert. Für jede
+  SQL-Datei wird zusätzlich eine Datei mit der entsprechenden Checksumme im sql-Ordner gespeichert.
+  Wurden Bilder hinzugefügt, werden diese ebenfalls in den sql-Ordner kopiert.
+
+[Nach oben ↑](#my-checks---benutzerhilfe)
+
+---
+
+## Datensicherheit
+
+**Daten werden nur auf Ihrem Gerät gespeichert. Die App selbst überträgt keine Daten in die Cloud
+oder auf fremde Server.**
+
+Ihre **persönlichen Einstellungen** liegen in einem abgesicherten Bereich der App
+(`/data/data/com.pobvol.mychecks/shared_prefs`).
+
+**Checklisten, Protokolle und Textbausteine** werden in einer lokalen Android SQLite-Datenbank
+gespeichert. Auch diese liegt im abgesicherten Bereich der App
+(`/data/data/com.pobvol.mychecks/databases`). Mit der App erhalten Sie auch eine kleine
+Demo-Datenbank. Sie können jederzeit über den Startbildschirm (Menüpunkt "Datenbank verwalten") eine
+Sicherungskopie der Datenbank erstellen und diese wieder importieren. Sie können die Demo-Datenbank
+aktivieren oder die Datenbank auf den Auslieferungszustand zurücksetzen. Bitte beachten Sie, dass
+Ihre Daten durch diese Aktionen überschrieben werden. Erstellen Sie unbedingt vorher eine
+Sicherungskopie Ihrer Daten. Datenbankkopien finden Sie in Ihrem **Download**-Ordner, Unterordner
+`pobvolMyChecks/dbbackup`.
+
+**PDF-Dateien** erstellt die App automatisch, sobald eine Prüfung abgeschlossen und das Protokoll
+gespeichert wird. Die PDF-Dateien finden Sie in Ihrem **Download**-Ordner, Unterordner
+`pobvolMyChecks/pdf`. PDFs, die Sie nicht mehr benötigen, können Sie aus diesem Ordner löschen.
+Bitte beachten Sie, dass PDFs neu erstellt werden, sobald Sie das Protokoll noch einmal speichern.
+
+**Bilder**, die Sie Ihren Antworten hinzufügen, finden Sie in Ihrem **Download**-Ordner, Unterordner
+`pobvolMyChecks/pictures`. Die App nutzt diese, wenn ein PDF neu erstellt werden soll. Bilder, die
+Sie nicht mehr benötigen, können Sie aus diesem Ordner löschen. Bitte beachten Sie, dass gelöschte
+Bilder nicht in neu erstellten PDFs ausgegeben werden!
+
+**SQL-Dateien** erstellt die App automatisch, sobald eine Prüfung abgeschlossen und das Protokoll
+gespeichert wird. Die SQL-Dateien finden Sie in Ihrem **Download**-Ordner, Unterordner
+`pobvolMyChecks/sql`. In diesem Ordner finden Sie für jede SQL-Datei eine Datei mit der
+entsprechenden Checksumme. Zusätzlich werden Kopien der genutzten Bilder in diesem Ordner abgelegt.
+Bitte beachten Sie, dass SQL-Dateien neu erstellt werden, sobald Sie ein abgeschlossenes Protokoll
+noch einmal speichern.
+
+Daten, die in Ihrem Download-Ordner liegen, können Sie mit einer anderen App (bspw. Autosync) auf
+einen PC oder in die Cloud übertragen. **Die App pobvol My Checks überträgt keine Daten.**
+
+[Nach oben ↑](#my-checks---benutzerhilfe)
+
+---
+
+## Technik / Architektur
+
+- **Entwicklungssprache**: Kotlin
+- **UI Framework**: Jetpack Compose & Material 3 (mit Edge-to-Edge-Unterstützung)
+- **Datenbank**: Room Persistence Library (SQLite mit automatischen Schema-Migrationen & Cascade
+  Deletes)
+- **Dokumentenerstellung**: Android `PdfDocument` API (A4-Vektor-Rendering)
+- **Bildverarbeitung**: Coil Compose
+- **Berechtigungen & Hardware**: Camera Contracts, NFC Foreground Dispatch und Scoped Storage
+  MediaStore APIs
+- **Unterstützte Geräte**: Android Smartphones und Tablets
+- **Unterstützte Sprachen**: Deutsch, Englisch, Spanisch und Französisch
+
+[Nach oben ↑](#my-checks---benutzerhilfe)
+
+---
+
+## Lizenz und Copyright
+
+Die App **pobvol My Checks** ist [Freie Software](https://de.wikipedia.org/wiki/Freie_Software)☯ und
+wird quelloffen ausgeliefert. Entwickelt mit Google Android Studio sowie Gemini 3.5 Flash Lite und
+Gemini 3.6 Flash. Der Sourcecode wird
+über [GitHub](https://github.com/pobvolcom/pobvol_My_Checks_Android)☯ veröffentlicht.
+
+**LIZENZERTEILUNG**
+
+![GPLv3 oder neuer](./images/gplv3-or-later.png)
+
+Sie können die App unter den Bedingungen
+der [GNU General Public License v3](https://www.gnu.org/licenses/gpl-3.0)☯ herunterladen,
+installieren, betreiben, modifizieren und weiterverteilen.
+
+**HAFTUNGSAUSSCHLUSS**
+
+Die App wird in der Hoffnung, dass sie nützlich sein wird, aber OHNE JEGLICHE GEWÄHRLEISTUNG
+bereitgestellt; sogar ohne die implizite Gewährleistung der MARKTFÄHIGKEIT oder EIGNUNG FÜR EINEN
+BESTIMMTEN ZWECK. Der Entwickler haftet nicht für Datenverluste oder fehlerhafte Protokolle.
+
+**ZUSTIMMUNG**
+
+Durch Klicken auf [Akzeptieren & Zustimmen] haben Sie beim ersten Start bestätigt, dass Sie diese
+Bedingungen gelesen, verstanden und akzeptiert haben.
+
+**EXTERNE LINKS**
+
+Für die Inhalte verlinkter Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten
+verantwortlich. Externe Links sind mit diesem Symbol gekennzeichnet: ☯
+
+**COPYRIGHT**
+
+Copyright © 2026 Volker Pobloth, pobvol Software Services. Alle Rechte vorbehalten.
+
+[Nach oben ↑](#my-checks---benutzerhilfe)

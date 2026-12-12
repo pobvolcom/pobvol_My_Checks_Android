@@ -1,0 +1,80 @@
+﻿<!--
+  ~  My software is <a href="https://en.wikipedia.org/wiki/Free_software" target="_blank" rel="nofollow">Free Software</a>☯ and delivered as open source via <a href="https://github.com/pobvolcom/" target="_blank" rel="nofollow">GitHub</a>☯. You can download, install, operate, modify, and redistribute my software under the terms of the <a href="https://www.gnu.org/licenses/gpl-3.0" target="_blank" rel="nofollow">GNU General Public License v3</a>☯. Copyright © 2026 Volker Pobloth, pobvol Software Services, poppi66292@gmail.com. Developed with Google Android Studio and Gemini 3.5 Flash Lite and Gemini 3.6 Flash
+  -->
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>pobvol My Checks - TC-01</title>
+    <style>
+        body {
+          font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+          background-color: #121212;
+          color: #e0e0e0;
+          padding: 24px;
+          margin: 0;
+        }
+        .card {
+          background-color: #1e1e1e;
+          border-radius: 16px;
+          padding: 24px;
+          max-width: 600px;
+          margin: 0 auto;
+          box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+          border: 1px solid #333;
+        }
+        h1 { color: #82CFFD; font-size: 22px; margin-top: 0; }
+        .badge {
+          display: inline-block;
+          padding: 4px 10px;
+          border-radius: 8px;
+          font-size: 12px;
+          font-weight: bold;
+          margin-bottom: 16px;
+          background-color: #333;
+          color: #fff;
+        }
+        .status-Erledigt { background-color: #2e7d32; }
+        .status-Offen { background-color: #f57c00; }
+        .row { margin-bottom: 12px; font-size: 14px; }
+        .label { font-weight: bold; color: #a0a0a0; }
+        .val { color: #ffffff; }
+        .btn {
+          display: block;
+          margin-top: 24px;
+          background-color: #FFE082;
+          color: #1C1B1F;
+          padding: 14px 20px;
+          border-radius: 12px;
+          text-decoration: none;
+          font-weight: bold;
+          font-size: 16px;
+          text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <span class="badge status-Erledigt">Status: Erledigt</span>
+    <h1>Testfall: TC-01 - UVV Prüfung Leitern</h1>
+
+    <div class="row"><span class="label">Kunde:</span> <span class="val">Müller & Söhne KG</span>
+    </div>
+    <div class="row"><span class="label">Pr&uuml;fort:</span> <span
+            class="val">Mühleim an der Ruhr</span></div>
+    <div class="row"><span class="label">Pr&uuml;fobjekt:</span> <span class="val">Alu-Leiter XXL, SNR: 4711-123, Lager 3</span>
+    </div>
+    <div class="row"><span class="label">Checkliste:</span> <span class="val">UVV Prüfung Leitern und Tritte v1</span>
+    </div>
+    <div class="row"><span class="label">Pr&uuml;fer:</span> <span class="val">Volker</span></div>
+
+    <a class="btn"
+       href="pobvolmychecks://fill?checklist=UVV%20Pr%C3%BCfung%20Leitern%20und%20Tritte%20v1&prüfer=Volker&prüfort=M%C3%BChleim%20an%20der%20Ruhr&notizen=M%C3%BCller%20%26%20S%C3%B6hne%20KG%0AAlu-Leiter%20XXL%2C%20SNR%3A%204711-123%2C%20Lager%203">&#10148;
+        Erfassung in My Checks starten</a>
+</div>
+
+</body>
+</html>

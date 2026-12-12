@@ -66,18 +66,18 @@ fun PdfSettingsDialog(
     onPdfIncludePageNumberChanged: (Boolean) -> Unit,
     onPdfIncludeUnansweredQuestionsChanged: (Boolean) -> Unit,
     onPdfIncludeQuestionTitleChanged: (Boolean) -> Unit,
-    onPdfIncludeQuestionDescriptionChanged: (Boolean) -> Unit = {},
     onPdfIncludeAnswerValueChanged: (Boolean) -> Unit,
     onPdfIncludeAnswerNotesChanged: (Boolean) -> Unit,
     onPdfIncludeAnswerPictureChanged: (Boolean) -> Unit,
     onPdfFooterTextChanged: (String) -> Unit,
+    onDismissRequest: () -> Unit,
+    modifier: Modifier = Modifier,
+    onPdfIncludeQuestionDescriptionChanged: (Boolean) -> Unit = {},
     onPdfTemplateVersionChanged: (String) -> Unit = {},
     onPdfPictureSizeSmallChanged: (Int) -> Unit = {},
     onPdfPictureSizeMediumChanged: (Int) -> Unit = {},
     onPdfPictureSizeLargeChanged: (Int) -> Unit = {},
     onSignatureCaptured: (String) -> Unit = {},
-    onDismissRequest: () -> Unit,
-    modifier: Modifier = Modifier,
 ) {
     Dialog(onDismissRequest = onDismissRequest) {
         Card(

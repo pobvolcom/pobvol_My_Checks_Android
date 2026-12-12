@@ -50,25 +50,25 @@ import com.pobvol.mychecks.data.local.CategoryEntity
 import com.pobvol.mychecks.data.local.LanguageEntity
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.data.repository.UserSettings
-import com.pobvol.mychecks.ui.theme.mychecksTheme
+import com.pobvol.mychecks.ui.theme.MyChecksTheme
 
 @Composable
 fun SettingsDialog(
     userSettings: UserSettings,
     languages: List<LanguageEntity>,
-    categories: List<CategoryEntity> = emptyList(),
     onThemeModeSelected: (ThemeMode) -> Unit,
     onLanguageSelected: (String) -> Unit,
     onUserNameChanged: (String) -> Unit,
     onAudioFeedbackChanged: (Boolean) -> Unit,
+    onDismissRequest: () -> Unit,
+    modifier: Modifier = Modifier,
+    categories: List<CategoryEntity> = emptyList(),
     onOpenPdfSettingsClick: () -> Unit = {},
     onAddCategory: (String) -> Unit = {},
     onDeleteCategory: (CategoryEntity) -> Unit = {},
     isCheckingForUpdate: Boolean = false,
     downloadProgress: Int? = null,
     onCheckForUpdatesClick: () -> Unit = {},
-    onDismissRequest: () -> Unit,
-    modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
 
@@ -332,7 +332,7 @@ fun SettingsDialog(
 @Preview(showBackground = true)
 @Composable
 fun SettingsDialogPreview() {
-    mychecksTheme(darkTheme = true) {
+    MyChecksTheme(darkTheme = true) {
         SettingsDialog(
             userSettings = UserSettings(
                 themeMode = ThemeMode.DARK,

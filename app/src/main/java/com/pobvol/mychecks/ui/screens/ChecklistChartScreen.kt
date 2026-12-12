@@ -260,8 +260,8 @@ fun ChecklistChartScreen(
     checklist: ChecklistEntity,
     uiState: ChecklistUiState,
     onBackClick: () -> Unit,
-    onLoadMoreClick: () -> Unit = {},
     modifier: Modifier = Modifier,
+    onLoadMoreClick: () -> Unit = {},
 ) {
     BackHandler(onBack = onBackClick)
 
@@ -473,7 +473,7 @@ fun ChecklistChartScreen(
                         }
                     }
                 },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surface,
                 ),
             )

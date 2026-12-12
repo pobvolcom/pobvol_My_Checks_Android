@@ -30,7 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pobvol.mychecks.data.local.LanguageEntity
-import com.pobvol.mychecks.ui.theme.mychecksTheme
+import com.pobvol.mychecks.ui.theme.MyChecksTheme
 
 @Composable
 fun LanguageSelector(
@@ -120,7 +120,7 @@ fun LanguageSelector(
 @Preview(showBackground = true)
 @Composable
 fun LanguageSelectorPreview() {
-    mychecksTheme {
+    MyChecksTheme {
         val sampleLanguages = listOf(
             LanguageEntity(language = "de", title = "Deutsch"),
             LanguageEntity(language = "en", title = "English"),

@@ -1,3 +1,7 @@
+/*
+ *  My software is <a href="https://en.wikipedia.org/wiki/Free_software" target="_blank" rel="nofollow">Free Software</a>☯ and delivered as open source via <a href="https://github.com/pobvolcom/" target="_blank" rel="nofollow">GitHub</a>☯. You can download, install, operate, modify, and redistribute my software under the terms of the <a href="https://www.gnu.org/licenses/gpl-3.0" target="_blank" rel="nofollow">GNU General Public License v3</a>☯. Copyright © 2026 Volker Pobloth, pobvol Software Services, poppi66292@gmail.com. Developed with Google Android Studio and Gemini 3.5 Flash Lite and Gemini 3.6 Flash
+ */
+
 package com.pobvol.mychecks.ui.components
 
 import androidx.compose.foundation.clickable
@@ -32,7 +36,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pobvol.mychecks.data.local.ChecklistEntity
-import com.pobvol.mychecks.ui.theme.mychecksTheme
+import com.pobvol.mychecks.ui.theme.MyChecksTheme
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -40,11 +44,11 @@ import java.util.Locale
 @Composable
 fun SubmissionItem(
     checklist: ChecklistEntity,
-    onSelectChecklist: (ChecklistEntity) -> Unit = {},
     onQuestionsClick: (ChecklistEntity) -> Unit,
     onEditClick: (ChecklistEntity) -> Unit,
     onDeleteClick: (ChecklistEntity) -> Unit,
     modifier: Modifier = Modifier,
+    onSelectChecklist: (ChecklistEntity) -> Unit = {},
 ) {
     Card(
         modifier = modifier
@@ -173,7 +177,7 @@ private fun formatTimestamp(timestamp: Long): String {
 @Preview(showBackground = true)
 @Composable
 fun SubmissionItemPreview() {
-    mychecksTheme {
+    MyChecksTheme {
         SubmissionItem(
             checklist = ChecklistEntity(
                 id = "1",

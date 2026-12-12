@@ -22,6 +22,7 @@ import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
 import androidx.core.content.FileProvider
+import androidx.core.graphics.scale
 import androidx.core.graphics.toColorInt
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.ChecklistAnswerEntity
@@ -463,7 +464,7 @@ object PdfExporter {
             }
 
             val greenLinePaint = Paint().apply {
-                color = Color.parseColor("#008000")
+                color = "#008000".toColorInt()
                 strokeWidth = 3f
                 isAntiAlias = true
             }
@@ -585,7 +586,7 @@ object PdfExporter {
         }
 
         val greenLinePaint = Paint().apply {
-            color = Color.parseColor("#008000")
+            color = "#008000".toColorInt()
             strokeWidth = 3f
             isAntiAlias = true
         }
@@ -708,14 +709,14 @@ object PdfExporter {
                 }
 
                 val bgPaint = Paint().apply {
-                    color = Color.parseColor("#E8EEF5")
+                    color = "#E8EEF5".toColorInt()
                     style = Paint.Style.FILL
                 }
                 canvas.drawRect(startX, y, endX, y + headerHeight + 4f, bgPaint)
 
                 paint.textSize = 11f
                 paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-                paint.color = Color.parseColor("#1A365D")
+                paint.color = "#1A365D".toColorInt()
                 canvas.drawText(headerText, startX + 8f, y + 16f, paint)
 
                 if (!q.description.isNullOrBlank()) {
@@ -870,11 +871,9 @@ object PdfExporter {
                             val targetWidth = minOf(decoded.width.toFloat(), maxAllowedWidth)
                             val targetHeight =
                                 (decoded.height.toFloat() / decoded.width.toFloat()) * targetWidth
-                            picBitmap = Bitmap.createScaledBitmap(
-                                decoded,
+                            picBitmap = decoded.scale(
                                 targetWidth.toInt().coerceAtLeast(1),
-                                targetHeight.toInt().coerceAtLeast(1),
-                                true
+                                targetHeight.toInt().coerceAtLeast(1)
                             )
                             if (picBitmap != decoded) {
                                 decoded.recycle()
@@ -1065,9 +1064,9 @@ object PdfExporter {
                                 if (highlightColor != HighlightColor.NONE) {
                                     val bgPaint = Paint().apply {
                                         color = when (highlightColor) {
-                                            HighlightColor.GREEN -> Color.parseColor("#D4EDDA")
-                                            HighlightColor.YELLOW -> Color.parseColor("#FFF3CD")
-                                            HighlightColor.RED -> Color.parseColor("#F8D7DA")
+                                            HighlightColor.GREEN -> "#D4EDDA".toColorInt()
+                                            HighlightColor.YELLOW -> "#FFF3CD".toColorInt()
+                                            HighlightColor.RED -> "#F8D7DA".toColorInt()
                                             else -> Color.TRANSPARENT
                                         }
                                         style = Paint.Style.FILL
@@ -1106,9 +1105,9 @@ object PdfExporter {
                         if (highlightColor != HighlightColor.NONE) {
                             val bgPaint = Paint().apply {
                                 color = when (highlightColor) {
-                                    HighlightColor.GREEN -> Color.parseColor("#D4EDDA")
-                                    HighlightColor.YELLOW -> Color.parseColor("#FFF3CD")
-                                    HighlightColor.RED -> Color.parseColor("#F8D7DA")
+                                    HighlightColor.GREEN -> "#D4EDDA".toColorInt()
+                                    HighlightColor.YELLOW -> "#FFF3CD".toColorInt()
+                                    HighlightColor.RED -> "#F8D7DA".toColorInt()
                                     else -> Color.TRANSPARENT
                                 }
                                 style = Paint.Style.FILL

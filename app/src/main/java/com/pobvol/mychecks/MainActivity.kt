@@ -35,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.edit
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
@@ -63,7 +64,7 @@ import com.pobvol.mychecks.ui.screens.StartScreen
 import com.pobvol.mychecks.ui.screens.SubmissionDetailScreen
 import com.pobvol.mychecks.ui.screens.SubmissionsOverviewScreen
 import com.pobvol.mychecks.ui.screens.TextBlocksScreen
-import com.pobvol.mychecks.ui.theme.mychecksTheme
+import com.pobvol.mychecks.ui.theme.MyChecksTheme
 import com.pobvol.mychecks.ui.viewmodels.MainViewModel
 import com.pobvol.mychecks.util.SqlExporter
 import com.pobvol.mychecks.util.TtsHelper
@@ -135,7 +136,7 @@ class MainActivity : AppCompatActivity() {
                     submissionRepository = submissionRepository,
                     answerRepository = answerRepository,
                     textBlockRepository = textBlockRepository,
-                    context = applicationContext,
+                    application = application,
                 ),
             )
             viewModelRef = viewModel
@@ -160,7 +161,7 @@ class MainActivity : AppCompatActivity() {
                 val lang = uiState.userSettings.preferredLanguage
                 if (lang.isBlank()) return@LaunchedEffect
                 val prefs = getSharedPreferences("my_checks_prefs", MODE_PRIVATE)
-                prefs.edit().putString("saved_language", lang).apply()
+                prefs.edit { putString("saved_language", lang) }
                 val locale = Locale.forLanguageTag(lang)
                 Locale.setDefault(locale)
                 val config = Configuration(resources.configuration)
@@ -181,7 +182,7 @@ class MainActivity : AppCompatActivity() {
             }
 
             LocalizedContent(languageCode = uiState.userSettings.preferredLanguage) {
-                mychecksTheme(darkTheme = darkTheme) {
+                MyChecksTheme(darkTheme = darkTheme) {
                 val importDbLauncher =
                     rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
                         if (uri != null) {
