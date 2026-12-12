@@ -6,15 +6,15 @@
 <img src="./images/pobvol_my_checks.png" width="100" alt="pobvol My Checks">
 
 Mit der Android-App **pobvol My Checks** können Sie ganz einfach und schnell eigene Checklisten mit
-Kontrollpunkten und Fragen erstellen und anschließend die Ergebnisse von Prüfungen und anderen
+Checkpunkten und Fragen erstellen und anschließend die Ergebnisse von Prüfungen und anderen
 Aktivitäten festhalten und in PDF-Protokollen ausgeben. Alle erfassten Daten werden
 automatisch in SQL-Dateien gesichert. Datenstrukturen müssen nicht mit großem Aufwand in Datenbanken
 programmiert werden. Deutsch, Englisch, Spanisch und Französisch werden unterstützt.
 
 ## Inhalt
 
-- 🔗 [Dashboard & Navigation](#dashboard--navigation)
-- 🔗 [Einstellungen](#einstellungen)
+- 🔗 [Dashboard](#dashboard)
+- 🔗 [Ihre Einstellungen](#ihre-einstellungen)
 - 🔗 [Meine Checklisten](#meine-checklisten)
 - 🔗 [Checkpunkte / Fragen](#checkpunkte--fragen)
 - 🔗 [Meine Protokolle](#meine-protokolle)
@@ -26,39 +26,103 @@ programmiert werden. Deutsch, Englisch, Spanisch und Französisch werden unterst
 
 ---
 
-## Dashboard & Navigation
+## Dashboard
 
 Das Dashboard ist Ihr Startpunkt.
 
-Navigieren Sie mit den Karten zu Ihren Checklisten und Protokollen.
+<img src="./images/de/dashboard.jpg" width="100%" alt="Dashboard">
 
-Über das Menüsymbol oben links öffnen Sie ein Menü. Hier haben Sie Zugriff auf die
-Lizenzvereinbarung, die Datenbankverwaltung, Ihre Einstellungen, den PDF-Designer, Ihre
-Textbausteine und die Benutzerhilfe. Sie können hier auch die App schließen.
+Navigieren Sie mit den Karten zu Ihren [Checklisten](#Meine-Checklisten)
+und [Protokollen](#meine-protokolle).
 
-**Tipp – Demodatenbank:** Zum Ausprobieren der App können Sie über das Menü oben links unter
-**Datenbank verwalten** → **Demo-Daten laden** eine integrierte Demodatenbank mit
-Beispiel-Checklisten und -Protokollen laden. Beachten Sie, dass dabei bestehende Daten überschrieben
-werden – erstellen Sie bei Bedarf vorher eine Sicherungskopie.
+Über das Menüsymbol oben links öffnen Sie ein Menü. Hier haben Sie Zugriff auf
+
+- die Lizenzvereinbarung,
+- die [Datenbankverwaltung](#datenbankverwaltung),
+- [Ihre Einstellungen](#ihre-einstellungen),
+- den [PDF-Designer](#pdf-designer),
+- Ihre [Textbausteine](#textbausteine),
+- die Benutzerhilfe,
+- und Sie können die App schließen.
 
 [Nach oben ↑](#my-checks---benutzerhilfe)
 
-<img src="./images/de/dashboard.jpg" width="100%" alt="Dashboard">
+---
+
+## Datenbankverwaltung
+
+Klicken Sie im Dashboard auf das Menü-Symbol und wählen Sie im Menü den Eintrag "Datenbank
+verwalten".
+Es öffnet sich der Dialog "Datenbank verwalten".
+
+**Datenbank-Kopie erstellen**: Speichern Sie eine Kopie der Datenbank im Ordner
+/Download/pobvolMyChecks/dbbackup mit dem Namen <yyyy-mm-dd-time-mychecks-dbbackup.sqlite3>.
+**Datenbank importieren**: Importieren Sie eine Kopie der Datenbank aus dem Ordner
+/Download/pobvolMyChecks/dbbackup mit dem Namen <yyyy-mm-dd-time-mychecks-dbbackup.sqlite3>.
+Achtung! Sie überschreiben Ihre Daten. Wenn Sie Ihre Daten noch benötigen, erstellen Sie vorher eine
+Datenbank-Kopie.  
+**Demo-Daten laden**: Zum Ausprobieren der App können Sie eine integrierte Demodatenbank mit
+Beispiel-Checklisten und -Protokollen laden. Achtung! Sie überschreiben Ihre Daten. Wenn Sie Ihre
+Daten noch benötigen, erstellen Sie vorher eine Datenbank-Kopie. **Datenbank zurücksetzen**: Setzen
+Sie die Datenbank auf den Auslieferungsstand zurück. Achtung! Sie überschreiben Ihre Daten. Wenn Sie
+Ihre Daten noch benötigen, erstellen Sie vorher eine Datenbank-Kopie. **App-Cache leeren**: Löschen
+Sie den App-Cache. Sie löschen damit keine Einstellungen oder relevante Daten.
+
+[Nach oben ↑](#my-checks---benutzerhilfe)
 
 ---
 
-## Einstellungen
+## Ihre Einstellungen
 
-Klicken Sie im Dashboard auf das Menü-Symbol und wählen Sie im Menü "Einstellungen".
+Klicken Sie im Dashboard auf das Menü-Symbol und wählen Sie im Menü den Eintrag "Einstellungen".
 Es öffnet sich der Dialog "Allgemeine Einstellungen".
 
 Passen Sie das Erscheinungsbild, die bevorzugte Sprache und die Kategorien an Ihre Bedürfnisse an.
 
-Tragen Sie Ihren Namen in das Feld Prüfer ein.
-Ihr Name wird damit in die Protokolle übernommen und im PDF ausgegeben.
+Tragen Sie Ihren Namen in das Feld Prüfer ein. Ihr Name wird damit in die Protokolle übernommen und
+im PDF ausgegeben.
 
 Wenn Sie mögen, schalten Sie die Sprachausgabe (TTS) ein. App-Nachrichten werden Ihnen dann
 vorgelesen.
+
+[Nach oben ↑](#my-checks---benutzerhilfe)
+
+---
+
+## PDF-Designer
+
+Klicken Sie im Dashboard auf das Menü-Symbol und wählen Sie im Menü den Eintrag "PDF Designer".
+Es öffnet sich der Dialog "PDF-Berichts-Designer".
+
+Hier stellen Sie Parameter für Ihr PDFs ein und hinterlegen Ihre Unterschrift, damit Sie Ihre PDFs
+signieren können.
+
+[Nach oben ↑](#my-checks---benutzerhilfe)
+
+---
+
+## [Textbausteine](#textbausteine=)
+
+Klicken Sie im Dashboard auf das Menü-Symbol und wählen Sie im Menü den Eintrag "Meine
+Textbausteine".
+Es öffnet sich der Dialog "Textbausteine".
+
+Hier verwalten Sie wiederverwendbare Standardtexte für Ihre Prüfungen.
+
+**Textbaustein hinzufügen**: Klicken Sie einfach auf den **`+`** Button in der unteren rechten
+Ecke. Es öffnet sich der Dialog "Textbaustein hinzufügen". Tragen Sie im Feld den Text ein.
+Mit dem Button "Speichern" wird Ihr Textbaustein gespeichert und in der Übersicht angezeigt.
+
+**Reihenfolge anpassen**: Zu jedem Eintrag wird die Sortiernummer angezeigt (z. B. `#1`, `#2`).
+Damit wird die Position in der Liste gesteuert. Verwenden Sie die Aufwärts- (↑) / Abwärts-Pfeile
+(↓), um die Reihenfolge der Texte anzupassen. Eine Änderung bewirkt, dass die Sortiernummern
+anderer Einträge automatisch angepasst werden.
+
+**Textbaustein bearbeiten**: Tippen Sie bei einem Eintrag auf das Ändern-Symbol (✏️), öffnet
+sich der Dialog "Textbaustein bearbeiten". Hier können Sie den Text anpassen.
+
+**Textbaustein löschen**: Tippen Sie bei einem Eintrag auf das Lösch-Symbol (🗑️), öffnet sich
+ein Fenster, in welchem Sie die Löschung bestätigen müssen.
 
 [Nach oben ↑](#my-checks---benutzerhilfe)
 
@@ -76,6 +140,7 @@ Bildschirm.
 Tragen Sie im Feld Titel einen Namen für Ihre neue Checkliste ein, ordnen Sie eine Kategorie zu und
 wenn Sie mögen, geben Sie eine kurze Beschreibung ein. Mit dem Button "Hinzufügen" werden Ihre
 Eingaben gespeichert, Ihre neue Checkliste wird erstellt und in der Übersicht angezeigt.
+
 
 **Checklisten suchen**: Tippen Sie auf das Suchsymbol (🔍) in der oberen Leiste, um Checklisten nach
 Titel, Beschreibung oder Kategorie zu finden.
@@ -104,8 +169,7 @@ erfasst wurde, können nicht gelöscht werden.
 **Prüfungsprotokolle anzeigen und Prüfung hinzufügen**: Tippen Sie auf eine Checkliste, öffnet sich
 der Bildschirm "Meine Protokolle". Dieser listet die erfassten Protokolle für die gewählte
 Checkliste. Klicken Sie auf den **`+`** Button in der unteren rechten Ecke um ein Protokoll
-hinzuzufügen.
-Weitere Informationen finden Sie im
+hinzuzufügen. Weitere Informationen finden Sie im
 Kapitel [Prüfungen durchführen und Ergebnisse erfassen](#prüfungen-durchführen-und-ergebnisse-erfassen).
 
 **Chart anzeigen**: Wurden zu einer Checkliste mindestens 3 Protokolle erfasst, wird das
