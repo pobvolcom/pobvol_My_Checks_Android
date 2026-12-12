@@ -394,3 +394,4 @@ verantwortlich. Externe Links sind mit diesem Symbol gekennzeichnet: ☯
 Copyright © 2026 Volker Pobloth, pobvol Software Services. Alle Rechte vorbehalten.
 
 [Nach oben ↑](#my-checks---benutzerhilfe)
+
