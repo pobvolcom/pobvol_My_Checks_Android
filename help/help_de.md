@@ -67,7 +67,7 @@ vorgelesen.
 
 ## Meine Checklisten
 
-<img src="./images/de/my-checklists.jpg" alt="Meine Checklisten">
+<img src="./images/de/my-checklists.jpg" width="100%" alt="Meine Checklisten">
 
 
 Klicken Sie im Dashboard auf die Karte "Meine Checklisten" und öffnen Sie damit den entsprechenden
