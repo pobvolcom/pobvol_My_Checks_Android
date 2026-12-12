@@ -116,12 +116,15 @@ de nouveaux.
 ![Points de contrôle / Questions](./images/fr/checkpoints-questions.png)
 
 Sur cet écran, vous gérez les points de contrôle/questions d'une liste de contrôle. Les types de
-réponses suivants sont pris en charge : texte, numéro, case à cocher, liste de choix simple, liste
-de sélection multiple, NFC et code QR.
+réponses suivants sont pris en charge : texte, numéro, date, date et heure (date_time), case à
+cocher, liste de choix simple, liste de sélection multiple, NFC et code QR.
 
 - **Texte** : Saisie de texte flexible.
 - **Numéro** : Saisie de valeurs numériques. Vous pouvez définir une valeur minimale et maximale à
   respecter lors de la saisie.
+- **Date** : Sélection d'une date via le sélecteur de calendrier au format adapté à la langue.
+- **Date et heure (date_time)** : Sélection de la date et de l'heure via les sélecteurs de
+  calendrier et d'heure au format adapté à la langue.
 - **Case à cocher** : Bascule Oui/Non.
 - **Liste de sélection** : Les options possibles doivent être saisies séparées par des virgules. Une
   option est sélectionnée lors du remplissage de la liste. Vous pouvez choisir des couleurs

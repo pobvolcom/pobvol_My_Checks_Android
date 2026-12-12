@@ -114,12 +114,15 @@ añadir nuevos registros.
 ![Puntos de control / Preguntas](./images/es/checkpoints-questions.png)
 
 En esta pantalla gestionas los puntos de control/preguntas de una lista de control. Se admiten los
-siguientes tipos de respuesta: texto, número, casilla de selección, lista de selección simple, lista
-de selección múltiple, NFC y código QR.
+siguientes tipos de respuesta: texto, número, fecha, fecha y hora (date_time), casilla de
+selección, lista de selección simple, lista de selección múltiple, NFC y código QR.
 
 - **Texto**: Entrada flexible de texto.
 - **Número**: Entrada de valores numéricos. Puedes establecer un valor mínimo y máximo que no deben
   superarse al introducir datos.
+- **Fecha**: Selección de una fecha mediante el calendario en el formato correspondiente al idioma.
+- **Fecha y hora (date_time)**: Selección de fecha y hora mediante los selectores de calendario y
+  hora en el formato correspondiente al idioma.
 - **Casilla de selección**: Interruptor Sí/No.
 - **Lista de selección**: Las opciones posibles deben introducirse separadas por comas. Una opción
   se selecciona al rellenar la lista. También puedes elegir colores de fondo (verde, amarillo o

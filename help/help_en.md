@@ -108,11 +108,15 @@ recorded logs for the selected checklist. You can also add logs here.
 ![Checkpoints / Questions](./images/en/checkpoints-questions.png)
 
 On this screen, you manage the checkpoints/questions of a checklist. The app supports the following
-response types: text, number, checkbox, simple picklist, multiple selection list, NFC, and QR code.
+response types: text, number, date, date & time (date_time), checkbox, simple picklist, multiple
+selection list, NFC, and QR code.
 
 - **Text**: Flexible text input.
 - **Number**: Input of numeric values. You can set a minimum and a maximum value. These must not be
   under- or exceeded when entering.
+- **Date**: Select a date via the calendar picker in the language-specific date format.
+- **Date & Time (date_time)**: Select both date and time via the calendar and time picker in the
+  language-specific format.
 - **Checkbox**: Yes/No toggle.
 - **Selection list**: Possible options must be entered separated by commas. An option is then
   selected when filling out the checklist. You can also choose background colors (green, yellow, or

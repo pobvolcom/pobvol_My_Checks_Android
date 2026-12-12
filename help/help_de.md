@@ -116,13 +116,19 @@ Checkliste. Hier können Sie auch Protokolle hinzufügen.
 
 ![Checkpunkte / Fragen](./images/de/checkpoints-questions.jpg)
 
-Auf diesem Bildschirm verwalten Sie die Checkpunkte/Fragen einer Checkliste. Dazu werden folgende
-Antworttypen unterstützt: Text, Zahl, Kontrollkästchen, einfache Auswahlliste, Mehrfachauswahlliste,
-NFC und QR-Code.
+Auf diesem Bildschirm verwalten Sie die Checkpunkte und Fragen einer Checkliste. Dazu werden
+folgende
+Antworttypen unterstützt: Text, Zahl, Datum, Datum & Uhrzeit, Kontrollkästchen, einfache
+Auswahlliste,
+Mehrfachauswahlliste, NFC und QR-Code.
 
-- **Text**: Flexible Texteingaben.
+- **Text**: Flexible Texteingaben. Kurze Texteingaben werden im PDF rechtsbündig ausgegeben. Längere
+  Texteingaben und Eingaaben über mehrere Zeilen werden linksbündig ausgegeben.
 - **Zahl**: Eingabe von numerischen Werten. Sie können einen Minimum- und einen Maximumwert
   zuordnen. Diese dürfen dann bei der Eingabe nicht unter- bzw. überschritten werden.
+- **Datum**: Auswahl eines Datums über den Kalender-Dialog im sprachabhängigen Datumsformat.
+- **Datum & Uhrzeit (Datum_Zeit)**: Auswahl von Datum und Uhrzeit über Kalender- und Uhrzeit-Dialog
+  im sprachabhängigen Format.
 - **Kontrollkästchen**: Ja/Nein-Umschalter.
 - **Auswahlliste**: Mögliche Optionen müssen kommagetrennt erfasst werden. Eine Option wird dann
   beim Ausfüllen der Checkliste ausgewählt. Man kann auch Hintergrundfarben (grün, gelb oder rot)
