@@ -48,8 +48,8 @@ nécessaire.
 
 ## Paramètres
 
-Dans le tableau de bord ou la liste de contrôle, cliquez sur l'icône d'engrenage (⚙). La boîte de
-dialogue « Paramètres généraux » s'ouvre.
+Cliquez sur l'icône du menu dans le tableau de bord et sélectionnez « Paramètres » dans le menu. La
+boîte de dialogue « Paramètres généraux » s'ouvrira.
 
 Personnalisez l'apparence, la langue préférée et les catégories selon vos besoins.
 

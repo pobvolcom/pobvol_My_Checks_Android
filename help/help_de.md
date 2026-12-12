@@ -28,7 +28,8 @@ programmiert werden. Deutsch, Englisch, Spanisch und Französisch werden unterst
 
 ## Dashboard & Navigation
 
-<img src="./images/de/dashboard.jpg" width="100%" alt="Dashboard">
+<img src="./images/de/dashboard.jpg" alt="Dashboard">
+
 
 Das Dashboard ist Ihr Startpunkt.
 
@@ -49,13 +50,13 @@ werden – erstellen Sie bei Bedarf vorher eine Sicherungskopie.
 
 ## Einstellungen
 
-Klicken Sie im Dashboard oder in der Checklisten-Übersicht auf das Zahnrad-Symbol (⚙). Es öffnet
-sich der Dialog "Allgemeine Einstellungen".
+Klicken Sie im Dashboard auf auf das Menü-Symbol und wählen Sie im Menü "Einstellungen".
+Es öffnet sich der Dialog "Allgemeine Einstellungen".
 
 Passen Sie das Erscheinungsbild, die bevorzugte Sprache und die Kategorien an Ihre Bedürfnisse an.
 
-Tragen Sie Ihren Namen in das Feld Prüfer ein. Ihr Name wird damit in die Protokolle übernommen und
-im PDF ausgegeben.
+Tragen Sie Ihren Namen in das Feld Prüfer ein.
+Ihr Name wird damit in die Protokolle übernommen und im PDF ausgegeben.
 
 Wenn Sie mögen, schalten Sie die Sprachausgabe (TTS) ein. App-Nachrichten werden Ihnen dann
 vorgelesen.
@@ -66,7 +67,8 @@ vorgelesen.
 
 ## Meine Checklisten
 
-![Meine Checklisten](./images/de/my-checklists.jpg)
+<img src="./images/de/my-checklists.jpg" alt="Meine Checklisten">
+
 
 Klicken Sie im Dashboard auf die Karte "Meine Checklisten" und öffnen Sie damit den entsprechenden
 Bildschirm.
@@ -101,7 +103,8 @@ ein Fenster, in welchem Sie die Löschung bestätigen müssen. Das Löschen eine
 automatisch die zugehörigen Fragen. Bitte beachten Sie: Checklisten, zu denen bereits ein Protokoll
 erfasst wurde, können nicht gelöscht werden.
 
-![Statistik-Diagramme](./images/de/charts.jpg)
+<img src="./images/de/charts.jpg" alt="Statistik-Diagramme">
+
 
 **Chart anzeigen**: Wurden zu einer Checkliste mindestens 3 Protokolle erfasst, wird das
 Chart-Symbol (📋) angezeigt. Mit diesem Icon öffnen Sie den Chart-Bildschirm. Dieser zeigt in einem
@@ -119,7 +122,8 @@ Checkliste. Hier können Sie auch Protokolle hinzufügen.
 
 ## Checkpunkte / Fragen
 
-![Checkpunkte / Fragen](./images/de/checkpoints-questions.jpg)
+<img src="./images/de/checkpoints-questions.jpg" alt="Checkpunkte / Fragen">
+
 
 Auf diesem Bildschirm verwalten Sie die Checkpunkte und Fragen einer Checkliste. Dazu werden
 folgende
@@ -128,7 +132,7 @@ Auswahlliste,
 Mehrfachauswahlliste, NFC und QR-Code.
 
 - **Text**: Flexible Texteingaben. Kurze Texteingaben werden im PDF rechtsbündig ausgegeben. Längere
-  Texteingaben und Eingaaben über mehrere Zeilen werden linksbündig ausgegeben.
+  Texteingaben und Eingaben über mehrere Zeilen werden linksbündig ausgegeben.
 - **Zahl**: Eingabe von numerischen Werten. Sie können einen Minimum- und einen Maximumwert
   zuordnen. Diese dürfen dann bei der Eingabe nicht unter- bzw. überschritten werden.
 - **Datum**: Auswahl eines Datums über den Kalender-Dialog im sprachabhängigen Datumsformat.
@@ -178,7 +182,8 @@ ein Fenster, in welchem Sie die Löschung bestätigen müssen.
 
 ## Meine Protokolle
 
-![Meine Protokolle](./images/de/my-logs.jpg)
+<img src="./images/de/my-logs.jpg" alt="Meine Protokolle">
+
 
 Klicken Sie im Dashboard auf die Karte "Meine Protokolle" und öffnen Sie damit den entsprechenden
 Bildschirm. Sehen Sie aufgezeichnete Protokolle an, filtern Sie die Liste, bearbeiten Sie Ihre
@@ -206,7 +211,8 @@ Fenster "Protokoll bearbeiten" und Sie können Ihre Eingaben anpassen.
 in welchem Sie die Löschung bestätigen müssen. Das Löschen eines Protokolls löscht alle zugehörigen
 Antworten.
 
-![PDF-Bericht](./images/de/pdf.jpg)
+<img src="./images/de/pdf.jpg" alt="PDF-Bericht">
+
 
 **PDF anzeigen**: Tippen Sie in einer Karte auf das PDF-Symbol, öffnet sich ein PDF-Viewer und zeigt
 das erzeugte PDF an. Dieses können Sie dann drucken oder teilen. Sollten Sie eine neue Version des
@@ -225,14 +231,14 @@ Klicken Sie im Dashboard auf die Karte "Meine Checklisten" und öffnen Sie damit
 Bildschirm. Mit einem Klick auf eine Checklistenkarte starten Sie die Erfassung einer Prüfung. Es
 öffnet sich das Formular "Checkliste ausfüllen".
 
-- **Prüfer**: Der Prüfername wurde automatisch aus den Einstellungen ausgefüllt. Sie können diesen
+- **Prüfer**: Der Prüfer wurde automatisch aus den Einstellungen ausgefüllt. Sie können diesen
   ändern.
 - **Prüfdatum**: Das Datum wurde mit dem aktuellen Datum vorbelegt. Sie können dieses ändern.
 - **Notizen**: Wenn Sie mögen, können Sie zusätzliche Angaben zur Prüfung in den Notizen eintragen.
   Nutzen Sie diese Möglichkeit, da die Notizen in der Protokollübersicht angezeigt werden. Das
   erleichtert Ihnen das Auffinden einer Prüfung.
 
-![Checkliste ausfüllen](./images/de/fill-out-checklist.jpg)
+<img src="./images/de/fill-out-checklist.jpg" alt="Checkliste ausfüllen">
 
 - **Checkpunkte/Fragen**: Beantworten Sie nun alle erforderlichen Checklistenfragen. Sie können die
   Bearbeitung jederzeit speichern und später weitermachen. Nutzen Sie dazu den Speichern-Button im

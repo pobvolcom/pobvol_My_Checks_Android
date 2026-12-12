@@ -48,8 +48,8 @@ sobrescribe los datos existentes; crea antes una copia de seguridad si es necesa
 
 ## Configuración
 
-En el panel de control o en la lista de control, pulsa el icono de engranaje (⚙). Se abrirá el
-cuadro de diálogo "Configuración general".
+Haz clic en el icono de menú en el panel de control y selecciona "Configuración" en el menú. Se
+abrirá el cuadro de diálogo "Configuración general".
 
 Personaliza el aspecto, el idioma preferido y las categorías para adaptarlas a tus necesidades.
 

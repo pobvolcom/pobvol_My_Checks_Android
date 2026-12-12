@@ -48,8 +48,8 @@ note that this overwrites existing data—create a backup first if needed.
 
 ## Settings
 
-In the dashboard or checklist overview, tap the gear icon (⚙). The "General Settings" dialog will
-open.
+Click the menu icon in the dashboard and select "Settings" from the menu. The "General Settings"
+dialog will open.
 
 Customize the appearance, preferred language, and categories to suit your needs.
 
