@@ -3,11 +3,8 @@
 
 # ✅ pobvol My Checks - Ayuda del usuario
 
-![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)
-![Platform: Android](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
-![Privacy: 100% Offline](https://img.shields.io/badge/Privacy-100%25%20Local%20%26%20Offline-success)
-
-<img src="./images/pobvol_my_checks.png" width="100" alt="Logo"> Con la aplicación de Android **pobvol My Checks**, puede crear de forma rápida y sencilla sus
+<img src="./images/pobvol_my_checks.png" width="100" alt="Logo">Con la aplicación de Android
+**pobvol My Checks**, puede crear de forma rápida y sencilla sus
 propias listas de control con puntos de control y preguntas, y posteriormente registrar los
 resultados de inspecciones y otras actividades y emitirlos en informes PDF. Todos los datos
 registrados se guardan automáticamente en archivos SQL. No es necesario programar complejas

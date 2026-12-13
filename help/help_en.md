@@ -3,11 +3,8 @@
 
 # ✅ pobvol My Checks - User Help
 
-![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)
-![Platform: Android](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
-![Privacy: 100% Offline](https://img.shields.io/badge/Privacy-100%25%20Local%20%26%20Offline-success)
-
-<img src="./images/pobvol_my_checks.png" width="100" alt="Logo"> With the Android app **pobvol My Checks**, you can easily and quickly create custom checklists with
+<img src="./images/pobvol_my_checks.png" width="100" alt="Logo">With the Android app **pobvol My
+Checks**, you can easily and quickly create custom checklists with
 checkpoints and questions, and then record the results of inspections and other activities and
 output them as PDF reports. All captured data is automatically backed up in SQL files. Data
 structures do not need to be programmed in databases with great effort. German, English, Spanish,

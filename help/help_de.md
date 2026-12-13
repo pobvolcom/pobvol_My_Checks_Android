@@ -3,11 +3,8 @@
 
 # ✅ pobvol My Checks - Benutzerhilfe
 
-![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)
-![Platform: Android](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
-![Privacy: 100% Offline](https://img.shields.io/badge/Privacy-100%25%20Local%20%26%20Offline-success)
-
-<img src="./images/pobvol_my_checks.png" width="100" alt="Logo"> Mit der Android-App **pobvol My Checks** können Sie ganz einfach und schnell eigene Checklisten mit
+<img src="./images/pobvol_my_checks.png" width="100" alt="Logo">Mit der Android-App **pobvol My
+Checks** können Sie ganz einfach und schnell eigene Checklisten mit
 Checkpunkten und Fragen erstellen und anschließend die Ergebnisse von Prüfungen und anderen
 Aktivitäten festhalten und in PDF-Protokollen ausgeben. Alle erfassten Daten werden
 automatisch in SQL-Dateien gesichert. Datenstrukturen müssen nicht mit großem Aufwand in Datenbanken
@@ -82,7 +79,8 @@ und [Protokollen](#meine-protokolle).
 - die [Einstellungen](#ihre-einstellungen),
 - den [PDF-Designer](#pdf-designer),
 - Ihre [Textbausteine](#textbausteine),
-- diese Benutzerhilfe (über die Lupen-Symbole oben rechts können Sie die Schriftgröße anpassen;
+- diese Benutzerhilfe (über die Lupen-Symbole oben rechts können Sie in der App die Schriftgröße
+  anpassen;
   tippen Sie auf einen Screenshot, um ihn im Vollbild zu vergrößern),
 - und Sie können die App schließen.
 
