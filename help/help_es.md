@@ -1,31 +1,71 @@
 🌐
 **Idioma:** [English](help_en.md) | [Deutsch](help_de.md) | [Español](help_es.md) | [Français](help_fr.md)
 
-# My Checks - Ayuda del usuario
+# ✅ pobvol My Checks - Ayuda del usuario
 
-<img src="./images/pobvol_my_checks.png" width="100" alt="pobvol My Checks">
+![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)
+![Platform: Android](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
+![Privacy: 100% Offline](https://img.shields.io/badge/Privacy-100%25%20Local%20%26%20Offline-success)
 
-Con la aplicación de Android **pobvol My Checks**, puede crear de forma rápida y sencilla sus
+<img src="./images/pobvol_my_checks.png" width="100" alt="Logo"> Con la aplicación de Android **pobvol My Checks**, puede crear de forma rápida y sencilla sus
 propias listas de control con puntos de control y preguntas, y posteriormente registrar los
 resultados de inspecciones y otras actividades y emitirlos en informes PDF. Todos los datos
 registrados se guardan automáticamente en archivos SQL. No es necesario programar complejas
 estructuras de datos en bases de datos. Se admiten alemán, inglés, español y francés.
+La aplicación es Software Libre y se publica y distribuye como código abierto a través de GitHub.
+La aplicación fue desarrollada con Google Android Studio y Gemini.
 
-## Contenido
+---
 
-- 🔗 [Panel](#panel)
-- 🔗 [Gestión de la base de datos](#gestión-de-la-base-de-datos)
-- 🔗 [Configuración](#configuración)
-- 🔗 [Diseñador PDF](#diseñador-pdf)
-- 🔗 [Bloques de texto](#bloques-de-texto)
-- 🔗 [Mis listas de control](#mis-listas-de-control)
-- 🔗 [Puntos de control / Preguntas](#puntos-de-control--preguntas)
-- 🔗 [Mis registros](#mis-registros)
-- 🔗 [Realizar inspecciones y registrar resultados](#realizar-inspecciones-y-registrar-resultados)
-- 🔗 [Deep Links](#deep-links)
-- 🔗 [Seguridad de datos](#seguridad-de-datos)
-- 🔗 [Tecnología / Arquitectura](#tecnología--arquitectura)
-- 🔗 [Licencia y Copyright](#licencia-y-copyright)
+## ✨ Funciones principales
+
+* 📋 **[Panel](#panel)**
+    * Pantalla de inicio para acceder a las listas de control y registros
+    * Menú para acceder a las principales funciones de la aplicación
+
+* 📋 **[Mis listas de control](#mis-listas-de-control)**
+    * Crear, duplicar y filtrar listas de control propias por categoría (p. ej., UVV, Health,
+      Personal)
+
+* 📋 **[Puntos de control / Preguntas](#puntos-de-control--preguntas)**
+    * Tipos de entrada flexibles: Texto libre, Número, Fecha, Fecha_Hora, Casilla de verificación,
+      Lista de selección (Combobox), Selección múltiple, así como escaneo de etiquetas NFC y códigos
+      QR.
+    * Configurar campos obligatorios u opcionales
+    * Definir un orden personalizado con reindexación automática
+    * Opciones para «Mostrar en el resumen del protocolo»
+
+* 🔍 **[Realizar inspección](#realizar-inspección)**
+    * Registrar datos de inspección, notas del cliente y del dispositivo, escaneos NFC y
+      documentación fotográfica directamente in situ.
+
+* 🔍 **[Mis registros](#mis-registros)**
+    * Filtrar y buscar registros de inspección
+    * Mostrar resúmenes destacados directamente en las tarjetas de registro (hasta 2 líneas
+      concatenadas)
+    * **Informes PDF de inspección** listos para enviar con imágenes y sellos de inspección
+      digitales
+
+* 🔗 **[Deep Links](#deep-links)**
+    * Abrir listas de control directamente mediante `pobvolmychecks://fill?...` (o
+      `mychecks://fill?...`) y precompletar automáticamente inspector, ubicación, fecha, notas y
+      puntos de control coincidentes.
+
+* 💾 **[Gestión de datos](#gestión-de-datos)**
+    * Funcionalidad 100 % sin conexión con exportación/importación local de copias de seguridad,
+      restablecimiento de la base de datos y datos de demostración integrados.
+
+* ⚙️ **[Configuración](#configuración)**
+    * Interfaz multilingüe (inglés, alemán, español, francés) y compatibilidad con temas (Sistema,
+      Claro, Oscuro).
+    * Nombre predeterminado del inspector configurable, síntesis de voz (TTS) y categorías propias.
+
+* ⚙️ **[Diseñador PDF](#diseñador-pdf)**
+    * Configurar el diseño de encabezados, respuestas, imágenes y pies de página
+
+* 📝 **[Bloques de texto](#bloques-de-texto)**
+    * Crear, organizar e insertar textos estándar reutilizables para defectos recurrentes o
+      confirmaciones de inspecciones sin defectos sin interrumpir el teclado.
 
 ---
 
@@ -41,7 +81,7 @@ Utilice las tarjetas para acceder a sus [Listas de control](#mis-listas-de-contr
 A través del icono de menú en la parte superior izquierda se abre un menú con acceso a
 
 - el acuerdo de licencia,
-- la [Gestión de la base de datos](#gestión-de-la-base-de-datos),
+- la [Gestión de datos](#gestión-de-datos),
 - la [Configuración](#configuración),
 - el [Diseñador PDF](#diseñador-pdf),
 - sus [Bloques de texto](#bloques-de-texto),
@@ -49,107 +89,7 @@ A través del icono de menú en la parte superior izquierda se abre un menú con
   tamaño de la letra; toque cualquier captura de pantalla para ampliarla a pantalla completa),
 - y también puede cerrar la aplicación.
 
-[Inicio ↑](#my-checks---ayuda-del-usuario)
-
----
-
-## Gestión de la base de datos
-
-Pulse el icono de menú en el panel y seleccione la opción "Gestionar base de datos".
-Se abrirá el diálogo "Gestionar Base de Datos".
-
-**Crear copia de base de datos**: Guarde una copia de la base de datos en la carpeta
-`/Download/pobvolMyChecks/dbbackup` con el nombre `'yyyy-mm-dd-time-mychecks-dbbackup.sqlite3'`.
-
-**Importar base de datos**: Importe una copia de la base de datos desde la carpeta
-`/Download/pobvolMyChecks/dbbackup` con el nombre `'yyyy-mm-dd-time-mychecks-dbbackup.sqlite3'`.
-¡Atención! Esto sobrescribirá sus datos actuales. Si todavía los necesita, cree primero una copia de
-la base de datos.
-
-**Cargar datos de demostración**: Para probar la aplicación, puede cargar una base de datos de
-demostración integrada con listas de control y registros de ejemplo.
-¡Atención! Esto sobrescribirá sus datos actuales. Si todavía los necesita, cree primero una copia de
-la base de datos.
-
-**Restablecer base de datos**: Restablece la base de datos a su estado original de fábrica.
-¡Atención! Esto sobrescribirá sus datos actuales. Si todavía los necesita, cree primero una copia de
-la base de datos.
-
-**Borrar caché de la app**: Elimina la caché de la aplicación. No se borrarán configuraciones ni
-datos relevantes.
-
-[Inicio ↑](#my-checks---ayuda-del-usuario)
-
----
-
-## Configuración
-
-Pulse el icono de menú en el panel y seleccione "Configuración".
-Se abrirá el diálogo "Configuración general".
-
-Personalice el aspecto, el idioma preferido y las categorías según sus necesidades.
-
-Introduzca su nombre en el campo Inspector / Nombre de usuario. Su nombre se incluirá
-automáticamente en los registros y se mostrará en el PDF.
-
-Si lo desea, active la retroalimentación de voz (TTS). Los mensajes de la aplicación se leerán en
-voz alta.
-
-[Inicio ↑](#my-checks---ayuda-del-usuario)
-
----
-
-## Diseñador PDF
-
-Pulse el icono de menú en el panel y seleccione "Diseñador PDF".
-Se abrirá el diálogo "Diseñador de Informes PDF". También puede acceder a él mediante el icono de
-engranaje (⚙) en la pantalla [Mis registros](#mis-registros).
-
-- **Diseño de Encabezado**: Defina el título de cabecera PDF y su **Ubicación predeterminada de
-  inspección** (se rellena automáticamente al completar nuevas listas de control). Mediante los
-  interruptores puede decidir si el título de la lista, la descripción, el estado y las notas de
-  envío (opcionalmente en negrita) aparecen en el PDF.
-
-- **Diseño de Respuestas**: Controle mediante interruptores si se incluyen en el informe PDF las
-  preguntas sin responder, los títulos de las preguntas, las descripciones de las preguntas, los
-  valores de respuesta, las notas de respuesta y las imágenes de respuesta.
-
-- **Tamaño de imagen en PDF**: Ajuste el tamaño en píxeles para **S**, **M** y **L** según sus
-  preferencias (por defecto: S = 75px, M = 150px, L = 300px).
-
-- **Diseño de Pie de Página y Firma**: Introduzca un texto de pie de página / descargo y elija si se
-  imprimen la marca de tiempo, los números de página, la fecha de inspección y el nombre del
-  inspector. Con el botón **Capturar firma** puede dibujar y guardar su firma personal para firmar
-  posteriormente los informes PDF completados.
-
-[Inicio ↑](#my-checks---ayuda-del-usuario)
-
----
-
-## Bloques de texto
-
-Pulse el icono de menú en el panel y seleccione "Mis bloques de texto".
-Se abrirá la pantalla "Bloques de texto".
-
-<img src="./images/es/text-blocks.png" alt="Bloques de texto">
-
-Aquí gestiona textos estándar reutilizables para sus inspecciones.
-
-**Añadir bloque de texto**: Pulse el botón **`+`** en la esquina inferior derecha. Se abrirá el
-diálogo "Añadir bloque de texto". Introduzca el texto en el campo y pulse "Guardar" para guardarlo y
-mostrarlo en la vista general.
-
-**Ajustar orden**: En cada entrada se muestra su número de orden (p. ej., `#1`, `#2`), que controla
-su posición en la lista. Utilice las flechas arriba (↑) / abajo (↓) para reorganizar los textos; los
-números de orden de las demás entradas se actualizan automáticamente.
-
-**Editar bloque de texto**: Pulse el icono de editar (✏️) en una entrada para abrir el diálogo
-"Editar bloque de texto" y modificar el contenido.
-
-**Eliminar bloque de texto**: Pulse el icono de eliminar (🗑️) en una entrada para abrir una ventana
-de confirmación.
-
-[Inicio ↑](#my-checks---ayuda-del-usuario)
+[Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
 
 ---
 
@@ -188,8 +128,7 @@ pueden eliminar listas que ya tengan algún registro guardado.
 
 **Ver registros y añadir inspección**: Pulse sobre una lista para abrir la pantalla de registros
 correspondiente a esa lista. Pulse el botón **`+`** en la esquina inferior derecha para añadir un
-nuevo registro. Más información en el
-capítulo [Realizar inspecciones y registrar resultados](#realizar-inspecciones-y-registrar-resultados).
+nuevo registro. Más información en el capítulo [Realizar inspección](#realizar-inspección).
 
 **Mostrar gráfico**: Cuando se hayan registrado al menos 3 informes para una lista, aparecerá el
 icono de gráfico (📈). Al pulsarlo se abre la pantalla de gráficos: el primero muestra cuántos
@@ -201,7 +140,7 @@ directamente como PDF.
 
 <img src="./images/es/charts.png" alt="Gráficos">
 
-[Inicio ↑](#my-checks---ayuda-del-usuario)
+[Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
 
 ---
 
@@ -267,56 +206,11 @@ obligatorio u opcional.
 
 **Eliminar punto de control/pregunta**: Pulse el icono de eliminar (🗑️) y confirme la eliminación.
 
-[Inicio ↑](#my-checks---ayuda-del-usuario)
+[Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
 
 ---
 
-## Mis registros
-
-Pulse la tarjeta "Envíos" en el panel para abrir la pantalla correspondiente.
-
-<img src="./images/es/my-logs.png" alt="Mis registros">
-
-Consulte los registros guardados, filtre la lista, edite sus respuestas y genere al instante su
-informe PDF en formato DIN A4.
-
-**Configuración**: Pulse el icono de engranaje (⚙) para abrir el "Diseñador de Informes PDF".
-Personalice el diseño de los informes PDF (encabezado, pie de página, saltos de página, fecha y
-estado). Para las imágenes puede ajustar los valores S, M y L según sus preferencias (por defecto:
-75px para S, 150px para M y 300px para L).
-
-**Añadir registro**: Pulse el botón **`+`** en la esquina inferior derecha. Más información en el
-capítulo [Realizar inspecciones y registrar resultados](#realizar-inspecciones-y-registrar-resultados).
-
-**Buscar registros**: Pulse el icono de búsqueda (🔍) en la barra superior para buscar registros por
-fecha, título o notas.
-
-**Filtrar registros por estado**: Filtre la lista pulsando sobre un estado (Firmado, Completado, En
-progreso). Al pulsar en Todos se elimina el filtro.
-
-**Editar registro**: En una tarjeta, pulse el icono de editar (✏️) para abrir "Editar envío" y
-modificar sus entradas.
-
-**Eliminar registro**: En una tarjeta, pulse el icono de eliminar (🗑️) y confirme la eliminación. Al
-eliminar un registro se borran todas sus respuestas asociadas. Tenga en cuenta que los registros ya
-firmados no pueden eliminarse.
-
-**Firmar PDF**: En los registros completados aparece el icono de firma (✍️). Púlselo para incorporar
-al PDF la firma guardada en el [Diseñador PDF](#diseñador-pdf). El estado cambiará a **Firmado** y
-el archivo PDF se regenerará automáticamente.
-
-**Ver PDF**: En una tarjeta, pulse el icono de PDF para abrir un visor PDF y consultar el documento
-generado, que podrá imprimir o compartir. Si necesita una nueva versión del PDF, edite el registro
-(✏️) y vuelva a guardarlo. Cuando todas las preguntas obligatorias estén respondidas se generará un
-nuevo archivo PDF. Espere a que desaparezca el mensaje de la app antes de pulsar el icono de PDF.
-
-<img src="./images/es/pdf-report-es.png" alt="Informe PDF">
-
-[Inicio ↑](#my-checks---ayuda-del-usuario)
-
----
-
-## Realizar inspecciones y registrar resultados
+## Realizar inspección
 
 Pulse la tarjeta "Listas de verificación" en el panel y luego seleccione una tarjeta de lista para
 abrir sus registros. Inicie una nueva inspección pulsando el botón "+" en la esquina inferior
@@ -365,14 +259,58 @@ derecha. Se abrirá el formulario "Rellenar lista".
   `Download/pobvolMyChecks/sql` (junto con su archivo de suma de comprobación y copias de las
   imágenes adjuntas).
 
-[Inicio ↑](#my-checks---ayuda-del-usuario)
+[Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
+
+---
+
+## Mis registros
+
+Pulse la tarjeta "Envíos" en el panel para abrir la pantalla correspondiente.
+
+<img src="./images/es/my-logs.png" alt="Mis registros">
+
+Consulte los registros guardados, filtre la lista, edite sus respuestas y genere al instante su
+informe PDF en formato DIN A4.
+
+**Configuración**: Pulse el icono de engranaje (⚙) para abrir el "Diseñador de Informes PDF".
+Personalice el diseño de los informes PDF (encabezado, pie de página, saltos de página, fecha y
+estado). Para las imágenes puede ajustar los valores S, M y L según sus preferencias (por defecto:
+75px para S, 150px para M y 300px para L).
+
+**Añadir registro**: Pulse el botón **`+`** en la esquina inferior derecha. Más información en el
+capítulo [Realizar inspección](#realizar-inspección).
+
+**Buscar registros**: Pulse el icono de búsqueda (🔍) en la barra superior para buscar registros por
+fecha, título o notas.
+
+**Filtrar registros por estado**: Filtre la lista pulsando sobre un estado (Firmado, Completado, En
+progreso). Al pulsar en Todos se elimina el filtro.
+
+**Editar registro**: En una tarjeta, pulse el icono de editar (✏️) para abrir "Editar envío" y
+modificar sus entradas.
+
+**Eliminar registro**: En una tarjeta, pulse el icono de eliminar (🗑️) y confirme la eliminación. Al
+eliminar un registro se borran todas sus respuestas asociadas. Tenga en cuenta que los registros ya
+firmados no pueden eliminarse.
+
+**Ver PDF**: En una tarjeta, pulse el icono de PDF para abrir un visor PDF y consultar el documento
+generado, que podrá imprimir o compartir. Si necesita una nueva versión del PDF, edite el registro
+(✏️) y vuelva a guardarlo. Cuando todas las preguntas obligatorias estén respondidas se generará un
+nuevo archivo PDF. Espere a que desaparezca el mensaje de la app antes de pulsar el icono de PDF.
+
+<img src="./images/es/pdf-report-es.png" alt="Informe PDF">
+
+**Firmar PDF**: En los registros completados aparece el icono de firma (✍️). Púlselo para incorporar
+al PDF la firma guardada en el [Diseñador PDF](#diseñador-pdf). El estado cambiará a **Firmado** y
+el archivo PDF se regenerará automáticamente.
+
+[Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
 
 ---
 
 ## Deep Links
 
-Con los **Deep Links** puede iniciar una lista de control directamente desde fuera de la app (p.
-ej.,
+Con los Deep Links puede iniciar una lista de control directamente desde fuera de la app (p. ej.,
 desde una lista de tareas HTML en el navegador o mediante un código QR) y rellenar campos
 automáticamente.
 
@@ -400,30 +338,56 @@ especiales deben ir codificados en URL.)*
   códigos QR (en el repositorio de GitHub hay un ejemplo con Excel y PowerShell en
   `middleware/deep_link_test`).
 
-[Inicio ↑](#my-checks---ayuda-del-usuario)
+[Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
 
 ---
 
-## Seguridad de datos
+## Gestión de datos
 
-**Los datos solo se almacenan en su dispositivo. La aplicación en sí no transfiere ningún dato a la
-nube ni a servidores externos.**
+* **100 % almacenamiento local:** Los datos solo se almacenan en su dispositivo. La aplicación en sí
+  no transfiere ningún dato a la nube ni a servidores externos.
+* **Sin intercambio de datos:** No se transmite ningún dato a servidores externos, servicios en la
+  nube ni terceros. Usted mantiene en todo momento el control total sobre sus datos de inspección.
 
-Sus **ajustes personales** se almacenan en una zona protegida de la aplicación
+**Ajustes personales:** Sus ajustes personales se almacenan en una zona protegida de la aplicación
 (`/data/data/com.pobvol.mychecks/shared_prefs`).
 
-**Las listas de control, los registros y los bloques de texto** se guardan en una base de datos
-local SQLite de Android, también en la zona protegida de la app
-(`/data/data/com.pobvol.mychecks/databases`). La app incluye además una pequeña base de datos de
-demostración. Desde la pantalla de inicio (menú "Gestionar base de datos") puede crear en cualquier
-momento una copia de seguridad, importarla de nuevo, activar la base de datos de demostración o
-restablecer la base de datos al estado de fábrica. Tenga en cuenta que estas acciones sobrescriben
-sus datos actuales; cree siempre una copia de seguridad antes. Las copias se guardan en su carpeta
-**Download**, subcarpeta `pobvolMyChecks/dbbackup`.
+**Base de datos SQLite:** Las listas de control, los registros y los bloques de texto se guardan en
+una base de datos local SQLite de Android.
+Esta también se encuentra en la zona protegida de la aplicación
+(`/data/data/com.pobvol.mychecks/databases`).
+La siguiente imagen visualiza con precisión las relaciones y la estructura de la base de datos
+SQLite: desde las listas de control y los puntos de control / preguntas, pasando por los registros,
+respuestas y fotos, hasta los bloques de texto y tablas de consulta.
 
-La app genera automáticamente **archivos PDF** al completar y guardar un registro. Los encontrará en
-su carpeta **Download**, subcarpeta `pobvolMyChecks/pdf`. Puede eliminar los PDF que ya no necesite;
-se volverán a generar cuando guarde el registro de nuevo.
+<img src="./images/sqlite-db-schema-pobvol-my-checks.jpg" alt="DB Schema">
+
+Pulse el icono de menú en el panel y seleccione la opción "Gestionar base de datos". Se abrirá el
+diálogo "Gestionar Base de Datos".
+
+- **Crear copia de base de datos**: Guarde una copia de la base de datos en la carpeta
+  `/Download/pobvolMyChecks/dbbackup` con el nombre `'yyyy-mm-dd-time-mychecks-dbbackup.sqlite3'`.
+
+- **Importar base de datos**: Importe una copia de la base de datos desde la carpeta
+  `/Download/pobvolMyChecks/dbbackup` con el nombre `'yyyy-mm-dd-time-mychecks-dbbackup.sqlite3'`.
+  ¡Atención! Esto sobrescribirá sus datos actuales. Si todavía los necesita, cree primero una copia
+  de la base de datos.
+
+- **Cargar datos de demostración**: Para probar la aplicación, puede cargar una base de datos de
+  demostración integrada con listas de control y registros de ejemplo.
+  ¡Atención! Esto sobrescribirá sus datos actuales. Si todavía los necesita, cree primero una copia
+  de la base de datos.
+
+- **Restablecer base de datos**: Restablece la base de datos a su estado original de fábrica.
+  ¡Atención! Esto sobrescribirá sus datos actuales. Si todavía los necesita, cree primero una copia
+  de la base de datos.
+
+- **Borrar caché de la app**: Elimina la caché de la aplicación. No se borrarán configuraciones ni
+  datos relevantes.
+
+**Archivos PDF:** La app genera automáticamente archivos PDF al completar y guardar un registro. Los
+encontrará en su carpeta **Download**, subcarpeta `pobvolMyChecks/pdf`. Puede eliminar los PDF que
+ya no necesite; se volverán a generar cuando guarde el registro de nuevo.
 
 Las **imágenes** añadidas a sus respuestas se guardan en su carpeta **Download**, subcarpeta
 `pobvolMyChecks/pictures`, y la app las utiliza al regenerar un PDF. Puede borrar las imágenes que
@@ -437,7 +401,78 @@ vez que vuelva a guardar un registro completado.
 Los datos almacenados en su carpeta de Descargas pueden transferirse a un PC o a la nube mediante
 otra aplicación (p. ej., Autosync). **La aplicación pobvol My Checks no transmite ningún dato.**
 
-[Inicio ↑](#my-checks---ayuda-del-usuario)
+[Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
+
+---
+
+## Configuración
+
+Pulse el icono de menú en el panel y seleccione "Configuración".
+Se abrirá el diálogo "Configuración general".
+
+Personalice el aspecto, el idioma preferido y las categorías según sus necesidades.
+
+Introduzca su nombre en el campo Inspector / Nombre de usuario. Su nombre se incluirá
+automáticamente en los registros y se mostrará en el PDF.
+
+Si lo desea, active la retroalimentación de voz (TTS). Los mensajes de la aplicación se leerán en
+voz alta.
+
+[Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
+
+---
+
+## Diseñador PDF
+
+Pulse el icono de menú en el panel y seleccione "Diseñador PDF".
+Se abrirá el diálogo "Diseñador de Informes PDF". También puede acceder a él mediante el icono de
+engranaje (⚙) en la pantalla [Mis registros](#mis-registros).
+
+- **Diseño de Encabezado**: Defina el título de cabecera PDF y su **Ubicación predeterminada de
+  inspección** (se rellena automáticamente al completar nuevas listas de control). Mediante los
+  interruptores puede decidir si el título de la lista, la descripción, el estado y las notas de
+  envío (opcionalmente en negrita) aparecen en el PDF.
+
+- **Diseño de Respuestas**: Controle mediante interruptores si se incluyen en el informe PDF las
+  preguntas sin responder, los títulos de las preguntas, las descripciones de las preguntas, los
+  valores de respuesta, las notas de respuesta y las imágenes de respuesta.
+
+- **Tamaño de imagen en PDF**: Ajuste el tamaño en píxeles para **S**, **M** y **L** según sus
+  preferencias (por defecto: S = 75px, M = 150px, L = 300px).
+
+- **Diseño de Pie de Página y Firma**: Introduzca un texto de pie de página / descargo y elija si se
+  imprimen la marca de tiempo, los números de página, la fecha de inspección y el nombre del
+  inspector. Con el botón **Capturar firma** puede dibujar y guardar su firma personal para firmar
+  posteriormente los informes PDF completados.
+
+[Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
+
+---
+
+## Bloques de texto
+
+Pulse el icono de menú en el panel y seleccione "Mis bloques de texto".
+Se abrirá la pantalla "Bloques de texto".
+
+<img src="./images/es/text-blocks.png" alt="Bloques de texto">
+
+Aquí gestiona textos estándar reutilizables para sus inspecciones.
+
+**Añadir bloque de texto**: Pulse el botón **`+`** en la esquina inferior derecha. Se abrirá el
+diálogo "Añadir bloque de texto". Introduzca el texto en el campo y pulse "Guardar" para guardarlo y
+mostrarlo en la vista general.
+
+**Ajustar orden**: En cada entrada se muestra su número de orden (p. ej., `#1`, `#2`), que controla
+su posición en la lista. Utilice las flechas arriba (↑) / abajo (↓) para reorganizar los textos; los
+números de orden de las demás entradas se actualizan automáticamente.
+
+**Editar bloque de texto**: Pulse el icono de editar (✏️) en una entrada para abrir el diálogo
+"Editar bloque de texto" y modificar el contenido.
+
+**Eliminar bloque de texto**: Pulse el icono de eliminar (🗑️) en una entrada para abrir una ventana
+de confirmación.
+
+[Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
 
 ---
 
@@ -461,7 +496,7 @@ otra aplicación (p. ej., Autosync). **La aplicación pobvol My Checks no transm
 
 - **Idiomas admitidos**: Alemán, inglés, español y francés
 
-[Inicio ↑](#my-checks---ayuda-del-usuario)
+[Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
 
 ---
 
@@ -473,31 +508,31 @@ y se entrega como código abierto. Desarrollada con Google Android Studio, así 
 Lite y Gemini 3.6 Flash. El código fuente se publica
 en [GitHub](https://github.com/pobvolcom/pobvol_My_Checks_Android)☯.
 
-**CONCESIÓN DE LICENCIA**
+## ⚖️ Licencia
 
 ![GPLv3 o posterior](./images/gplv3-or-later.png)
 
 Puede descargar, instalar, utilizar, modificar y redistribuir la aplicación bajo los términos de
 la [GNU General Public License v3](https://www.gnu.org/licenses/gpl-3.0)☯.
 
-**EXENCIÓN DE RESPONSABILIDAD**
+## ⚠️ Exención de responsabilidad
 
 La aplicación se proporciona con la esperanza de que sea útil, pero SIN GARANTÍA DE NINGÚN TIPO; ni
 siquiera la garantía implícita de COMERCIABILIDAD o IDONEIDAD PARA UN PROPÓSITO PARTICULAR. El
 desarrollador no se hace responsable de pérdidas de datos ni de registros erróneos.
 
-**CONSENTIMIENTO**
+## ✅ Consentimiento
 
 Al pulsar [Aceptar y acordar] en el primer inicio, confirmó que ha leído, comprendido y aceptado
 estas condiciones.
 
-**ENLACES EXTERNOS**
+## 🔗 Enlaces externos
 
 El contenido de las páginas enlazadas es siempre responsabilidad de su respectivo proveedor u
 operador. Los enlaces externos están marcados con este símbolo: ☯
 
-**COPYRIGHT**
+## ©️ Copyright
 
 Copyright © 2026 Volker Pobloth, pobvol Software Services. Todos los derechos reservados.
 
-[Inicio ↑](#my-checks---ayuda-del-usuario)
+[Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)

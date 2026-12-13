@@ -1,34 +1,72 @@
 🌐
 **Langue :** [English](help_en.md) | [Deutsch](help_de.md) | [Español](help_es.md) | [Français](help_fr.md)
 
-# My Checks - Aide utilisateur
+# ✅ pobvol My Checks - Aide utilisateur
 
-<img src="./images/pobvol_my_checks.png" width="100" alt="pobvol My Checks">
+![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)
+![Platform: Android](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
+![Privacy: 100% Offline](https://img.shields.io/badge/Privacy-100%25%20Local%20%26%20Offline-success)
 
-Avec l'application Android **pobvol My Checks**, vous pouvez créer facilement et rapidement vos
+<img src="./images/pobvol_my_checks.png" width="100" alt="Logo"> Avec l'application Android **pobvol My Checks**, vous pouvez créer facilement et rapidement vos
 propres listes de contrôle avec des points de contrôle et des questions, puis consigner les
 résultats d'inspections et d'autres activités et les éditer sous forme de rapports PDF. Toutes les
 données saisies sont automatiquement sauvegardées dans des fichiers SQL. Aucune programmation
 complexe de structures de base de données n'est nécessaire. L'allemand, l'anglais, l'espagnol et le
 français sont pris en charge.
+L'application est un Logiciel Libre publié et distribué en open source sur GitHub.
+L'application a été développée avec Google Android Studio ainsi que Gemini.
 
-## Sommaire
+---
 
-- 🔗 [Tableau de bord](#tableau-de-bord)
-- 🔗 [Gestion de la base de données](#gestion-de-la-base-de-données)
-- 🔗 [Vos paramètres](#vos-paramètres)
-- 🔗 [Concepteur PDF](#concepteur-pdf)
-- 🔗 [Blocs de texte](#blocs-de-texte)
-- 🔗 [Mes listes de contrôle](#mes-listes-de-contrôle)
-- 🔗 [Points de contrôle / Questions](#points-de-contrôle--questions)
-- 🔗 [Mes journaux](#mes-journaux)
--
+## ✨ Fonctionnalités principales
 
-🔗 [Effectuer des inspections et consigner les résultats](#effectuer-des-inspections-et-consigner-les-résultats)
-- 🔗 [Deep Links](#deep-links)
-- 🔗 [Sécurité des données](#sécurité-des-données)
-- 🔗 [Technologie / Architecture](#technologie--architecture)
-- 🔗 [Licence et Copyright](#licence-et-copyright)
+* 📋 **[Tableau de bord](#tableau-de-bord)**
+    * Page d'accueil permettant d'accéder aux listes de contrôle et aux journaux
+    * Menu permettant d'accéder aux principales fonctionnalités de l'application
+
+* 📋 **[Mes listes de contrôle](#mes-listes-de-contrôle)**
+    * Créer, dupliquer et filtrer ses propres listes de contrôle par catégorie (p. ex. UVV, Health,
+      Personal)
+
+* 📋 **[Points de contrôle / Questions](#points-de-contrôle--questions)**
+    * Types de saisie flexibles : Texte libre, Nombre, Date, Date_Heure, Case à cocher, Liste de
+      sélection (Combobox), Sélection multiple, ainsi que la lecture de balises NFC et de codes QR.
+    * Configurer des champs obligatoires ou facultatifs
+    * Définir un ordre de tri personnalisé avec réindexation automatique
+    * Options pour « Afficher dans l'aperçu des protocoles »
+
+* 🔍 **[Effectuer une inspection](#effectuer-une-inspection)**
+    * Saisir directement sur place les données d'inspection, les remarques client et appareil, les
+      scans NFC ainsi que la documentation photo.
+
+* 🔍 **[Mes journaux](#mes-journaux)**
+    * Filtrer et rechercher des journaux d'inspection
+    * Afficher des résumés mis en évidence directement sur les cartes de journal (jusqu'à 2 lignes
+      concaténées)
+    * **Rapports d'inspection PDF** prêts à être envoyés, avec images et vignettes de contrôle
+      numériques
+
+* 🔗 **[Deep Links](#deep-links)**
+    * Ouvrir directement des listes de contrôle via `pobvolmychecks://fill?...` (ou
+      `mychecks://fill?...`) et pré-remplir automatiquement l'inspecteur, le lieu, la date, les
+      remarques ainsi que les points de contrôle correspondants.
+
+* 💾 **[Gestion des données](#gestion-des-données)**
+    * Fonctionnement 100 % hors ligne avec export/import local de copies de sauvegarde,
+      réinitialisation de la base de données et données de démonstration intégrées.
+
+* ⚙️ **[Paramètres](#vos-paramètres)**
+    * Interface utilisateur multilingue (anglais, allemand, espagnol, français) et prise en charge
+      des thèmes (Système, Clair, Sombre).
+    * Nom d'inspecteur par défaut configurable, synthèse vocale (TTS) et catégories personnalisées.
+
+* ⚙️ **[Concepteur PDF](#concepteur-pdf)**
+    * Personnaliser la mise en page des en-têtes, réponses, images et pieds de page
+
+* 📝 **[Blocs de texte](#blocs-de-texte)**
+    * Créer, organiser et insérer facilement des textes standards réutilisables pour les défauts
+      récurrents ou les confirmations d'inspections sans défaut, sans interrompre la saisie au
+      clavier.
 
 ---
 
@@ -44,7 +82,7 @@ Utilisez les cartes pour accéder à vos [Listes de contrôle](#mes-listes-de-co
 L'icône du menu en haut à gauche ouvre un menu donnant accès à
 
 - le contrat de licence,
-- la [Gestion de la base de données](#gestion-de-la-base-de-données),
+- la [Gestion des données](#gestion-des-données),
 - vos [Paramètres](#vos-paramètres),
 - le [Concepteur PDF](#concepteur-pdf),
 - vos [Blocs de texte](#blocs-de-texte),
@@ -52,107 +90,7 @@ L'icône du menu en haut à gauche ouvre un menu donnant accès à
   texte ; appuyez sur une capture d'écran pour l'agrandir en plein écran),
 - et vous pouvez également fermer l'application.
 
-[Haut ↑](#my-checks---aide-utilisateur)
-
----
-
-## Gestion de la base de données
-
-Appuyez sur l'icône du menu dans le tableau de bord et sélectionnez « Gérer la base de données ».
-La boîte de dialogue « Gérer la Base de Données » s'ouvre.
-
-**Créer une copie de la base de données** : Enregistrez une copie de la base de données dans le
-dossier `/Download/pobvolMyChecks/dbbackup` sous le nom
-`'yyyy-mm-dd-time-mychecks-dbbackup.sqlite3'`.
-
-**Importer la base de données** : Importez une copie de la base de données depuis le dossier
-`/Download/pobvolMyChecks/dbbackup` portant le nom `'yyyy-mm-dd-time-mychecks-dbbackup.sqlite3'`.
-Attention ! Cette opération écrase vos données. Si vous en avez encore besoin, créez d'abord une
-copie de la base de données.
-
-**Charger les données de démo** : Pour découvrir l'application, vous pouvez charger une base de
-données de démonstration intégrée contenant des listes de contrôle et des journaux d'exemple.
-Attention ! Cette opération écrase vos données. Si vous en avez encore besoin, créez d'abord une
-copie de la base de données.
-
-**Réinitialiser la base de données** : Réinitialise la base de données à son état d'origine.
-Attention ! Cette opération écrase vos données. Si vous en avez encore besoin, créez d'abord une
-copie de la base de données.
-
-**Vider le cache de l'application** : Supprime le cache de l'application. Aucun paramètre ni aucune
-donnée importante n'est supprimé.
-
-[Haut ↑](#my-checks---aide-utilisateur)
-
----
-
-## Vos paramètres
-
-Appuyez sur l'icône du menu dans le tableau de bord et sélectionnez « Paramètres ».
-La boîte de dialogue « Paramètres généraux » s'ouvre.
-
-Personnalisez l'apparence, la langue préférée et les catégories selon vos besoins.
-
-Saisissez votre nom dans le champ Inspecteur / Nom d'utilisateur. Votre nom sera automatiquement
-repris dans les journaux et imprimé dans le PDF.
-
-Si vous le souhaitez, activez la synthèse vocale (TTS). Les messages de l'application vous seront
-alors lus à voix haute.
-
-[Haut ↑](#my-checks---aide-utilisateur)
-
----
-
-## Concepteur PDF
-
-Appuyez sur l'icône du menu dans le tableau de bord et sélectionnez « Concepteur PDF ».
-La boîte de dialogue « Concepteur de Rapport PDF » s'ouvre. Vous pouvez également y accéder via
-l'icône d'engrenage (⚙) sur l'écran [Mes journaux](#mes-journaux).
-
-- **Design d'En-tête** : Définissez le titre d'en-tête PDF ainsi que votre **Lieu d'inspection par
-  défaut** (pré-rempli automatiquement lors de nouvelles inspections). Des interrupteurs permettent
-  d'afficher ou masquer le titre de la liste, la description, le statut et les notes de soumission
-  (éventuellement imprimées en gras).
-
-- **Design des Réponses** : Choisissez via des interrupteurs d'inclure ou non les questions sans
-  réponse, les titres de questions, les descriptions de questions, les valeurs de réponse, les notes
-  de réponse et les images de réponse dans le rapport PDF.
-
-- **Taille d'image dans le PDF** : Ajustez les tailles en pixels pour **S**, **M** et **L** selon
-  vos préférences (par défaut : S = 75px, M = 150px, L = 300px).
-
-- **Design de Pied de Page & Signature** : Saisissez un texte de pied de page / avertissement et
-  choisissez d'imprimer ou non l'horodatage, les numéros de page, la date d'inspection et le nom de
-  l'inspecteur. Le bouton **Capturer la signature** vous permet de dessiner et d'enregistrer votre
-  signature personnelle pour signer ultérieurement vos rapports PDF terminés.
-
-[Haut ↑](#my-checks---aide-utilisateur)
-
----
-
-## Blocs de texte
-
-Appuyez sur l'icône du menu dans le tableau de bord et sélectionnez « Mes blocs de texte ».
-L'écran « Blocs de texte » s'ouvre.
-
-<img src="./images/fr/text-blocks.png" alt="Blocs de texte">
-
-Vous gérez ici des textes standards réutilisables pour vos inspections.
-
-**Ajouter un bloc de texte** : Appuyez sur le bouton **`+`** en bas à droite. La boîte de dialogue
-« Ajouter un bloc de texte » s'ouvre. Saisissez le texte puis appuyez sur « Enregistrer » pour le
-sauvegarder et l'afficher dans la liste.
-
-**Ajuster l'ordre** : Un numéro de tri s'affiche pour chaque entrée (par exemple `#1`, `#2`) et
-détermine sa position dans la liste. Utilisez les flèches haut (↑) / bas (↓) pour réorganiser les
-textes ; les numéros de tri des autres entrées sont automatiquement mis à jour.
-
-**Modifier un bloc de texte** : Appuyez sur l'icône Modifier (✏️) pour ouvrir « Modifier le bloc de
-texte » et adapter son contenu.
-
-**Supprimer un bloc de texte** : Appuyez sur l'icône Supprimer (🗑️) et confirmez la suppression.
-
-[Haut ↑](#my-checks---aide-utilisateur)
+[Haut ↑](#-pobvol-my-checks---aide-utilisateur)
 
 ---
 
@@ -192,8 +130,7 @@ possède déjà un journal enregistré ne peut pas être supprimée.
 
 **Consulter les journaux et ajouter une inspection** : Appuyez sur une liste de contrôle pour ouvrir
 les journaux enregistrés pour cette liste. Appuyez sur le bouton **`+`** en bas à droite pour
-ajouter un journal. Voir le
-chapitre [Effectuer des inspections et consigner les résultats](#effectuer-des-inspections-et-consigner-les-résultats).
+ajouter un journal. Voir le chapitre [Effectuer une inspection](#effectuer-une-inspection).
 
 **Afficher le graphique** : Dès qu'au moins 3 journaux ont été enregistrés pour une liste, l'icône
 de graphique (📈) apparaît. Elle ouvre l'écran d'analyse : un premier graphique indique le nombre de
@@ -205,7 +142,7 @@ directement les graphiques en PDF.
 
 <img src="./images/fr/charts.png" alt="Graphiques">
 
-[Haut ↑](#my-checks---aide-utilisateur)
+[Haut ↑](#-pobvol-my-checks---aide-utilisateur)
 
 ---
 
@@ -269,58 +206,11 @@ ainsi que le caractère requis ou optionnel.
 **Supprimer un point de contrôle/question** : Appuyez sur l'icône Supprimer (🗑️) et confirmez la
 suppression.
 
-[Haut ↑](#my-checks---aide-utilisateur)
+[Haut ↑](#-pobvol-my-checks---aide-utilisateur)
 
 ---
 
-## Mes journaux
-
-Appuyez sur la carte « Soumissions » dans le tableau de bord pour ouvrir l'écran correspondant.
-
-<img src="./images/fr/my-logs.png" alt="Mes journaux">
-
-Consultez les journaux enregistrés, filtrez la liste, modifiez vos réponses et créez immédiatement
-votre rapport PDF au format A4.
-
-**Paramètres** : Appuyez sur l'icône d'engrenage (⚙) pour ouvrir le « Concepteur de Rapport PDF ».
-Personnalisez la mise en page des rapports PDF (en-tête, pied de page, sauts de page, date et
-statut). Pour les images, ajustez les valeurs S, M et L selon vos souhaits (par défaut : 75px pour
-S, 150px pour M et 300px pour L).
-
-**Ajouter un journal** : Appuyez sur le bouton **`+`** en bas à droite. Pour plus d'informations,
-voir le
-chapitre [Effectuer des inspections et consigner les résultats](#effectuer-des-inspections-et-consigner-les-résultats).
-
-**Rechercher des journaux** : Appuyez sur l'icône de recherche (🔍) dans la barre supérieure pour
-rechercher par date, titre ou remarques.
-
-**Filtrer par statut** : Filtrez la liste en appuyant sur un statut (Signé, Terminé, En cours).
-Appuyer sur Tous annule le filtre.
-
-**Modifier un journal** : Sur une carte, appuyez sur l'icône Modifier (✏️) pour ouvrir « Modifier la
-soumission » et adapter vos saisies.
-
-**Supprimer un journal** : Sur une carte, appuyez sur l'icône Supprimer (🗑️) et confirmez la
-suppression. Supprimer un journal efface toutes les réponses associées. Remarque : les journaux déjà
-signés ne peuvent plus être supprimés.
-
-**Signer PDF** : Pour les journaux terminés, l'icône de signature (✍️) est affichée. Appuyez dessus
-pour apposer sur le rapport PDF la signature enregistrée dans le [Concepteur PDF](#concepteur-pdf).
-Le statut passe alors à **Signé** et le fichier PDF est automatiquement régénéré.
-
-**Voir le PDF** : Sur une carte, appuyez sur l'icône PDF pour ouvrir le document généré dans une
-visionneuse PDF afin de l'imprimer ou de le partager. Pour générer une nouvelle version du PDF,
-modifiez le journal (✏️) et enregistrez-le à nouveau. Lorsque toutes les questions requises sont
-remplies, un nouveau PDF est créé. Attendez la disparition du message de l'application avant
-d'appuyer sur l'icône PDF.
-
-<img src="./images/fr/pdf-report-fr.png" alt="Rapport PDF">
-
-[Haut ↑](#my-checks---aide-utilisateur)
-
----
-
-## Effectuer des inspections et consigner les résultats
+## Effectuer une inspection
 
 Appuyez sur la carte « Listes de contrôle » dans le tableau de bord, puis sur une carte de liste
 pour ouvrir ses journaux. Démarrez la saisie d'une inspection en appuyant sur le bouton « + » en bas
@@ -370,13 +260,59 @@ pour ouvrir ses journaux. Démarrez la saisie d'une inspection en appuyant sur l
   dans `Download/pobvolMyChecks/sql` (accompagné de son fichier de somme de contrôle et d'une copie
   des images jointes).
 
-[Haut ↑](#my-checks---aide-utilisateur)
+[Haut ↑](#-pobvol-my-checks---aide-utilisateur)
+
+---
+
+## Mes journaux
+
+Appuyez sur la carte « Soumissions » dans le tableau de bord pour ouvrir l'écran correspondant.
+
+<img src="./images/fr/my-logs.png" alt="Mes journaux">
+
+Consultez les journaux enregistrés, filtrez la liste, modifiez vos réponses et créez immédiatement
+votre rapport PDF au format A4.
+
+**Paramètres** : Appuyez sur l'icône d'engrenage (⚙) pour ouvrir le « Concepteur de Rapport PDF ».
+Personnalisez la mise en page des rapports PDF (en-tête, pied de page, sauts de page, date et
+statut). Pour les images, ajustez les valeurs S, M et L selon vos souhaits (par défaut : 75px pour
+S, 150px pour M et 300px pour L).
+
+**Ajouter un journal** : Appuyez sur le bouton **`+`** en bas à droite. Pour plus d'informations,
+voir le chapitre [Effectuer une inspection](#effectuer-une-inspection).
+
+**Rechercher des journaux** : Appuyez sur l'icône de recherche (🔍) dans la barre supérieure pour
+rechercher par date, titre ou remarques.
+
+**Filtrer par statut** : Filtrez la liste en appuyant sur un statut (Signé, Terminé, En cours).
+Appuyer sur Tous annule le filtre.
+
+**Modifier un journal** : Sur une carte, appuyez sur l'icône Modifier (✏️) pour ouvrir « Modifier la
+soumission » et adapter vos saisies.
+
+**Supprimer un journal** : Sur une carte, appuyez sur l'icône Supprimer (🗑️) et confirmez la
+suppression. Supprimer un journal efface toutes les réponses associées. Remarque : les journaux déjà
+signés ne peuvent plus être supprimés.
+
+**Voir le PDF** : Sur une carte, appuyez sur l'icône PDF pour ouvrir le document généré dans une
+visionneuse PDF afin de l'imprimer ou de le partager. Pour générer une nouvelle version du PDF,
+modifiez le journal (✏️) et enregistrez-le à nouveau. Lorsque toutes les questions requises sont
+remplies, un nouveau PDF est créé. Attendez la disparition du message de l'application avant
+d'appuyer sur l'icône PDF.
+
+<img src="./images/fr/pdf-report-fr.png" alt="Rapport PDF">
+
+**Signer PDF** : Pour les journaux terminés, l'icône de signature (✍️) est affichée. Appuyez dessus
+pour apposer sur le rapport PDF la signature enregistrée dans le [Concepteur PDF](#concepteur-pdf).
+Le statut passe alors à **Signé** et le fichier PDF est automatiquement régénéré.
+
+[Haut ↑](#-pobvol-my-checks---aide-utilisateur)
 
 ---
 
 ## Deep Links
 
-Grâce aux **Deep Links**, vous pouvez lancer une liste de contrôle directement depuis l'extérieur de
+Grâce aux Deep Links, vous pouvez lancer une liste de contrôle directement depuis l'extérieur de
 l'application (par exemple depuis une liste de tâches HTML dans un navigateur ou via un code QR) et
 pré-remplir automatiquement des champs.
 
@@ -404,31 +340,58 @@ des caractères spéciaux doivent être encodées en URL.)*
   navigateur ou les codes QR (un exemple avec Excel et PowerShell est disponible sur GitHub dans
   `middleware/deep_link_test`).
 
-[Haut ↑](#my-checks---aide-utilisateur)
+[Haut ↑](#-pobvol-my-checks---aide-utilisateur)
 
 ---
 
-## Sécurité des données
+## Gestion des données
 
-**Les données sont stockées uniquement sur votre appareil. L'application elle-même ne transfère
-aucune donnée vers le cloud ni vers des serveurs tiers.**
+* **Stockage 100 % local :** Les données sont stockées uniquement sur votre appareil. L'application
+  elle-même ne transfère aucune donnée vers le cloud ni vers des serveurs tiers.
+* **Aucun partage de données :** Aucune donnée n'est transmise à des serveurs externes, des services
+  cloud ou des tiers. Vous gardez à tout moment le contrôle total de vos données d'inspection.
 
-Vos **paramètres personnels** résident dans une zone protégée de l'application
-(`/data/data/com.pobvol.mychecks/shared_prefs`).
+**Paramètres personnels :** Vos paramètres personnels résident dans une zone protégée de
+l'application (`/data/data/com.pobvol.mychecks/shared_prefs`).
 
-**Les listes de contrôle, les journaux et les blocs de texte** sont stockés dans une base de données
-locale Android SQLite, également dans la zone protégée de l'application
-(`/data/data/com.pobvol.mychecks/databases`). Une petite base de données de démonstration est
-incluse. Depuis l'écran d'accueil (menu « Gérer la base de données »), vous pouvez à tout moment
-créer une copie de sauvegarde, la réimporter, activer la base de démonstration ou réinitialiser la
-base à l'état d'origine. Attention : ces opérations écrasent vos données actuelles ; créez toujours
-une sauvegarde au préalable. Les sauvegardes se trouvent dans votre dossier **Download**,
-sous-dossier `pobvolMyChecks/dbbackup`.
+**Base de données SQLite :** Les listes de contrôle, les journaux et les blocs de texte sont stockés
+dans une base de données locale Android SQLite.
+Celle-ci se trouve également dans la zone protégée de l'application
+(`/data/data/com.pobvol.mychecks/databases`).
+L'image suivante illustre précisément les relations et la structure de la base de données SQLite –
+des listes de contrôle aux points de contrôle / questions, journaux, réponses, photos, jusqu'aux
+blocs de texte et tables de référence.
 
-L'application crée automatiquement des **fichiers PDF** dès qu'une inspection est terminée et
-enregistrée, dans votre dossier **Download**, sous-dossier `pobvolMyChecks/pdf`. Vous pouvez
-supprimer les PDF dont vous n'avez plus besoin ; ils seront recréés si vous enregistrez à nouveau le
-journal.
+<img src="./images/sqlite-db-schema-pobvol-my-checks.jpg" alt="DB Schema">
+
+Appuyez sur l'icône du menu dans le tableau de bord et sélectionnez « Gérer la base de données ».
+La boîte de dialogue « Gérer la Base de Données » s'ouvre.
+
+- **Créer une copie de la base de données** : Enregistrez une copie de la base de données dans le
+  dossier `/Download/pobvolMyChecks/dbbackup` sous le nom
+  `'yyyy-mm-dd-time-mychecks-dbbackup.sqlite3'`.
+
+- **Importer la base de données** : Importez une copie de la base de données depuis le dossier
+  `/Download/pobvolMyChecks/dbbackup` portant le nom `'yyyy-mm-dd-time-mychecks-dbbackup.sqlite3'`.
+  Attention ! Cette opération écrase vos données. Si vous en avez encore besoin, créez d'abord une
+  copie de la base de données.
+
+- **Charger les données de démo** : Pour découvrir l'application, vous pouvez charger une base de
+  données de démonstration intégrée contenant des listes de contrôle et des journaux d'exemple.
+  Attention ! Cette opération écrase vos données. Si vous en avez encore besoin, créez d'abord une
+  copie de la base de données.
+
+- **Réinitialiser la base de données** : Réinitialise la base de données à son état d'origine.
+  Attention ! Cette opération écrase vos données. Si vous en avez encore besoin, créez d'abord une
+  copie de la base de données.
+
+- **Vider le cache de l'application** : Supprime le cache de l'application. Aucun paramètre ni
+  aucune donnée importante n'est supprimé.
+
+**Fichiers PDF :** L'application crée automatiquement des fichiers PDF dès qu'une inspection est
+terminée et enregistrée, dans votre dossier **Download**, sous-dossier `pobvolMyChecks/pdf`. Vous
+pouvez supprimer les PDF dont vous n'avez plus besoin ; ils seront recréés si vous enregistrez à
+nouveau le journal.
 
 Les **images** jointes à vos réponses se trouvent dans votre dossier **Download**, sous-dossier
 `pobvolMyChecks/pictures`, et sont utilisées lors de la régénération d'un PDF. Vous pouvez supprimer
@@ -443,7 +406,77 @@ Les données situées dans votre dossier de téléchargement peuvent être synch
 cloud avec une autre application (par ex. Autosync). **L'application pobvol My Checks ne transmet
 aucune donnée.**
 
-[Haut ↑](#my-checks---aide-utilisateur)
+[Haut ↑](#-pobvol-my-checks---aide-utilisateur)
+
+---
+
+## Vos paramètres
+
+Appuyez sur l'icône du menu dans le tableau de bord et sélectionnez « Paramètres ».
+La boîte de dialogue « Paramètres généraux » s'ouvre.
+
+Personnalisez l'apparence, la langue préférée et les catégories selon vos besoins.
+
+Saisissez votre nom dans le champ Inspecteur / Nom d'utilisateur. Votre nom sera automatiquement
+repris dans les journaux et imprimé dans le PDF.
+
+Si vous le souhaitez, activez la synthèse vocale (TTS). Les messages de l'application vous seront
+alors lus à voix haute.
+
+[Haut ↑](#-pobvol-my-checks---aide-utilisateur)
+
+---
+
+## Concepteur PDF
+
+Appuyez sur l'icône du menu dans le tableau de bord et sélectionnez « Concepteur PDF ».
+La boîte de dialogue « Concepteur de Rapport PDF » s'ouvre. Vous pouvez également y accéder via
+l'icône d'engrenage (⚙) sur l'écran [Mes journaux](#mes-journaux).
+
+- **Design d'En-tête** : Définissez le titre d'en-tête PDF ainsi que votre **Lieu d'inspection par
+  défaut** (pré-rempli automatiquement lors de nouvelles inspections). Des interrupteurs permettent
+  d'afficher ou masquer le titre de la liste, la description, le statut et les notes de soumission
+  (éventuellement imprimées en gras).
+
+- **Design des Réponses** : Choisissez via des interrupteurs d'inclure ou non les questions sans
+  réponse, les titres de questions, les descriptions de questions, les valeurs de réponse, les notes
+  de réponse et les images de réponse dans le rapport PDF.
+
+- **Taille d'image dans le PDF** : Ajustez les tailles en pixels pour **S**, **M** et **L** selon
+  vos préférences (par défaut : S = 75px, M = 150px, L = 300px).
+
+- **Design de Pied de Page & Signature** : Saisissez un texte de pied de page / avertissement et
+  choisissez d'imprimer ou non l'horodatage, les numéros de page, la date d'inspection et le nom de
+  l'inspecteur. Le bouton **Capturer la signature** vous permet de dessiner et d'enregistrer votre
+  signature personnelle pour signer ultérieurement vos rapports PDF terminés.
+
+[Haut ↑](#-pobvol-my-checks---aide-utilisateur)
+
+---
+
+## Blocs de texte
+
+Appuyez sur l'icône du menu dans le tableau de bord et sélectionnez « Mes blocs de texte ».
+L'écran « Blocs de texte » s'ouvre.
+
+<img src="./images/fr/text-blocks.png" alt="Blocs de texte">
+
+Vous gérez ici des textes standards réutilisables pour vos inspections.
+
+**Ajouter un bloc de texte** : Appuyez sur le bouton **`+`** en bas à droite. La boîte de dialogue
+« Ajouter un bloc de texte » s'ouvre. Saisissez le texte puis appuyez sur « Enregistrer » pour le
+sauvegarder et l'afficher dans la liste.
+
+**Ajuster l'ordre** : Un numéro de tri s'affiche pour chaque entrée (par exemple `#1`, `#2`) et
+détermine sa position dans la liste. Utilisez les flèches haut (↑) / bas (↓) pour réorganiser les
+textes ; les numéros de tri des autres entrées sont automatiquement mis à jour.
+
+**Modifier un bloc de texte** : Appuyez sur l'icône Modifier (✏️) pour ouvrir « Modifier le bloc de
+texte » et adapter son contenu.
+
+**Supprimer un bloc de texte** : Appuyez sur l'icône Supprimer (🗑️) et confirmez la suppression.
+
+[Haut ↑](#-pobvol-my-checks---aide-utilisateur)
 
 ---
 
@@ -467,7 +500,7 @@ aucune donnée.**
 
 - **Langues prises en charge** : Allemand, anglais, espagnol et français
 
-[Haut ↑](#my-checks---aide-utilisateur)
+[Haut ↑](#-pobvol-my-checks---aide-utilisateur)
 
 ---
 
@@ -478,31 +511,31 @@ L'application **pobvol My Checks** est un
 avec Google Android Studio ainsi que Gemini 3.5 Flash Lite et Gemini 3.6 Flash. Le code source est
 publié sur [GitHub](https://github.com/pobvolcom/pobvol_My_Checks_Android)☯.
 
-**OCTROI DE LICENCE**
+## ⚖️ Licence
 
 ![GPLv3 ou ultérieure](./images/gplv3-or-later.png)
 
 Vous pouvez télécharger, installer, utiliser, modifier et redistribuer l'application selon les
 termes de la [GNU General Public License v3](https://www.gnu.org/licenses/gpl-3.0)☯.
 
-**EXCLUSION DE GARANTIE**
+## ⚠️ Exclusion de garantie
 
 L'application est fournie dans l'espoir qu'elle soit utile, mais SANS AUCUNE GARANTIE ; même sans la
 garantie implicite de QUALITÉ MARCHANDE ou d'ADÉQUATION À UN USAGE PARTICULIER. Le développeur n'est
 pas responsable des pertes de données ou des journaux erronés.
 
-**CONSENTEMENT**
+## ✅ Consentement
 
 En cliquant sur [Accepter & Approuver] lors du premier démarrage, vous avez confirmé avoir lu,
 compris et accepté ces conditions.
 
-**LIENS EXTERNES**
+## 🔗 Liens externes
 
 Le contenu des sites liés relève toujours de la responsabilité de leur fournisseur ou exploitant
 respectif. Les liens externes sont signalés par ce symbole : ☯
 
-**COPYRIGHT**
+## ©️ Droits d'auteur
 
 Copyright © 2026 Volker Pobloth, pobvol Software Services. Tous droits réservés.
 
-[Haut ↑](#my-checks---aide-utilisateur)
+[Haut ↑](#-pobvol-my-checks---aide-utilisateur)

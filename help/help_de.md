@@ -1,31 +1,68 @@
 🌐
 **Sprache:** [English](help_en.md) | [Deutsch](help_de.md) | [Español](help_es.md) | [Français](help_fr.md)
 
-# My Checks - Benutzerhilfe
+# ✅ pobvol My Checks - Benutzerhilfe
 
-<img src="./images/pobvol_my_checks.png" width="100" alt="pobvol My Checks">
+![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)
+![Platform: Android](https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white)
+![Privacy: 100% Offline](https://img.shields.io/badge/Privacy-100%25%20Local%20%26%20Offline-success)
 
-Mit der Android-App **pobvol My Checks** können Sie ganz einfach und schnell eigene Checklisten mit
+<img src="./images/pobvol_my_checks.png" width="100" alt="Logo"> Mit der Android-App **pobvol My Checks** können Sie ganz einfach und schnell eigene Checklisten mit
 Checkpunkten und Fragen erstellen und anschließend die Ergebnisse von Prüfungen und anderen
 Aktivitäten festhalten und in PDF-Protokollen ausgeben. Alle erfassten Daten werden
 automatisch in SQL-Dateien gesichert. Datenstrukturen müssen nicht mit großem Aufwand in Datenbanken
-programmiert werden. Deutsch, Englisch, Spanisch und Französisch werden unterstützt.
+programmiert werden. Deutsch, Englisch, Spanisch und Französisch werden unterstützt. 
+Die App ist Freie Software und wird als Open Source über GitHub veröffentlicht und bereitgestellt.
+Die App wurde mit Google Android Studio sowie Gemini entwickelt.
 
-## Inhalt
+---
 
-- 🔗 [Dashboard](#dashboard)
-- 🔗 [Datenbankverwaltung](#datenbankverwaltung)
-- 🔗 [Ihre Einstellungen](#ihre-einstellungen)
-- 🔗 [PDF-Designer](#pdf-designer)
-- 🔗 [Textbausteine](#textbausteine)
-- 🔗 [Meine Checklisten](#meine-checklisten)
-- 🔗 [Checkpunkte / Fragen](#checkpunkte--fragen)
-- 🔗 [Meine Protokolle](#meine-protokolle)
-- 🔗 [Prüfungen durchführen und Ergebnisse erfassen](#prüfungen-durchführen-und-ergebnisse-erfassen)
-- 🔗 [Deeplinks](#deeplinks)
-- 🔗 [Datensicherheit](#datensicherheit)
-- 🔗 [Technik / Architektur](#technik--architektur)
-- 🔗 [Lizenz und Copyright](#lizenz-und-copyright)
+## ✨ Hauptfunktionen
+
+* 📋 **[Dashboard](#dashboard)**
+  * Startseite für den Zugriff auf Checklisten und Protokolle
+  * Menü für den Zugriff auf wichtige App-Funktionen
+
+* 📋 **[Meine Checklisten](#meine-checklisten)**
+  * Eigene Checklisten erstellen, duplizieren und nach Kategorien (z. B. UVV, Health, Personal)
+    filtern
+
+* 📋 **[Checkpunkte / Fragen](#checkpunkte--fragen)**
+  * Flexible Eingabetypen: Freitext, Zahl, Datum, Datum_Zeit, Checkbox, Auswahlliste (Combobox),
+    Mehrfachauswahl sowie das Scannen von NFC-Tags und QR-Codes.
+  * Pflicht- oder optionale Felder konfigurieren
+  * benutzerdefinierte Sortierreihenfolgen mit automatischer Re-Indexierung festlegen
+  * Optionen für „In Protokollübersicht anzeigen“
+
+* 🔍 **[Prüfung durchführen](#prüfung-durchführen)**
+  * Prüfdaten, Notizen zu Kunde und Gerät, NFC-Scans sowie Fotodokumentationen direkt vor Ort
+    erfassen.
+
+* 🔍 **[Meine Protokolle](#meine-protokolle)**
+  * Prüfprotokolle filtern und durchsuchen
+  * Hervorgehobene Zusammenfassungen direkt auf den Protokollkarten anzeigen (bis zu 2 Zeilen
+    verkettet)
+  * Versandfertige **PDF-Prüfberichte** mit Bildern und digitalen Prüfplaketten
+
+* 🔗 **[Deeplinks](#deeplinks)**
+  * Checklisten direkt per `pobvolmychecks://fill?...` (oder `mychecks://fill?...`) öffnen und
+    Prüfer, Prüfort, Datum, Notizen sowie passende Checkpunkte automatisch vorbelegen.
+
+* 💾 **[Datenverwaltung](#datenverwaltung)**
+  * Vollständige Offline-Funktionalität mit lokalem Export/Import von Sicherungskopien, Zurücksetzen
+    der Datenbank und integrierten Beispieldaten.
+
+* ⚙️ **[Einstellungen](#ihre-einstellungen)**
+  * Mehrsprachige Benutzeroberfläche (Englisch, Deutsch, Spanisch, Französisch) und
+    Design-Unterstützung (System, Hell, Dunkel).
+  * Konfigurierbarer Standard-Prüfername, Sprachausgabe (TTS) und eigene Kategorien.
+
+* ⚙️ **[PDF-Designer](#pdf-designer)**
+  * Design für Kopfzeilen, Antworten, Bilder und Fußzeilen festlegen
+
+* 📝 **[Textbausteine](#textbausteine)**
+  * Wiederverwendbare Standardtexte für wiederkehrende Mängel oder Bestätigungen mängelfreier
+    Prüfungen nahtlos ohne Tastaturunterbrechung erstellen, organisieren und einfügen.
 
 ---
 
@@ -41,7 +78,7 @@ und [Protokollen](#meine-protokolle).
 Über das Menüsymbol oben links öffnen Sie ein Menü. Hier haben Sie Zugriff auf
 
 - die Lizenzvereinbarung,
-- die [Datenbankverwaltung](#datenbankverwaltung),
+- die [Datenverwaltung](#datenverwaltung),
 - die [Einstellungen](#ihre-einstellungen),
 - den [PDF-Designer](#pdf-designer),
 - Ihre [Textbausteine](#textbausteine),
@@ -49,106 +86,7 @@ und [Protokollen](#meine-protokolle).
   tippen Sie auf einen Screenshot, um ihn im Vollbild zu vergrößern),
 - und Sie können die App schließen.
 
-[Nach oben ↑](#my-checks---benutzerhilfe)
-
----
-
-## Datenbankverwaltung
-
-Klicken Sie im Dashboard auf das Menü-Symbol und wählen Sie im Menü den Eintrag "Datenbank
-verwalten". Es öffnet sich der Dialog "Datenbank verwalten".
-
-**Datenbank-Kopie erstellen**: Speichern Sie eine Kopie der Datenbank im Ordner
-/Download/pobvolMyChecks/dbbackup mit dem Namen 'yyyy-mm-dd-time-mychecks-dbbackup.sqlite3'.
-
-**Datenbank importieren**: Importieren Sie eine Kopie der Datenbank aus dem Ordner
-/Download/pobvolMyChecks/dbbackup mit dem Namen 'yyyy-mm-dd-time-mychecks-dbbackup.sqlite3'.
-Achtung! Sie überschreiben Ihre Daten. Wenn Sie Ihre Daten noch benötigen, erstellen Sie vorher eine
-Datenbank-Kopie.
-
-**Demo-Daten laden**: Zum Ausprobieren der App können Sie eine integrierte Demodatenbank mit
-Beispiel-Checklisten und -Protokollen laden.
-Achtung! Sie überschreiben Ihre Daten. Wenn Sie Ihre Daten noch benötigen, erstellen Sie vorher eine
-Datenbank-Kopie.
-
-**Datenbank zurücksetzen**: Setzen Sie die Datenbank auf den Auslieferungsstand zurück.
-Achtung! Sie überschreiben Ihre Daten. Wenn Sie Ihre Daten noch benötigen, erstellen Sie vorher eine
-Datenbank-Kopie.
-
-**App-Cache leeren**: Löschen Sie den App-Cache. Sie löschen damit keine Einstellungen oder
-relevante Daten.
-
-[Nach oben ↑](#my-checks---benutzerhilfe)
-
----
-
-## Ihre Einstellungen
-
-Klicken Sie im Dashboard auf das Menü-Symbol und wählen Sie im Menü den Eintrag "Einstellungen".
-Es öffnet sich der Dialog "Allgemeine Einstellungen".
-
-Passen Sie das Erscheinungsbild, die bevorzugte Sprache und die Kategorien an Ihre Bedürfnisse an.
-
-Tragen Sie Ihren Namen in das Feld Prüfer ein. Ihr Name wird damit in die Protokolle übernommen und
-im PDF ausgegeben.
-
-Wenn Sie mögen, schalten Sie die Sprachausgabe (TTS) ein. App-Nachrichten werden Ihnen dann
-vorgelesen.
-
-[Nach oben ↑](#my-checks---benutzerhilfe)
-
----
-
-## PDF-Designer
-
-Klicken Sie im Dashboard auf das Menü-Symbol und wählen Sie im Menü den Eintrag "PDF-Designer".
-Es öffnet sich der Dialog "PDF-Berichts-Designer". Alternativ erreichen Sie diesen auch über das
-Zahnrad-Symbol (⚙) im Bildschirm [Meine Protokolle](#meine-protokolle).
-
-- **Kopfzeilen-Design**: Legen Sie den PDF-Kopfzeilentitel sowie Ihren **Standard-Prüfort** fest
-  (dieser wird beim Ausfüllen neuer Checklisten automatisch vorbelegt). Über Schalter steuern Sie,
-  ob Checklisten-Titel, Beschreibung, Status und Protokoll-Notizen (optional fett gedruckt) im PDF
-  erscheinen.
-
-- **Antworten-Design**: Bestimmen Sie über Schalter, ob unbeantwortete Fragen, Fragentitel,
-  Fragenbeschreibungen, Antwortwerte, Antwortnotizen und Antwortbilder im PDF-Bericht ausgegeben
-  werden.
-
-- **Bildgröße im PDF**: Passen Sie die Pixelgrößen für die Stufen **S**, **M** und **L** nach Ihren
-  Wünschen an (Standard: S = 75px, M = 150px, L = 300px).
-
-- **Fußzeilen-Design & Unterschrift**: Hinterlegen Sie einen Fußzeilentext / Haftungsausschluss und
-  wählen Sie, ob Zeitstempel, Seitenzahlen, Prüfdatum und Prüfername gedruckt werden. Über den
-  Button **Unterschrift erfassen** zeichnen und speichern Sie Ihre persönliche Unterschrift, um
-  abgeschlossene PDF-Berichte später signieren zu können.
-
-[Nach oben ↑](#my-checks---benutzerhilfe)
-
----
-
-## Textbausteine
-
-Klicken Sie im Dashboard auf das Menü-Symbol und wählen Sie im Menü den Eintrag "Meine
-Textbausteine". Es öffnet sich der Dialog "Textbausteine".
-
-Hier verwalten Sie wiederverwendbare Standardtexte für Ihre Prüfungen.
-
-**Textbaustein hinzufügen**: Klicken Sie einfach auf den **`+`** Button in der unteren rechten
-Ecke. Es öffnet sich der Dialog "Textbaustein hinzufügen". Tragen Sie im Feld den Text ein.
-Mit dem Button "Speichern" wird Ihr Textbaustein gespeichert und in der Übersicht angezeigt.
-
-**Reihenfolge anpassen**: Zu jedem Eintrag wird die Sortiernummer angezeigt (z. B. `#1`, `#2`).
-Damit wird die Position in der Liste gesteuert. Verwenden Sie die Aufwärts- (↑) / Abwärts-Pfeile
-(↓), um die Reihenfolge der Texte anzupassen. Eine Änderung bewirkt, dass die Sortiernummern
-anderer Einträge automatisch angepasst werden.
-
-**Textbaustein bearbeiten**: Tippen Sie bei einem Eintrag auf das Ändern-Symbol (✏️), öffnet
-sich der Dialog "Textbaustein bearbeiten". Hier können Sie den Text anpassen.
-
-**Textbaustein löschen**: Tippen Sie bei einem Eintrag auf das Lösch-Symbol (🗑️), öffnet sich
-ein Fenster, in welchem Sie die Löschung bestätigen müssen.
-
-[Nach oben ↑](#my-checks---benutzerhilfe)
+[Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
 
 ---
 
@@ -196,7 +134,7 @@ erfasst wurde, können nicht gelöscht werden.
 der Bildschirm "Meine Protokolle". Dieser listet die erfassten Protokolle für die gewählte
 Checkliste. Klicken Sie auf den **`+`** Button in der unteren rechten Ecke, um ein Protokoll
 hinzuzufügen. Weitere Informationen finden Sie im
-Kapitel [Prüfungen durchführen und Ergebnisse erfassen](#prüfungen-durchführen-und-ergebnisse-erfassen).
+Kapitel [Prüfung durchführen](#prüfung-durchführen).
 
 **Chart anzeigen**: Wurden zu einer Checkliste mindestens 3 Protokolle erfasst, wird das
 Chart-Symbol (📈) angezeigt. Mit diesem Icon öffnen Sie den Chart-Bildschirm. Dieser zeigt in einem
@@ -209,7 +147,7 @@ teilen.
 
 <img src="./images/de/charts.jpg" alt="Statistik-Diagramme">
 
-[Nach oben ↑](#my-checks---benutzerhilfe)
+[Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
 
 ---
 
@@ -280,61 +218,11 @@ Sie auch anpassen, ob der Eintrag erforderlich oder optional ist.
 **Checkpunkt/Frage löschen**: Tippen Sie bei einem Eintrag auf das Lösch-Symbol (🗑️), öffnet sich
 ein Fenster, in welchem Sie die Löschung bestätigen müssen.
 
-[Nach oben ↑](#my-checks---benutzerhilfe)
+[Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
 
 ---
 
-## Meine Protokolle
-
-Klicken Sie im Dashboard auf die Karte "Meine Protokolle" und öffnen Sie damit den entsprechenden
-Bildschirm.
-
-<img src="./images/de/my-logs.jpg" alt="Meine Protokolle">
-
-Sehen Sie aufgezeichnete Protokolle an, filtern Sie die Liste, bearbeiten Sie Ihre
-Antworten und erstellen Sie sofort Ihren DIN A4 PDF-Bericht.
-
-**Einstellungen**: Klicken Sie auf das Zahnrad-Symbol (⚙), öffnet sich der Dialog
-"PDF-Berichts-Designer". Passen Sie das Layout der PDF-Berichte (Kopfzeile, Fußzeile,
-Seitenumbrüche, Datums- und Statusanzeige) an. Für Bilder können Sie Ihre Werte für S, M, L an Ihre
-Wünsche anpassen. Standardmäßig wird 75px für S, 150px für M und 300px für L verwendet.
-
-**Protokoll hinzufügen**: Klicken Sie dazu einfach auf den **`+`** Button in der unteren rechten
-Ecke. Weitere Informationen finden Sie im
-Kapitel [Prüfungen durchführen und Ergebnisse erfassen](#prüfungen-durchführen-und-ergebnisse-erfassen).
-
-**Protokolle suchen**: Tippen Sie auf das Suchsymbol (🔍) in der oberen Leiste, um Protokolle nach
-Datum, Titel oder Notizen zu finden.
-
-**Protokolle nach Status filtern**: Filtern Sie die Liste, indem Sie auf einen Status tippen
-(Signiert, Abgeschlossen, In Bearbeitung). Ein Klick auf Alle hebt den Filter wieder auf.
-
-**Protokoll bearbeiten**: Tippen Sie in einer Karte auf das Ändern-Symbol (✏️), öffnet sich das
-Fenster "Protokoll bearbeiten" und Sie können Ihre Eingaben anpassen.
-
-**Protokoll löschen**: Tippen Sie in einer Karte auf das Lösch-Symbol (🗑️), öffnet sich ein Fenster,
-in welchem Sie die Löschung bestätigen müssen. Das Löschen eines Protokolls löscht alle zugehörigen
-Antworten. Bitte beachten Sie: Bereits signierte Protokolle können nicht mehr gelöscht werden.
-
-**PDF signieren**: Bei abgeschlossenen Protokollen erscheint das Signieren-Symbol (✍️). Tippen Sie
-darauf, um das PDF-Protokoll mit Ihrer im [PDF-Designer](#pdf-designer) hinterlegten Unterschrift
-zu versehen. Der Status ändert sich dadurch auf **Signiert** und die PDF-Datei wird automatisch neu
-erstellt.
-
-**PDF anzeigen**: Tippen Sie in einer Karte auf das PDF-Symbol, öffnet sich ein PDF-Viewer und zeigt
-das erzeugte PDF an. Dieses können Sie dann drucken oder teilen. Sollten Sie eine neue Version des
-PDFs benötigen, tippen Sie in einer Karte auf das Ändern-Symbol (✏️). In dem Fenster "Protokoll
-bearbeiten" speichern Sie das Protokoll erneut. Wenn alle erforderlichen Fragen beantwortet wurden,
-wird damit eine neue PDF-Datei erstellt. Warten Sie, bis die App-Nachricht nicht mehr sichtbar ist,
-bevor Sie auf das PDF-Icon klicken.
-
-<img src="./images/de/pdf.jpg" alt="PDF-Bericht">
-
-[Nach oben ↑](#my-checks---benutzerhilfe)
-
----
-
-## Prüfungen durchführen und Ergebnisse erfassen
+## Prüfung durchführen
 
 Klicken Sie im Dashboard auf die Karte "Meine Checklisten" und öffnen Sie damit den entsprechenden
 Bildschirm. Mit einem Klick auf eine Checklistenkarte öffnen Sie dann den Bildschirm "Meine
@@ -395,13 +283,63 @@ Es öffnet sich das Formular "Checkliste ausfüllen".
   SQL-Datei wird zusätzlich eine Datei mit der entsprechenden Checksumme im sql-Ordner gespeichert.
   Wurden Bilder hinzugefügt, werden diese ebenfalls in den sql-Ordner kopiert.
 
-[Nach oben ↑](#my-checks---benutzerhilfe)
+[Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
+
+---
+
+## Meine Protokolle
+
+Klicken Sie im Dashboard auf die Karte "Meine Protokolle" und öffnen Sie damit den entsprechenden
+Bildschirm.
+
+<img src="./images/de/my-logs.jpg" alt="Meine Protokolle">
+
+Sehen Sie aufgezeichnete Protokolle an, filtern Sie die Liste, bearbeiten Sie Ihre
+Antworten und erstellen Sie sofort Ihren DIN A4 PDF-Bericht.
+
+**Einstellungen**: Klicken Sie auf das Zahnrad-Symbol (⚙), öffnet sich der Dialog
+"PDF-Berichts-Designer". Passen Sie das Layout der PDF-Berichte (Kopfzeile, Fußzeile,
+Seitenumbrüche, Datums- und Statusanzeige) an. Für Bilder können Sie Ihre Werte für S, M, L an Ihre
+Wünsche anpassen. Standardmäßig wird 75px für S, 150px für M und 300px für L verwendet.
+
+**Protokoll hinzufügen**: Klicken Sie dazu einfach auf den **`+`** Button in der unteren rechten
+Ecke. Weitere Informationen finden Sie im
+Kapitel [Prüfung durchführen](#prüfung-durchführen).
+
+**Protokolle suchen**: Tippen Sie auf das Suchsymbol (🔍) in der oberen Leiste, um Protokolle nach
+Datum, Titel oder Notizen zu finden.
+
+**Protokolle nach Status filtern**: Filtern Sie die Liste, indem Sie auf einen Status tippen
+(Signiert, Abgeschlossen, In Bearbeitung). Ein Klick auf Alle hebt den Filter wieder auf.
+
+**Protokoll bearbeiten**: Tippen Sie in einer Karte auf das Ändern-Symbol (✏️), öffnet sich das
+Fenster "Protokoll bearbeiten" und Sie können Ihre Eingaben anpassen.
+
+**Protokoll löschen**: Tippen Sie in einer Karte auf das Lösch-Symbol (🗑️), öffnet sich ein Fenster,
+in welchem Sie die Löschung bestätigen müssen. Das Löschen eines Protokolls löscht alle zugehörigen
+Antworten. Bitte beachten Sie: Bereits signierte Protokolle können nicht mehr gelöscht werden.
+
+**PDF anzeigen**: Tippen Sie in einer Karte auf das PDF-Symbol, öffnet sich ein PDF-Viewer und zeigt
+das erzeugte PDF an. Dieses können Sie dann drucken oder teilen. Sollten Sie eine neue Version des
+PDFs benötigen, tippen Sie in einer Karte auf das Ändern-Symbol (✏️). In dem Fenster "Protokoll
+bearbeiten" speichern Sie das Protokoll erneut. Wenn alle erforderlichen Fragen beantwortet wurden,
+wird damit eine neue PDF-Datei erstellt. Warten Sie, bis die App-Nachricht nicht mehr sichtbar ist,
+bevor Sie auf das PDF-Icon klicken.
+
+<img src="./images/de/pdf.jpg" alt="PDF-Bericht">
+
+**PDF signieren**: Bei abgeschlossenen Protokollen erscheint das Signieren-Symbol (✍️). Tippen Sie
+darauf, um das PDF-Protokoll mit Ihrer im [PDF-Designer](#pdf-designer) hinterlegten Unterschrift
+zu versehen. Der Status ändert sich dadurch auf **Signiert** und die PDF-Datei wird automatisch neu
+erstellt.
+
+[Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
 
 ---
 
 ## Deeplinks
 
-Über **Deeplinks** können Sie eine bestimmte Checkliste direkt von außen (z. B. aus einer
+Über Deeplinks können Sie eine bestimmte Checkliste direkt von außen (z. B. aus einer
 HTML-Aufgabenliste im Browser oder über einen QR-Code) starten und Felder automatisch vorbelegen.
 
 **Aufbau:**
@@ -428,29 +366,53 @@ Sonderzeichen müssen URL-codiert werden.)*
   (ein Beispiel mit Excel-Testplan und PowerShell-Skript befindet sich im GitHub-Repository unter
   `middleware/deep_link_test`).
 
-[Nach oben ↑](#my-checks---benutzerhilfe)
+[Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
 
 ---
 
-## Datensicherheit
+## Datenverwaltung
 
-**Daten werden nur auf Ihrem Gerät gespeichert. Die App selbst überträgt keine Daten in die Cloud
-oder auf fremde Server.**
+* **100 % lokale Speicherung:** Daten werden nur auf Ihrem Gerät gespeichert. Die App selbst
+  überträgt keine Daten in die Cloud oder auf fremde Server.
+* **Keine Datenweitergabe:** Es werden keinerlei Daten an externe Server, Cloud-Dienste oder Dritte
+  übertragen. Sie behalten jederzeit die volle Kontrolle über Ihre Prüfdaten.
 
-Ihre **persönlichen Einstellungen** liegen in einem abgesicherten Bereich der App
-(`/data/data/com.pobvol.mychecks/shared_prefs`).
+**Persönliche Einstellungen:** Ihre persönlichen Einstellungen liegen in einem abgesicherten Bereich
+der App (`/data/data/com.pobvol.mychecks/shared_prefs`).
 
-**Checklisten, Protokolle und Textbausteine** werden in einer lokalen Android SQLite-Datenbank
-gespeichert. Auch diese liegt im abgesicherten Bereich der App
-(`/data/data/com.pobvol.mychecks/databases`). Mit der App erhalten Sie auch eine kleine
-Demo-Datenbank. Sie können jederzeit über den Startbildschirm (Menüpunkt "Datenbank verwalten") eine
-Sicherungskopie der Datenbank erstellen und diese wieder importieren. Sie können die Demo-Datenbank
-aktivieren oder die Datenbank auf den Auslieferungszustand zurücksetzen. Bitte beachten Sie, dass
-Ihre Daten durch diese Aktionen überschrieben werden. Erstellen Sie unbedingt vorher eine
-Sicherungskopie Ihrer Daten. Datenbankkopien finden Sie in Ihrem **Download**-Ordner, Unterordner
-`pobvolMyChecks/dbbackup`.
+**SQLite Datenbank:** Checklisten, Protokolle und Textbausteine werden in einer lokalen Android
+SQLite-Datenbank gespeichert.
+Auch diese liegt im abgesicherten Bereich der App (`/data/data/com.pobvol.mychecks/databases`).
+Das folgende Bild visualisiert genau die Beziehungen und Struktur der SQLite-Datenbank – von
+Checklisten über Checkpunkten / Fragen, Protokollen, Antworten, Fotos bis hin zu Textbausteinen und
+Nachschlagetabellen.
 
-**PDF-Dateien** erstellt die App automatisch, sobald eine Prüfung abgeschlossen und das Protokoll
+<img src="./images/sqlite-db-schema-pobvol-my-checks.jpg" alt="DB Schema">
+
+Klicken Sie im Dashboard auf das Menü-Symbol und wählen Sie im Menü den Eintrag "Datenbank
+verwalten". Es öffnet sich der Dialog "Datenbank verwalten".
+
+- **Datenbank-Kopie erstellen**: Speichern Sie eine Kopie der Datenbank im Ordner
+  `/Download/pobvolMyChecks/dbbackup` mit dem Namen 'yyyy-mm-dd-time-mychecks-dbbackup.sqlite3'.
+
+- **Datenbank importieren**: Importieren Sie eine Kopie der Datenbank aus dem Ordner
+  `/Download/pobvolMyChecks/dbbackup` mit dem Namen 'yyyy-mm-dd-time-mychecks-dbbackup.sqlite3'.
+  Achtung! Sie überschreiben Ihre Daten. Wenn Sie Ihre Daten noch benötigen, erstellen Sie vorher
+  eine Datenbank-Kopie.
+
+- **Demo-Daten laden**: Zum Ausprobieren der App können Sie eine integrierte Demodatenbank mit
+  Beispiel-Checklisten und -Protokollen laden.
+  Achtung! Sie überschreiben Ihre Daten. Wenn Sie Ihre Daten noch benötigen, erstellen Sie vorher
+  eine Datenbank-Kopie.
+
+- **Datenbank zurücksetzen**: Setzen Sie die Datenbank auf den Auslieferungsstand zurück.
+  Achtung! Sie überschreiben Ihre Daten. Wenn Sie Ihre Daten noch benötigen, erstellen Sie vorher
+  eine Datenbank-Kopie.
+
+- **App-Cache leeren**: Löschen Sie den App-Cache. Sie löschen damit keine Einstellungen oder
+  relevante Daten.
+
+**PDF-Dateien:** erstellt die App automatisch, sobald eine Prüfung abgeschlossen und das Protokoll
 gespeichert wird. Die PDF-Dateien finden Sie in Ihrem **Download**-Ordner, Unterordner
 `pobvolMyChecks/pdf`. PDFs, die Sie nicht mehr benötigen, können Sie aus diesem Ordner löschen.
 Bitte beachten Sie, dass PDFs neu erstellt werden, sobald Sie das Protokoll noch einmal speichern.
@@ -470,7 +432,77 @@ noch einmal speichern.
 Daten, die in Ihrem Download-Ordner liegen, können Sie mit einer anderen App (bspw. Autosync) auf
 einen PC oder in die Cloud übertragen. **Die App pobvol My Checks überträgt keine Daten.**
 
-[Nach oben ↑](#my-checks---benutzerhilfe)
+[Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
+
+---
+
+## Ihre Einstellungen
+
+Klicken Sie im Dashboard auf das Menü-Symbol und wählen Sie im Menü den Eintrag "Einstellungen".
+Es öffnet sich der Dialog "Allgemeine Einstellungen".
+
+Passen Sie das Erscheinungsbild, die bevorzugte Sprache und die Kategorien an Ihre Bedürfnisse an.
+
+Tragen Sie Ihren Namen in das Feld Prüfer ein. Ihr Name wird damit in die Protokolle übernommen und
+im PDF ausgegeben.
+
+Wenn Sie mögen, schalten Sie die Sprachausgabe (TTS) ein. App-Nachrichten werden Ihnen dann
+vorgelesen.
+
+[Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
+
+---
+
+## PDF-Designer
+
+Klicken Sie im Dashboard auf das Menü-Symbol und wählen Sie im Menü den Eintrag "PDF-Designer".
+Es öffnet sich der Dialog "PDF-Berichts-Designer". Alternativ erreichen Sie diesen auch über das
+Zahnrad-Symbol (⚙) im Bildschirm [Meine Protokolle](#meine-protokolle).
+
+- **Kopfzeilen-Design**: Legen Sie den PDF-Kopfzeilentitel sowie Ihren **Standard-Prüfort** fest
+  (dieser wird beim Ausfüllen neuer Checklisten automatisch vorbelegt). Über Schalter steuern Sie,
+  ob Checklisten-Titel, Beschreibung, Status und Protokoll-Notizen (optional fett gedruckt) im PDF
+  erscheinen.
+
+- **Antworten-Design**: Bestimmen Sie über Schalter, ob unbeantwortete Fragen, Fragentitel,
+  Fragenbeschreibungen, Antwortwerte, Antwortnotizen und Antwortbilder im PDF-Bericht ausgegeben
+  werden.
+
+- **Bildgröße im PDF**: Passen Sie die Pixelgrößen für die Stufen **S**, **M** und **L** nach Ihren
+  Wünschen an (Standard: S = 75px, M = 150px, L = 300px).
+
+- **Fußzeilen-Design & Unterschrift**: Hinterlegen Sie einen Fußzeilentext / Haftungsausschluss und
+  wählen Sie, ob Zeitstempel, Seitenzahlen, Prüfdatum und Prüfername gedruckt werden. Über den
+  Button **Unterschrift erfassen** zeichnen und speichern Sie Ihre persönliche Unterschrift, um
+  abgeschlossene PDF-Berichte später signieren zu können.
+
+[Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
+
+---
+
+## Textbausteine
+
+Klicken Sie im Dashboard auf das Menü-Symbol und wählen Sie im Menü den Eintrag "Meine
+Textbausteine". Es öffnet sich der Dialog "Textbausteine".
+
+Hier verwalten Sie wiederverwendbare Standardtexte für Ihre Prüfungen.
+
+**Textbaustein hinzufügen**: Klicken Sie einfach auf den **`+`** Button in der unteren rechten
+Ecke. Es öffnet sich der Dialog "Textbaustein hinzufügen". Tragen Sie im Feld den Text ein.
+Mit dem Button "Speichern" wird Ihr Textbaustein gespeichert und in der Übersicht angezeigt.
+
+**Reihenfolge anpassen**: Zu jedem Eintrag wird die Sortiernummer angezeigt (z. B. `#1`, `#2`).
+Damit wird die Position in der Liste gesteuert. Verwenden Sie die Aufwärts- (↑) / Abwärts-Pfeile
+(↓), um die Reihenfolge der Texte anzupassen. Eine Änderung bewirkt, dass die Sortiernummern
+anderer Einträge automatisch angepasst werden.
+
+**Textbaustein bearbeiten**: Tippen Sie bei einem Eintrag auf das Ändern-Symbol (✏️), öffnet
+sich der Dialog "Textbaustein bearbeiten". Hier können Sie den Text anpassen.
+
+**Textbaustein löschen**: Tippen Sie bei einem Eintrag auf das Lösch-Symbol (🗑️), öffnet sich
+ein Fenster, in welchem Sie die Löschung bestätigen müssen.
+
+[Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
 
 ---
 
@@ -494,7 +526,7 @@ einen PC oder in die Cloud übertragen. **Die App pobvol My Checks überträgt k
 
 - **Unterstützte Sprachen**: Deutsch, Englisch, Spanisch und Französisch
 
-[Nach oben ↑](#my-checks---benutzerhilfe)
+[Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
 
 ---
 
@@ -505,7 +537,7 @@ wird quelloffen ausgeliefert. Entwickelt mit Google Android Studio sowie Gemini 
 Gemini 3.6 Flash. Der Sourcecode wird
 über [GitHub](https://github.com/pobvolcom/pobvol_My_Checks_Android)☯ veröffentlicht.
 
-**LIZENZERTEILUNG**
+## ⚖️ Lizenz
 
 ![GPLv3 oder neuer](./images/gplv3-or-later.png)
 
@@ -513,24 +545,24 @@ Sie können die App unter den Bedingungen
 der [GNU General Public License v3](https://www.gnu.org/licenses/gpl-3.0)☯ herunterladen,
 installieren, betreiben, modifizieren und weiterverteilen.
 
-**HAFTUNGSAUSSCHLUSS**
+## ⚠️ Haftungsausschluss
 
 Die App wird in der Hoffnung, dass sie nützlich sein wird, aber OHNE JEGLICHE GEWÄHRLEISTUNG
 bereitgestellt; sogar ohne die implizite Gewährleistung der MARKTFÄHIGKEIT oder EIGNUNG FÜR EINEN
 BESTIMMTEN ZWECK. Der Entwickler haftet nicht für Datenverluste oder fehlerhafte Protokolle.
 
-**ZUSTIMMUNG**
+## ✅ Zustimmung
 
 Durch Klicken auf [Akzeptieren & Zustimmen] haben Sie beim ersten Start bestätigt, dass Sie diese
 Bedingungen gelesen, verstanden und akzeptiert haben.
 
-**EXTERNE LINKS**
+## 🔗 Externe Links
 
 Für die Inhalte verlinkter Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten
 verantwortlich. Externe Links sind mit diesem Symbol gekennzeichnet: ☯
 
-**COPYRIGHT**
+## ©️ Urheberrecht
 
 Copyright © 2026 Volker Pobloth, pobvol Software Services. Alle Rechte vorbehalten.
 
-[Nach oben ↑](#my-checks---benutzerhilfe)
+[Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
