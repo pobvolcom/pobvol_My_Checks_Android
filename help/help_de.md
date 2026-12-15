@@ -67,7 +67,7 @@ Die App wurde mit Google Android Studio sowie Gemini entwickelt.
 
 Das Dashboard ist Ihr Startpunkt.
 
-<img src="./images/de/dashboard.jpg" alt="Dashboard">
+<img src="./images/de/dashboard.png" alt="Dashboard">
 
 Navigieren Sie mit den Karten zu Ihren [Checklisten](#meine-checklisten)
 und [Protokollen](#meine-protokolle).
@@ -93,7 +93,7 @@ und [Protokollen](#meine-protokolle).
 Klicken Sie im Dashboard auf die Karte "Meine Checklisten" und öffnen Sie damit den entsprechenden
 Bildschirm.
 
-<img src="./images/de/my-checklists.jpg" alt="Meine Checklisten">
+<img src="./images/de/my-checklists.png" alt="Meine Checklisten">
 
 **Checkliste hinzufügen**: Neue Checklisten erstellen Sie recht schnell. Klicken Sie einfach auf den
 **`+`** Button in der unteren rechten Ecke. Es öffnet sich der Dialog "Checkliste hinzufügen".
@@ -143,7 +143,7 @@ Zeitraum-Filter (**Alle**, **1 Monat**, **6 Monate**) können Sie den angezeigte
 eingrenzen, und über das PDF-Symbol lassen sich die Diagramme direkt als PDF exportieren und
 teilen.
 
-<img src="./images/de/charts.jpg" alt="Statistik-Diagramme">
+<img src="./images/de/charts.png" alt="Statistik-Diagramme">
 
 [Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
 
@@ -153,7 +153,7 @@ teilen.
 
 Auf diesem Bildschirm verwalten Sie die Checkpunkte und Fragen einer Checkliste.
 
-<img src="./images/de/checkpoints-questions.jpg" alt="Checkpunkte / Fragen">
+<img src="./images/de/checkpoints-questions.png" alt="Checkpunkte / Fragen">
 
 Dazu werden folgende Antworttypen unterstützt: Abschnitt / Kontrollpunkt, Text, Zahl, Datum, Datum
 & Uhrzeit, Kontrollkästchen, einfache Auswahlliste, Mehrfachauswahlliste, NFC und QR-Code.
@@ -228,7 +228,7 @@ Protokolle".
 Hier starten Sie die Erfassung einer Prüfung mit einem Klick auf das "+"-Zeichen unten rechts.
 Es öffnet sich das Formular "Checkliste ausfüllen".
 
-<img src="./images/de/fill-out-checklist.jpg" alt="Checkliste ausfüllen">
+<img src="./images/de/fill-out-checklist.png" alt="Checkliste ausfüllen">
 
 - **Prüfer**: Der Prüfer wurde automatisch aus den Einstellungen ausgefüllt. Sie können diesen
   ändern.
@@ -290,7 +290,7 @@ Es öffnet sich das Formular "Checkliste ausfüllen".
 Klicken Sie im Dashboard auf die Karte "Meine Protokolle" und öffnen Sie damit den entsprechenden
 Bildschirm.
 
-<img src="./images/de/my-logs.jpg" alt="Meine Protokolle">
+<img src="./images/de/my-logs.png" alt="Meine Protokolle">
 
 Sehen Sie aufgezeichnete Protokolle an, filtern Sie die Liste, bearbeiten Sie Ihre
 Antworten und erstellen Sie sofort Ihren DIN A4 PDF-Bericht.
@@ -324,7 +324,7 @@ bearbeiten" speichern Sie das Protokoll erneut. Wenn alle erforderlichen Fragen 
 wird damit eine neue PDF-Datei erstellt. Warten Sie, bis die App-Nachricht nicht mehr sichtbar ist,
 bevor Sie auf das PDF-Icon klicken.
 
-<img src="./images/de/pdf.jpg" alt="PDF-Bericht">
+<img src="./images/de/pdf.png" alt="PDF-Bericht">
 
 **PDF signieren**: Bei abgeschlossenen Protokollen erscheint das Signieren-Symbol (✍️). Tippen Sie
 darauf, um das PDF-Protokoll mit Ihrer im [PDF-Designer](#pdf-designer) hinterlegten Unterschrift

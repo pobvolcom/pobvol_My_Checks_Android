@@ -17,13 +17,11 @@
 
 ## 📸 Screenshots
 
-<img src="help/images/de/start.jpg" width="40%" alt="Launcher"> <img src="help/images/de/dashboard.jpg" width="40%" alt="Dashboard"> 
+<img src="help/images/de/dashboard.png" width="40%" alt="Dashboard"> <img src="help/images/de/my-checklists.png" width="40%" alt="Checklisten"> 
 
-<img src="help/images/de/my-checklists.jpg" width="40%" alt="Checklisten"> <img src="help/images/de/fill-out-checklist.jpg" width="40%" alt="Fill-out"> 
+<img src="help/images/de/fill-out-checklist.png" width="40%" alt="Fill-out"> <img src="help/images/de/my-logs.png" width="40%" alt="Logs"> 
 
-<img src="help/images/de/my-logs.jpg" width="40%" alt="Logs"> <img src="help/images/de/pdf.jpg" width="40%" alt="PDF">
-
-<img src="help/images/de/charts.jpg" width="40%" alt="Charts"> 
+<img src="help/images/de/pdf.png" width="40%" alt="PDF"> <img src="help/images/de/charts.png" width="40%" alt="Charts"> 
 
 ---
 

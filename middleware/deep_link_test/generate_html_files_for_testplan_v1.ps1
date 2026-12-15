@@ -1,3 +1,19 @@
+#
+# Script:          generate_html_files_for_testplan_v1.ps1
+# Task:            Create a html file in sub folder /testplan-html/ for each excel record
+# 
+# This file is part of the software solution pobvol My Checks, developed in 2026 
+# Copyright © 2026 Volker Pobloth, pobvol Software Services
+#
+#---------------------------------------------------------------------------------------
+Function LogWrite {
+    Param ([string]$strMessage)
+    $strCurrentDateTime = Get-Date -Format "dd.MM.yyyy HH:mm:ss"
+    $strValue = "$strCurrentDateTime  $strMessage"
+    Add-Content -Path $strLogfile -Value $strValue
+    Write-Host $strMessage
+}
+#---------------------------------------------------------------------------------------
 
 # Current path
 $MyPath = $PSScriptRoot
@@ -8,14 +24,36 @@ $excelPath = Join-Path $MyPath "testplan_v1.xlsx"
 # Target dir
 $outputDir = Join-Path $MyPath "testplan-html"
 
+# Log file name
+$strLogfile = Join-Path $MyPath "log.txt"
+
+#---------------------------------------------------------------------------
+
+LogWrite ""
+LogWrite "pobvol My Checks: generate_html_files_for_testplan_v1.ps1 started ...."
+LogWrite "Current folder: $MyPath"
+LogWrite "Source file (Excel): $excelPath"
+LogWrite "Target directory: $outputDir"
+LogWrite "Log file: $strLogfile"
+
+#---------------------------------------------------------------------------
+
+# Create target directory if not existing
 if (!(Test-Path $outputDir)) {
     New-Item -ItemType Directory -Path $outputDir -Force | Out-Null
+    LogWrite "Created target directory $outputDir"
 }
+
+#---------------------------------------------------------------------------
+
+# Read test cases from Excel file, 
+# coulmns: Test-ID, Szenario, Kunde, Ort, Objekt, Checkliste, Pruefer, Deeplink, Status
+# column A must start with "TC-" to be considered as a test case row
 
 $rows = Import-Excel -Path $excelPath -NoHeader
 $dataRows = $rows | Where-Object { $_.P1 -and $_.P1.ToString().StartsWith("TC-") }
 
-Write-Host "Found $($dataRows.Count) test case rows."
+LogWrite "Found $($dataRows.Count) test case rows."
 
 foreach ($row in $dataRows) {
     $testId = $row.P1.ToString().Trim()
@@ -29,7 +67,6 @@ foreach ($row in $dataRows) {
     $status = if ($row.P16) { $row.P16.ToString().Trim() } else { "Offen" }
 
     $htmlFileName = "$testId.html"
-    # Write-Host $htmlFileName
     $htmlFilePath = Join-Path $outputDir $htmlFileName
 
     $htmlContent = @"
@@ -106,5 +143,11 @@ foreach ($row in $dataRows) {
 "@
 
     [System.IO.File]::WriteAllText($htmlFilePath, $htmlContent, [System.Text.Encoding]::UTF8)
-    Write-Host "Generated: $htmlFileName"
+    LogWrite "Generated: $htmlFileName"
+    
 }
+
+#---------------------------------------------------------------------------
+
+LogWrite "pobvol My Checks: generate_html_files_for_testplan_v1.ps1 finished ...."
+LogWrite ""

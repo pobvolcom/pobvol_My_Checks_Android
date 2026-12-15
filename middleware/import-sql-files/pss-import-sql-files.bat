@@ -2,7 +2,7 @@
 
 rem
 rem Script:	    pss-import-sql-files.bat
-rem Task:	    Import sql files to SQLite database
+rem Task:	    Start pss-import-sql-files.üs1
 rem  
 rem This file is part of the software solution ** pobvol My Checks **, developed in 2026 
 rem Copyright © 2026 Volker Pobloth, pobvol Software Services
