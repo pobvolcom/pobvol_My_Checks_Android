@@ -21,6 +21,10 @@
     <string name="start_description">Create checklists quickly and easily | Log results | Free Software | Open Source | Android Smartphones and Tablets</string>
     <string name="checklists_subtitle">Create your own checklists and save the results of your checks in inspection logs</string>
     <string name="submissions_subtitle">Review your logs. You can also print or share them</string>
+    <string name="logs_by_status">My Logs by Status</string>
+    <string name="logs_by_month">My Logs by Month</string>
+    <string name="scroll_left">Scroll left</string>
+    <string name="scroll_right">Scroll right</string>
     <string name="copyright_text">© Copyright Volker Pobloth. Developed with Google Android Studio and Gemini 3.6 Flash</string>
     <string name="required">Required</string>
     <string name="optional">Optional</string>

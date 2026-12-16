@@ -102,6 +102,7 @@ fun SubmissionsOverviewScreen(
     modifier: Modifier = Modifier,
     onStatusFilterChange: (String?) -> Unit = {},
     onClearChecklistFilter: () -> Unit = {},
+    onClearMonthFilter: () -> Unit = {},
     onOpenHelpClick: () -> Unit = {},
     onOpenSettingsClick: () -> Unit = {},
     onDismissSettingsDialog: () -> Unit = {},
@@ -269,25 +270,66 @@ fun SubmissionsOverviewScreen(
                 )
             }
 
-            if (uiState.selectedChecklistForSubmissions != null) {
+            if (uiState.selectedChecklistForSubmissions != null || uiState.selectedSubmissionMonth != null) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState())
                         .padding(horizontal = 16.dp, vertical = 2.dp),
                     verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    AssistChip(
-                        onClick = onClearChecklistFilter,
-                        label = { Text(stringResource(R.string.filter_prefix, uiState.selectedChecklistForSubmissions.title)) },
-                        trailingIcon = {
-                            Icon(
-                                imageVector = Icons.Rounded.Close,
-                                contentDescription = stringResource(R.string.clear_checklist_filter),
-                                modifier = Modifier.size(16.dp),
+                    if (uiState.selectedChecklistForSubmissions != null) {
+                        AssistChip(
+                            onClick = onClearChecklistFilter,
+                            label = {
+                                Text(
+                                    stringResource(
+                                        R.string.filter_prefix,
+                                        uiState.selectedChecklistForSubmissions.title,
+                                    )
+                                )
+                            },
+                            trailingIcon = {
+                                Icon(
+                                    imageVector = Icons.Rounded.Close,
+                                    contentDescription = stringResource(R.string.clear_checklist_filter),
+                                    modifier = Modifier.size(16.dp),
+                                )
+                            },
+                            shape = RoundedCornerShape(12.dp),
+                        )
+                    }
+                    if (uiState.selectedSubmissionMonth != null) {
+                        val formattedMonth = remember(
+                            uiState.selectedSubmissionMonth,
+                            uiState.userSettings.preferredLanguage,
+                        ) {
+                            formatYearMonthForDisplay(
+                                uiState.selectedSubmissionMonth,
+                                uiState.userSettings.preferredLanguage,
                             )
-                        },
-                        shape = RoundedCornerShape(12.dp),
-                    )
+                        }
+                        AssistChip(
+                            onClick = onClearMonthFilter,
+                            label = {
+                                Text(
+                                    stringResource(
+                                        R.string.filter_prefix,
+                                        formattedMonth,
+                                    )
+                                )
+                            },
+                            trailingIcon = {
+                                Icon(
+                                    imageVector = Icons.Rounded.Close,
+                                    contentDescription = stringResource(R.string.clear_checklist_filter),
+                                    modifier = Modifier.size(16.dp),
+                                )
+                            },
+                            shape = RoundedCornerShape(12.dp),
+                        )
+                    }
                 }
             }
 
@@ -776,6 +818,24 @@ fun DeleteSubmissionConfirmationDialog(
 private fun formatSubmissionTimestamp(timestamp: Long): String {
     val formatter = SimpleDateFormat("MMM dd, yyyy • HH:mm", Locale.getDefault())
     return formatter.format(Date(timestamp))
+}
+
+private fun formatYearMonthForDisplay(yearMonth: String, preferredLang: String): String {
+    val parts = yearMonth.split("-")
+    val year = parts.getOrNull(0)?.toIntOrNull() ?: return yearMonth
+    val month = parts.getOrNull(1)?.toIntOrNull()?.takeIf { it in 1..12 } ?: return yearMonth
+    val locale = when {
+        preferredLang.startsWith("de", ignoreCase = true) -> Locale.GERMAN
+        preferredLang.startsWith("es", ignoreCase = true) -> Locale.forLanguageTag("es")
+        preferredLang.startsWith("fr", ignoreCase = true) -> Locale.FRENCH
+        else -> Locale.ENGLISH
+    }
+    val calendar = java.util.Calendar.getInstance().apply {
+        clear()
+        set(year, month - 1, 1)
+    }
+    val shortMonth = SimpleDateFormat("MMM", locale).format(calendar.time).trimEnd('.')
+    return "$shortMonth $year"
 }
 
 @Preview(showBackground = true)

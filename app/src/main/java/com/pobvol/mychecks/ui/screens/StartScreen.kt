@@ -6,9 +6,12 @@ package com.pobvol.mychecks.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -17,11 +20,15 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -31,6 +38,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -43,29 +51,45 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.CategoryEntity
+import com.pobvol.mychecks.data.local.ChecklistSubmissionEntity
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.ui.components.ManageDatabaseDialog
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
+import com.pobvol.mychecks.util.DateUtil
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -81,6 +105,8 @@ fun StartScreen(
     onUserNameChanged: (String) -> Unit,
     onUserMessageShown: () -> Unit,
     modifier: Modifier = Modifier,
+    onOpenSubmissionsWithStatusClick: (String?) -> Unit = { onOpenSubmissionsClick() },
+    onOpenSubmissionsForMonthClick: (String) -> Unit = { onOpenSubmissionsClick() },
     onOpenPdfSettingsClick: () -> Unit = {},
     onDismissPdfSettingsDialog: () -> Unit = {},
     onOpenTextBlocksClick: () -> Unit = {},
@@ -307,7 +333,7 @@ fun StartScreen(
                 fontWeight = FontWeight.Normal,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                textAlign = TextAlign.Center,
             )
 
             // Box 1: Checklists
@@ -322,19 +348,22 @@ fun StartScreen(
                 onClick = onOpenChecklistsClick,
             )
 
-            // Box 2: Submissions / Logs
-            StartOptionBox(
-                title = stringResource(R.string.submissions),
-                subtitle = stringResource(R.string.submissions_subtitle),
-                imageResId = R.drawable.logs_pdfs,
-                badgeCount = uiState.allSubmissions.size,
-                badgeLabel = stringResource(R.string.records),
-                containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                onClick = onOpenSubmissionsClick,
+            // Box 2: My Logs by Status bar chart
+            LogsByStatusCard(
+                submissions = uiState.languageSubmissions,
+                onHeaderClick = onOpenSubmissionsClick,
+                onStatusClick = onOpenSubmissionsWithStatusClick,
             )
 
-            // Box 3: Data transfer
+            // Box 3: My Logs by Month bar chart
+            LogsByMonthCard(
+                submissions = uiState.languageSubmissions,
+                preferredLang = uiState.userSettings.preferredLanguage,
+                onHeaderClick = onOpenSubmissionsClick,
+                onMonthClick = onOpenSubmissionsForMonthClick,
+            )
+
+            // Box 4: Data transfer
             /*
             StartOptionBox(
                 title = stringResource(R.string.data_transfer),
@@ -352,7 +381,7 @@ fun StartScreen(
                 fontWeight = FontWeight.Normal,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                textAlign = TextAlign.Center,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -480,12 +509,625 @@ fun StartOptionBox(
     }
 }
 
+private data class StatusBarItem(
+    val statusFilter: String?,
+    val label: String,
+    val count: Int,
+    val color: Color,
+)
+
+@Composable
+fun LogsByStatusCard(
+    submissions: List<ChecklistSubmissionEntity>,
+    onStatusClick: (String?) -> Unit,
+    modifier: Modifier = Modifier,
+    onHeaderClick: () -> Unit = { onStatusClick(null) },
+) {
+    val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    val allColor = MaterialTheme.colorScheme.primary
+    val signedColor = if (isDark) Color(0xFF66BB6A) else Color(0xFF2E7D32)
+    val completedColor = if (isDark) Color(0xFF42A5F5) else Color(0xFF1565C0)
+    val inProgressColor = if (isDark) Color(0xFFFFA726) else Color(0xFFEF6C00)
+
+    val allCount = submissions.size
+    val signedCount = submissions.count { it.status.equals("SIGNED", ignoreCase = true) }
+    val completedCount = submissions.count { it.status.equals("COMPLETED", ignoreCase = true) }
+    val inProgressCount = submissions.count { it.status.equals("IN_PROGRESS", ignoreCase = true) }
+
+    val items = listOf(
+        StatusBarItem(
+            statusFilter = null,
+            label = stringResource(R.string.status_all),
+            count = allCount,
+            color = allColor,
+        ),
+        StatusBarItem(
+            statusFilter = "SIGNED",
+            label = stringResource(R.string.status_signed),
+            count = signedCount,
+            color = signedColor,
+        ),
+        StatusBarItem(
+            statusFilter = "COMPLETED",
+            label = stringResource(R.string.status_completed),
+            count = completedCount,
+            color = completedColor,
+        ),
+        StatusBarItem(
+            statusFilter = "IN_PROGRESS",
+            label = stringResource(R.string.status_in_progress),
+            count = inProgressCount,
+            color = inProgressColor,
+        ),
+    )
+
+    val maxCount = items.maxOfOrNull { it.count }?.coerceAtLeast(1) ?: 1
+    val maxBarHeight = 96.dp
+    val containerColor = MaterialTheme.colorScheme.secondaryContainer
+    val contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = containerColor,
+            contentColor = contentColor,
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable(onClick = onHeaderClick),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = Color.White.copy(alpha = 0.95f),
+                    shadowElevation = 2.dp,
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.logs_pdfs),
+                        contentDescription = null,
+                        modifier = Modifier.size(80.dp),
+                        contentScale = ContentScale.Fit,
+                    )
+                }
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.logs_by_status),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = contentColor,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                            contentDescription = null,
+                            tint = contentColor,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
+                    Text(
+                        text = stringResource(R.string.submissions_subtitle),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = contentColor,
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.Bottom,
+            ) {
+                items.forEach { item ->
+                    val fraction = if (item.count == 0) {
+                        0f
+                    } else {
+                        (item.count.toFloat() / maxCount.toFloat()).coerceIn(0f, 1f)
+                    }
+                    val barHeight = if (item.count == 0) {
+                        6.dp
+                    } else {
+                        maxOf(14.dp, maxBarHeight * fraction)
+                    }
+
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .clip(RoundedCornerShape(12.dp))
+                            .semantics {
+                                contentDescription = "${item.label}: ${item.count}"
+                            }
+                            .clickable {
+                                onStatusClick(item.statusFilter)
+                            }
+                            .padding(vertical = 6.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text(
+                            text = item.count.toString(),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = if (item.count > 0) {
+                                contentColor
+                            } else {
+                                contentColor.copy(alpha = 0.65f)
+                            },
+                            maxLines = 1,
+                        )
+
+                        Spacer(modifier = Modifier.height(6.dp))
+
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(maxBarHeight),
+                            contentAlignment = Alignment.BottomCenter,
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth(0.55f)
+                                    .widthIn(min = 24.dp, max = 48.dp)
+                                    .height(barHeight)
+                                    .clip(RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp))
+                                    .background(
+                                        if (item.count > 0) {
+                                            item.color
+                                        } else {
+                                            item.color.copy(alpha = 0.25f)
+                                        }
+                                    ),
+                            )
+                        }
+
+                        HorizontalDivider(
+                            thickness = 1.dp,
+                            color = contentColor.copy(alpha = 0.25f),
+                        )
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        Text(
+                            text = item.label,
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Medium,
+                            color = contentColor,
+                            textAlign = TextAlign.Center,
+                            maxLines = 2,
+                            minLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.padding(horizontal = 4.dp),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+private data class MonthBarItem(
+    val year: Int,
+    val month: Int,
+    val yearMonth: String,
+    val label: String,
+    val count: Int,
+)
+
+private fun buildMonthlySubmissionItems(
+    submissions: List<ChecklistSubmissionEntity>,
+    preferredLang: String,
+): List<MonthBarItem> {
+    val locale = when {
+        preferredLang.startsWith("de", ignoreCase = true) -> Locale.GERMAN
+        preferredLang.startsWith("es", ignoreCase = true) -> Locale.forLanguageTag("es")
+        preferredLang.startsWith("fr", ignoreCase = true) -> Locale.FRENCH
+        else -> Locale.ENGLISH
+    }
+    val monthFormat = SimpleDateFormat("MMM", locale)
+    val countsByYearMonth = sortedMapOf<Int, Int>()
+
+    submissions.forEach { submission ->
+        val iso = DateUtil.toIsoDate(submission.date, preferredLang)
+        val parts = iso.split("-")
+        if (parts.size >= 2) {
+            val year = parts[0].toIntOrNull()
+            val month = parts[1].toIntOrNull()
+            if (year != null && month != null && month in 1..12) {
+                val key = year * 100 + month
+                countsByYearMonth[key] = (countsByYearMonth[key] ?: 0) + 1
+            }
+        }
+    }
+
+    val calendar = Calendar.getInstance()
+    return countsByYearMonth.map { (key, count) ->
+        val year = key / 100
+        val month = key % 100
+        calendar.clear()
+        calendar.set(year, month - 1, 1)
+        val shortMonth = monthFormat.format(calendar.time).trimEnd('.')
+        MonthBarItem(
+            year = year,
+            month = month,
+            yearMonth = String.format(Locale.US, "%04d-%02d", year, month),
+            label = "$shortMonth\n$year",
+            count = count,
+        )
+    }
+}
+
+@Composable
+fun LogsByMonthCard(
+    submissions: List<ChecklistSubmissionEntity>,
+    preferredLang: String,
+    onHeaderClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    onMonthClick: (String) -> Unit = {},
+) {
+    val visibleMonthCount = 6
+    val monthlyItems = remember(submissions, preferredLang) {
+        buildMonthlySubmissionItems(submissions, preferredLang)
+    }
+    val maxCount = monthlyItems.maxOfOrNull { it.count }?.coerceAtLeast(1) ?: 1
+    val maxBarHeight = 96.dp
+    val containerColor = MaterialTheme.colorScheme.secondaryContainer
+    val contentColor = MaterialTheme.colorScheme.onSecondaryContainer
+    val barColor = MaterialTheme.colorScheme.primary
+
+    val scrollState = rememberScrollState()
+    val coroutineScope = rememberCoroutineScope()
+    val density = LocalDensity.current
+
+    LaunchedEffect(monthlyItems) {
+        if (monthlyItems.size > visibleMonthCount) {
+            snapshotFlow { scrollState.maxValue }
+                .first { it > 0 }
+                .let { maxScroll ->
+                    scrollState.scrollTo(maxScroll)
+                }
+        }
+    }
+
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = containerColor,
+            contentColor = contentColor,
+        ),
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable(onClick = onHeaderClick),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = Color.White.copy(alpha = 0.95f),
+                    shadowElevation = 2.dp,
+                ) {
+                    Image(
+                        painter = painterResource(id = R.drawable.logs_pdfs),
+                        contentDescription = null,
+                        modifier = Modifier.size(80.dp),
+                        contentScale = ContentScale.Fit,
+                    )
+                }
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.logs_by_month),
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = contentColor,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                            contentDescription = null,
+                            tint = contentColor,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
+                    Text(
+                        text = stringResource(R.string.submissions_subtitle),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = contentColor,
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+
+            if (monthlyItems.isEmpty()) {
+                Text(
+                    text = stringResource(R.string.chart_no_submissions),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = contentColor,
+                    modifier = Modifier.padding(vertical = 12.dp),
+                )
+            } else {
+                BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                    val slotWidth = maxWidth / visibleMonthCount
+                    val slotWidthPx = with(density) { slotWidth.roundToPx() }
+                    val canScrollLeft by remember(scrollState) {
+                        derivedStateOf { scrollState.value > 0 }
+                    }
+                    val canScrollRight by remember(scrollState) {
+                        derivedStateOf { scrollState.value < scrollState.maxValue }
+                    }
+
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        if (monthlyItems.size > visibleMonthCount) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                IconButton(
+                                    onClick = {
+                                        coroutineScope.launch {
+                                            scrollState.animateScrollTo(
+                                                (scrollState.value - slotWidthPx).coerceAtLeast(0)
+                                            )
+                                        }
+                                    },
+                                    enabled = canScrollLeft,
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
+                                        contentDescription = stringResource(R.string.scroll_left),
+                                        tint = if (canScrollLeft) {
+                                            contentColor
+                                        } else {
+                                            contentColor.copy(alpha = 0.3f)
+                                        },
+                                    )
+                                }
+                                IconButton(
+                                    onClick = {
+                                        coroutineScope.launch {
+                                            scrollState.animateScrollTo(
+                                                (scrollState.value + slotWidthPx)
+                                                    .coerceAtMost(scrollState.maxValue)
+                                            )
+                                        }
+                                    },
+                                    enabled = canScrollRight,
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+                                        contentDescription = stringResource(R.string.scroll_right),
+                                        tint = if (canScrollRight) {
+                                            contentColor
+                                        } else {
+                                            contentColor.copy(alpha = 0.3f)
+                                        },
+                                    )
+                                }
+                            }
+                        }
+
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .horizontalScroll(scrollState),
+                            verticalAlignment = Alignment.Bottom,
+                        ) {
+                            monthlyItems.forEach { item ->
+                                val fraction =
+                                    (item.count.toFloat() / maxCount.toFloat()).coerceIn(0f, 1f)
+                                val barHeight = maxOf(14.dp, maxBarHeight * fraction)
+
+                                Column(
+                                    modifier = Modifier
+                                        .width(slotWidth)
+                                        .clip(RoundedCornerShape(12.dp))
+                                        .semantics {
+                                            contentDescription =
+                                                "${item.label.replace('\n', ' ')}: ${item.count}"
+                                        }
+                                        .clickable {
+                                            onMonthClick(item.yearMonth)
+                                        }
+                                        .padding(vertical = 6.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                ) {
+                                    Text(
+                                        text = item.count.toString(),
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.Bold,
+                                        color = contentColor,
+                                        maxLines = 1,
+                                    )
+
+                                    Spacer(modifier = Modifier.height(6.dp))
+
+                                    Box(
+                                        modifier = Modifier
+                                            .fillMaxWidth()
+                                            .height(maxBarHeight),
+                                        contentAlignment = Alignment.BottomCenter,
+                                    ) {
+                                        Box(
+                                            modifier = Modifier
+                                                .fillMaxWidth(0.55f)
+                                                .widthIn(min = 18.dp, max = 44.dp)
+                                                .height(barHeight)
+                                                .clip(
+                                                    RoundedCornerShape(
+                                                        topStart = 8.dp,
+                                                        topEnd = 8.dp,
+                                                    )
+                                                )
+                                                .background(barColor),
+                                        )
+                                    }
+
+                                    HorizontalDivider(
+                                        thickness = 1.dp,
+                                        color = contentColor.copy(alpha = 0.25f),
+                                    )
+
+                                    Spacer(modifier = Modifier.height(8.dp))
+
+                                    Text(
+                                        text = item.label,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        fontWeight = FontWeight.Medium,
+                                        color = contentColor,
+                                        textAlign = TextAlign.Center,
+                                        maxLines = 2,
+                                        minLines = 2,
+                                        overflow = TextOverflow.Ellipsis,
+                                        modifier = Modifier.padding(horizontal = 2.dp),
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 @Preview(showBackground = true)
 @Composable
 fun StartScreenPreview() {
+    val sampleSubmissions = listOf(
+        ChecklistSubmissionEntity(
+            id = "1",
+            checklistid = "c1",
+            status = "SIGNED",
+            inspector = null,
+            notes = null,
+            date = "2026-05-10"
+        ),
+        ChecklistSubmissionEntity(
+            id = "2",
+            checklistid = "c1",
+            status = "SIGNED",
+            inspector = null,
+            notes = null,
+            date = "2026-06-11"
+        ),
+        ChecklistSubmissionEntity(
+            id = "3",
+            checklistid = "c1",
+            status = "COMPLETED",
+            inspector = null,
+            notes = null,
+            date = "2026-07-12"
+        ),
+        ChecklistSubmissionEntity(
+            id = "4",
+            checklistid = "c1",
+            status = "COMPLETED",
+            inspector = null,
+            notes = null,
+            date = "2026-08-13"
+        ),
+        ChecklistSubmissionEntity(
+            id = "5",
+            checklistid = "c1",
+            status = "COMPLETED",
+            inspector = null,
+            notes = null,
+            date = "2026-09-14"
+        ),
+        ChecklistSubmissionEntity(
+            id = "6",
+            checklistid = "c1",
+            status = "IN_PROGRESS",
+            inspector = null,
+            notes = null,
+            date = "2026-10-15"
+        ),
+        ChecklistSubmissionEntity(
+            id = "7",
+            checklistid = "c1",
+            status = "SIGNED",
+            inspector = null,
+            notes = null,
+            date = "2026-11-04"
+        ),
+        ChecklistSubmissionEntity(
+            id = "8",
+            checklistid = "c1",
+            status = "COMPLETED",
+            inspector = null,
+            notes = null,
+            date = "2026-11-18"
+        ),
+        ChecklistSubmissionEntity(
+            id = "9",
+            checklistid = "c1",
+            status = "SIGNED",
+            inspector = null,
+            notes = null,
+            date = "2026-12-03"
+        ),
+        ChecklistSubmissionEntity(
+            id = "10",
+            checklistid = "c1",
+            status = "COMPLETED",
+            inspector = null,
+            notes = null,
+            date = "2026-12-10"
+        ),
+        ChecklistSubmissionEntity(
+            id = "11",
+            checklistid = "c1",
+            status = "IN_PROGRESS",
+            inspector = null,
+            notes = null,
+            date = "2026-12-15"
+        ),
+    )
     MyChecksTheme {
         StartScreen(
-            uiState = ChecklistUiState(),
+            uiState = ChecklistUiState(languageSubmissions = sampleSubmissions),
             onOpenChecklistsClick = {},
             onOpenSubmissionsClick = {},
             onOpenSettingsClick = {},

@@ -21,6 +21,10 @@
     <string name="start_description">Créez des listes de contrôle rapidement et facilement | Consignez les résultats | Logiciel Libre | Open Source | Smartphones et Tablettes Android</string>
     <string name="checklists_subtitle">Créez vos propres listes de contrôle et enregistrez les résultats dans des journaux</string>
     <string name="submissions_subtitle">Consultez vos journaux. Vous pouvez aussi les imprimer ou les partager</string>
+    <string name="logs_by_status">Mes journaux par statut</string>
+    <string name="logs_by_month">Mes journaux par mois</string>
+    <string name="scroll_left">Faire défiler vers la gauche</string>
+    <string name="scroll_right">Faire défiler vers la droite</string>
     <string name="copyright_text">© Copyright Volker Pobloth. Développé avec Google Android Studio et Gemini 3.6 Flash</string>
     <string name="required">Requis</string>
     <string name="optional">Optionnel</string>

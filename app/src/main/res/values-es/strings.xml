@@ -21,6 +21,10 @@
     <string name="start_description">Cree listas de verificación de forma rápida y sencilla | Registre resultados | Software Libre | Código Abierto | Teléfonos y Tabletas Android</string>
     <string name="checklists_subtitle">Cree sus propias listas de verificación y guarde los resultados de sus inspecciones en registros</string>
     <string name="submissions_subtitle">Revise sus registros. También puede imprimirlos o compartirlos</string>
+    <string name="logs_by_status">Mis registros por estado</string>
+    <string name="logs_by_month">Mis registros por mes</string>
+    <string name="scroll_left">Desplazar a la izquierda</string>
+    <string name="scroll_right">Desplazar a la derecha</string>
     <string name="copyright_text">© Copyright Volker Pobloth. Desarrollado con Google Android Studio y Gemini 3.6 Flash</string>
     <string name="required">Obligatorio</string>
     <string name="optional">Opcional</string>

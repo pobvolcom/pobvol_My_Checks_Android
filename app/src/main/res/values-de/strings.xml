@@ -21,6 +21,10 @@
     <string name="start_description">Checklisten schnell und einfach erstellen | Ergebnisse protokollieren | Freie Software | Open Source | Android Smartphones und Tablets</string>
     <string name="checklists_subtitle">Erstellen Sie eigene Checklisten und speichern Sie die Ergebnisse Ihrer Checks in Protokollen</string>
     <string name="submissions_subtitle">Überprüfen Sie Ihre Protokolle. Sie können diese auch ausdrucken oder teilen</string>
+    <string name="logs_by_status">Meine Protokolle nach Status</string>
+    <string name="logs_by_month">Meine Protokolle nach Monat</string>
+    <string name="scroll_left">Nach links scrollen</string>
+    <string name="scroll_right">Nach rechts scrollen</string>
     <string name="copyright_text">© Copyright Volker Pobloth. Entwickelt mit Google Android Studio und Gemini 3.6 Flash</string>
     <string name="required">Erforderlich</string>
     <string name="optional">Optional</string>

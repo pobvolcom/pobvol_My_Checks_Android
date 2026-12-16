@@ -97,6 +97,7 @@ class MainViewModel(
 
     private val _selectedChecklistForSubmissions = MutableStateFlow<ChecklistEntity?>(null)
     private val _selectedSubmissionStatus = MutableStateFlow<String?>(null)
+    private val _selectedSubmissionMonth = MutableStateFlow<String?>(null)
 
     private val _isSettingsDialogVisible = MutableStateFlow(false)
     private val _isPdfSettingsVisible = MutableStateFlow(false)
@@ -179,6 +180,7 @@ class MainViewModel(
         _deepLinkPrefilledLocation,
         _deepLinkPrefilledNotes,
         _deepLinkPrefilledDate,
+        _selectedSubmissionMonth,
     ) { flows ->
         @Suppress("UNCHECKED_CAST")
         val checklists = flows[0] as List<ChecklistEntity>
@@ -247,6 +249,7 @@ class MainViewModel(
         val deepLinkPrefilledLocation = flows[44] as String
         val deepLinkPrefilledNotes = flows[45] as String
         val deepLinkPrefilledDate = flows[46] as String
+        val selectedMonth = flows[47] as String?
 
         val targetLangCode = normalizeLanguage(userSettings.preferredLanguage)
         val effectiveChecklists =
@@ -285,6 +288,10 @@ class MainViewModel(
             }
                 .thenByDescending { it.timestamp }
         )
+
+        val languageSubmissions = sortedSubmissions.filter {
+            it.checklistid in languageChecklistIds
+        }
 
         val filteredSubmissions = sortedSubmissions.filter { submission ->
             val matchesChecklist = if (selectedChecklistSub != null) {
@@ -361,7 +368,11 @@ class MainViewModel(
                 selectedStatus == null || selectedStatus.equals("All", ignoreCase = true) ||
                         submission.status.equals(selectedStatus, ignoreCase = true)
 
-            matchesChecklist && matchesSearch && matchesStatus
+            val matchesMonth = selectedMonth == null ||
+                    DateUtil.toIsoDate(submission.date, userSettings.preferredLanguage)
+                        .startsWith("$selectedMonth-")
+
+            matchesChecklist && matchesSearch && matchesStatus && matchesMonth
         }
 
         val effectiveTextBlocks = textBlocks.filter {
@@ -392,12 +403,14 @@ class MainViewModel(
             totalMatchingSubmissionsCount = filteredSubmissions.size,
             submissionLimit = limit,
             allSubmissions = sortedSubmissions,
+            languageSubmissions = languageSubmissions,
             answers = answers,
             isSubmissionsOverviewVisible = isSubmissionsOverviewVisible,
             selectedSubmissionToEdit = selectedSubmissionToEdit,
             submissionToDelete = submissionToDelete,
             isChecklistListVisible = isChecklistListVisible,
             selectedSubmissionStatus = selectedStatus,
+            selectedSubmissionMonth = selectedMonth,
             scannedNfcTag = scannedNfcTag,
             selectedChecklistForSubmissions = selectedChecklistSub,
             selectedChecklistForChart = selectedChecklistForChart,
@@ -507,19 +520,43 @@ class MainViewModel(
     }
 
     fun openSubmissionsOverview() {
+        openSubmissionsOverviewWithStatus(null)
+    }
+
+    fun openSubmissionsOverviewWithStatus(status: String?) {
+        _selectedChecklistForSubmissions.value = null
+        _submissionSearchQuery.value = ""
+        _selectedSubmissionStatus.value = status
+        _selectedSubmissionMonth.value = null
+        _isSubmissionsOverviewVisible.value = true
+    }
+
+    fun openSubmissionsOverviewForMonth(yearMonth: String) {
+        _selectedChecklistForSubmissions.value = null
+        _submissionSearchQuery.value = ""
+        _selectedSubmissionStatus.value = null
+        _selectedSubmissionMonth.value = yearMonth
         _isSubmissionsOverviewVisible.value = true
     }
 
     fun closeSubmissionsOverview() {
-        _isSubmissionsOverviewVisible.value = false; _selectedChecklistForSubmissions.value = null
+        _isSubmissionsOverviewVisible.value = false
+        _selectedChecklistForSubmissions.value = null
+        _selectedSubmissionMonth.value = null
     }
 
     fun clearChecklistSubmissionsFilter() {
         _selectedChecklistForSubmissions.value = null
     }
 
+    fun clearMonthSubmissionsFilter() {
+        _selectedSubmissionMonth.value = null
+    }
+
     fun openSubmissionsForChecklist(c: ChecklistEntity) {
-        _selectedChecklistForSubmissions.value = c; _isSubmissionsOverviewVisible.value = true
+        _selectedChecklistForSubmissions.value = c
+        _selectedSubmissionMonth.value = null
+        _isSubmissionsOverviewVisible.value = true
     }
 
     fun openChartForChecklist(c: ChecklistEntity) {

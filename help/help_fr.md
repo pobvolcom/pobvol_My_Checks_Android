@@ -18,7 +18,8 @@ L'application a été développée avec Google Android Studio ainsi que Gemini.
 ## ✨ Fonctionnalités principales
 
 * 📋 **[Tableau de bord](#tableau-de-bord)**
-    * Page d'accueil permettant d'accéder aux listes de contrôle et aux journaux
+    * Page d'accueil permettant d'accéder aux listes de contrôle et aux journaux, avec graphiques en
+      barres par statut et par mois
     * Menu permettant d'accéder aux principales fonctionnalités de l'application
 
 * 📋 **[Mes listes de contrôle](#mes-listes-de-contrôle)**
@@ -73,8 +74,20 @@ Le tableau de bord est votre point de départ.
 
 <img src="./images/fr/dashboard.png" alt="Tableau de bord">
 
-Utilisez les cartes pour accéder à vos [Listes de contrôle](#mes-listes-de-contrôle) et
-[Journaux](#mes-journaux).
+Utilisez les cartes du tableau de bord pour accéder à vos
+[Listes de contrôle](#mes-listes-de-contrôle) et [Journaux](#mes-journaux) :
+
+- **Listes de contrôle** : Affiche le nombre de listes de contrôle et ouvre l'écran
+  [Mes listes de contrôle](#mes-listes-de-contrôle).
+- **Mes journaux par statut** : Affiche le nombre de journaux par statut (**Tous**, **Signé**,
+  **Terminé**, **En cours**) sous forme de graphique en barres. Appuyer sur une barre ouvre
+  [Mes journaux](#mes-journaux) directement filtré sur le statut choisi ; appuyer sur l'en-tête de
+  la carte ouvre tous les journaux.
+- **Mes journaux par mois** : Affiche le nombre de journaux par mois sous forme de graphique en
+  barres pour les 6 derniers mois contenant des données. Si plus de 6 mois contiennent des valeurs,
+  vous pouvez faire défiler vers la gauche et la droite par glissement ou à l'aide des boutons
+  fléchés. Appuyer sur une barre de mois ouvre [Mes journaux](#mes-journaux) directement filtré sur
+  le mois sélectionné ; appuyer sur l'en-tête de la carte ouvre tous les journaux.
 
 L'icône du menu en haut à gauche ouvre un menu donnant accès à
 
@@ -263,7 +276,9 @@ pour ouvrir ses journaux. Démarrez la saisie d'une inspection en appuyant sur l
 
 ## Mes journaux
 
-Appuyez sur la carte « Soumissions » dans le tableau de bord pour ouvrir l'écran correspondant.
+Appuyez dans le tableau de bord sur la carte « Mes journaux par statut » (ou directement sur une
+barre de statut pour ouvrir la liste filtrée) ou sur la carte « Mes journaux par mois » pour ouvrir
+l'écran correspondant.
 
 <img src="./images/fr/my-logs.png" alt="Mes journaux">
 

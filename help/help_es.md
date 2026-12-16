@@ -17,7 +17,8 @@ La aplicación fue desarrollada con Google Android Studio y Gemini.
 ## ✨ Funciones principales
 
 * 📋 **[Panel](#panel)**
-    * Pantalla de inicio para acceder a las listas de control y registros
+    * Pantalla de inicio para acceder a las listas de control y registros, incluidos gráficos de
+      barras por estado y por mes
     * Menú para acceder a las principales funciones de la aplicación
 
 * 📋 **[Mis listas de control](#mis-listas-de-control)**
@@ -72,8 +73,20 @@ El panel es su punto de partida.
 
 <img src="./images/es/dashboard.png" alt="Panel">
 
-Utilice las tarjetas para acceder a sus [Listas de control](#mis-listas-de-control) y
-[Registros](#mis-registros).
+Utilice las tarjetas del panel para acceder a sus [Listas de control](#mis-listas-de-control) y
+[Registros](#mis-registros):
+
+- **Listas de verificación**: Muestra el número de listas de control y abre la pantalla
+  [Mis listas de control](#mis-listas-de-control).
+- **Mis registros por estado**: Muestra el número de registros por estado (**Todos**, **Firmado**,
+  **Completado**, **En progreso**) en un gráfico de barras. Al pulsar una barra se abre
+  [Mis registros](#mis-registros) filtrado por el estado seleccionado; al pulsar el encabezado de
+  la tarjeta se abren todos los registros.
+- **Mis registros por mes**: Muestra el número de registros por mes en un gráfico de barras para
+  los últimos 6 meses con datos. Si hay registros en más de 6 meses, puede desplazarse hacia la
+  izquierda y la derecha deslizando o mediante los botones de flecha. Al pulsar una barra de mes se
+  abre [Mis registros](#mis-registros) filtrado por el mes seleccionado; al pulsar el encabezado de
+  la tarjeta se abren todos los registros.
 
 A través del icono de menú en la parte superior izquierda se abre un menú con acceso a
 
@@ -262,7 +275,9 @@ derecha. Se abrirá el formulario "Rellenar lista".
 
 ## Mis registros
 
-Pulse la tarjeta "Envíos" en el panel para abrir la pantalla correspondiente.
+Pulse en el panel la tarjeta «Mis registros por estado» (o directamente una barra de estado para
+abrir la lista filtrada) o la tarjeta «Mis registros por mes» para abrir la pantalla
+correspondiente.
 
 <img src="./images/es/my-logs.png" alt="Mis registros">
 

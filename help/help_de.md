@@ -17,7 +17,8 @@ Die App wurde mit Google Android Studio sowie Gemini entwickelt.
 ## ✨ Hauptfunktionen
 
 * 📋 **[Dashboard](#dashboard)**
-  * Startseite für den Zugriff auf Checklisten und Protokolle
+    * Startseite für den Zugriff auf Checklisten und Protokolle inkl. Balkendiagrammen nach Status
+      und Monat
   * Menü für den Zugriff auf wichtige App-Funktionen
 
 * 📋 **[Meine Checklisten](#meine-checklisten)**
@@ -69,8 +70,20 @@ Das Dashboard ist Ihr Startpunkt.
 
 <img src="./images/de/dashboard.png" alt="Dashboard">
 
-Navigieren Sie mit den Karten zu Ihren [Checklisten](#meine-checklisten)
-und [Protokollen](#meine-protokolle).
+Navigieren Sie über die Dashboard-Karten zu Ihren [Checklisten](#meine-checklisten) und
+[Protokollen](#meine-protokolle):
+
+- **Meine Checklisten**: Zeigt die Anzahl Ihrer Checklisten und öffnet die
+  [Checklisten-Übersicht](#meine-checklisten).
+- **Meine Protokolle nach Status**: Zeigt die Anzahl der erfassten Protokolle nach Status (**Alle**,
+  **Signiert**, **Abgeschlossen**, **in Bearbeitung**) als Balkendiagramm. Ein Tipp auf
+  einen Balken öffnet direkt [Meine Protokolle](#meine-protokolle) vorgefiltert nach dem gewählten
+  Status; ein Tipp auf die Kartenüberschrift öffnet alle Protokolle.
+- **Meine Protokolle nach Monat**: Zeigt die Anzahl der erfassten Protokolle pro Monat als
+  Balkendiagramm für die letzten 6 Monate mit Einträgen. Sind Werte für mehr als 6 Monate
+  vorhanden, können Sie per Wischgeste oder über die Pfeiltasten nach links und rechts scrollen.
+  Ein Tipp auf einen Monatsbalken öffnet direkt [Meine Protokolle](#meine-protokolle) vorgefiltert
+  nach dem gewählten Monat; ein Tipp auf die Kartenüberschrift öffnet alle Protokolle.
 
 Über das Menüsymbol oben links öffnen Sie ein Menü. Hier haben Sie Zugriff auf
 
@@ -287,8 +300,9 @@ Es öffnet sich das Formular "Checkliste ausfüllen".
 
 ## Meine Protokolle
 
-Klicken Sie im Dashboard auf die Karte "Meine Protokolle" und öffnen Sie damit den entsprechenden
-Bildschirm.
+Tippen Sie im Dashboard auf die Karten „Meine Protokolle nach Status“ (oder direkt auf einen
+Status-Balken für eine vorgefilterte Ansicht) bzw. „Meine Protokolle nach Monat“, um den
+entsprechenden Bildschirm zu öffnen.
 
 <img src="./images/de/my-logs.png" alt="Meine Protokolle">
 

@@ -17,7 +17,7 @@ The app was developed with Google Android Studio and Gemini.
 ## ✨ Key Features
 
 * 📋 **[Dashboard](#dashboard)**
-    * Start screen for accessing checklists and logs
+    * Start screen for accessing checklists and logs, including bar charts by status and by month
     * Menu for accessing key app features
 
 * 📋 **[My Checklists](#my-checklists)**
@@ -67,7 +67,17 @@ The dashboard is your starting point.
 
 <img src="./images/en/dashboard.png" alt="Dashboard">
 
-Use the cards to navigate to your [Checklists](#my-checklists) and [Logs](#my-logs).
+Use the dashboard cards to navigate to your [Checklists](#my-checklists) and [Logs](#my-logs):
+
+- **My Checklists**: Shows the number of checklists and opens the [My Checklists](#my-checklists)
+  screen.
+- **My Logs by Status**: Displays the number of submissions per status (**All**, **Signed**,
+  **Completed**, **In process**) as a bar chart. Tapping a bar opens [My Logs](#my-logs)
+  pre-filtered by the selected status; tapping the card header opens all logs.
+- **My Logs by Month**: Displays the number of submissions per month as a bar chart for the last
+  6 months with values. If values exist for more than 6 months, you can scroll left and right by
+  swiping or using the arrow buttons. Tapping a month bar opens [My Logs](#my-logs) pre-filtered to
+  the selected month; tapping the card header opens all logs.
 
 Tap the menu icon at the top left to open a menu. Here you have access to
 
@@ -256,7 +266,8 @@ corner. The "Fill Out Checklist" form opens.
 
 ## My Logs
 
-Tap the "My Logs" card on the dashboard to open this screen.
+Tap the "My Logs by Status" card (or tap a specific status bar for a pre-filtered view) or the
+"My Logs by Month" card on the dashboard to open this screen.
 
 <img src="./images/en/my-logs.png" alt="My Logs">
 
