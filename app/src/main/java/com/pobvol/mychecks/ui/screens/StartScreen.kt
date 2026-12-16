@@ -348,20 +348,22 @@ fun StartScreen(
                 onClick = onOpenChecklistsClick,
             )
 
-            // Box 2: My Logs by Status bar chart
-            LogsByStatusCard(
-                submissions = uiState.languageSubmissions,
-                onHeaderClick = onOpenSubmissionsClick,
-                onStatusClick = onOpenSubmissionsWithStatusClick,
-            )
+            if (uiState.languageSubmissions.isNotEmpty()) {
+                // Box 2: My Logs by Status bar chart
+                LogsByStatusCard(
+                    submissions = uiState.languageSubmissions,
+                    onHeaderClick = onOpenSubmissionsClick,
+                    onStatusClick = onOpenSubmissionsWithStatusClick,
+                )
 
-            // Box 3: My Logs by Month bar chart
-            LogsByMonthCard(
-                submissions = uiState.languageSubmissions,
-                preferredLang = uiState.userSettings.preferredLanguage,
-                onHeaderClick = onOpenSubmissionsClick,
-                onMonthClick = onOpenSubmissionsForMonthClick,
-            )
+                // Box 3: My Logs by Month bar chart
+                LogsByMonthCard(
+                    submissions = uiState.languageSubmissions,
+                    preferredLang = uiState.userSettings.preferredLanguage,
+                    onHeaderClick = onOpenSubmissionsClick,
+                    onMonthClick = onOpenSubmissionsForMonthClick,
+                )
+            }
 
             // Box 4: Data transfer
             /*
@@ -607,7 +609,7 @@ fun LogsByStatusCard(
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
@@ -615,8 +617,6 @@ fun LogsByStatusCard(
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = contentColor,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f),
                         )
                         Icon(
@@ -850,7 +850,7 @@ fun LogsByMonthCard(
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
@@ -858,8 +858,6 @@ fun LogsByMonthCard(
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = contentColor,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f),
                         )
                         Icon(
