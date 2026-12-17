@@ -775,7 +775,9 @@ object PdfExporter {
                     "text",
                     "qr-code",
                     "qrcode",
-                    "nfc"
+                    "nfc",
+                    "gps",
+                    "formula",
                 ) && hasValue && answerValue.isNotBlank()
             ) {
                 val noNewLines = !answerValue.contains("\n") && !answerValue.contains("\r")

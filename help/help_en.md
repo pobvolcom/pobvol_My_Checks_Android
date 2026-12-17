@@ -24,15 +24,15 @@ The app was developed with Google Android Studio and Gemini.
     * Create, duplicate, and filter custom checklists by category (e.g., UVV, Health, Personal)
 
 * 📋 **[Checkpoints / Questions](#checkpoints--questions)**
-    * Flexible input types: Free text, Number, Date, Date_Time, Checkbox, Selection list (Combobox),
-      Multi-select, as well as scanning NFC tags and QR codes.
+    * Flexible input types: Free text, Number, Date, Date & Time, Checkbox, Selection list
+      (Combobox), Multi-select, NFC tags, QR codes, GPS coordinates, and Calculations.
     * Configure required or optional fields
     * Define custom sort orders with automatic re-indexing
-    * Options for "Display in submission overview"
+    * Options for "Display in submission overview" and "Show in charts"
 
 * 🔍 **[Perform Inspection](#perform-inspection)**
-    * Record inspection data, customer and device notes, NFC scans, and photo documentation directly
-      on site.
+    * Record inspection data, customer and device notes, one-tap timestamps ("Now"), GPS positions,
+      automatic calculations, NFC/QR scans, and photo documentation directly on site.
 
 * 🔍 **[My Logs](#my-logs)**
     * Filter and search inspection logs
@@ -134,11 +134,11 @@ log. For more details, see the chapter [Perform Inspection](#perform-inspection)
 
 **Show Chart**: Once at least 3 logs have been recorded for a checklist, the chart icon (📈) is
 displayed. Tap it to open the chart screen. The first chart shows how many inspection reports were
-recorded per day. If the checklist contains a numeric question, a second chart shows the curve for
-the first numeric value. If the checklist contains two numeric questions, a third chart shows the
-curves for the first two numeric values. You can narrow the displayed period using the time filters
-(**All**, **1 month**, **6 months**) and directly export and share the charts as a PDF via the PDF
-icon.
+recorded per day. Using the selection chips below the time filters (**Select chart series**), you
+can flexibly choose which numeric and calculated questions (*Number* or *Calculation* type) are
+displayed as charts. The initial selection reflects each question's **Show in charts** setting. You
+can narrow the displayed period using the time filters (**All**, **1 month**, **6 months**) and
+directly export and share the selected charts as a PDF via the PDF icon.
 
 <img src="./images/en/charts.png" alt="Charts">
 
@@ -153,7 +153,8 @@ On this screen, you manage the checkpoints and questions of a checklist.
 <img src="./images/en/checkpoints-questions.png" alt="Checkpoints / Questions">
 
 The following response types are supported: Section Header / Checkpoint, Text, Number, Date, Date &
-Time, Checkbox, Combobox (single-select), Multi-select, NFC, and QR Code.
+Time, Checkbox, Combobox (single-select), Multi-select, NFC, QR Code, GPS Coordinates, and
+Calculation.
 
 - **Section Header / Checkpoint**: Serves as a heading to visually organize longer checklists into
   thematic sections (requires no input when filling out).
@@ -161,13 +162,17 @@ Time, Checkbox, Combobox (single-select), Multi-select, NFC, and QR Code.
 - **Text**: Flexible text input. Short text entries are right-aligned in the PDF. Longer text
   entries and multi-line inputs are left-aligned.
 
-- **Number**: Input of numeric values. You can assign a minimum and a maximum value that must not be
-  undercut or exceeded during entry.
+- **Number**: Input of numeric values. You can assign a minimum value, a maximum value, and an
+  optional **Default Value** (automatically pre-filled when starting a new checklist and editable
+  at any time). Minimum and maximum limits must not be undercut or exceeded during entry. Use **Show
+  in charts** to control whether this numeric value is selected by default on the charts
+  screen.
 
 - **Date**: Select a date via the calendar dialog in the language-specific date format.
 
 - **Date & Time (date_time)**: Select date and time via the calendar and time picker in the
-  language-specific format.
+  language-specific format. Use the **Now** button to fill in the current date and time with a
+  single tap and adjust it afterwards if needed.
 
 - **Checkbox**: Yes/No toggle.
 
@@ -186,6 +191,18 @@ Time, Checkbox, Combobox (single-select), Multi-select, NFC, and QR Code.
 - **NFC**: Read physical NFC tags and transfer the data.
 
 - **QR Code**: Scan QR codes with the camera and transfer the contained value into the answer field.
+
+- **GPS Coordinates**: Determines the current position directly via native Android location services
+  (without Google Play Services) in `latitude, longitude` format. Coordinates can be edited manually
+  at any time and opened in any installed map app via **Open in Map**.
+
+- **Calculation**: Automatically calculates results from other fields in the same checklist without
+  having to type formula syntax. Supports numeric operations (`A − B`, `A + B`, `A × B`, `A ÷ B`
+  with optional unit and decimal places, e.g., `Destination Odometer − Start Odometer` in `km`) as
+  well as time differences between two Date or Date & Time fields (e.g., `Arrival − Departure` as
+  `1.25 h (1 h 15 min)`, `1 h 15 min`, decimal hours, minutes, or days). Calculations can also
+  reference other calculations (e.g., average speed `Distance ÷ Drive Time`). Use **Show in charts**
+  to control whether the calculated value is selected by default on the charts screen.
 
 **Add Checkpoint/Question**: Simply tap the **`+`** button in the lower right corner. The "Add
 Checkpoint/Question" dialog opens. Enter a name for your new checkpoint/question in the Title field
@@ -228,15 +245,37 @@ corner. The "Fill Out Checklist" form opens.
 - **Notes**: Optionally add extra information about the inspection. Notes are shown in the log
   overview, making it easier to find specific inspections later.
 
-- **Checkpoints/Questions**: Answer all required checklist questions. You can save your progress at
-  any time and continue later using the Save button in the header or at the bottom of the list. If
-  not all required questions are answered yet, the status is set to "In process". Once all required
-  checkpoints/questions are answered, saving automatically changes the status to "Completed".
+- **Checkpoints/Questions**: Answer all required checklist questions. Numeric fields with a
+  configured **Default Value** are pre-filled automatically when starting a new inspection and can
+  be adjusted at any time. You can save your progress at any time and continue later using the Save
+  button in the header or at the bottom of the list. If not all required questions are answered yet,
+  the status is set to "In process". Once all required checkpoints/questions are answered, saving
+  automatically changes the status to "Completed".
 
 - **Answer Notes & Text Blocks**: For every checkpoint/question, you can also enter optional
-  **Answer Notes** (up to 1,000 characters), which can be printed in the PDF if enabled. For both
-  text answers and answer notes, tap the text-block icon on the right side of the input field to
-  insert saved standard texts from your [Text Blocks](#text-blocks) directly.
+  **Answer Notes** (up to 1,000 characters), which can be printed in the PDF if enabled. To keep
+  the form clean and compact, answer notes and picture controls are collapsed by default as long as
+  neither a note nor a picture has been added — tap **`+ Notes / Picture`** below the answer field
+  to expand them (and tap **`−`** to collapse them again while both are empty). As soon as a note
+  or picture is saved for a question, this section opens automatically. For both text answers and
+  answer notes, tap the text-block icon on the right side of the input field to insert saved
+  standard texts from your [Text Blocks](#text-blocks) directly.
+
+- **Date & Time ("Now")**: For *Date & Time* questions, tap the **Now** button to insert the
+  current date and time with a single tap (ideal for departure and arrival times, for example). Tap
+  the field or clock icon at any time to adjust the value via the calendar and time picker.
+
+- **GPS Coordinates**: For GPS questions, tap **Get GPS Position** to capture your current location
+  directly via native Android location services (without Google Play Services) in
+  `latitude, longitude` format. Location permission and enabled device location services are
+  required. Tapping the button again while searching cancels the request. Coordinates can be edited
+  manually at any time; once valid coordinates are entered, **Open in Map** launches them in any
+  installed map app on your device.
+
+- **Calculations**: *Calculation* fields are evaluated automatically in real time both while filling
+  out a checklist and when editing a saved log later, as soon as the referenced input values are
+  entered. The calculated result is saved with the log and is available in the log overview, PDF
+  reports, and statistical charts.
 
 - **NFC Tags**: For NFC questions, tap the NFC button and hold an NFC tag against the back of your
   device to scan it. Once scanned, the data is inserted into the answer field. Please ensure NFC is
@@ -249,10 +288,11 @@ corner. The "Fill Out Checklist" form opens.
 - **Open Link in Browser**: If a text, NFC, or QR code answer contains a web address (URL), an
   **Open Link in Browser** button appears automatically so you can launch the page directly.
 
-- **Add Picture**: Tap the "Camera" or "Upload" icon to attach a photo to an answer. Pictures are
-  saved in the folder `/Download/pobvolMyChecks/pictures`. Use the "S", "M", and "L" buttons to
-  choose the image size in the PDF document (default: S = 75px, M = 150px, L = 300px) individually
-  for each image/answer.
+- **Add Picture**: If no note or picture has been added yet, tap **`+ Notes / Picture`** first,
+  then tap the "Camera" or "Upload" icon to attach a photo to an answer. Pictures are saved in the
+  folder `/Download/pobvolMyChecks/pictures`. Use the "S", "M", and "L" buttons to choose the image
+  size in the PDF document (default: S = 75px, M = 150px, L = 300px) individually for each
+  image/answer.
 
 - **PDF and SQL Files**: PDF and SQL files are automatically generated for completed checklists as
   soon as all required data is saved. The status is automatically set to "Completed". The PDF file
@@ -267,7 +307,8 @@ corner. The "Fill Out Checklist" form opens.
 ## My Logs
 
 Tap the "My Logs by Status" card (or tap a specific status bar for a pre-filtered view) or the
-"My Logs by Month" card on the dashboard to open this screen.
+"My Logs by Month" card (or tap a specific month bar to filter by that month) on the dashboard to
+open this screen.
 
 <img src="./images/en/my-logs.png" alt="My Logs">
 
@@ -479,8 +520,8 @@ modify the text.
 
 - **Image Processing**: Coil Compose
 
-- **Permissions & Hardware**: Camera Contracts, NFC Foreground Dispatch, and Scoped Storage
-  MediaStore APIs
+- **Permissions & Hardware**: Camera Contracts, NFC Foreground Dispatch, native Android location
+  services (`LocationManager`), and Scoped Storage MediaStore APIs
 
 - **Supported Devices**: Android Smartphones and Tablets
 

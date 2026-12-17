@@ -131,6 +131,38 @@
     <string name="answer_type_multiselect">Selección múltiple</string>
     <string name="answer_type_nfc">NFC</string>
     <string name="answer_type_qr_code">Código QR</string>
+    <string name="answer_type_gps">Coordenadas GPS</string>
+    <string name="gps_coordinates_placeholder">Introducir u obtener coordenadas GPS</string>
+    <string name="get_gps_button">Obtener posición GPS</string>
+    <string name="getting_gps_position">Obteniendo posición GPS… (Toca para cancelar)</string>
+    <string name="open_in_map">Abrir en el mapa</string>
+    <string name="msg_cannot_open_map">No hay ninguna aplicación de mapas disponible para estas coordenadas</string>
+    <string name="gps_permission_denied">Se requiere permiso de ubicación para obtener coordenadas GPS.</string>
+    <string name="gps_location_disabled">Los servicios de ubicación están desactivados en este dispositivo.</string>
+    <string name="gps_location_unavailable">No se pudo determinar la posición GPS. Inténtalo al aire libre o introdúcela manualmente.</string>
+    <string name="now">Ahora</string>
+    <string name="answer_type_formula">Cálculo</string>
+    <string name="formula_operation_label">Operación</string>
+    <string name="formula_op_sub">Diferencia (A − B)</string>
+    <string name="formula_op_add">Suma (A + B)</string>
+    <string name="formula_op_mul">Producto (A × B)</string>
+    <string name="formula_op_div">Cociente (A ÷ B)</string>
+    <string name="formula_op_time_diff">Diferencia de tiempo (A − B)</string>
+    <string name="formula_field_a">Campo A</string>
+    <string name="formula_field_b">Campo B</string>
+    <string name="formula_no_compatible_fields">Por favor, añada primero preguntas compatibles a esta lista.</string>
+    <string name="formula_unit_optional">Unidad (opcional, p. ej. km)</string>
+    <string name="formula_decimals_label">Decimales</string>
+    <string name="formula_decimals_auto">Automático</string>
+    <string name="formula_time_format_label">Formato de tiempo</string>
+    <string name="formula_time_both">Decimal + h y min</string>
+    <string name="formula_time_hm">Horas y minutos</string>
+    <string name="formula_time_decimal">Horas decimales</string>
+    <string name="formula_time_minutes">Minutos</string>
+    <string name="formula_time_days">Días</string>
+    <string name="formula_auto_calculated">Se calcula automáticamente…</string>
+    <string name="show_in_charts_label">Mostrar en gráficos</string>
+    <string name="chart_select_series">Valores mostrados en gráficos</string>
     <string name="records">Records</string>
     <string name="msg_checklist_added">Lista agregada con éxito</string>
     <string name="msg_checklist_updated">Lista actualizada con éxito</string>
@@ -167,6 +199,8 @@
     <string name="back">Volver</string>
     <!-- Strings used for fragments for navigation -->
     <string name="picture_optional">Foto (Opcional)</string>
+    <string name="add_notes_or_picture">Notas / Foto</string>
+    <string name="hide_notes_or_picture">Ocultar notas y foto</string>
     <string name="camera">Cámara</string>
     <string name="upload">Subir</string>
     <string name="remove">Eliminar</string>
@@ -290,4 +324,7 @@ Al hacer clic en [Aceptar y Aceptar], confirmas que has leído, entendido y acep
     <string name="clear_cache_confirm_title">¿Borrar caché de la app?</string>
     <string name="clear_cache_confirm_message">Esto eliminará los archivos temporales en caché (como fotos de cámara temporales y vistas previas de PDF).</string>
     <string name="msg_cache_cleared">Caché de la aplicación borrada con éxito.</string>
+    <string name="default_value_optional">Valor predeterminado (Opcional)</string>
+    <string name="default_value_label">Predeterminado</string>
+    <string name="default_value_invalid">Introduzca un número válido dentro del rango mínimo/máximo</string>
 </resources>

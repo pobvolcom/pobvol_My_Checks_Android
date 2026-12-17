@@ -72,7 +72,7 @@ fun ChecklistQuestionsScreen(
     onEditQuestionClick: (ChecklistQuestionEntity) -> Unit,
     onDeleteQuestionClick: (ChecklistQuestionEntity) -> Unit,
     onDismissAddEditQuestionDialog: () -> Unit,
-    onSaveQuestion: (title: String, description: String, type: String, options: String, required: Boolean, sortno: Int, minValue: Double?, maxValue: Double?, pos: String?, displayInOverview: String) -> Unit,
+    onSaveQuestion: (title: String, description: String, type: String, options: String, required: Boolean, sortno: Int, minValue: Double?, maxValue: Double?, pos: String?, displayInOverview: String, showInCharts: Boolean) -> Unit,
     onDismissDeleteQuestionDialog: () -> Unit,
     onConfirmDeleteQuestion: () -> Unit,
     onUserMessageShown: () -> Unit,
@@ -198,6 +198,7 @@ fun ChecklistQuestionsScreen(
                     ) { index, question ->
                         QuestionItem(
                             question = question,
+                            allQuestions = uiState.questionsForSelectedChecklist,
                             isFirst = index == 0,
                             isLast = index == uiState.questionsForSelectedChecklist.lastIndex,
                             onMoveUpClick = { onMoveQuestionUp(question) },
@@ -232,6 +233,7 @@ fun ChecklistQuestionsScreen(
 @Composable
 fun QuestionItem(
     question: ChecklistQuestionEntity,
+    allQuestions: List<ChecklistQuestionEntity>,
     isFirst: Boolean,
     isLast: Boolean,
     onMoveUpClick: () -> Unit,
@@ -279,7 +281,7 @@ fun QuestionItem(
                     ),
                     shape = RoundedCornerShape(12.dp),
                 )
-                if (question.type.lowercase() != "header") {
+                if (question.type.lowercase() != "header" && question.type.lowercase() != "formula") {
                     AssistChip(
                         onClick = {},
                         label = {
@@ -307,7 +309,35 @@ fun QuestionItem(
                 )
             }
 
-            if ((question.type.lowercase() == "combobox" || question.type.lowercase() == "multiselect") && !question.options.isNullOrBlank()) {
+            if (question.type.lowercase() == "formula") {
+                val cfg = com.pobvol.mychecks.util.FormulaUtil.parse(question.options)
+                if (cfg != null) {
+                    val nameA = allQuestions.find { it.id == cfg.fieldAId }?.title ?: "?"
+                    val nameB = allQuestions.find { it.id == cfg.fieldBId }?.title ?: "?"
+                    val opSymbol = when (cfg.operation) {
+                        com.pobvol.mychecks.util.FormulaOperation.ADD -> "+"
+                        com.pobvol.mychecks.util.FormulaOperation.MUL -> "×"
+                        com.pobvol.mychecks.util.FormulaOperation.DIV -> "÷"
+                        com.pobvol.mychecks.util.FormulaOperation.SUB,
+                        com.pobvol.mychecks.util.FormulaOperation.TIME_DIFF -> "−"
+                    }
+                    val unitSuffix =
+                        if (!cfg.operation.isTimeOperation && cfg.unit.isNotBlank()) " (${cfg.unit})" else ""
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = "$nameA $opSymbol $nameB$unitSuffix",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+            } else if (question.type.lowercase() == "number" && !question.options.isNullOrBlank()) {
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = "${stringResource(R.string.default_value_label)}: ${question.options}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            } else if ((question.type.lowercase() == "combobox" || question.type.lowercase() == "multiselect") && !question.options.isNullOrBlank()) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = "${stringResource(R.string.options)}: ${question.options}",
@@ -429,7 +459,7 @@ fun ChecklistQuestionsScreenPreview() {
             onMoveQuestionUp = {},
             onMoveQuestionDown = {},
             onDismissAddEditQuestionDialog = {},
-            onSaveQuestion = { _, _, _, _, _, _, _, _, _, _ -> },
+            onSaveQuestion = { _, _, _, _, _, _, _, _, _, _, _ -> },
             onDismissDeleteQuestionDialog = {},
             onConfirmDeleteQuestion = {},
             onUserMessageShown = {},
@@ -451,6 +481,8 @@ fun getAnswerTypeLabel(type: String): String {
         "multiselect" -> stringResource(R.string.answer_type_multiselect)
         "nfc" -> stringResource(R.string.answer_type_nfc)
         "qr-code", "qrcode" -> stringResource(R.string.answer_type_qr_code)
+        "gps" -> stringResource(R.string.answer_type_gps)
+        "formula" -> stringResource(R.string.answer_type_formula)
         else -> type
     }
 }

@@ -26,16 +26,17 @@ La aplicación fue desarrollada con Google Android Studio y Gemini.
       Personal)
 
 * 📋 **[Puntos de control / Preguntas](#puntos-de-control--preguntas)**
-    * Tipos de entrada flexibles: Texto libre, Número, Fecha, Fecha_Hora, Casilla de verificación,
-      Lista de selección (Combobox), Selección múltiple, así como escaneo de etiquetas NFC y códigos
-      QR.
+    * Tipos de entrada flexibles: Texto libre, Número, Fecha, Fecha y hora, Casilla de verificación,
+      Lista de selección (Combobox), Selección múltiple, etiquetas NFC, códigos QR, coordenadas
+      GPS y Cálculos.
     * Configurar campos obligatorios u opcionales
     * Definir un orden personalizado con reindexación automática
-    * Opciones para «Mostrar en el resumen del protocolo»
+    * Opciones para «Mostrar en el resumen del protocolo» y «Mostrar en gráficos»
 
 * 🔍 **[Realizar inspección](#realizar-inspección)**
-    * Registrar datos de inspección, notas del cliente y del dispositivo, escaneos NFC y
-      documentación fotográfica directamente in situ.
+    * Registrar datos de inspección, notas del cliente y del dispositivo, marcas de tiempo en un
+      toque («Ahora»), posiciones GPS, cálculos automáticos, escaneos NFC/QR y documentación
+      fotográfica directamente in situ.
 
 * 🔍 **[Mis registros](#mis-registros)**
     * Filtrar y buscar registros de inspección
@@ -142,11 +143,12 @@ nuevo registro. Más información en el capítulo [Realizar inspección](#realiz
 
 **Mostrar gráfico**: Cuando se hayan registrado al menos 3 informes para una lista, aparecerá el
 icono de gráfico (📈). Al pulsarlo se abre la pantalla de gráficos: el primero muestra cuántos
-informes se registraron por día; si la lista contiene una pregunta numérica, un segundo gráfico
-muestra la curva del primer valor numérico; si contiene dos preguntas numéricas, un tercer gráfico
-muestra las curvas de los dos primeros valores. Con los filtros de período (**Todos**, **1 mes**,
+informes se registraron por día. Mediante los chips de selección debajo de los filtros de período
+(**Seleccionar series de datos**) puede elegir libremente qué preguntas numéricas y calculadas (tipo
+*Número* o *Cálculo*) se muestran en los gráficos. La selección inicial sigue la opción **Mostrar en
+gráficos** de cada pregunta. Con los filtros de período (**Todos**, **1 mes**,
 **6 meses**) puede acotar el rango mostrado y, con el icono PDF, exportar y compartir los gráficos
-directamente como PDF.
+seleccionados directamente como PDF.
 
 <img src="./images/es/charts.png" alt="Gráficos">
 
@@ -161,8 +163,9 @@ En esta pantalla gestiona los puntos de control y preguntas de una lista de cont
 <img src="./images/es/checkpoints-questions.png" alt="Puntos de control / Preguntas">
 
 Se admiten los siguientes tipos de respuesta: Encabezado de sección, Texto, Número, Fecha, Fecha y
-hora, Casilla de verificación, Cuadro combinado (lista de selección simple), Selección múltiple, NFC
-y Código QR.
+hora, Casilla de verificación, Cuadro combinado (lista de selección simple), Selección múltiple,
+NFC,
+Código QR, Coordenadas GPS y Cálculo.
 
 - **Encabezado de sección**: Sirve como título para estructurar visualmente listas largas en
   secciones temáticas (no requiere entrada al rellenar).
@@ -170,13 +173,17 @@ y Código QR.
 - **Texto**: Entrada flexible de texto. Los textos cortos se alinean a la derecha en el PDF; los
   textos más largos o de varias líneas se alinean a la izquierda.
 
-- **Número**: Entrada de valores numéricos. Puede asignar un valor mínimo y máximo que no podrán
-  rebasarse al introducir los datos.
+- **Número**: Entrada de valores numéricos. Puede asignar un valor mínimo, un valor máximo y un
+  **Valor predeterminado** opcional (que se rellena automáticamente al iniciar una nueva lista y
+  puede modificarse en cualquier momento). Los límites mínimo y máximo no podrán rebasarse al
+  introducir los datos. Con **Mostrar en gráficos** decide si este valor numérico se preselecciona
+  en la pantalla de gráficos.
 
 - **Fecha**: Selección de una fecha mediante el calendario en el formato correspondiente al idioma.
 
 - **Fecha y hora (date_time)**: Selección de fecha y hora mediante los selectores de calendario y
-  hora en el formato correspondiente al idioma.
+  hora en el formato correspondiente al idioma. Con el botón **Ahora** puede insertar la fecha y
+  hora actuales con un solo toque y modificarlas después si lo desea.
 
 - **Casilla de verificación**: Interruptor Sí/No.
 
@@ -196,6 +203,20 @@ y Código QR.
 
 - **Código QR**: Escanea códigos QR con la cámara y transfiere el valor contenido al campo de
   respuesta.
+
+- **Coordenadas GPS**: Obtiene la posición actual directamente mediante los servicios de ubicación
+  nativos de Android (sin Google Play Services) en formato `latitud, longitud`. Las coordenadas se
+  pueden editar manualmente en cualquier momento y abrirse en cualquier aplicación de mapas
+  instalada mediante **Abrir en el mapa**.
+
+- **Cálculo**: Calcula automáticamente resultados a partir de otros campos de la misma lista de
+  control sin tener que escribir sintaxis de fórmulas. Admite operaciones numéricas (`A − B`,
+  `A + B`, `A × B`, `A ÷ B` con unidad y decimales opcionales, p. ej., `Kilometraje destino −
+  Kilometraje origen` en `km`) así como diferencias de tiempo entre dos campos de Fecha o Fecha y
+  hora (p. ej., `Llegada − Salida` como `1,25 h (1 h 15 min)`, `1 h 15 min`, horas decimales,
+  minutos o días). Un cálculo también puede basarse en otros cálculos (p. ej., velocidad media
+  `Distancia ÷ Tiempo de viaje`). Con **Mostrar en gráficos** decide si el resultado se
+  preselecciona en los gráficos estadísticos.
 
 **Agregar punto de control/pregunta**: Pulse el botón **`+`** en la esquina inferior derecha. Se
 abrirá el diálogo "Agregar pregunta". Introduzca un nombre en el campo Título y seleccione un tipo
@@ -237,16 +258,40 @@ derecha. Se abrirá el formulario "Rellenar lista".
 - **Notas**: Si lo desea, añada información adicional sobre la inspección. Las notas se muestran en
   la vista general de registros para localizar fácilmente cada inspección.
 
-- **Puntos de control / Preguntas**: Responda a todas las preguntas obligatorias. Puede guardar en
-  cualquier momento y continuar más tarde usando el botón Guardar de la cabecera o el botón situado
-  al final de la lista. Si faltan preguntas obligatorias, el estado permanecerá en "En progreso";
-  cuando estén todas respondidas, al guardar cambiará automáticamente a "Completado".
+- **Puntos de control / Preguntas**: Responda a todas las preguntas obligatorias. Los campos
+  numéricos con un **Valor predeterminado** configurado se rellenan automáticamente al iniciar una
+  nueva inspección y pueden modificarse en cualquier momento. Puede guardar en cualquier momento y
+  continuar más tarde usando el botón Guardar de la cabecera o el botón situado al final de la
+  lista. Si faltan preguntas obligatorias, el estado permanecerá en "En progreso"; cuando estén
+  todas respondidas, al guardar cambiará automáticamente a "Completado".
 
 - **Notas de respuesta y bloques de texto**: En cada punto de control / pregunta puede añadir
   además **Notas de respuesta** opcionales (hasta 1.000 caracteres), que se imprimen en el PDF si
-  está activado. Tanto en respuestas de texto como en notas de respuesta puede pulsar el icono de
-  bloques de texto a la derecha del campo para insertar directamente textos guardados en sus
-  [Bloques de texto](#bloques-de-texto).
+  está activado. Para mantener el formulario más limpio y compacto, las notas de respuesta y los
+  controles de foto permanecen contraídos por defecto mientras no haya ninguna nota ni foto
+  guardada; pulse **`+ Notas / Foto`** debajo del campo de respuesta para mostrarlos (mientras
+  ambos estén vacíos puede volver a contraerlos con **`−`**). En cuanto exista una nota o una foto,
+  esta sección se despliega automáticamente. Tanto en respuestas de texto como en notas de
+  respuesta puede pulsar el icono de bloques de texto a la derecha del campo para insertar
+  directamente textos guardados en sus [Bloques de texto](#bloques-de-texto).
+
+- **Fecha y hora («Ahora»)**: En preguntas de tipo *Fecha y hora*, pulse el botón **Ahora** para
+  insertar la fecha y hora actuales con un solo toque (ideal, por ejemplo, para horas de salida y
+  llegada). Al pulsar el campo o el icono del reloj puede ajustar el valor en cualquier momento
+  mediante los selectores de calendario y hora.
+
+- **Coordenadas GPS**: En preguntas GPS, pulse **Obtener posición GPS** para registrar su ubicación
+  actual directamente mediante los servicios de ubicación nativos de Android (sin Google Play
+  Services) en formato `latitud, longitud`. Se requiere permiso de ubicación y tener activados los
+  servicios de ubicación del dispositivo. Volver a pulsar el botón durante la búsqueda cancela la
+  solicitud. Las coordenadas se pueden editar manualmente en cualquier momento; cuando haya
+  coordenadas válidas, el botón **Abrir en el mapa** las abre en cualquier aplicación de mapas
+  instalada en su dispositivo.
+
+- **Cálculos**: Los campos de tipo *Cálculo* se actualizan automáticamente en tiempo real tanto al
+  rellenar una lista como al editar posteriormente un registro guardado, en cuanto se introducen
+  los valores de referencia. El resultado se guarda con el registro y queda disponible en el
+  resumen, en los informes PDF y en los gráficos estadísticos.
 
 - **Etiquetas NFC**: Para preguntas NFC, pulse el botón NFC y acerque una etiqueta NFC a la parte
   trasera del dispositivo para escanearla. Asegúrese de que NFC esté activado en su dispositivo.
@@ -258,10 +303,11 @@ derecha. Se abrirá el formulario "Rellenar lista".
   dirección web (URL), aparece automáticamente el botón **Abrir enlace en el navegador** para abrir
   la página directamente.
 
-- **Añadir foto**: Pulse el icono "Cámara" o "Subir" para adjuntar una foto a una respuesta. Las
-  imágenes se guardan en la carpeta `/Download/pobvolMyChecks/pictures`. Mediante los botones "S",
-  "M" y "L" puede elegir el tamaño de cada imagen en el PDF (por defecto: S = 75px, M = 150px, L =
-  300px) de forma individual por respuesta.
+- **Añadir foto**: Si aún no ha añadido ninguna nota ni foto, pulse primero **`+ Notas / Foto`** y
+  después el icono "Cámara" o "Subir" para adjuntar una foto a una respuesta. Las imágenes se
+  guardan en la carpeta `/Download/pobvolMyChecks/pictures`. Mediante los botones "S", "M" y "L"
+  puede elegir el tamaño de cada imagen en el PDF (por defecto: S = 75px, M = 150px, L = 300px) de
+  forma individual por respuesta.
 
 - **Archivos PDF y SQL**: Los archivos PDF y SQL se crean automáticamente para las listas
   completadas en cuanto se guardan todos los datos obligatorios, cambiando el estado a "Completado".
@@ -276,8 +322,8 @@ derecha. Se abrirá el formulario "Rellenar lista".
 ## Mis registros
 
 Pulse en el panel la tarjeta «Mis registros por estado» (o directamente una barra de estado para
-abrir la lista filtrada) o la tarjeta «Mis registros por mes» para abrir la pantalla
-correspondiente.
+abrir la lista filtrada) o la tarjeta «Mis registros por mes» (o directamente una barra de mes para
+filtrar por ese mes) para abrir la pantalla correspondiente.
 
 <img src="./images/es/my-logs.png" alt="Mis registros">
 
@@ -501,8 +547,8 @@ de confirmación.
 
 - **Procesamiento de imágenes**: Coil Compose
 
-- **Permisos y Hardware**: Camera Contracts, NFC Foreground Dispatch y APIs Scoped Storage
-  MediaStore
+- **Permisos y Hardware**: Camera Contracts, NFC Foreground Dispatch, servicios de ubicación
+  nativos de Android (`LocationManager`) y APIs Scoped Storage MediaStore
 
 - **Dispositivos compatibles**: Smartphones y tabletas Android
 

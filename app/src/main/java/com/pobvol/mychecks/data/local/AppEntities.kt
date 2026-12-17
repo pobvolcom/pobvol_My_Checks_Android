@@ -50,6 +50,8 @@ number      Number
 text        Text
 NFC         NFC
 qr-code     QR-Code
+gps         GPS Coordinates
+formula     Calculation
 
 If answer type "combobox" is used for a question, it can also be used as status feedback.
 Options: OK, minor defects, significant defects, dangerous defects
@@ -138,6 +140,7 @@ data class ChecklistQuestionEntity(
     val minValue: Double? = null,
     val maxValue: Double? = null,
     val displayInOverview: String = "NO",
+    val showInCharts: Boolean = true,
     val timestamp: Long = System.currentTimeMillis()
 )
 

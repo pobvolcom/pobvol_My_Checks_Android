@@ -926,19 +926,29 @@ class MainViewModel(
             repository.insertChecklist(newChecklist)
             val sourceQuestions =
                 questionRepository.getQuestionsListByChecklistId(sourceChecklist.id)
+            val idMap =
+                sourceQuestions.associate { it.id to java.util.UUID.randomUUID().toString() }
             sourceQuestions.forEach { q ->
+                val remappedOptions = if (q.type.equals("formula", ignoreCase = true)) {
+                    com.pobvol.mychecks.util.FormulaUtil.remapQuestionIds(q.options, idMap)
+                } else {
+                    q.options
+                }
                 questionRepository.insertChecklistQuestion(
                     ChecklistQuestionEntity(
+                        id = idMap[q.id] ?: java.util.UUID.randomUUID().toString(),
                         checklistid = newChecklist.id,
                         title = q.title,
                         description = q.description,
                         type = q.type,
-                        options = q.options,
+                        options = remappedOptions,
                         required = q.required,
                         sortno = q.sortno,
                         minValue = q.minValue,
                         maxValue = q.maxValue,
                         pos = q.pos,
+                        displayInOverview = q.displayInOverview,
+                        showInCharts = q.showInCharts,
                     )
                 )
             }
@@ -961,10 +971,14 @@ class MainViewModel(
         maxValue: Double? = null,
         pos: String? = null,
         displayInOverview: String = "NO",
+        showInCharts: Boolean = true,
     ) {
         val checklist = _selectedChecklistForQuestions.value ?: return
         val currentEdit = _questionToEdit.value
-        val effectiveRequired = !type.equals("header", ignoreCase = true) && required
+        val effectiveRequired =
+            !type.equals("header", ignoreCase = true) &&
+                    !type.equals("formula", ignoreCase = true) &&
+                    required
         viewModelScope.launch(Dispatchers.IO) {
             val questionsList = questionRepository.getQuestionsListByChecklistId(checklist.id)
                 .sortedWith(compareBy({ it.sortno }, { it.id }))
@@ -983,6 +997,7 @@ class MainViewModel(
                     maxValue = maxValue,
                     pos = pos,
                     displayInOverview = displayInOverview,
+                    showInCharts = showInCharts,
                 )
                 if (sortno > 0) {
                     val targetIndex = (sortno - 1).coerceIn(0, questionsList.size)
@@ -1001,6 +1016,7 @@ class MainViewModel(
                     maxValue = maxValue,
                     pos = pos,
                     displayInOverview = displayInOverview,
+                    showInCharts = showInCharts,
                     timestamp = System.currentTimeMillis(),
                 )
                 val existingIndex = questionsList.indexOfFirst { it.id == currentEdit.id }

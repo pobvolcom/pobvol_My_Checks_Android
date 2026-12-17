@@ -45,25 +45,65 @@ import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.ChecklistQuestionEntity
 import com.pobvol.mychecks.ui.screens.getAnswerTypeLabel
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
+import com.pobvol.mychecks.util.FormulaConfig
+import com.pobvol.mychecks.util.FormulaOperation
+import com.pobvol.mychecks.util.FormulaTimeFormat
+import com.pobvol.mychecks.util.FormulaUtil
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddEditQuestionDialog(
     questionToEdit: ChecklistQuestionEntity?,
     onDismiss: () -> Unit,
-    onSave: (title: String, description: String, type: String, options: String, required: Boolean, sortno: Int, minValue: Double?, maxValue: Double?, pos: String?, displayInOverview: String) -> Unit,
+    onSave: (title: String, description: String, type: String, options: String, required: Boolean, sortno: Int, minValue: Double?, maxValue: Double?, pos: String?, displayInOverview: String, showInCharts: Boolean) -> Unit,
     modifier: Modifier = Modifier,
     existingQuestions: List<ChecklistQuestionEntity> = emptyList(),
 ) {
+    val initialFormula = remember(questionToEdit?.id, questionToEdit?.options) {
+        if (questionToEdit?.type.equals("formula", ignoreCase = true)) {
+            FormulaUtil.parse(questionToEdit?.options) ?: FormulaConfig()
+        } else {
+            FormulaConfig()
+        }
+    }
+
     var title by remember { mutableStateOf(questionToEdit?.title ?: "") }
     var description by remember { mutableStateOf(questionToEdit?.description ?: "") }
     var type by remember { mutableStateOf(questionToEdit?.type ?: "text") }
-    var options by remember { mutableStateOf(questionToEdit?.options ?: "") }
+    var options by remember {
+        mutableStateOf(
+            if (questionToEdit?.type.equals("combobox", ignoreCase = true) ||
+                questionToEdit?.type.equals("multiselect", ignoreCase = true)
+            ) {
+                questionToEdit?.options ?: ""
+            } else {
+                ""
+            }
+        )
+    }
+    var defaultNumberText by remember {
+        mutableStateOf(
+            if (questionToEdit?.type.equals("number", ignoreCase = true)) {
+                questionToEdit?.options?.trim() ?: ""
+            } else {
+                ""
+            }
+        )
+    }
+    var defaultNumberError by remember { mutableStateOf(false) }
     var required by remember { mutableStateOf(questionToEdit?.required ?: true) }
     var displayInOverview by remember { mutableStateOf(questionToEdit?.displayInOverview ?: "NO") }
+    var showInCharts by remember { mutableStateOf(questionToEdit?.showInCharts ?: true) }
     var sortnoText by remember { mutableStateOf(questionToEdit?.sortno?.toString() ?: "") }
     var minValueText by remember { mutableStateOf(questionToEdit?.minValue?.toString() ?: "") }
     var maxValueText by remember { mutableStateOf(questionToEdit?.maxValue?.toString() ?: "") }
+
+    var formulaOperation by remember { mutableStateOf(initialFormula.operation) }
+    var formulaFieldAId by remember { mutableStateOf(initialFormula.fieldAId) }
+    var formulaFieldBId by remember { mutableStateOf(initialFormula.fieldBId) }
+    var formulaUnit by remember { mutableStateOf(initialFormula.unit) }
+    var formulaDecimals by remember { mutableStateOf(initialFormula.decimals) }
+    var formulaTimeFormat by remember { mutableStateOf(initialFormula.timeFormat) }
 
     var titleError by remember { mutableStateOf(false) }
     var titleDuplicate by remember { mutableStateOf(false) }
@@ -80,7 +120,9 @@ fun AddEditQuestionDialog(
             "combobox",
             "multiselect",
             "nfc",
-            "qr-code"
+            "qr-code",
+            "gps",
+            "formula",
         )
 
     AlertDialog(
@@ -206,7 +248,11 @@ fun AddEditQuestionDialog(
                     ) {
                         OutlinedTextField(
                             value = minValueText,
-                            onValueChange = { minValueText = it.filter { c -> c.isDigit() || c == '-' || c == '.' } },
+                            onValueChange = {
+                                minValueText =
+                                    it.filter { c -> c.isDigit() || c == '-' || c == '.' || c == ',' }
+                                defaultNumberError = false
+                            },
                             label = { Text("Min Value (Optional)") },
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                             shape = RoundedCornerShape(12.dp),
@@ -215,7 +261,11 @@ fun AddEditQuestionDialog(
                         )
                         OutlinedTextField(
                             value = maxValueText,
-                            onValueChange = { maxValueText = it.filter { c -> c.isDigit() || c == '-' || c == '.' } },
+                            onValueChange = {
+                                maxValueText =
+                                    it.filter { c -> c.isDigit() || c == '-' || c == '.' || c == ',' }
+                                defaultNumberError = false
+                            },
                             label = { Text("Max Value (Optional)") },
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                             shape = RoundedCornerShape(12.dp),
@@ -223,6 +273,24 @@ fun AddEditQuestionDialog(
                             singleLine = true,
                         )
                     }
+
+                    OutlinedTextField(
+                        value = defaultNumberText,
+                        onValueChange = {
+                            defaultNumberText =
+                                it.filter { c -> c.isDigit() || c == '-' || c == '.' || c == ',' }
+                            defaultNumberError = false
+                        },
+                        label = { Text(stringResource(R.string.default_value_optional)) },
+                        isError = defaultNumberError,
+                        supportingText = if (defaultNumberError) {
+                            { Text(stringResource(R.string.default_value_invalid)) }
+                        } else null,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                    )
                 }
 
                 if (type == "combobox" || type == "multiselect") {
@@ -237,20 +305,319 @@ fun AddEditQuestionDialog(
                     )
                 }
 
-                if (type != "header") {
+                if (type == "formula") {
+                    val compatibleQuestions =
+                        remember(existingQuestions, questionToEdit?.id, formulaOperation) {
+                            existingQuestions
+                                .filter { it.id != questionToEdit?.id }
+                                .filter { q ->
+                                    val t = q.type.lowercase()
+                                    if (formulaOperation.isTimeOperation) {
+                                        t == "date_time" || t == "datetime" || t == "date"
+                                    } else {
+                                        t == "number" || t == "formula"
+                                    }
+                                }
+                                .sortedBy { it.sortno }
+                        }
+
+                    // Operation dropdown
+                    var opExpanded by remember { mutableStateOf(false) }
+                    val opOptions = listOf(
+                        FormulaOperation.SUB to stringResource(R.string.formula_op_sub),
+                        FormulaOperation.ADD to stringResource(R.string.formula_op_add),
+                        FormulaOperation.MUL to stringResource(R.string.formula_op_mul),
+                        FormulaOperation.DIV to stringResource(R.string.formula_op_div),
+                        FormulaOperation.TIME_DIFF to stringResource(R.string.formula_op_time_diff),
+                    )
+                    val currentOpLabel = opOptions.find { it.first == formulaOperation }?.second
+                        ?: stringResource(R.string.formula_op_sub)
+
+                    ExposedDropdownMenuBox(
+                        expanded = opExpanded,
+                        onExpandedChange = { opExpanded = !opExpanded },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        OutlinedTextField(
+                            value = currentOpLabel,
+                            onValueChange = {},
+                            readOnly = true,
+                            label = { Text(stringResource(R.string.formula_operation_label)) },
+                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = opExpanded) },
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier
+                                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, true)
+                                .fillMaxWidth(),
+                        )
+                        ExposedDropdownMenu(
+                            expanded = opExpanded,
+                            onDismissRequest = { opExpanded = false },
+                        ) {
+                            opOptions.forEach { (op, label) ->
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(
+                                            text = label,
+                                            fontWeight = if (op == formulaOperation) FontWeight.Bold else FontWeight.Normal,
+                                        )
+                                    },
+                                    onClick = {
+                                        val switchingKind =
+                                            op.isTimeOperation != formulaOperation.isTimeOperation
+                                        formulaOperation = op
+                                        if (switchingKind) {
+                                            formulaFieldAId = ""
+                                            formulaFieldBId = ""
+                                        }
+                                        opExpanded = false
+                                    },
+                                )
+                            }
+                        }
+                    }
+
+                    if (compatibleQuestions.isEmpty()) {
+                        Text(
+                            text = stringResource(R.string.formula_no_compatible_fields),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                    } else {
+                        // Field A dropdown
+                        var fieldAExpanded by remember { mutableStateOf(false) }
+                        val selectedA = compatibleQuestions.find { it.id == formulaFieldAId }
+                        ExposedDropdownMenuBox(
+                            expanded = fieldAExpanded,
+                            onExpandedChange = { fieldAExpanded = !fieldAExpanded },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            OutlinedTextField(
+                                value = selectedA?.let { "#${it.sortno} ${it.title}" } ?: "",
+                                onValueChange = {},
+                                readOnly = true,
+                                label = { Text(stringResource(R.string.formula_field_a)) },
+                                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = fieldAExpanded) },
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier
+                                    .menuAnchor(
+                                        ExposedDropdownMenuAnchorType.PrimaryNotEditable,
+                                        true
+                                    )
+                                    .fillMaxWidth(),
+                            )
+                            ExposedDropdownMenu(
+                                expanded = fieldAExpanded,
+                                onDismissRequest = { fieldAExpanded = false },
+                            ) {
+                                compatibleQuestions.forEach { q ->
+                                    DropdownMenuItem(
+                                        text = {
+                                            Text(
+                                                text = "#${q.sortno} ${q.title}",
+                                                fontWeight = if (q.id == formulaFieldAId) FontWeight.Bold else FontWeight.Normal,
+                                            )
+                                        },
+                                        onClick = {
+                                            formulaFieldAId = q.id
+                                            fieldAExpanded = false
+                                        },
+                                    )
+                                }
+                            }
+                        }
+
+                        // Field B dropdown
+                        var fieldBExpanded by remember { mutableStateOf(false) }
+                        val selectedB = compatibleQuestions.find { it.id == formulaFieldBId }
+                        ExposedDropdownMenuBox(
+                            expanded = fieldBExpanded,
+                            onExpandedChange = { fieldBExpanded = !fieldBExpanded },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            OutlinedTextField(
+                                value = selectedB?.let { "#${it.sortno} ${it.title}" } ?: "",
+                                onValueChange = {},
+                                readOnly = true,
+                                label = { Text(stringResource(R.string.formula_field_b)) },
+                                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = fieldBExpanded) },
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier
+                                    .menuAnchor(
+                                        ExposedDropdownMenuAnchorType.PrimaryNotEditable,
+                                        true
+                                    )
+                                    .fillMaxWidth(),
+                            )
+                            ExposedDropdownMenu(
+                                expanded = fieldBExpanded,
+                                onDismissRequest = { fieldBExpanded = false },
+                            ) {
+                                compatibleQuestions.forEach { q ->
+                                    DropdownMenuItem(
+                                        text = {
+                                            Text(
+                                                text = "#${q.sortno} ${q.title}",
+                                                fontWeight = if (q.id == formulaFieldBId) FontWeight.Bold else FontWeight.Normal,
+                                            )
+                                        },
+                                        onClick = {
+                                            formulaFieldBId = q.id
+                                            fieldBExpanded = false
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    if (formulaOperation.isTimeOperation) {
+                        var timeFormatExpanded by remember { mutableStateOf(false) }
+                        val timeFormatOptions = listOf(
+                            FormulaTimeFormat.BOTH to stringResource(R.string.formula_time_both),
+                            FormulaTimeFormat.HOURS_MINUTES to stringResource(R.string.formula_time_hm),
+                            FormulaTimeFormat.DECIMAL_HOURS to stringResource(R.string.formula_time_decimal),
+                            FormulaTimeFormat.MINUTES to stringResource(R.string.formula_time_minutes),
+                            FormulaTimeFormat.DAYS to stringResource(R.string.formula_time_days),
+                        )
+                        val currentTimeFormatLabel =
+                            timeFormatOptions.find { it.first == formulaTimeFormat }?.second
+                                ?: stringResource(R.string.formula_time_both)
+
+                        ExposedDropdownMenuBox(
+                            expanded = timeFormatExpanded,
+                            onExpandedChange = { timeFormatExpanded = !timeFormatExpanded },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            OutlinedTextField(
+                                value = currentTimeFormatLabel,
+                                onValueChange = {},
+                                readOnly = true,
+                                label = { Text(stringResource(R.string.formula_time_format_label)) },
+                                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = timeFormatExpanded) },
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier
+                                    .menuAnchor(
+                                        ExposedDropdownMenuAnchorType.PrimaryNotEditable,
+                                        true
+                                    )
+                                    .fillMaxWidth(),
+                            )
+                            ExposedDropdownMenu(
+                                expanded = timeFormatExpanded,
+                                onDismissRequest = { timeFormatExpanded = false },
+                            ) {
+                                timeFormatOptions.forEach { (fmt, label) ->
+                                    DropdownMenuItem(
+                                        text = {
+                                            Text(
+                                                text = label,
+                                                fontWeight = if (fmt == formulaTimeFormat) FontWeight.Bold else FontWeight.Normal,
+                                            )
+                                        },
+                                        onClick = {
+                                            formulaTimeFormat = fmt
+                                            timeFormatExpanded = false
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                    } else {
+                        OutlinedTextField(
+                            value = formulaUnit,
+                            onValueChange = { if (it.length <= 20) formulaUnit = it },
+                            label = { Text(stringResource(R.string.formula_unit_optional)) },
+                            singleLine = true,
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+
+                        var decimalsExpanded by remember { mutableStateOf(false) }
+                        val decimalOptions = listOf(
+                            -1 to stringResource(R.string.formula_decimals_auto),
+                            0 to "0",
+                            1 to "1",
+                            2 to "2",
+                        )
+                        val currentDecimalsLabel =
+                            decimalOptions.find { it.first == formulaDecimals }?.second
+                                ?: stringResource(R.string.formula_decimals_auto)
+
+                        ExposedDropdownMenuBox(
+                            expanded = decimalsExpanded,
+                            onExpandedChange = { decimalsExpanded = !decimalsExpanded },
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            OutlinedTextField(
+                                value = currentDecimalsLabel,
+                                onValueChange = {},
+                                readOnly = true,
+                                label = { Text(stringResource(R.string.formula_decimals_label)) },
+                                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = decimalsExpanded) },
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier
+                                    .menuAnchor(
+                                        ExposedDropdownMenuAnchorType.PrimaryNotEditable,
+                                        true
+                                    )
+                                    .fillMaxWidth(),
+                            )
+                            ExposedDropdownMenu(
+                                expanded = decimalsExpanded,
+                                onDismissRequest = { decimalsExpanded = false },
+                            ) {
+                                decimalOptions.forEach { (dec, label) ->
+                                    DropdownMenuItem(
+                                        text = {
+                                            Text(
+                                                text = label,
+                                                fontWeight = if (dec == formulaDecimals) FontWeight.Bold else FontWeight.Normal,
+                                            )
+                                        },
+                                        onClick = {
+                                            formulaDecimals = dec
+                                            decimalsExpanded = false
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if (type == "number" || type == "formula") {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = stringResource(R.string.required_question),
+                            text = stringResource(R.string.show_in_charts_label),
                             style = MaterialTheme.typography.bodyLarge,
                         )
                         Switch(
-                            checked = required,
-                            onCheckedChange = { required = it },
+                            checked = showInCharts,
+                            onCheckedChange = { showInCharts = it },
                         )
+                    }
+                }
+
+                if (type != "header") {
+                    if (type != "formula") {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = stringResource(R.string.required_question),
+                                style = MaterialTheme.typography.bodyLarge,
+                            )
+                            Switch(
+                                checked = required,
+                                onCheckedChange = { required = it },
+                            )
+                        }
                     }
 
                     var overviewDropdownExpanded by remember { mutableStateOf(false) }
@@ -325,19 +692,47 @@ fun AddEditQuestionDialog(
                         titleDuplicate = true
                     } else {
                         val sortnoVal = sortnoText.toIntOrNull() ?: 0
-                        val minVal = minValueText.toDoubleOrNull()
-                        val maxVal = maxValueText.toDoubleOrNull()
+                        val minVal = minValueText.replace(',', '.').toDoubleOrNull()
+                        val maxVal = maxValueText.replace(',', '.').toDoubleOrNull()
+                        val trimmedDefault = defaultNumberText.trim()
+                        if (type == "number" && trimmedDefault.isNotBlank()) {
+                            val parsedDefault = trimmedDefault.replace(',', '.').toDoubleOrNull()
+                            val outOfRange = parsedDefault == null ||
+                                    (minVal != null && parsedDefault < minVal) ||
+                                    (maxVal != null && parsedDefault > maxVal)
+                            if (outOfRange) {
+                                defaultNumberError = true
+                                return@Button
+                            }
+                        }
+                        val effectiveOptions = when (type) {
+                            "formula" -> FormulaUtil.serialize(
+                                FormulaConfig(
+                                    operation = formulaOperation,
+                                    fieldAId = formulaFieldAId,
+                                    fieldBId = formulaFieldBId,
+                                    unit = formulaUnit,
+                                    decimals = formulaDecimals,
+                                    timeFormat = formulaTimeFormat,
+                                )
+                            )
+
+                            "number" -> trimmedDefault
+                            "combobox", "multiselect" -> options
+                            else -> ""
+                        }
                         onSave(
                             trimmedTitle,
                             description,
                             type,
-                            options,
-                            required,
+                            effectiveOptions,
+                            type != "formula" && required,
                             sortnoVal,
                             minVal,
                             maxVal,
                             null,
-                            displayInOverview
+                            displayInOverview,
+                            showInCharts,
                         )
                     }
                 },
@@ -364,7 +759,7 @@ fun AddEditQuestionDialogPreview() {
         AddEditQuestionDialog(
             questionToEdit = null,
             onDismiss = {},
-            onSave = { _, _, _, _, _, _, _, _, _, _ -> },
+            onSave = { _, _, _, _, _, _, _, _, _, _, _ -> },
         )
     }
 }

@@ -24,7 +24,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         ChecklistSubmissionEntity::class,
         ChecklistAnswerEntity::class,
     ],
-    version = 11,
+    version = 12,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -197,6 +197,92 @@ abstract class AppDatabase : RoomDatabase() {
                                 e.printStackTrace()
                             }
                         }
+                    },
+                    object : Migration(11, 12) {
+                        override fun migrate(db: SupportSQLiteDatabase) {
+                            val existingCols = mutableSetOf<String>()
+                            db.query("PRAGMA table_info(checklist_questions)").use { cursor ->
+                                val nameCol = cursor.getColumnIndex("name")
+                                while (cursor.moveToNext()) {
+                                    if (nameCol >= 0) {
+                                        existingCols.add(cursor.getString(nameCol))
+                                    }
+                                }
+                            }
+
+                            val posExpr = if ("pos" in existingCols) {
+                                "COALESCE(NULLIF(pos, ''), CAST(sortno AS TEXT))"
+                            } else {
+                                "CAST(sortno AS TEXT)"
+                            }
+                            val displayExpr = if ("displayInOverview" in existingCols) {
+                                """
+                                CASE
+                                    WHEN UPPER(CAST(displayInOverview AS TEXT)) IN ('1', 'YES', 'TITLE_VALUE') THEN 'TITLE_VALUE'
+                                    WHEN UPPER(CAST(displayInOverview AS TEXT)) IN ('VALUE', 'VALUE_ONLY') THEN 'VALUE'
+                                    ELSE 'NO'
+                                END
+                                """.trimIndent()
+                            } else {
+                                "'NO'"
+                            }
+                            val showInChartsExpr = if ("showInCharts" in existingCols) {
+                                "COALESCE(showInCharts, 1)"
+                            } else {
+                                "1"
+                            }
+
+                            db.execSQL("DROP TABLE IF EXISTS `checklist_questions_new`")
+                            db.execSQL(
+                                """
+                                CREATE TABLE `checklist_questions_new` (
+                                    `id` TEXT NOT NULL,
+                                    `checklistid` TEXT NOT NULL,
+                                    `sortno` INTEGER NOT NULL,
+                                    `pos` TEXT,
+                                    `title` TEXT NOT NULL,
+                                    `description` TEXT,
+                                    `type` TEXT NOT NULL,
+                                    `options` TEXT,
+                                    `required` INTEGER NOT NULL,
+                                    `minValue` REAL,
+                                    `maxValue` REAL,
+                                    `displayInOverview` TEXT NOT NULL,
+                                    `showInCharts` INTEGER NOT NULL,
+                                    `timestamp` INTEGER NOT NULL,
+                                    PRIMARY KEY(`id`),
+                                    FOREIGN KEY(`checklistid`) REFERENCES `checklists`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE
+                                )
+                                """.trimIndent()
+                            )
+                            db.execSQL(
+                                """
+                                INSERT INTO `checklist_questions_new` (
+                                    `id`, `checklistid`, `sortno`, `pos`, `title`, `description`, `type`, `options`,
+                                    `required`, `minValue`, `maxValue`, `displayInOverview`, `showInCharts`, `timestamp`
+                                )
+                                SELECT
+                                    `id`,
+                                    `checklistid`,
+                                    COALESCE(`sortno`, 0),
+                                    $posExpr,
+                                    `title`,
+                                    `description`,
+                                    `type`,
+                                    `options`,
+                                    COALESCE(`required`, 1),
+                                    `minValue`,
+                                    `maxValue`,
+                                    $displayExpr,
+                                    $showInChartsExpr,
+                                    COALESCE(`timestamp`, 0)
+                                FROM `checklist_questions`
+                                """.trimIndent()
+                            )
+                            db.execSQL("DROP TABLE `checklist_questions`")
+                            db.execSQL("ALTER TABLE `checklist_questions_new` RENAME TO `checklist_questions`")
+                            db.execSQL("CREATE INDEX IF NOT EXISTS `index_checklist_questions_checklistid` ON `checklist_questions` (`checklistid`)")
+                        }
                     }
                 )
                 .fallbackToDestructiveMigration(false)
@@ -229,6 +315,8 @@ abstract class AppDatabase : RoomDatabase() {
                             db.execSQL("INSERT OR IGNORE INTO answer_types (id, type, title) VALUES (6, 'nfc', 'NFC')")
                             db.execSQL("INSERT OR IGNORE INTO answer_types (id, type, title) VALUES (7, 'qr-code', 'QR-Code')")
                             db.execSQL("INSERT OR IGNORE INTO answer_types (id, type, title) VALUES (8, 'header', 'Section Header / Checkpoint')")
+                            db.execSQL("INSERT OR IGNORE INTO answer_types (id, type, title) VALUES (11, 'gps', 'GPS Coordinates')")
+                            db.execSQL("INSERT OR IGNORE INTO answer_types (id, type, title) VALUES (12, 'formula', 'Calculation')")
 
                             db.execSQL("INSERT OR IGNORE INTO categories (category, title) VALUES ('HEALTH', 'Health')")
                             db.execSQL("INSERT OR IGNORE INTO categories (category, title) VALUES ('UVV', 'UVV')")
@@ -240,6 +328,8 @@ abstract class AppDatabase : RoomDatabase() {
                             super.onOpen(db)
                             try {
                                 db.execSQL("UPDATE checklist_questions SET pos = CAST(sortno AS TEXT) WHERE pos IS NULL OR pos = ''")
+                                db.execSQL("INSERT OR IGNORE INTO answer_types (id, type, title) VALUES (11, 'gps', 'GPS Coordinates')")
+                                db.execSQL("INSERT OR IGNORE INTO answer_types (id, type, title) VALUES (12, 'formula', 'Calculation')")
                             } catch (_: Exception) {
                             }
                         }

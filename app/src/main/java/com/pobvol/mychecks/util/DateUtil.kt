@@ -94,13 +94,13 @@ object DateUtil {
     fun formatDateTimeForDisplay(dateTimeStr: String, preferredLang: String): String {
         if (dateTimeStr.isBlank()) return dateTimeStr
         val clean = dateTimeStr.trim()
-        val parts = clean.split(Regex("[- ]"))
+        val parts = clean.split(Regex("[-T: ]")).filter { it.isNotBlank() }
         if (parts.size >= 5) {
             val year = parts[0]
-            val month = parts[1]
-            val day = parts[2]
-            val hourStr = parts[3]
-            val minute = parts[4]
+            val month = parts[1].padStart(2, '0')
+            val day = parts[2].padStart(2, '0')
+            val hourStr = parts[3].padStart(2, '0')
+            val minute = parts[4].padStart(2, '0')
 
             val isEn = preferredLang.startsWith("en", ignoreCase = true)
             val formattedDate = when {

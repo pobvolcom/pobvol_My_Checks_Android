@@ -27,15 +27,16 @@ L'application a été développée avec Google Android Studio ainsi que Gemini.
       Personal)
 
 * 📋 **[Points de contrôle / Questions](#points-de-contrôle--questions)**
-    * Types de saisie flexibles : Texte libre, Nombre, Date, Date_Heure, Case à cocher, Liste de
-      sélection (Combobox), Sélection multiple, ainsi que la lecture de balises NFC et de codes QR.
+    * Types de saisie flexibles : Texte libre, Nombre, Date, Date et heure, Case à cocher, Liste de
+      sélection (Combobox), Sélection multiple, balises NFC, codes QR, coordonnées GPS et Calculs.
     * Configurer des champs obligatoires ou facultatifs
     * Définir un ordre de tri personnalisé avec réindexation automatique
-    * Options pour « Afficher dans l'aperçu des protocoles »
+    * Options pour « Afficher dans l'aperçu des protocoles » et « Afficher dans les graphiques »
 
 * 🔍 **[Effectuer une inspection](#effectuer-une-inspection)**
-    * Saisir directement sur place les données d'inspection, les remarques client et appareil, les
-      scans NFC ainsi que la documentation photo.
+    * Saisir directement sur place les données d'inspection, les remarques client et appareil,
+      l'horodatage en un geste (« Maintenant »), les positions GPS, les calculs automatiques, les
+      scans NFC/QR ainsi que la documentation photo.
 
 * 🔍 **[Mes journaux](#mes-journaux)**
     * Filtrer et rechercher des journaux d'inspection
@@ -144,11 +145,12 @@ ajouter un journal. Voir le chapitre [Effectuer une inspection](#effectuer-une-i
 
 **Afficher le graphique** : Dès qu'au moins 3 journaux ont été enregistrés pour une liste, l'icône
 de graphique (📈) apparaît. Elle ouvre l'écran d'analyse : un premier graphique indique le nombre de
-rapports par jour ; si la liste contient une question numérique, un deuxième graphique trace la
-courbe de la première valeur numérique ; si elle en contient deux, un troisième graphique affiche
-les courbes des deux premières valeurs. Les filtres de période (**Tous**, **1 mois**, **6 mois**)
+rapports par jour. Grâce aux puces de sélection sous les filtres de période (**Sélectionner les
+séries**), vous pouvez choisir librement quelles questions numériques et calculées (type *Nombre* ou
+*Calcul*) apparaissent dans les graphiques. La sélection initiale reprend le réglage **Afficher dans
+les graphiques** de chaque question. Les filtres de période (**Tous**, **1 mois**, **6 mois**)
 permettent de restreindre la plage affichée, et l'icône PDF permet d'exporter et de partager
-directement les graphiques en PDF.
+directement les graphiques sélectionnés en PDF.
 
 <img src="./images/fr/charts.png" alt="Graphiques">
 
@@ -163,8 +165,8 @@ Sur cet écran, vous gérez les points de contrôle et les questions d'une liste
 <img src="./images/fr/checkpoints-questions.png" alt="Points de contrôle / Questions">
 
 Les types de réponse suivants sont pris en charge : En-tête de section, Texte, Nombre, Date, Date et
-heure, Case à cocher, Boîte combinée (liste de sélection simple), Sélection multiple, NFC et Code
-QR.
+heure, Case à cocher, Boîte combinée (liste de sélection simple), Sélection multiple, NFC, Code QR,
+Coordonnées GPS et Calcul.
 
 - **En-tête de section** : Sert de titre pour structurer visuellement les longues listes de contrôle
   en sections thématiques (aucune saisie requise lors du remplissage).
@@ -172,13 +174,17 @@ QR.
 - **Texte** : Saisie de texte flexible. Les textes courts sont alignés à droite dans le PDF ; les
   textes longs ou sur plusieurs lignes sont alignés à gauche.
 
-- **Nombre** : Saisie de valeurs numériques. Vous pouvez définir une valeur minimale et une valeur
-  maximale à ne pas dépasser lors de la saisie.
+- **Nombre** : Saisie de valeurs numériques. Vous pouvez définir une valeur minimale, une valeur
+  maximale ainsi qu'une **Valeur par défaut** facultative (pré-remplie automatiquement lors de
+  l'ouverture d'une nouvelle liste et modifiable à tout moment). Les bornes minimale et maximale ne
+  peuvent pas être dépassées lors de la saisie. L'option **Afficher dans les graphiques** détermine
+  si cette valeur est présélectionnée dans l'écran d'analyse.
 
 - **Date** : Sélection d'une date via le calendrier au format adapté à la langue.
 
 - **Date et heure (date_time)** : Sélection de la date et de l'heure via les sélecteurs de
-  calendrier et d'heure au format adapté à la langue.
+  calendrier et d'heure au format adapté à la langue. Le bouton **Maintenant** permet d'insérer la
+  date et l'heure actuelles en un seul geste et de les modifier ensuite si nécessaire.
 
 - **Case à cocher** : Interrupteur Oui/Non.
 
@@ -196,6 +202,20 @@ QR.
 - **NFC** : Lit les balises NFC physiques et transfère les données.
 
 - **Code QR** : Scanne les codes QR avec la caméra et transfère la valeur dans le champ de réponse.
+
+- **Coordonnées GPS** : Détermine la position actuelle directement via les services de localisation
+  natifs d'Android (sans Google Play Services) au format `latitude, longitude`. Les coordonnées
+  peuvent être modifiées manuellement à tout moment et ouvertes dans n'importe quelle application
+  cartographique installée via **Ouvrir sur la carte**.
+
+- **Calcul** : Calcule automatiquement des résultats à partir d'autres champs de la même liste de
+  contrôle sans avoir à saisir de syntaxe de formule. Prend en charge les opérations numériques
+  (`A − B`, `A + B`, `A × B`, `A ÷ B` avec unité et décimales facultatives, p. ex. `Kilométrage
+  arrivée − Kilométrage départ` en `km`) ainsi que les différences de temps entre deux champs Date
+  ou Date et heure (p. ex. `Arrivée − Départ` au format `1,25 h (1 h 15 min)`, `1 h 15 min`, heures
+  décimales, minutes ou jours). Un calcul peut également référencer d'autres calculs (p. ex. vitesse
+  moyenne `Distance ÷ Durée`). L'option **Afficher dans les graphiques** détermine si le résultat
+  est présélectionné dans les graphiques statistiques.
 
 **Ajouter un point de contrôle/question** : Appuyez sur le bouton **`+`** en bas à droite pour
 ouvrir « Ajouter une question ». Saisissez un titre et choisissez un type de réponse. Selon le type,
@@ -237,17 +257,41 @@ pour ouvrir ses journaux. Démarrez la saisie d'une inspection en appuyant sur l
 - **Remarques** : Ajoutez si vous le souhaitez des informations complémentaires sur l'inspection.
   Elles s'affichent dans l'aperçu des journaux pour retrouver facilement une inspection.
 
-- **Points de contrôle / Questions** : Répondez à toutes les questions requises. Vous pouvez
-  enregistrer votre avancement à tout moment et continuer plus tard via le bouton Enregistrer en
-  haut ou en bas du formulaire. Tant que toutes les questions requises ne sont pas remplies, le
-  statut reste « En cours » ; dès qu'elles sont toutes complétées, le statut passe automatiquement à
-  « Terminé » lors de l'enregistrement.
+- **Points de contrôle / Questions** : Répondez à toutes les questions requises. Les champs
+  numériques dotés d'une **Valeur par défaut** configurée sont pré-remplis automatiquement lors
+  d'une nouvelle inspection et restent modifiables à tout moment. Vous pouvez enregistrer votre
+  avancement à tout moment et continuer plus tard via le bouton Enregistrer en haut ou en bas du
+  formulaire. Tant que toutes les questions requises ne sont pas remplies, le statut reste « En
+  cours » ; dès qu'elles sont toutes complétées, le statut passe automatiquement à « Terminé » lors
+  de l'enregistrement.
 
 - **Remarques de réponse & blocs de texte** : Pour chaque point de contrôle / question, vous pouvez
   ajouter des **Remarques de réponse** facultatives (jusqu'à 1 000 caractères), imprimées dans le
-  PDF si l'option est activée. Pour les réponses texte comme pour les remarques de réponse, appuyez
-  sur l'icône de blocs de texte à droite du champ pour insérer directement un texte standard issu de
-  vos [Blocs de texte](#blocs-de-texte).
+  PDF si l'option est activée. Pour un formulaire plus clair et plus compact, les remarques de
+  réponse et les commandes photo sont repliées par défaut tant qu'aucune remarque ni image n'a été
+  ajoutée : appuyez sur **`+ Remarques / Image`** sous le champ de réponse pour les afficher (tant
+  que les deux sont vides, vous pouvez les replier à nouveau via **`−`**). Dès qu'une remarque ou
+  une image existe, cette section s'affiche automatiquement dépliée. Pour les réponses texte comme
+  pour les remarques de réponse, appuyez sur l'icône de blocs de texte à droite du champ pour
+  insérer directement un texte standard issu de vos [Blocs de texte](#blocs-de-texte).
+
+- **Date et heure (« Maintenant »)** : Pour les questions de type *Date et heure*, appuyez sur le
+  bouton **Maintenant** pour insérer la date et l'heure actuelles en un seul geste (idéal par
+  exemple pour les heures de départ et d'arrivée). Appuyez sur le champ ou l'icône d'horloge à tout
+  moment pour modifier la valeur via les sélecteurs de calendrier et d'heure.
+
+- **Coordonnées GPS** : Pour les questions GPS, appuyez sur **Obtenir la position GPS** afin de
+  relever votre position actuelle directement via les services de localisation natifs d'Android
+  (sans Google Play Services) au format `latitude, longitude`. L'autorisation de localisation et
+  l'activation des services de localisation de l'appareil sont requises. Appuyer à nouveau sur le
+  bouton pendant la recherche annule la demande. Les coordonnées restent modifiables manuellement à
+  tout moment ; dès que des coordonnées valides sont saisies, le bouton **Ouvrir sur la carte** les
+  affiche dans n'importe quelle application cartographique installée sur votre appareil.
+
+- **Calculs** : Les champs de type *Calcul* sont évalués automatiquement en temps réel lors du
+  remplissage d'une liste ainsi que lors de la modification ultérieure d'un journal enregistré, dès
+  que les valeurs sources sont renseignées. Le résultat calculé est enregistré avec le journal et
+  disponible dans l'aperçu des journaux, dans les rapports PDF et dans les graphiques statistiques.
 
 - **Balises NFC** : Pour les questions NFC, appuyez sur le bouton NFC et approchez une balise NFC de
   l'arrière de votre appareil pour la lire. Assurez-vous que le NFC est activé sur votre appareil.
@@ -259,7 +303,8 @@ pour ouvrir ses journaux. Démarrez la saisie d'une inspection en appuyant sur l
   web (URL), le bouton **Ouvrir le lien dans le navigateur** s'affiche automatiquement pour ouvrir
   la page directement.
 
-- **Ajouter une image** : Appuyez sur « Caméra » ou « Télécharger » pour joindre une photo à une
+- **Ajouter une image** : Si aucune remarque ni image n'a encore été ajoutée, appuyez d'abord sur **
+  `+ Remarques / Image`**, puis sur « Caméra » ou « Télécharger » pour joindre une photo à une
   réponse. Les images sont enregistrées dans le dossier `/Download/pobvolMyChecks/pictures`.
   Choisissez via « S », « M » et « L » la taille d'affichage dans le PDF (par défaut : S = 75px, M =
   150px, L = 300px) individuellement pour chaque image/réponse.
@@ -277,8 +322,8 @@ pour ouvrir ses journaux. Démarrez la saisie d'une inspection en appuyant sur l
 ## Mes journaux
 
 Appuyez dans le tableau de bord sur la carte « Mes journaux par statut » (ou directement sur une
-barre de statut pour ouvrir la liste filtrée) ou sur la carte « Mes journaux par mois » pour ouvrir
-l'écran correspondant.
+barre de statut pour ouvrir la liste filtrée) ou sur la carte « Mes journaux par mois » (ou
+directement sur une barre de mois pour filtrer sur ce mois) pour ouvrir l'écran correspondant.
 
 <img src="./images/fr/my-logs.png" alt="Mes journaux">
 
@@ -505,8 +550,8 @@ texte » et adapter son contenu.
 
 - **Traitement d'images** : Coil Compose
 
-- **Autorisations & Matériel** : Camera Contracts, NFC Foreground Dispatch et APIs Scoped Storage
-  MediaStore
+- **Autorisations & Matériel** : Camera Contracts, NFC Foreground Dispatch, services de
+  localisation natifs d'Android (`LocationManager`) et APIs Scoped Storage MediaStore
 
 - **Appareils pris en charge** : Smartphones et tablettes Android
 

@@ -26,15 +26,15 @@ Die App wurde mit Google Android Studio sowie Gemini entwickelt.
     filtern
 
 * 📋 **[Checkpunkte / Fragen](#checkpunkte--fragen)**
-  * Flexible Eingabetypen: Freitext, Zahl, Datum, Datum_Zeit, Checkbox, Auswahlliste (Combobox),
-    Mehrfachauswahl sowie das Scannen von NFC-Tags und QR-Codes.
+  * Flexible Eingabetypen: Freitext, Zahl, Datum, Datum & Uhrzeit, Checkbox, Auswahlliste
+    (Combobox), Mehrfachauswahl, NFC-Tags, QR-Codes, GPS-Koordinaten sowie Berechnungen.
   * Pflicht- oder optionale Felder konfigurieren
   * benutzerdefinierte Sortierreihenfolgen mit automatischer Re-Indexierung festlegen
-  * Optionen für „In Protokollübersicht anzeigen“
+  * Optionen für „In Protokollübersicht anzeigen“ und „In Diagrammen anzeigen“
 
 * 🔍 **[Prüfung durchführen](#prüfung-durchführen)**
-  * Prüfdaten, Notizen zu Kunde und Gerät, NFC-Scans sowie Fotodokumentationen direkt vor Ort
-    erfassen.
+  * Prüfdaten, Notizen zu Kunde und Gerät, Zeitstempel per Ein-Tipp („Jetzt“), GPS-Positionen,
+    automatische Berechnungen, NFC-/QR-Scans sowie Fotodokumentationen direkt vor Ort erfassen.
 
 * 🔍 **[Meine Protokolle](#meine-protokolle)**
   * Prüfprotokolle filtern und durchsuchen
@@ -149,12 +149,13 @@ Kapitel [Prüfung durchführen](#prüfung-durchführen).
 
 **Chart anzeigen**: Wurden zu einer Checkliste mindestens 3 Protokolle erfasst, wird das
 Chart-Symbol (📈) angezeigt. Mit diesem Icon öffnen Sie den Chart-Bildschirm. Dieser zeigt in einem
-ersten Chart, wie viele Prüfberichte pro Tag erfasst wurden. Enthält die Checkliste eine
-Nummernfrage, zeigt ein zweites Chart die Kurve für den ersten Nummernwert. Enthält die Checkliste
-zwei Nummernfragen, zeigt ein drittes Chart die Kurven für die ersten beiden Nummernwerte. Über die
+ersten Chart, wie viele Prüfberichte pro Tag erfasst wurden. Über die Auswahlchips unterhalb der
+Zeitraum-Filter (**Datenreihen auswählen**) können Sie flexibel festlegen, welche numerischen und
+berechneten Fragen (Typ *Zahl* oder *Berechnung*) als Diagramme angezeigt werden sollen. Die
+Vorauswahl entspricht der jeweiligen Fragen-Einstellung **In Diagrammen anzeigen**. Über die
 Zeitraum-Filter (**Alle**, **1 Monat**, **6 Monate**) können Sie den angezeigten Zeitraum
-eingrenzen, und über das PDF-Symbol lassen sich die Diagramme direkt als PDF exportieren und
-teilen.
+eingrenzen, und über das PDF-Symbol lassen sich die ausgewählten Diagramme direkt als PDF
+exportieren und teilen.
 
 <img src="./images/de/charts.png" alt="Statistik-Diagramme">
 
@@ -169,7 +170,8 @@ Auf diesem Bildschirm verwalten Sie die Checkpunkte und Fragen einer Checkliste.
 <img src="./images/de/checkpoints-questions.png" alt="Checkpunkte / Fragen">
 
 Dazu werden folgende Antworttypen unterstützt: Abschnitt / Kontrollpunkt, Text, Zahl, Datum, Datum
-& Uhrzeit, Kontrollkästchen, einfache Auswahlliste, Mehrfachauswahlliste, NFC und QR-Code.
+& Uhrzeit, Kontrollkästchen, einfache Auswahlliste, Mehrfachauswahlliste, NFC, QR-Code,
+GPS-Koordinaten und Berechnung.
 
 - **Abschnitt / Kontrollpunkt**: Dient als Überschrift zur optischen Gliederung längerer
   Checklisten in thematische Abschnitte (erfordert keine Eingabe beim Ausfüllen).
@@ -178,12 +180,16 @@ Dazu werden folgende Antworttypen unterstützt: Abschnitt / Kontrollpunkt, Text,
   Texteingaben und Eingaben über mehrere Zeilen werden linksbündig ausgegeben.
 
 - **Zahl**: Eingabe von numerischen Werten. Sie können einen Minimum- und einen Maximumwert
-  zuordnen. Diese dürfen dann bei der Eingabe nicht unter- bzw. überschritten werden.
+  sowie optional einen **Standardwert** zuordnen (dieser wird beim Ausfüllen einer neuen Checkliste
+  automatisch vorbelegt und kann jederzeit geändert werden). Min-/Max-Werte dürfen bei der Eingabe
+  nicht unter- bzw. überschritten werden. Über die Option **In Diagrammen anzeigen** legen Sie
+  fest, ob dieser Zahlenwert standardmäßig in den Statistik-Diagrammen ausgewählt ist.
 
 - **Datum**: Auswahl eines Datums über den Kalender-Dialog im sprachabhängigen Datumsformat.
 
 - **Datum & Uhrzeit (Datum_Zeit)**: Auswahl von Datum und Uhrzeit über Kalender- und Uhrzeit-Dialog
-  im sprachabhängigen Format.
+  im sprachabhängigen Format. Über den Button **Jetzt** lassen sich das aktuelle Datum und die
+  aktuelle Uhrzeit mit einem Tipp eintragen und bei Bedarf anschließend anpassen.
 
 - **Kontrollkästchen**: Ja/Nein-Umschalter.
 
@@ -204,6 +210,20 @@ Dazu werden folgende Antworttypen unterstützt: Abschnitt / Kontrollpunkt, Text,
 
 - **QR-Code**: QR-Codes mit der Kamera scannen und den enthaltenen Wert in das Antwortfeld
   übernehmen.
+
+- **GPS-Koordinaten**: Ermittelt die aktuelle Position direkt über die Android-Standortdienste (ohne
+  Google Play Services) im Format `Breitengrad, Längengrad`. Die Koordinaten können jederzeit
+  manuell angepasst und über **Auf Karte öffnen** in einer installierten Karten-App angezeigt
+  werden.
+
+- **Berechnung**: Berechnet automatisch Ergebnisse aus anderen Feldern derselben Checkliste – ohne
+  Formelsyntax eingeben zu müssen. Unterstützt werden numerische Operationen (`A − B`, `A + B`,
+  `A × B`, `A ÷ B` mit optionaler Einheit und Nachkommastellen, z. B. `Kilometerstand Zielort −
+  Kilometerstand Startort` in `km`) sowie Zeitdifferenzen zwischen zwei Datums- oder
+  Datum-&-Uhrzeit-Feldern (z. B. `Ankunft − Abfahrt` als `1,25 Std (1 Std 15 Min)`, `1 Std 15 Min`,
+  Dezimalstunden, Minuten oder Tage). Berechnungen können auch auf andere Berechnungen zugreifen (z.
+  B. Durchschnittsgeschwindigkeit `Strecke ÷ Fahrzeit`). Über **In Diagrammen anzeigen** legen
+  Sie fest, ob das Ergebnis standardmäßig in den Statistik-Diagrammen erscheint.
 
 **Checkpunkt/Frage hinzufügen**: Klicken Sie einfach auf den **`+`** Button in der unteren rechten
 Ecke. Es öffnet sich der Dialog "Checkpunkt/Frage hinzufügen". Tragen Sie im Feld Titel einen Namen
@@ -255,18 +275,42 @@ Es öffnet sich das Formular "Checkliste ausfüllen".
   Nutzen Sie diese Möglichkeit, da die Notizen in der Protokollübersicht angezeigt werden. Das
   erleichtert Ihnen das Auffinden einer Prüfung.
 
-- **Checkpunkte/Fragen**: Beantworten Sie nun alle erforderlichen Checklistenfragen. Sie können die
-  Bearbeitung jederzeit speichern und später weitermachen. Nutzen Sie dazu den Speichern-Button im
-  Kopfbereich des Formulars. Zusätzlich finden Sie einen Speicherbutton auch am Ende der Liste.
-  Sollten noch nicht alle erforderlichen Fragen beantwortet sein, wird der Status mit "In
-  Bearbeitung" vorbelegt. Wenn alle erforderlichen Checkpunkte/Fragen beantwortet wurden, wird der
-  Status beim Speichern automatisch auf "Abgeschlossen" geändert.
+- **Checkpunkte/Fragen**: Beantworten Sie nun alle erforderlichen Checklistenfragen. Zahlenfelder
+  mit konfiguriertem **Standardwert** werden bei einer neuen Prüfung automatisch vorbelegt und
+  können jederzeit angepasst werden. Sie können die Bearbeitung jederzeit speichern und später
+  weitermachen. Nutzen Sie dazu den Speichern-Button im Kopfbereich des Formulars. Zusätzlich
+  finden Sie einen Speicherbutton auch am Ende der Liste. Sollten noch nicht alle erforderlichen
+  Fragen beantwortet sein, wird der Status mit "In Bearbeitung" vorbelegt. Wenn alle erforderlichen
+  Checkpunkte/Fragen beantwortet wurden, wird der Status beim Speichern automatisch auf
+  "Abgeschlossen" geändert.
 
 - **Antwortnotizen & Textbausteine**: Zu jedem Checkpunkt / jeder Frage können Sie zusätzlich
   optionale **Antwortnotizen** (bis zu 1.000 Zeichen) hinterlegen, die auf Wunsch mit im PDF
-  ausgegeben werden. Sowohl bei Textantworten als auch bei Antwortnotizen können Sie über das
-  Textbaustein-Symbol rechts im Eingabefeld gespeicherte Standardtexte aus Ihren
-  [Textbausteinen](#textbausteine) direkt einfügen.
+  ausgegeben werden. Für ein übersichtlicheres Formular sind Antwortnotizen und Bildfunktionen
+  standardmäßig eingeklappt, solange weder eine Notiz noch ein Bild erfasst wurde – tippen Sie
+  unterhalb des Antwortfeldes auf **`+ Notiz / Bild`**, um sie einzublenden (solange beide leer
+  sind, lassen sie sich über **`−`** wieder einklappen). Sobald eine Notiz oder ein Bild vorhanden
+  ist, wird der Bereich automatisch aufgeklappt angezeigt. Sowohl bei Textantworten als auch bei
+  Antwortnotizen können Sie über das Textbaustein-Symbol rechts im Eingabefeld gespeicherte
+  Standardtexte aus Ihren [Textbausteinen](#textbausteine) direkt einfügen.
+
+- **Datum & Uhrzeit („Jetzt“)**: Bei Fragen vom Typ *Datum & Uhrzeit* können Sie über den Button
+  **Jetzt** mit einem einzigen Tipp das aktuelle Datum und die aktuelle Uhrzeit eintragen (ideal
+  z. B. für Start- und Ankunftszeiten). Durch Antippen des Feldes oder des Uhr-Symbols lässt sich
+  der Wert jederzeit über den Kalender- und Uhrzeit-Dialog ändern.
+
+- **GPS-Koordinaten**: Tippen Sie bei GPS-Fragen auf **GPS-Position ermitteln**, um Ihren aktuellen
+  Standort direkt über die Android-Standortdienste (ohne Google Play Services) als
+  `Breitengrad, Längengrad` zu erfassen. Die App benötigt dazu die Standortberechtigung und
+  aktivierte Standortdienste auf Ihrem Gerät. Ein erneuter Tipp während der Ortung bricht die Suche
+  ab. Die Koordinaten können jederzeit manuell angepasst werden; sobald gültige Koordinaten
+  eingetragen sind, öffnet der Button **Auf Karte öffnen** den Standort in einer auf Ihrem Gerät
+  installierten Karten-App.
+
+- **Berechnungen**: Felder vom Typ *Berechnung* werden beim Ausfüllen und beim späteren Bearbeiten
+  eines Protokolls automatisch live berechnet, sobald die zugrunde liegenden Werte eingetragen
+  wurden. Das berechnete Ergebnis wird beim Speichern übernommen und steht in der
+  Protokollübersicht, im PDF-Bericht sowie in den Statistik-Diagrammen zur Verfügung.
 
 - **NFC Tags**: Für NFC-Fragen tippen Sie auf den NFC-Button und halten einen NFC-Tag an die
   Rückseite Ihres Geräts, damit dieser gescannt werden kann. Wenn alles geklappt hat, wurden die
@@ -281,8 +325,9 @@ Es öffnet sich das Formular "Checkliste ausfüllen".
   erscheint automatisch der Button **Link im Browser öffnen**, mit dem Sie die Zielseite direkt
   aufrufen können.
 
-- **Bild hinzufügen**: Tippen Sie auf das Icon "Bild aufnehmen" oder das Icon "Bild hochladen", um
-  ein Foto zu einer Antwort hinzuzufügen. Bilder werden in dem Ordner
+- **Bild hinzufügen**: Tippen Sie – falls noch keine Notiz und kein Bild vorhanden sind – zunächst
+  auf **`+ Notiz / Bild`** und anschließend auf das Icon "Bild aufnehmen" oder das Icon "Bild
+  hochladen", um ein Foto zu einer Antwort hinzuzufügen. Bilder werden in dem Ordner
   (`/Download/pobvolMyChecks/pictures`) gespeichert. Legen Sie über die Icons "S", "M", "L" fest, in
   welcher Größe ein Bild im PDF-Dokument ausgegeben werden soll (Standard: S = 75px, M = 150px, L =
   300px). Das können Sie pro Bild / Antwort individuell festlegen.
@@ -301,8 +346,8 @@ Es öffnet sich das Formular "Checkliste ausfüllen".
 ## Meine Protokolle
 
 Tippen Sie im Dashboard auf die Karten „Meine Protokolle nach Status“ (oder direkt auf einen
-Status-Balken für eine vorgefilterte Ansicht) bzw. „Meine Protokolle nach Monat“, um den
-entsprechenden Bildschirm zu öffnen.
+Status-Balken für eine vorgefilterte Ansicht) bzw. „Meine Protokolle nach Monat“ (oder direkt auf
+einen Monatsbalken für den jeweiligen Monat), um den entsprechenden Bildschirm zu öffnen.
 
 <img src="./images/de/my-logs.png" alt="Meine Protokolle">
 
@@ -531,8 +576,8 @@ ein Fenster, in welchem Sie die Löschung bestätigen müssen.
 
 - **Bildverarbeitung**: Coil Compose
 
-- **Berechtigungen & Hardware**: Camera Contracts, NFC Foreground Dispatch und Scoped Storage
-  MediaStore APIs
+- **Berechtigungen & Hardware**: Camera Contracts, NFC Foreground Dispatch, native
+  Android-Standortdienste (`LocationManager`) und Scoped Storage MediaStore APIs
 
 - **Unterstützte Geräte**: Android Smartphones und Tablets
 

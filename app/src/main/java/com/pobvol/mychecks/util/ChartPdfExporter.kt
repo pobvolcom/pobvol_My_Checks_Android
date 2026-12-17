@@ -40,6 +40,7 @@ data class ChartPdfExportData(
     val dualSeries1Legend: String? = null,
     val dualSeries2Legend: String? = null,
     val dualLineChartData: List<Triple<String, Double, Double>> = emptyList(),
+    val extraSingleLineCharts: List<Pair<String, List<Pair<String, Double>>>> = emptyList(),
     val noSubmissionsText: String = "No submissions recorded yet.",
     val noAnswersText: String = "No submission answers recorded.",
     val footerText: String = "",
@@ -337,6 +338,31 @@ object ChartPdfExporter {
                     preferredLang = data.preferredLang,
                 )
             }
+            y += dualCardHeight + 14f
+        }
+
+        // 4. Any additional selected numeric/formula series beyond the first two
+        data.extraSingleLineCharts.forEach { (extraTitle, extraData) ->
+            val extraCardHeight = if (extraData.isEmpty()) 72f else 215f
+            ensureSpace(extraCardHeight)
+            drawCardContainer(canvas, y, extraCardHeight)
+            drawCardTitle(canvas, extraTitle, y + 22f)
+            if (extraData.isEmpty()) {
+                drawEmptyMessage(canvas, data.noAnswersText, MARGIN_H + 14f, y + 48f)
+            } else {
+                drawSingleSeriesLineChart(
+                    canvas = canvas,
+                    rect = RectF(
+                        MARGIN_H + 12f,
+                        y + 32f,
+                        PAGE_WIDTH - MARGIN_H - 12f,
+                        y + extraCardHeight - 10f
+                    ),
+                    data = extraData,
+                    preferredLang = data.preferredLang,
+                )
+            }
+            y += extraCardHeight + 14f
         }
 
         drawPageFooter()

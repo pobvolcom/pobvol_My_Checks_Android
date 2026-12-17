@@ -11,6 +11,8 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -26,6 +28,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Analytics
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -67,6 +70,7 @@ import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.util.ChartPdfExportData
 import com.pobvol.mychecks.util.ChartPdfExporter
 import com.pobvol.mychecks.util.DateUtil
+import com.pobvol.mychecks.util.FormulaUtil
 import com.pobvol.mychecks.util.PdfExporter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -254,7 +258,7 @@ private fun formatMillisDateRange(millis: Long, preferredLang: String): String {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun ChecklistChartScreen(
     checklist: ChecklistEntity,
@@ -287,7 +291,22 @@ fun ChecklistChartScreen(
     }
     val submissions = filteredSubmissions
     val questions = uiState.questionsForSelectedChecklist.filter { it.checklistid == checklist.id }
-    val numberQuestions = questions.filter { it.type.lowercase() == "number" }
+    val chartableQuestions = remember(questions) {
+        questions
+            .filter {
+                it.type.equals("number", ignoreCase = true) ||
+                        it.type.equals("formula", ignoreCase = true)
+            }
+            .sortedBy { it.sortno }
+    }
+    var selectedQuestionIds by remember(checklist.id, chartableQuestions) {
+        mutableStateOf(
+            chartableQuestions.filter { it.showInCharts }.map { it.id }.toSet()
+        )
+    }
+    val numberQuestions = remember(chartableQuestions, selectedQuestionIds) {
+        chartableQuestions.filter { it.id in selectedQuestionIds }
+    }
 
     val submissionsPerPeriod = submissions.groupBy {
         formatSubmissionDate(it.date, preferredLang)
@@ -339,7 +358,7 @@ fun ChecklistChartScreen(
             filteredSubmissions.map { sub ->
                 val subAnswers = uiState.answers.filter { it.submissionid == sub.id }
                 val rawV1 = subAnswers.find { it.questionid == q1.id }?.value ?: ""
-                val v1 = rawV1.replace(',', '.').toDoubleOrNull() ?: 0.0
+                val v1 = FormulaUtil.extractNumericValue(rawV1) ?: 0.0
                 Pair(sub.date.ifBlank { "Sub #${sub.id}" }, v1)
             }
         }
@@ -352,9 +371,9 @@ fun ChecklistChartScreen(
             val q1 = numberQuestions[0]
             submissions.mapNotNull { sub ->
                 val subAnswers = uiState.answers.filter { it.submissionid == sub.id }
-                val v1 = subAnswers.find { it.questionid == q1.id }?.value
-                    ?.replace(',', '.')
-                    ?.toDoubleOrNull()
+                val v1 = FormulaUtil.extractNumericValue(
+                    subAnswers.find { it.questionid == q1.id }?.value
+                )
                 if (v1 != null) Pair(sub.date, v1) else null
             }
         }
@@ -368,17 +387,34 @@ fun ChecklistChartScreen(
             val q2 = numberQuestions[1]
             submissions.mapNotNull { sub ->
                 val subAnswers = uiState.answers.filter { it.submissionid == sub.id }
-                val v1 = subAnswers.find { it.questionid == q1.id }?.value
-                    ?.replace(',', '.')
-                    ?.toDoubleOrNull()
-                val v2 = subAnswers.find { it.questionid == q2.id }?.value
-                    ?.replace(',', '.')
-                    ?.toDoubleOrNull()
+                val v1 = FormulaUtil.extractNumericValue(
+                    subAnswers.find { it.questionid == q1.id }?.value
+                )
+                val v2 = FormulaUtil.extractNumericValue(
+                    subAnswers.find { it.questionid == q2.id }?.value
+                )
                 if (v1 != null || v2 != null) {
                     Triple(sub.date, v1 ?: 0.0, v2 ?: 0.0)
                 } else {
                     null
                 }
+            }
+        }
+    }
+
+    val extraSingleLineSeries = remember(submissions, uiState.answers, numberQuestions) {
+        if (numberQuestions.size <= 2) {
+            emptyList()
+        } else {
+            numberQuestions.drop(2).map { extraQuestion ->
+                val data = submissions.mapNotNull { sub ->
+                    val subAnswers = uiState.answers.filter { it.submissionid == sub.id }
+                    val v = FormulaUtil.extractNumericValue(
+                        subAnswers.find { it.questionid == extraQuestion.id }?.value
+                    )
+                    if (v != null) Pair(sub.date, v) else null
+                }
+                Pair(extraQuestion, data)
             }
         }
     }
@@ -436,6 +472,9 @@ fun ChecklistChartScreen(
                                     null
                                 },
                                 dualLineChartData = dualSeriesLineData,
+                                extraSingleLineCharts = extraSingleLineSeries.map { (q, data) ->
+                                    "$numericValueLabel: ${q.title}" to data
+                                },
                                 noSubmissionsText = noSubmissionsText,
                                 noAnswersText = noAnswersText,
                                 footerText = uiState.userSettings.pdfFooterText,
@@ -505,6 +544,58 @@ fun ChecklistChartScreen(
                             label = { Text(label) },
                             shape = RoundedCornerShape(12.dp),
                         )
+                    }
+                }
+            }
+
+            // Numeric / Formula Series Selector
+            if (chartableQuestions.isNotEmpty()) {
+                item {
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.chart_select_series),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        FlowRow(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            chartableQuestions.forEach { q ->
+                                val isSelected = q.id in selectedQuestionIds
+                                FilterChip(
+                                    selected = isSelected,
+                                    onClick = {
+                                        selectedQuestionIds = if (isSelected) {
+                                            selectedQuestionIds - q.id
+                                        } else {
+                                            selectedQuestionIds + q.id
+                                        }
+                                    },
+                                    leadingIcon = if (isSelected) {
+                                        {
+                                            Icon(
+                                                imageVector = Icons.Rounded.Check,
+                                                contentDescription = null,
+                                                modifier = Modifier.size(16.dp),
+                                            )
+                                        }
+                                    } else null,
+                                    label = {
+                                        Text(
+                                            text = q.title,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    },
+                                    shape = RoundedCornerShape(12.dp),
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -660,6 +751,42 @@ fun ChecklistChartScreen(
                             } else {
                                 DualSeriesLineChart(
                                     data = dualSeriesLineData,
+                                    isDarkTheme = isDarkTheme,
+                                    chartTimeMode = chartTimeMode,
+                                    preferredLang = preferredLang
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 4. Additional selected numeric/formula series beyond the first two
+            extraSingleLineSeries.forEach { (extraQuestion, extraData) ->
+                item(key = "extra_chart_${extraQuestion.id}") {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                    ) {
+                        Column(modifier = Modifier.padding(16.dp)) {
+                            Text(
+                                text = "$numericValueLabel: ${extraQuestion.title}",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                            )
+                            Spacer(modifier = Modifier.height(16.dp))
+
+                            if (extraData.isEmpty()) {
+                                Text(
+                                    text = noAnswersText,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            } else {
+                                SingleSeriesLineChart(
+                                    data = extraData,
                                     isDarkTheme = isDarkTheme,
                                     chartTimeMode = chartTimeMode,
                                     preferredLang = preferredLang

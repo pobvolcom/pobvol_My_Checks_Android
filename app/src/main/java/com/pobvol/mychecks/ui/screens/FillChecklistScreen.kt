@@ -6,10 +6,10 @@ package com.pobvol.mychecks.ui.screens
 
 import android.Manifest
 import android.content.pm.PackageManager
-import android.util.Log
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -30,12 +31,17 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.HelpCenter
 import androidx.compose.material.icons.automirrored.rounded.Note
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.Calculate
 import androidx.compose.material.icons.rounded.CalendarToday
 import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.Cancel
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.Map
+import androidx.compose.material.icons.rounded.MyLocation
 import androidx.compose.material.icons.rounded.QrCodeScanner
+import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Upload
 import androidx.compose.material3.AssistChip
@@ -45,6 +51,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DropdownMenu
@@ -64,11 +71,19 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TimeInput
+import androidx.compose.material3.TimePicker
+import androidx.compose.material3.TimePickerDialog
+import androidx.compose.material3.TimePickerDialogDefaults
+import androidx.compose.material3.TimePickerDisplayMode
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -100,6 +115,9 @@ import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.ui.components.QrCodeScannerDialog
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
 import com.pobvol.mychecks.util.DateUtil
+import com.pobvol.mychecks.util.FormulaUtil
+import com.pobvol.mychecks.util.LocationError
+import com.pobvol.mychecks.util.LocationUtil
 import com.pobvol.mychecks.util.PdfExporter
 import com.pobvol.mychecks.util.UrlUtil
 import java.io.File
@@ -174,14 +192,60 @@ fun FillChecklistScreen(
                 answersMap.putAll(uiState.deepLinkPrefilledAnswers)
             }
             uiState.questionsForSelectedChecklist.forEach { q ->
-                if (q.type.lowercase() == "combobox") {
-                    val options = q.options?.split(",")?.map { it.trim() }?.filter { it.isNotBlank() } ?: emptyList()
-                    if (options.isNotEmpty()) {
-                        val current = answersMap[q.id] ?: AnswerInput()
-                        if (current.value.isBlank()) {
-                            answersMap[q.id] = current.copy(value = options.first())
+                when (q.type.lowercase()) {
+                    "combobox" -> {
+                        val options =
+                            q.options?.split(",")?.map { it.trim() }?.filter { it.isNotBlank() }
+                                ?: emptyList()
+                        if (options.isNotEmpty()) {
+                            val current = answersMap[q.id] ?: AnswerInput()
+                            if (current.value.isBlank()) {
+                                answersMap[q.id] = current.copy(value = options.first())
+                            }
                         }
                     }
+
+                    "number" -> {
+                        val defaultVal = q.options?.trim().orEmpty()
+                        if (defaultVal.isNotBlank()) {
+                            val current = answersMap[q.id] ?: AnswerInput()
+                            if (current.value.isBlank()) {
+                                answersMap[q.id] = current.copy(value = defaultVal)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    val nonFormulaQuestionIds = remember(uiState.questionsForSelectedChecklist) {
+        uiState.questionsForSelectedChecklist
+            .filterNot { it.type.equals("formula", ignoreCase = true) }
+            .map { it.id }
+    }
+    val formulaInputsSnapshot =
+        nonFormulaQuestionIds.map { id -> id to (answersMap[id]?.value ?: "") }
+    LaunchedEffect(
+        uiState.questionsForSelectedChecklist,
+        uiState.userSettings.preferredLanguage,
+        formulaInputsSnapshot,
+    ) {
+        if (uiState.questionsForSelectedChecklist.any {
+                it.type.equals(
+                    "formula",
+                    ignoreCase = true
+                )
+            }) {
+            val evaluated = FormulaUtil.evaluateAllFormulas(
+                questions = uiState.questionsForSelectedChecklist,
+                answerValues = answersMap.mapValues { it.value.value },
+                preferredLang = uiState.userSettings.preferredLanguage,
+            )
+            evaluated.forEach { (qId, computedValue) ->
+                val current = answersMap[qId] ?: AnswerInput()
+                if (current.value != computedValue) {
+                    answersMap[qId] = current.copy(value = computedValue)
                 }
             }
         }
@@ -705,6 +769,7 @@ fun FillChecklistScreen(
 }
 
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AnswerQuestionItem(
     question: ChecklistQuestionEntity,
@@ -749,15 +814,33 @@ fun AnswerQuestionItem(
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f),
                 )
-                AssistChip(
-                    onClick = {},
-                    label = { Text(if (question.required) stringResource(R.string.required) else stringResource(R.string.optional)) },
-                    colors = AssistChipDefaults.assistChipColors(
-                        containerColor = if (question.required) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.tertiaryContainer,
-                        labelColor = if (question.required) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onTertiaryContainer,
-                    ),
-                    shape = RoundedCornerShape(12.dp),
-                )
+                if (question.type.equals("formula", ignoreCase = true)) {
+                    AssistChip(
+                        onClick = {},
+                        label = { Text(stringResource(R.string.answer_type_formula)) },
+                        colors = AssistChipDefaults.assistChipColors(
+                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                            labelColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                        ),
+                        shape = RoundedCornerShape(12.dp),
+                    )
+                } else {
+                    AssistChip(
+                        onClick = {},
+                        label = {
+                            Text(
+                                if (question.required) stringResource(R.string.required) else stringResource(
+                                    R.string.optional
+                                )
+                            )
+                        },
+                        colors = AssistChipDefaults.assistChipColors(
+                            containerColor = if (question.required) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.tertiaryContainer,
+                            labelColor = if (question.required) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onTertiaryContainer,
+                        ),
+                        shape = RoundedCornerShape(12.dp),
+                    )
+                }
             }
 
             if (!question.description.isNullOrBlank()) {
@@ -901,69 +984,73 @@ fun AnswerQuestionItem(
                     val displayDate = remember(currentAnswer, preferredLang) {
                         DateUtil.formatDateForDisplay(currentAnswer, preferredLang)
                     }
+                    var showDatePicker by remember { mutableStateOf(false) }
 
-                    fun openDatePicker() {
-                        try {
-                            val cal = Calendar.getInstance()
+                    if (showDatePicker) {
+                        val initialDateMillis = remember(currentAnswer, preferredLang) {
+                            val localCal = Calendar.getInstance()
+                            var year = localCal.get(Calendar.YEAR)
+                            var month = localCal.get(Calendar.MONTH) + 1
+                            var day = localCal.get(Calendar.DAY_OF_MONTH)
                             if (currentAnswer.isNotBlank()) {
                                 val iso = DateUtil.toIsoDate(currentAnswer, preferredLang)
                                 val parts = iso.split("-")
                                 if (parts.size >= 3) {
-                                    parts[0].toIntOrNull()
-                                        ?.let { cal.set(Calendar.YEAR, it) }
-                                    parts[1].toIntOrNull()?.let {
-                                        cal.set(
-                                            Calendar.MONTH,
-                                            (it - 1).coerceIn(0, 11)
-                                        )
-                                    }
-                                    parts[2].toIntOrNull()
-                                        ?.let { cal.set(Calendar.DAY_OF_MONTH, it) }
+                                    parts[0].toIntOrNull()?.let { year = it }
+                                    parts[1].toIntOrNull()?.takeIf { it in 1..12 }
+                                        ?.let { month = it }
+                                    parts[2].toIntOrNull()?.takeIf { it in 1..31 }
+                                        ?.let { day = it }
                                 }
                             }
-                            android.app.DatePickerDialog(
-                                context,
-                                { _, y, m, d ->
-                                    val isoDate = String.format(
-                                        Locale.US,
-                                        "%04d-%02d-%02d",
-                                        y,
-                                        m + 1,
-                                        d
-                                    )
-                                    onAnswerChanged(isoDate)
-                                },
-                                cal.get(Calendar.YEAR),
-                                cal.get(Calendar.MONTH),
-                                cal.get(Calendar.DAY_OF_MONTH)
-                            ).show()
-                        } catch (e: Exception) {
-                            try {
-                                val cal = Calendar.getInstance()
-                                android.app.DatePickerDialog(
-                                    context,
-                                    { _, y, m, d ->
+                            Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+                                clear()
+                                set(year, month - 1, day)
+                            }.timeInMillis
+                        }
+                        val datePickerState = rememberDatePickerState(
+                            initialSelectedDateMillis = initialDateMillis,
+                        )
+
+                        DatePickerDialog(
+                            onDismissRequest = { showDatePicker = false },
+                            confirmButton = {
+                                TextButton(
+                                    onClick = {
+                                        val selectedMillis =
+                                            datePickerState.selectedDateMillis ?: initialDateMillis
+                                        val utcCal =
+                                            Calendar.getInstance(TimeZone.getTimeZone("UTC"))
+                                                .apply {
+                                                    timeInMillis = selectedMillis
+                                                }
                                         val isoDate = String.format(
                                             Locale.US,
                                             "%04d-%02d-%02d",
-                                            y,
-                                            m + 1,
-                                            d
+                                            utcCal.get(Calendar.YEAR),
+                                            utcCal.get(Calendar.MONTH) + 1,
+                                            utcCal.get(Calendar.DAY_OF_MONTH),
                                         )
                                         onAnswerChanged(isoDate)
-                                    },
-                                    cal.get(Calendar.YEAR),
-                                    cal.get(Calendar.MONTH),
-                                    cal.get(Calendar.DAY_OF_MONTH)
-                                ).show()
-                            } catch (_: Exception) {
-                            }
+                                        showDatePicker = false
+                                    }
+                                ) {
+                                    Text(stringResource(android.R.string.ok))
+                                }
+                            },
+                            dismissButton = {
+                                TextButton(onClick = { showDatePicker = false }) {
+                                    Text(stringResource(R.string.cancel))
+                                }
+                            },
+                        ) {
+                            DatePicker(state = datePickerState)
                         }
                     }
 
                     Box(modifier = Modifier
                         .fillMaxWidth()
-                        .clickable { openDatePicker() }) {
+                        .clickable { showDatePicker = true }) {
                         OutlinedTextField(
                             value = displayDate,
                             onValueChange = {},
@@ -971,7 +1058,7 @@ fun AnswerQuestionItem(
                             enabled = false,
                             label = { Text(stringResource(R.string.answer_type_date)) },
                             trailingIcon = {
-                                IconButton(onClick = { openDatePicker() }) {
+                                IconButton(onClick = { showDatePicker = true }) {
                                     Icon(
                                         imageVector = Icons.Rounded.CalendarToday,
                                         contentDescription = stringResource(R.string.answer_type_date),
@@ -995,97 +1082,202 @@ fun AnswerQuestionItem(
                     val displayDateTime = remember(currentAnswer, preferredLang) {
                         DateUtil.formatDateTimeForDisplay(currentAnswer, preferredLang)
                     }
+                    var showDatePicker by remember { mutableStateOf(false) }
+                    var showTimePicker by remember { mutableStateOf(false) }
+                    var pendingYear by remember { mutableIntStateOf(0) }
+                    var pendingMonth by remember { mutableIntStateOf(1) }
+                    var pendingDay by remember { mutableIntStateOf(1) }
 
-                    fun openDateTimePicker() {
-                        try {
-                            val cal = Calendar.getInstance()
-                            var initHour = cal.get(Calendar.HOUR_OF_DAY)
-                            var initMinute = cal.get(Calendar.MINUTE)
-
+                    if (showDatePicker) {
+                        val initialDateMillis = remember(currentAnswer) {
+                            val localCal = Calendar.getInstance()
+                            var year = localCal.get(Calendar.YEAR)
+                            var month = localCal.get(Calendar.MONTH) + 1
+                            var day = localCal.get(Calendar.DAY_OF_MONTH)
                             if (currentAnswer.isNotBlank()) {
-                                val parts = currentAnswer.trim().split(Regex("[- ]"))
-                                if (parts.size >= 5) {
-                                    parts[0].toIntOrNull()
-                                        ?.let { cal.set(Calendar.YEAR, it) }
-                                    parts[1].toIntOrNull()?.let {
-                                        cal.set(
-                                            Calendar.MONTH,
-                                            (it - 1).coerceIn(0, 11)
-                                        )
-                                    }
-                                    parts[2].toIntOrNull()
-                                        ?.let { cal.set(Calendar.DAY_OF_MONTH, it) }
-                                    parts[3].toIntOrNull()?.let { initHour = it }
-                                    parts[4].toIntOrNull()?.let { initMinute = it }
+                                val parts = currentAnswer.trim()
+                                    .split(Regex("[-T: ]"))
+                                    .filter { it.isNotBlank() }
+                                if (parts.size >= 3) {
+                                    parts[0].toIntOrNull()?.let { year = it }
+                                    parts[1].toIntOrNull()?.takeIf { it in 1..12 }
+                                        ?.let { month = it }
+                                    parts[2].toIntOrNull()?.takeIf { it in 1..31 }
+                                        ?.let { day = it }
                                 }
                             }
+                            Calendar.getInstance(TimeZone.getTimeZone("UTC")).apply {
+                                clear()
+                                set(year, month - 1, day)
+                            }.timeInMillis
+                        }
+                        val datePickerState = rememberDatePickerState(
+                            initialSelectedDateMillis = initialDateMillis,
+                        )
 
-                            android.app.DatePickerDialog(
-                                context,
-                                { _, y, m, d ->
-                                    try {
-                                        android.app.TimePickerDialog(
-                                            context,
-                                            { _, hr, min ->
-                                                val isoDateTime = String.format(
-                                                    Locale.US,
-                                                    "%04d-%02d-%02d-%02d-%02d",
-                                                    y,
-                                                    m + 1,
-                                                    d,
-                                                    hr,
-                                                    min
-                                                )
-                                                onAnswerChanged(isoDateTime)
-                                            },
-                                            initHour,
-                                            initMinute,
-                                            true
-                                        ).show()
-                                    } catch (e: Exception) {
-                                        Log.e(
-                                            "FillChecklistScreen",
-                                            "Error showing TimePickerDialog",
-                                            e
-                                        )
+                        DatePickerDialog(
+                            onDismissRequest = { showDatePicker = false },
+                            confirmButton = {
+                                TextButton(
+                                    onClick = {
+                                        val selectedMillis =
+                                            datePickerState.selectedDateMillis ?: initialDateMillis
+                                        val utcCal =
+                                            Calendar.getInstance(TimeZone.getTimeZone("UTC"))
+                                                .apply {
+                                                    timeInMillis = selectedMillis
+                                                }
+                                        pendingYear = utcCal.get(Calendar.YEAR)
+                                        pendingMonth = utcCal.get(Calendar.MONTH) + 1
+                                        pendingDay = utcCal.get(Calendar.DAY_OF_MONTH)
+                                        showDatePicker = false
+                                        showTimePicker = true
                                     }
-                                },
-                                cal.get(Calendar.YEAR),
-                                cal.get(Calendar.MONTH),
-                                cal.get(Calendar.DAY_OF_MONTH)
-                            ).show()
-                        } catch (e: Exception) {
-                            Log.e("FillChecklistScreen", "Failed to show DateTimePicker", e)
+                                ) {
+                                    Text(stringResource(android.R.string.ok))
+                                }
+                            },
+                            dismissButton = {
+                                TextButton(onClick = { showDatePicker = false }) {
+                                    Text(stringResource(R.string.cancel))
+                                }
+                            },
+                        ) {
+                            DatePicker(state = datePickerState)
                         }
                     }
 
-                    Box(modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable { openDateTimePicker() }) {
-                        OutlinedTextField(
-                            value = displayDateTime,
-                            onValueChange = {},
-                            readOnly = true,
-                            enabled = false,
-                            label = { Text(stringResource(R.string.answer_type_date_time)) },
-                            trailingIcon = {
-                                IconButton(onClick = { openDateTimePicker() }) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.Schedule,
-                                        contentDescription = stringResource(R.string.answer_type_date_time),
-                                        tint = MaterialTheme.colorScheme.primary
-                                    )
+                    if (showTimePicker) {
+                        val (initHour, initMinute) = remember(currentAnswer) {
+                            val localCal = Calendar.getInstance()
+                            var hour = localCal.get(Calendar.HOUR_OF_DAY)
+                            var minute = localCal.get(Calendar.MINUTE)
+                            if (currentAnswer.isNotBlank()) {
+                                val parts = currentAnswer.trim()
+                                    .split(Regex("[-T: ]"))
+                                    .filter { it.isNotBlank() }
+                                if (parts.size >= 5) {
+                                    parts[3].toIntOrNull()?.takeIf { it in 0..23 }
+                                        ?.let { hour = it }
+                                    parts[4].toIntOrNull()?.takeIf { it in 0..59 }
+                                        ?.let { minute = it }
+                                }
+                            }
+                            Pair(hour, minute)
+                        }
+                        val is24Hour = !preferredLang.startsWith("en", ignoreCase = true)
+                        val timePickerState = rememberTimePickerState(
+                            initialHour = initHour,
+                            initialMinute = initMinute,
+                            is24Hour = is24Hour,
+                        )
+                        var displayMode by remember {
+                            mutableStateOf(TimePickerDisplayMode.Picker)
+                        }
+
+                        TimePickerDialog(
+                            onDismissRequest = { showTimePicker = false },
+                            title = { TimePickerDialogDefaults.Title(displayMode = displayMode) },
+                            modeToggleButton = {
+                                TimePickerDialogDefaults.DisplayModeToggle(
+                                    onDisplayModeChange = {
+                                        displayMode =
+                                            if (displayMode == TimePickerDisplayMode.Picker) {
+                                                TimePickerDisplayMode.Input
+                                            } else {
+                                                TimePickerDisplayMode.Picker
+                                            }
+                                    },
+                                    displayMode = displayMode,
+                                )
+                            },
+                            confirmButton = {
+                                TextButton(
+                                    onClick = {
+                                        val isoDateTime = String.format(
+                                            Locale.US,
+                                            "%04d-%02d-%02d-%02d-%02d",
+                                            pendingYear,
+                                            pendingMonth,
+                                            pendingDay,
+                                            timePickerState.hour,
+                                            timePickerState.minute,
+                                        )
+                                        onAnswerChanged(isoDateTime)
+                                        showTimePicker = false
+                                    }
+                                ) {
+                                    Text(stringResource(android.R.string.ok))
                                 }
                             },
-                            colors = OutlinedTextFieldDefaults.colors(
-                                disabledTextColor = MaterialTheme.colorScheme.onSurface,
-                                disabledBorderColor = MaterialTheme.colorScheme.outline,
-                                disabledLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                disabledTrailingIconColor = MaterialTheme.colorScheme.primary,
-                            ),
+                            dismissButton = {
+                                TextButton(onClick = { showTimePicker = false }) {
+                                    Text(stringResource(R.string.cancel))
+                                }
+                            },
+                        ) {
+                            if (displayMode == TimePickerDisplayMode.Picker) {
+                                TimePicker(state = timePickerState)
+                            } else {
+                                TimeInput(state = timePickerState)
+                            }
+                        }
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clickable { showDatePicker = true },
+                        ) {
+                            OutlinedTextField(
+                                value = displayDateTime,
+                                onValueChange = {},
+                                readOnly = true,
+                                enabled = false,
+                                label = { Text(stringResource(R.string.answer_type_date_time)) },
+                                trailingIcon = {
+                                    IconButton(onClick = { showDatePicker = true }) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.Schedule,
+                                            contentDescription = stringResource(R.string.answer_type_date_time),
+                                            tint = MaterialTheme.colorScheme.primary
+                                        )
+                                    }
+                                },
+                                colors = OutlinedTextFieldDefaults.colors(
+                                    disabledTextColor = MaterialTheme.colorScheme.onSurface,
+                                    disabledBorderColor = MaterialTheme.colorScheme.outline,
+                                    disabledLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    disabledTrailingIconColor = MaterialTheme.colorScheme.primary,
+                                ),
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+
+                        FilledTonalButton(
+                            onClick = {
+                                val now = Calendar.getInstance()
+                                val isoDateTime = String.format(
+                                    Locale.US,
+                                    "%04d-%02d-%02d-%02d-%02d",
+                                    now.get(Calendar.YEAR),
+                                    now.get(Calendar.MONTH) + 1,
+                                    now.get(Calendar.DAY_OF_MONTH),
+                                    now.get(Calendar.HOUR_OF_DAY),
+                                    now.get(Calendar.MINUTE),
+                                )
+                                onAnswerChanged(isoDateTime)
+                            },
                             shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.fillMaxWidth(),
-                        )
+                        ) {
+                            Text(stringResource(R.string.now))
+                        }
                     }
                 }
 
@@ -1185,6 +1377,207 @@ fun AnswerQuestionItem(
                     }
                 }
 
+                "gps" -> {
+                    var isLoadingGps by remember { mutableStateOf(false) }
+                    var gpsError by remember { mutableStateOf<LocationError?>(null) }
+                    var cancelGpsRequest by remember { mutableStateOf<(() -> Unit)?>(null) }
+                    val coordinates = remember(currentAnswer) {
+                        LocationUtil.extractCoordinates(currentAnswer)
+                    }
+
+                    DisposableEffect(Unit) {
+                        onDispose {
+                            cancelGpsRequest?.invoke()
+                            cancelGpsRequest = null
+                        }
+                    }
+
+                    fun startGpsLookup() {
+                        gpsError = null
+                        isLoadingGps = true
+                        cancelGpsRequest?.invoke()
+                        cancelGpsRequest = LocationUtil.requestCurrentLocation(
+                            context = context,
+                            onSuccess = { location ->
+                                isLoadingGps = false
+                                cancelGpsRequest = null
+                                gpsError = null
+                                onAnswerChanged(LocationUtil.formatCoordinates(location))
+                            },
+                            onError = { error ->
+                                isLoadingGps = false
+                                cancelGpsRequest = null
+                                gpsError = error
+                            },
+                        )
+                    }
+
+                    val locationPermissionLauncher = rememberLauncherForActivityResult(
+                        contract = ActivityResultContracts.RequestMultiplePermissions(),
+                    ) { permissions ->
+                        val granted =
+                            permissions[Manifest.permission.ACCESS_FINE_LOCATION] == true ||
+                                    permissions[Manifest.permission.ACCESS_COARSE_LOCATION] == true
+                        if (granted) {
+                            startGpsLookup()
+                        } else {
+                            gpsError = LocationError.PERMISSION_DENIED
+                        }
+                    }
+
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedTextField(
+                            value = currentAnswer,
+                            onValueChange = {
+                                if (it.length <= 1000) {
+                                    gpsError = null
+                                    onAnswerChanged(it)
+                                }
+                            },
+                            label = { Text(stringResource(R.string.answer_type_gps)) },
+                            placeholder = { Text(stringResource(R.string.gps_coordinates_placeholder)) },
+                            singleLine = false,
+                            minLines = 1,
+                            maxLines = 3,
+                            trailingIcon = if (coordinates != null) {
+                                {
+                                    IconButton(
+                                        onClick = {
+                                            LocationUtil.openInMaps(
+                                                context,
+                                                coordinates.first,
+                                                coordinates.second,
+                                            )
+                                        }
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.Map,
+                                            contentDescription = stringResource(R.string.open_in_map),
+                                            tint = MaterialTheme.colorScheme.primary,
+                                        )
+                                    }
+                                }
+                            } else null,
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+
+                        gpsError?.let { error ->
+                            val errorText = when (error) {
+                                LocationError.PERMISSION_DENIED ->
+                                    stringResource(R.string.gps_permission_denied)
+
+                                LocationError.LOCATION_DISABLED ->
+                                    stringResource(R.string.gps_location_disabled)
+
+                                LocationError.UNAVAILABLE ->
+                                    stringResource(R.string.gps_location_unavailable)
+                            }
+                            Text(
+                                text = errorText,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.error,
+                            )
+                        }
+
+                        if (coordinates != null) {
+                            FilledTonalButton(
+                                onClick = {
+                                    LocationUtil.openInMaps(
+                                        context,
+                                        coordinates.first,
+                                        coordinates.second,
+                                    )
+                                },
+                                shape = RoundedCornerShape(12.dp),
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Map,
+                                    contentDescription = null,
+                                    modifier = Modifier.padding(end = 8.dp),
+                                )
+                                Text(stringResource(R.string.open_in_map))
+                            }
+                        }
+
+                        Button(
+                            onClick = {
+                                if (isLoadingGps) {
+                                    cancelGpsRequest?.invoke()
+                                    cancelGpsRequest = null
+                                    isLoadingGps = false
+                                } else if (LocationUtil.hasLocationPermission(context)) {
+                                    startGpsLookup()
+                                } else {
+                                    locationPermissionLauncher.launch(
+                                        arrayOf(
+                                            Manifest.permission.ACCESS_FINE_LOCATION,
+                                            Manifest.permission.ACCESS_COARSE_LOCATION,
+                                        )
+                                    )
+                                }
+                            },
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            if (isLoadingGps) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier
+                                        .padding(end = 8.dp)
+                                        .size(18.dp),
+                                    strokeWidth = 2.dp,
+                                    color = MaterialTheme.colorScheme.onPrimary,
+                                )
+                                Text(stringResource(R.string.getting_gps_position))
+                            } else {
+                                Icon(
+                                    imageVector = Icons.Rounded.MyLocation,
+                                    contentDescription = null,
+                                    modifier = Modifier.padding(end = 8.dp),
+                                )
+                                Text(stringResource(R.string.get_gps_button))
+                            }
+                        }
+                    }
+                }
+
+                "formula" -> {
+                    OutlinedTextField(
+                        value = currentAnswer.ifBlank { "—" },
+                        onValueChange = {},
+                        readOnly = true,
+                        enabled = false,
+                        label = { Text(stringResource(R.string.answer_type_formula)) },
+                        supportingText = if (currentAnswer.isBlank()) {
+                            { Text(stringResource(R.string.formula_auto_calculated)) }
+                        } else null,
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Rounded.Calculate,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                            )
+                        },
+                        textStyle = MaterialTheme.typography.titleMedium.copy(
+                            fontWeight = FontWeight.Bold,
+                        ),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            disabledTextColor = if (currentAnswer.isBlank()) {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            } else {
+                                MaterialTheme.colorScheme.primary
+                            },
+                            disabledBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f),
+                            disabledLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            disabledSupportingTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                            disabledLeadingIconColor = MaterialTheme.colorScheme.primary,
+                        ),
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+
                 else -> { // text
                     var answerTextBlockMenuExpanded by remember { mutableStateOf(false) }
 
@@ -1276,424 +1669,343 @@ fun AnswerQuestionItem(
                 }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            val hasExtras = currentNotes.isNotBlank() || !currentImageUri.isNullOrBlank()
+            var isExtrasExpanded by rememberSaveable(question.id) { mutableStateOf(false) }
+            val showExtras = hasExtras || isExtrasExpanded
 
-            var textBlockMenuExpanded by remember { mutableStateOf(false) }
-
-            OutlinedTextField(
-                value = currentNotes,
-                onValueChange = { if (it.length <= 1000) onNotesChanged(it) },
-                label = { Text(stringResource(R.string.answer_notes_optional)) },
-                supportingText = { Text("${currentNotes.length} / 1000") },
-                singleLine = false,
-                minLines = 2,
-                maxLines = 6,
-                trailingIcon = {
-                    Box {
-                        IconButton(onClick = { textBlockMenuExpanded = true }) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.Note,
-                                contentDescription = stringResource(R.string.text_blocks),
-                                tint = if (textBlocks.isNotEmpty()) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(
-                                    alpha = 0.6f
-                                ),
-                            )
-                        }
-                        if (textBlockMenuExpanded) {
-                            DropdownMenu(
-                                expanded = true,
-                                onDismissRequest = { textBlockMenuExpanded = false },
-                                properties = PopupProperties(focusable = false)
-                            ) {
-                                if (textBlocks.isEmpty()) {
-                                    DropdownMenuItem(
-                                        text = { Text(stringResource(R.string.no_text_blocks_recorded)) },
-                                        onClick = { textBlockMenuExpanded = false },
-                                    )
-                                } else {
-                                    textBlocks.forEachIndexed { index, block ->
-                                        if (index > 0) {
-                                            HorizontalDivider(
-                                                modifier = Modifier.padding(
-                                                    horizontal = 8.dp,
-                                                    vertical = 4.dp
-                                                ),
-                                                color = MaterialTheme.colorScheme.outlineVariant,
-                                            )
-                                        }
-                                        DropdownMenuItem(
-                                            text = {
-                                                Text(
-                                                    text = block.text,
-                                                    maxLines = 3,
-                                                    overflow = TextOverflow.Ellipsis,
-                                                    style = MaterialTheme.typography.bodyMedium,
-                                                )
-                                            },
-                                            onClick = {
-                                                textBlockMenuExpanded = false
-                                                val updatedNotes =
-                                                    if (currentNotes.isBlank()) block.text else "$currentNotes\n${block.text}"
-                                                onNotesChanged(updatedNotes.take(1000))
-                                            },
-                                            modifier = Modifier.padding(vertical = 4.dp),
-                                        )
-                                    }
-                                }
-                            }
-                        }
+            if (!showExtras) {
+                Spacer(modifier = Modifier.height(4.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.End,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    TextButton(
+                        onClick = { isExtrasExpanded = true },
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Add,
+                            contentDescription = stringResource(R.string.add_notes_or_picture),
+                            modifier = Modifier.size(18.dp),
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(
+                            text = stringResource(R.string.add_notes_or_picture),
+                            style = MaterialTheme.typography.labelMedium,
+                        )
                     }
-                },
-                shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.fillMaxWidth(),
+                }
+            }
+
+            AnimatedVisibility(visible = showExtras) {
+                AnswerExtrasSection(
+                    currentNotes = currentNotes,
+                    onNotesChanged = onNotesChanged,
+                    currentImageUri = currentImageUri,
+                    onImageChanged = onImageChanged,
+                    textBlocks = textBlocks,
+                    currentPictureSize = currentPictureSize,
+                    onPictureSizeChanged = onPictureSizeChanged,
+                    canCollapse = !hasExtras,
+                    onCollapse = { isExtrasExpanded = false },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun AnswerExtrasSection(
+    currentNotes: String,
+    onNotesChanged: (String) -> Unit,
+    currentImageUri: String?,
+    onImageChanged: (String?) -> Unit,
+    textBlocks: List<TextBlockEntity>,
+    currentPictureSize: String,
+    onPictureSizeChanged: (String) -> Unit,
+    canCollapse: Boolean,
+    onCollapse: () -> Unit,
+) {
+    val context = LocalContext.current
+    var textBlockMenuExpanded by remember { mutableStateOf(false) }
+    var tempCameraUri by rememberSaveable { mutableStateOf<String?>(null) }
+
+    val cameraLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { success ->
+            if (success && !tempCameraUri.isNullOrBlank()) {
+                onImageChanged(tempCameraUri)
+            }
+        }
+
+    val galleryLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+            if (uri != null) {
+                onImageChanged(uri.toString())
+            }
+        }
+
+    val permissionLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
+            if (isGranted) {
+                val photoFile =
+                    File(context.cacheDir, "camera_pic_${System.currentTimeMillis()}.jpg")
+                val uri = FileProvider.getUriForFile(
+                    context,
+                    "${context.packageName}.fileprovider",
+                    photoFile
+                )
+                tempCameraUri = uri.toString()
+                cameraLauncher.launch(uri)
+            }
+        }
+
+    fun launchCamera() {
+        if (ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.CAMERA
+            ) == PackageManager.PERMISSION_GRANTED
+        ) {
+            val photoFile = File(
+                context.cacheDir,
+                "camera_pic_${System.currentTimeMillis()}.jpg"
             )
+            val uri = FileProvider.getUriForFile(
+                context,
+                "${context.packageName}.fileprovider",
+                photoFile
+            )
+            tempCameraUri = uri.toString()
+            cameraLauncher.launch(uri)
+        } else {
+            permissionLauncher.launch(Manifest.permission.CAMERA)
+        }
+    }
 
-            Spacer(modifier = Modifier.height(12.dp))
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Spacer(modifier = Modifier.height(12.dp))
 
-            var tempCameraUri by rememberSaveable { mutableStateOf<String?>(null) }
-
-            val cameraLauncher =
-                rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { success ->
-                    if (success && !tempCameraUri.isNullOrBlank()) {
-                        onImageChanged(tempCameraUri)
-                    }
+        if (canCollapse) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                TextButton(
+                    onClick = onCollapse,
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Remove,
+                        contentDescription = stringResource(R.string.hide_notes_or_picture),
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text(
+                        text = stringResource(R.string.add_notes_or_picture),
+                        style = MaterialTheme.typography.labelMedium,
+                    )
                 }
+            }
+        }
 
-            val galleryLauncher =
-                rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
-                    if (uri != null) {
-                        onImageChanged(uri.toString())
-                    }
-                }
-
-            val permissionLauncher =
-                rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
-                    if (isGranted) {
-                        val photoFile =
-                            File(context.cacheDir, "camera_pic_${System.currentTimeMillis()}.jpg")
-                        val uri = FileProvider.getUriForFile(
-                            context,
-                            "${context.packageName}.fileprovider",
-                            photoFile
+        OutlinedTextField(
+            value = currentNotes,
+            onValueChange = { if (it.length <= 1000) onNotesChanged(it) },
+            label = { Text(stringResource(R.string.answer_notes_optional)) },
+            supportingText = { Text("${currentNotes.length} / 1000") },
+            singleLine = false,
+            minLines = 2,
+            maxLines = 6,
+            trailingIcon = {
+                Box {
+                    IconButton(onClick = { textBlockMenuExpanded = true }) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.Note,
+                            contentDescription = stringResource(R.string.text_blocks),
+                            tint = if (textBlocks.isNotEmpty()) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(
+                                alpha = 0.6f
+                            ),
                         )
-                        tempCameraUri = uri.toString()
-                        cameraLauncher.launch(uri)
                     }
-                }
-
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-
-                if (!currentImageUri.isNullOrBlank()) {
-
-                    //Picture (optionally)
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.picture_optional),
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                    }
-
-                    //Picture, Camera, Upload, Delete, Size S/M/L
-                    Column(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            verticalAlignment = Alignment.CenterVertically,
+                    if (textBlockMenuExpanded) {
+                        DropdownMenu(
+                            expanded = true,
+                            onDismissRequest = { textBlockMenuExpanded = false },
+                            properties = PopupProperties(focusable = false)
                         ) {
-                            val imageModel: Any = remember(currentImageUri) {
-                                if (currentImageUri.startsWith("content://") || currentImageUri.startsWith(
-                                        "file://"
+                            if (textBlocks.isEmpty()) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.no_text_blocks_recorded)) },
+                                    onClick = { textBlockMenuExpanded = false },
+                                )
+                            } else {
+                                textBlocks.forEachIndexed { index, block ->
+                                    if (index > 0) {
+                                        HorizontalDivider(
+                                            modifier = Modifier.padding(
+                                                horizontal = 8.dp,
+                                                vertical = 4.dp
+                                            ),
+                                            color = MaterialTheme.colorScheme.outlineVariant,
+                                        )
+                                    }
+                                    DropdownMenuItem(
+                                        text = {
+                                            Text(
+                                                text = block.text,
+                                                maxLines = 3,
+                                                overflow = TextOverflow.Ellipsis,
+                                                style = MaterialTheme.typography.bodyMedium,
+                                            )
+                                        },
+                                        onClick = {
+                                            textBlockMenuExpanded = false
+                                            val updatedNotes =
+                                                if (currentNotes.isBlank()) block.text else "$currentNotes\n${block.text}"
+                                            onNotesChanged(updatedNotes.take(1000))
+                                        },
+                                        modifier = Modifier.padding(vertical = 4.dp),
                                     )
-                                ) {
-                                    currentImageUri
-                                } else {
-                                    PdfExporter.getPictureFile(context, currentImageUri)
-                                        ?: currentImageUri
-                                }
-                            }
-
-                            AsyncImage(
-                                model = imageModel,
-                                contentDescription = null,
-                                modifier = Modifier
-                                    .size(80.dp)
-                                    .clip(RoundedCornerShape(8.dp)),
-                                contentScale = ContentScale.Crop,
-                            )
-
-                            Column(
-                                verticalArrangement = Arrangement.spacedBy(4.dp),
-                            ) {
-                                Text(
-                                    text = "PDF Size:",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    fontWeight = FontWeight.SemiBold,
-                                )
-                                Row(
-                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                ) {
-                                    val sizes =
-                                        listOf("small" to "S", "medium" to "M", "large" to "L")
-                                    sizes.forEach { (sizeCode, sizeLabel) ->
-                                        val isSelected =
-                                            currentPictureSize.equals(sizeCode, ignoreCase = true)
-                                        FilterChip(
-                                            selected = isSelected,
-                                            onClick = { onPictureSizeChanged(sizeCode) },
-                                            label = {
-                                                Text(
-                                                    sizeLabel,
-                                                    style = MaterialTheme.typography.labelSmall
-                                                )
-                                            },
-                                        )
-                                    }
                                 }
                             }
                         }
-
-                        //Column (verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-
-                            //CAMERA
-                            IconButton(
-                                onClick =
-                                    {
-                                        if (ContextCompat.checkSelfPermission(
-                                                context,
-                                                Manifest.permission.CAMERA
-                                            ) == PackageManager.PERMISSION_GRANTED
-                                        ) {
-                                            val photoFile = File(
-                                                context.cacheDir,
-                                                "camera_pic_${System.currentTimeMillis()}.jpg"
-                                            )
-                                            val uri = FileProvider.getUriForFile(
-                                                context,
-                                                "${context.packageName}.fileprovider",
-                                                photoFile
-                                            )
-                                            tempCameraUri = uri.toString()
-                                            cameraLauncher.launch(uri)
-                                        } else {
-                                            permissionLauncher.launch(Manifest.permission.CAMERA)
-                                        }
-                                    }
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.CameraAlt,
-                                    contentDescription = stringResource(R.string.camera),
-                                    modifier = Modifier.weight(1f),
-                                    //modifier = Modifier.padding(end = 4.dp),
-                                )
-                            }
-
-                            //UPLOAD PICTURE
-                            IconButton(
-                                onClick =
-                                    {
-                                        galleryLauncher.launch("image/*")
-                                    }
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.Upload,
-                                    contentDescription = stringResource(R.string.upload),
-                                    modifier = Modifier.weight(1f),
-                                )
-                            }
-
-                            //DELETE PICTURE
-                            IconButton(
-                                onClick =
-                                    {
-                                        onImageChanged(null)
-                                    }
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.Delete,
-                                    contentDescription = stringResource(R.string.remove),
-                                    modifier = Modifier.weight(1f),
-                                )
-                            }
-
-                            /*
-                            Button(
-                                onClick = {
-                                    if (ContextCompat.checkSelfPermission(
-                                            context,
-                                            Manifest.permission.CAMERA
-                                        ) == PackageManager.PERMISSION_GRANTED
-                                    ) {
-                                        val photoFile = File(
-                                            context.cacheDir,
-                                            "camera_pic_${System.currentTimeMillis()}.jpg"
-                                        )
-                                        val uri = FileProvider.getUriForFile(
-                                            context,
-                                            "${context.packageName}.fileprovider",
-                                            photoFile
-                                        )
-                                        tempCameraUri = uri
-                                        cameraLauncher.launch(uri)
-                                    } else {
-                                        permissionLauncher.launch(Manifest.permission.CAMERA)
-                                    }
-                                },
-                                shape = RoundedCornerShape(8.dp),
-                            ) {
-                                Text(stringResource(R.string.take_photo))
-                            }
-
-                            Button(
-                                onClick = { galleryLauncher.launch("image/*") },
-                                shape = RoundedCornerShape(8.dp),
-                            ) {
-                                Text(stringResource(R.string.upload_image))
-                            }
-
-                             */
-                             */
-                        }
-
-                        // Spacer(modifier = Modifier.weight(1f))
-
-                        /*
-                        OutlinedButton(
-                            onClick = { onImageChanged(null) },
-                            shape = RoundedCornerShape(8.dp),
-                        ) {
-                            Text(stringResource(R.string.remove))
-                        }
-                        */
                     }
+                }
+            },
+            shape = RoundedCornerShape(12.dp),
+            modifier = Modifier.fillMaxWidth(),
+        )
 
-                } else {
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (!currentImageUri.isNullOrBlank()) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = stringResource(R.string.picture_optional),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                }
+
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        val imageModel: Any = remember(currentImageUri) {
+                            if (currentImageUri.startsWith("content://") || currentImageUri.startsWith(
+                                    "file://"
+                                )
+                            ) {
+                                currentImageUri
+                            } else {
+                                PdfExporter.getPictureFile(context, currentImageUri)
+                                    ?: currentImageUri
+                            }
+                        }
+
+                        AsyncImage(
+                            model = imageModel,
+                            contentDescription = null,
+                            modifier = Modifier
+                                .size(80.dp)
+                                .clip(RoundedCornerShape(8.dp)),
+                            contentScale = ContentScale.Crop,
+                        )
+
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Text(
+                                text = "PDF Size:",
+                                style = MaterialTheme.typography.bodySmall,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                val sizes =
+                                    listOf("small" to "S", "medium" to "M", "large" to "L")
+                                sizes.forEach { (sizeCode, sizeLabel) ->
+                                    val isSelected =
+                                        currentPictureSize.equals(sizeCode, ignoreCase = true)
+                                    FilterChip(
+                                        selected = isSelected,
+                                        onClick = { onPictureSizeChanged(sizeCode) },
+                                        label = {
+                                            Text(
+                                                sizeLabel,
+                                                style = MaterialTheme.typography.labelSmall
+                                            )
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                    }
 
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-
-                        //Picture (Optional)
-                        Text(
-                            text = stringResource(R.string.picture_optional),
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-
-                        //CAMERA
-                        IconButton(
-                            onClick =
-                                {
-                                    if (ContextCompat.checkSelfPermission(
-                                            context,
-                                            Manifest.permission.CAMERA
-                                        ) == PackageManager.PERMISSION_GRANTED
-                                    ) {
-                                        val photoFile = File(
-                                            context.cacheDir,
-                                            "camera_pic_${System.currentTimeMillis()}.jpg"
-                                        )
-                                        val uri = FileProvider.getUriForFile(
-                                            context,
-                                            "${context.packageName}.fileprovider",
-                                            photoFile
-                                        )
-                                        tempCameraUri = uri.toString()
-                                        cameraLauncher.launch(uri)
-                                    } else {
-                                        permissionLauncher.launch(Manifest.permission.CAMERA)
-                                    }
-                                }
-                        ) {
+                        IconButton(onClick = { launchCamera() }) {
                             Icon(
                                 imageVector = Icons.Rounded.CameraAlt,
                                 contentDescription = stringResource(R.string.camera),
-                                modifier = Modifier.weight(1f),
-                                //modifier = Modifier.padding(end = 4.dp),
                             )
                         }
 
-                        //UPLOAD PICTURE
-                        IconButton(
-                            onClick =
-                                {
-                                    galleryLauncher.launch("image/*")
-                                }
-                        ) {
+                        IconButton(onClick = { galleryLauncher.launch("image/*") }) {
                             Icon(
                                 imageVector = Icons.Rounded.Upload,
                                 contentDescription = stringResource(R.string.upload),
-                                modifier = Modifier.weight(1f),
                             )
                         }
 
-                        //CAMERA
-                        /*
-
-                        Button(
-                            onClick = {
-                                if (ContextCompat.checkSelfPermission(
-                                        context,
-                                        Manifest.permission.CAMERA
-                                    ) == PackageManager.PERMISSION_GRANTED
-                                ) {
-                                    val photoFile = File(
-                                        context.cacheDir,
-                                        "camera_pic_${System.currentTimeMillis()}.jpg"
-                                    )
-                                    val uri = FileProvider.getUriForFile(
-                                        context,
-                                        "${context.packageName}.fileprovider",
-                                        photoFile
-                                    )
-                                    tempCameraUri = uri
-                                    cameraLauncher.launch(uri)
-                                } else {
-                                    permissionLauncher.launch(Manifest.permission.CAMERA)
-                                }
-                            },
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.weight(1f),
-                        ) {
+                        IconButton(onClick = { onImageChanged(null) }) {
                             Icon(
-                                imageVector = Icons.Rounded.CameraAlt,
-                                contentDescription = null,
-                                modifier = Modifier.padding(end = 4.dp),
+                                imageVector = Icons.Rounded.Delete,
+                                contentDescription = stringResource(R.string.remove),
                             )
-                            //Text(stringResource(R.string.camera))
                         }
+                    }
+                }
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.picture_optional),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                    )
 
-                        //UPLOAD PICTURE
-                        Button(
-                            onClick = { galleryLauncher.launch("image/*") },
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.weight(1f),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Rounded.Upload,
-                                contentDescription = null,
-                                modifier = Modifier.padding(end = 4.dp),
-                            )
-                            //Text(stringResource(R.string.upload))
-                        }
+                    IconButton(onClick = { launchCamera() }) {
+                        Icon(
+                            imageVector = Icons.Rounded.CameraAlt,
+                            contentDescription = stringResource(R.string.camera),
+                        )
+                    }
 
-                         */
-                         */
+                    IconButton(onClick = { galleryLauncher.launch("image/*") }) {
+                        Icon(
+                            imageVector = Icons.Rounded.Upload,
+                            contentDescription = stringResource(R.string.upload),
+                        )
                     }
                 }
             }

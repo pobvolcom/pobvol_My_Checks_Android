@@ -131,6 +131,38 @@
     <string name="answer_type_multiselect">Multi-select</string>
     <string name="answer_type_nfc">NFC</string>
     <string name="answer_type_qr_code">QR Code</string>
+    <string name="answer_type_gps">GPS Coordinates</string>
+    <string name="gps_coordinates_placeholder">Enter or determine GPS coordinates</string>
+    <string name="get_gps_button">Get GPS Position</string>
+    <string name="getting_gps_position">Determining GPS position… (Tap to cancel)</string>
+    <string name="open_in_map">Open in Map</string>
+    <string name="msg_cannot_open_map">No map app available for these coordinates</string>
+    <string name="gps_permission_denied">Location permission is required to determine GPS coordinates.</string>
+    <string name="gps_location_disabled">Location services are disabled on this device.</string>
+    <string name="gps_location_unavailable">Could not determine GPS position. Please try again outdoors or enter manually.</string>
+    <string name="now">Now</string>
+    <string name="answer_type_formula">Calculation</string>
+    <string name="formula_operation_label">Calculation</string>
+    <string name="formula_op_sub">Difference (A − B)</string>
+    <string name="formula_op_add">Sum (A + B)</string>
+    <string name="formula_op_mul">Product (A × B)</string>
+    <string name="formula_op_div">Quotient (A ÷ B)</string>
+    <string name="formula_op_time_diff">Time difference (A − B)</string>
+    <string name="formula_field_a">Field A</string>
+    <string name="formula_field_b">Field B</string>
+    <string name="formula_no_compatible_fields">Please add compatible questions to this checklist first.</string>
+    <string name="formula_unit_optional">Unit (optional, e.g. km)</string>
+    <string name="formula_decimals_label">Decimal places</string>
+    <string name="formula_decimals_auto">Auto</string>
+    <string name="formula_time_format_label">Time format</string>
+    <string name="formula_time_both">Decimal + h &amp; min</string>
+    <string name="formula_time_hm">Hours &amp; minutes</string>
+    <string name="formula_time_decimal">Decimal hours</string>
+    <string name="formula_time_minutes">Minutes</string>
+    <string name="formula_time_days">Days</string>
+    <string name="formula_auto_calculated">Calculated automatically…</string>
+    <string name="show_in_charts_label">Show in charts</string>
+    <string name="chart_select_series">Displayed values in charts</string>
     <string name="records">Records</string>
     <string name="msg_checklist_added">Checklist added successfully</string>
     <string name="msg_checklist_updated">Checklist updated successfully</string>
@@ -167,6 +199,8 @@
     <string name="back">Back</string>
     <!-- Strings used for fragments for navigation -->
     <string name="picture_optional">Picture (Optional)</string>
+    <string name="add_notes_or_picture">Notes / Picture</string>
+    <string name="hide_notes_or_picture">Hide notes &amp; picture</string>
     <string name="camera">Camera</string>
     <string name="upload">Upload</string>
     <string name="remove">Remove</string>
@@ -289,4 +323,7 @@ By clicking [Accept &amp; Agree], you confirm that you have read, understood and
     <string name="clear_cache_confirm_title">Clear App Cache?</string>
     <string name="clear_cache_confirm_message">This will delete temporary cached files (such as temporary camera photos and generated PDF previews).</string>
     <string name="msg_cache_cleared">App cache cleared successfully.</string>
+    <string name="default_value_optional">Default Value (Optional)</string>
+    <string name="default_value_label">Default</string>
+    <string name="default_value_invalid">Please enter a valid number within the min/max range</string>
 </resources>

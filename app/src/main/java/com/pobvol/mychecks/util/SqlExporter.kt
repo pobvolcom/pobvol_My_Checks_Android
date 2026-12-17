@@ -269,7 +269,7 @@ object SqlExporter {
                 append("-- Questions\n")
                 questions.forEach { q ->
                     // minValue, not min_value
-                    append("INSERT OR REPLACE INTO `checklist_questions` (`id`, `checklistid`, `title`, `description`, `type`, `options`, `required`, `sortno`, `minValue`, `maxValue`, `displayInOverview`) VALUES (\n")
+                    append("INSERT OR REPLACE INTO `checklist_questions` (`id`, `checklistid`, `title`, `description`, `type`, `options`, `required`, `sortno`, `minValue`, `maxValue`, `displayInOverview`, `showInCharts`) VALUES (\n")
                     append(
                         "  '${q.id}', '${q.checklistid}', '${escapeSql(q.title)}', '${escapeSql(q.description ?: "")}', '${
                             escapeSql(
@@ -279,7 +279,7 @@ object SqlExporter {
                             escapeSql(
                                 q.displayInOverview
                             )
-                        }'\n);\n"
+                        }', ${if (q.showInCharts) 1 else 0}\n);\n"
                     )
                 }
                 append("\n")
@@ -438,6 +438,10 @@ object SqlExporter {
                 android.database.sqlite.SQLiteDatabase.OPEN_READWRITE
             )
             try {
+                db.execSQL("PRAGMA foreign_keys = OFF")
+            } catch (_: Exception) {
+            }
+            try {
                 db.execSQL("ALTER TABLE categories ADD COLUMN icon TEXT DEFAULT NULL")
             } catch (_: Exception) {
             }
@@ -446,16 +450,87 @@ object SqlExporter {
             } catch (_: Exception) {
             }
             try {
-                db.execSQL("ALTER TABLE checklist_questions ADD COLUMN pos TEXT DEFAULT NULL")
-            } catch (_: Exception) {
-            }
-            try {
-                db.execSQL("UPDATE checklist_questions SET pos = CAST(sortno AS TEXT) WHERE pos IS NULL OR pos = ''")
-            } catch (_: Exception) {
-            }
-            try {
-                db.execSQL("ALTER TABLE checklist_questions ADD COLUMN displayInOverview TEXT NOT NULL DEFAULT 'NO'")
-            } catch (_: Exception) {
+                val existingCols = mutableSetOf<String>()
+                db.rawQuery("PRAGMA table_info(checklist_questions)", null).use { cursor ->
+                    val nameCol = cursor.getColumnIndex("name")
+                    while (cursor.moveToNext()) {
+                        if (nameCol >= 0) existingCols.add(cursor.getString(nameCol))
+                    }
+                }
+                if (existingCols.isNotEmpty()) {
+                    val posExpr = if ("pos" in existingCols) {
+                        "COALESCE(NULLIF(pos, ''), CAST(sortno AS TEXT))"
+                    } else {
+                        "CAST(sortno AS TEXT)"
+                    }
+                    val displayExpr = if ("displayInOverview" in existingCols) {
+                        """
+                        CASE
+                            WHEN UPPER(CAST(displayInOverview AS TEXT)) IN ('1', 'YES', 'TITLE_VALUE') THEN 'TITLE_VALUE'
+                            WHEN UPPER(CAST(displayInOverview AS TEXT)) IN ('VALUE', 'VALUE_ONLY') THEN 'VALUE'
+                            ELSE 'NO'
+                        END
+                        """.trimIndent()
+                    } else {
+                        "'NO'"
+                    }
+                    val showInChartsExpr = if ("showInCharts" in existingCols) {
+                        "COALESCE(showInCharts, 1)"
+                    } else {
+                        "1"
+                    }
+                    db.execSQL("DROP TABLE IF EXISTS `checklist_questions_new`")
+                    db.execSQL(
+                        """
+                        CREATE TABLE `checklist_questions_new` (
+                            `id` TEXT NOT NULL,
+                            `checklistid` TEXT NOT NULL,
+                            `sortno` INTEGER NOT NULL,
+                            `pos` TEXT,
+                            `title` TEXT NOT NULL,
+                            `description` TEXT,
+                            `type` TEXT NOT NULL,
+                            `options` TEXT,
+                            `required` INTEGER NOT NULL,
+                            `minValue` REAL,
+                            `maxValue` REAL,
+                            `displayInOverview` TEXT NOT NULL,
+                            `showInCharts` INTEGER NOT NULL,
+                            `timestamp` INTEGER NOT NULL,
+                            PRIMARY KEY(`id`),
+                            FOREIGN KEY(`checklistid`) REFERENCES `checklists`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE
+                        )
+                        """.trimIndent()
+                    )
+                    db.execSQL(
+                        """
+                        INSERT INTO `checklist_questions_new` (
+                            `id`, `checklistid`, `sortno`, `pos`, `title`, `description`, `type`, `options`,
+                            `required`, `minValue`, `maxValue`, `displayInOverview`, `showInCharts`, `timestamp`
+                        )
+                        SELECT
+                            `id`,
+                            `checklistid`,
+                            COALESCE(`sortno`, 0),
+                            $posExpr,
+                            `title`,
+                            `description`,
+                            `type`,
+                            `options`,
+                            COALESCE(`required`, 1),
+                            `minValue`,
+                            `maxValue`,
+                            $displayExpr,
+                            $showInChartsExpr,
+                            COALESCE(`timestamp`, 0)
+                        FROM `checklist_questions`
+                        """.trimIndent()
+                    )
+                    db.execSQL("DROP TABLE `checklist_questions`")
+                    db.execSQL("ALTER TABLE `checklist_questions_new` RENAME TO `checklist_questions`")
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
             }
             try {
                 db.execSQL("ALTER TABLE checklist_submissions ADD COLUMN location TEXT DEFAULT NULL")
@@ -479,11 +554,11 @@ object SqlExporter {
             }
             try {
                 db.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)")
-                db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '99fd9e70e250f913a379bf9ca83784bb')")
+                db.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '81f64b2462bb35865ec137cd33bd3ac1')")
             } catch (_: Exception) {
             }
             try {
-                db.execSQL("PRAGMA user_version = 11")
+                db.execSQL("PRAGMA user_version = 12")
             } catch (_: Exception) {
             }
             db.close()

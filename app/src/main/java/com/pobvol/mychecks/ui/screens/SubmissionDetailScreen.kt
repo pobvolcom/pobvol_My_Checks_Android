@@ -68,6 +68,7 @@ import com.pobvol.mychecks.ui.AnswerInput
 import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
 import com.pobvol.mychecks.util.DateUtil
+import com.pobvol.mychecks.util.FormulaUtil
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -145,6 +146,38 @@ fun SubmissionDetailScreen(
                             answersMap[q.id] = current.copy(value = options.first())
                         }
                     }
+                }
+            }
+        }
+    }
+
+    val nonFormulaQuestionIds = remember(uiState.questionsForSelectedChecklist) {
+        uiState.questionsForSelectedChecklist
+            .filterNot { it.type.equals("formula", ignoreCase = true) }
+            .map { it.id }
+    }
+    val formulaInputsSnapshot =
+        nonFormulaQuestionIds.map { id -> id to (answersMap[id]?.value ?: "") }
+    LaunchedEffect(
+        uiState.questionsForSelectedChecklist,
+        uiState.userSettings.preferredLanguage,
+        formulaInputsSnapshot,
+    ) {
+        if (uiState.questionsForSelectedChecklist.any {
+                it.type.equals(
+                    "formula",
+                    ignoreCase = true
+                )
+            }) {
+            val evaluated = FormulaUtil.evaluateAllFormulas(
+                questions = uiState.questionsForSelectedChecklist,
+                answerValues = answersMap.mapValues { it.value.value },
+                preferredLang = uiState.userSettings.preferredLanguage,
+            )
+            evaluated.forEach { (qId, computedValue) ->
+                val current = answersMap[qId] ?: AnswerInput()
+                if (current.value != computedValue) {
+                    answersMap[qId] = current.copy(value = computedValue)
                 }
             }
         }
