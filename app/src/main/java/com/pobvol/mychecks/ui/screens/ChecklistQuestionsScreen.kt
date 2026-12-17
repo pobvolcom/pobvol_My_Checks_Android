@@ -5,6 +5,7 @@
 package com.pobvol.mychecks.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -72,7 +74,7 @@ fun ChecklistQuestionsScreen(
     onEditQuestionClick: (ChecklistQuestionEntity) -> Unit,
     onDeleteQuestionClick: (ChecklistQuestionEntity) -> Unit,
     onDismissAddEditQuestionDialog: () -> Unit,
-    onSaveQuestion: (title: String, description: String, type: String, options: String, required: Boolean, sortno: Int, minValue: Double?, maxValue: Double?, pos: String?, displayInOverview: String, showInCharts: Boolean) -> Unit,
+    onSaveQuestion: (title: String, description: String, type: String, options: String, required: Boolean, sortno: Int, minValue: Double?, maxValue: Double?, pos: String?, displayInOverview: String, showInCharts: Boolean, sortInOverview: String) -> Unit,
     onDismissDeleteQuestionDialog: () -> Unit,
     onConfirmDeleteQuestion: () -> Unit,
     onUserMessageShown: () -> Unit,
@@ -270,7 +272,9 @@ fun QuestionItem(
             }
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
             ) {
                 AssistChip(
                     onClick = {},
@@ -294,6 +298,33 @@ fun QuestionItem(
                         colors = AssistChipDefaults.assistChipColors(
                             containerColor = if (question.required) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.tertiaryContainer,
                             labelColor = if (question.required) MaterialTheme.colorScheme.onErrorContainer else MaterialTheme.colorScheme.onTertiaryContainer,
+                        ),
+                        shape = RoundedCornerShape(12.dp),
+                    )
+                }
+                val isSortAsc = question.sortInOverview.equals("ASC", ignoreCase = true)
+                val isSortDesc = question.sortInOverview.equals("DESC", ignoreCase = true)
+                if ((isSortAsc || isSortDesc) && question.type.lowercase() != "header") {
+                    AssistChip(
+                        onClick = onEditClick,
+                        leadingIcon = {
+                            Icon(
+                                imageVector = if (isSortAsc) Icons.Rounded.ArrowUpward else Icons.Rounded.ArrowDownward,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp),
+                            )
+                        },
+                        label = {
+                            Text(
+                                stringResource(
+                                    if (isSortAsc) R.string.sort_badge_asc else R.string.sort_badge_desc
+                                )
+                            )
+                        },
+                        colors = AssistChipDefaults.assistChipColors(
+                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                            labelColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                            leadingIconContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
                         ),
                         shape = RoundedCornerShape(12.dp),
                     )
@@ -459,7 +490,7 @@ fun ChecklistQuestionsScreenPreview() {
             onMoveQuestionUp = {},
             onMoveQuestionDown = {},
             onDismissAddEditQuestionDialog = {},
-            onSaveQuestion = { _, _, _, _, _, _, _, _, _, _, _ -> },
+            onSaveQuestion = { _, _, _, _, _, _, _, _, _, _, _, _ -> },
             onDismissDeleteQuestionDialog = {},
             onConfirmDeleteQuestion = {},
             onUserMessageShown = {},

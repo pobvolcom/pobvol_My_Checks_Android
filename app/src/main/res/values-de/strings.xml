@@ -25,7 +25,7 @@
     <string name="logs_by_month">Meine Protokolle nach Monat</string>
     <string name="scroll_left">Nach links scrollen</string>
     <string name="scroll_right">Nach rechts scrollen</string>
-    <string name="copyright_text">© Copyright Volker Pobloth. Entwickelt mit Google Android Studio und Gemini 3.6 Flash</string>
+    <string name="copyright_text">© Copyright Volker Pobloth. Entwickelt mit Google Android Studio, Gemini und Antigravity</string>
     <string name="required">Erforderlich</string>
     <string name="optional">Optional</string>
     <string name="options">Optionen</string>
@@ -116,6 +116,21 @@
     <string name="display_in_overview_no">Nein</string>
     <string name="display_in_overview_value">Ja (nur Wert)</string>
     <string name="display_in_overview_title_value">Ja (Titel: Wert)</string>
+    <string name="sort_in_overview_label">In Protokollübersicht sortieren</string>
+    <string name="sort_in_overview_none">Nein (Standard: Datum ↓)</string>
+    <string name="sort_in_overview_asc">Aufsteigend (↑)</string>
+    <string name="sort_in_overview_desc">Absteigend (↓)</string>
+    <string name="sort_in_overview_replaces_hint">Ersetzt bisherige Sortierung nach „%1$s“</string>
+    <string name="sort_badge_asc">Sortierung ↑</string>
+    <string name="sort_badge_desc">Sortierung ↓</string>
+    <string name="sort_by_date">Datum</string>
+    <string name="sort_prefix">Sortierung: %1$s</string>
+    <string name="sort_direction_asc_short">Aufsteigend</string>
+    <string name="sort_direction_desc_short">Absteigend</string>
+    <string name="sort_reset_default">Standard</string>
+    <string name="sort_submissions_title">Protokolle sortieren</string>
+    <string name="sort_default_tag">Standard</string>
+    <string name="apply">Übernehmen</string>
     <string name="checklist_title_exists">Eine Checkliste mit diesem Titel existiert bereits.</string>
     <string name="question_title_exists">Ein Checkpunkt/eine Frage mit diesem Titel existiert bereits in dieser Checkliste.</string>
     <string name="check_for_updates">Nach Updates suchen</string>
@@ -199,8 +214,15 @@
     <string name="back">Zurück</string>
     <!-- Strings used for fragments for navigation -->
     <string name="picture_optional">Bild (Optional)</string>
-    <string name="add_notes_or_picture">Notiz / Bild</string>
-    <string name="hide_notes_or_picture">Notiz &amp; Bild ausblenden</string>
+    <string name="add_notes_or_picture">Notiz / Bild / PDF</string>
+    <string name="hide_notes_or_picture">Zusatzbereich ausblenden</string>
+    <string name="pdf_document_optional">PDF-Dokument (Optional)</string>
+    <string name="upload_pdf_document">PDF hochladen</string>
+    <string name="open_pdf_document">PDF öffnen</string>
+    <string name="remove_pdf_document">PDF entfernen</string>
+    <string name="pdf_document_attached">PDF-Dokument angehängt</string>
+    <string name="pdf_document_attachment_label">PDF-Anhang: %1$s (siehe Anhangseiten)</string>
+    <string name="pdf_attachment_page_header">Anhang: %1$s (Seite %2$d / %3$d)</string>
     <string name="camera">Kamera</string>
     <string name="upload">Hochladen</string>
     <string name="remove">Entfernen</string>
@@ -254,7 +276,7 @@
     <string name="license_agreement">ENDBENUTZER - LIZENZVEREINBARUNG (EULA)</string>
     <string name="menu_license">Lizenzvereinbarung</string>
     <string name="accept_license">Akzeptieren &amp; Zustimmen</string>
-    <string name="license_text_content">"Danke, dass Sie ** pobvol My Checks ** installiert haben. Die App ist Freie Software und wird quelloffen ausgeliefert. Die App wurde entwickelt mit Google Android Studio und Gemini 3.5 Flash Lite and Gemini 3.6 Flash. Der Sourcecode wird über GitHub veröffentlicht.
+    <string name="license_text_content">"Danke, dass Sie ** pobvol My Checks ** installiert haben. Die App ist Freie Software und wird quelloffen ausgeliefert. Die App wurde entwickelt mit Google Android Studio, Gemini und Antigravity. Der Sourcecode wird über GitHub veröffentlicht.
 
 1. LIZENZERTEILUNG
 Sie können die App unter den Bedingungen der GNU General Public License v3 herunterladen, installieren, betreiben, modifizieren und weiter verteilen. Siehe https://www.gnu.org/licenses/gpl-3.0
@@ -285,6 +307,8 @@ Durch Klicken auf [Akzeptieren &amp; Zustimmen] bestätigen Sie, dass Sie diese 
     <string name="template_none">Keine (Leere Checkliste)</string>
     <string name="pdf_include_question_description">Fragenbeschreibung drucken</string>
     <string name="capture_signature">Unterschrift erfassen</string>
+    <string name="pdf_signature_section">Unterschrift</string>
+    <string name="saved_signature_preview">Gespeicherte Unterschrift:</string>
     <string name="clear">Löschen</string>
     <string name="add_new_submission">Neuen Prüfbericht hinzufügen</string>
     <string name="pdf_include_checklist_description">Beschreibung einschließen</string>

@@ -25,7 +25,7 @@
     <string name="logs_by_month">My Logs by Month</string>
     <string name="scroll_left">Scroll left</string>
     <string name="scroll_right">Scroll right</string>
-    <string name="copyright_text">© Copyright Volker Pobloth. Developed with Google Android Studio and Gemini 3.6 Flash</string>
+    <string name="copyright_text">© Copyright Volker Pobloth. Developed with Google Android Studio, Gemini and Antigravity</string>
     <string name="required">Required</string>
     <string name="optional">Optional</string>
     <string name="options">Options</string>
@@ -116,6 +116,21 @@
     <string name="display_in_overview_no">No</string>
     <string name="display_in_overview_value">Yes (Value only)</string>
     <string name="display_in_overview_title_value">Yes (Title: Value)</string>
+    <string name="sort_in_overview_label">Sort submission overview by this question</string>
+    <string name="sort_in_overview_none">No (Default: Date ↓)</string>
+    <string name="sort_in_overview_asc">Ascending (↑)</string>
+    <string name="sort_in_overview_desc">Descending (↓)</string>
+    <string name="sort_in_overview_replaces_hint">Replaces current default sort by \"%1$s\"</string>
+    <string name="sort_badge_asc">Sort ↑</string>
+    <string name="sort_badge_desc">Sort ↓</string>
+    <string name="sort_by_date">Date</string>
+    <string name="sort_prefix">Sort: %1$s</string>
+    <string name="sort_direction_asc_short">Ascending</string>
+    <string name="sort_direction_desc_short">Descending</string>
+    <string name="sort_reset_default">Default</string>
+    <string name="sort_submissions_title">Sort submissions</string>
+    <string name="sort_default_tag">Default</string>
+    <string name="apply">Apply</string>
     <string name="checklist_title_exists">A checklist with this title already exists.</string>
     <string name="question_title_exists">A checkpoint/question with this title already exists in this checklist.</string>
     <string name="check_for_updates">Check for updates</string>
@@ -199,8 +214,15 @@
     <string name="back">Back</string>
     <!-- Strings used for fragments for navigation -->
     <string name="picture_optional">Picture (Optional)</string>
-    <string name="add_notes_or_picture">Notes / Picture</string>
-    <string name="hide_notes_or_picture">Hide notes &amp; picture</string>
+    <string name="add_notes_or_picture">Notes / Picture / PDF</string>
+    <string name="hide_notes_or_picture">Hide notes &amp; attachments</string>
+    <string name="pdf_document_optional">PDF Document (Optional)</string>
+    <string name="upload_pdf_document">Upload PDF</string>
+    <string name="open_pdf_document">Open PDF</string>
+    <string name="remove_pdf_document">Remove PDF</string>
+    <string name="pdf_document_attached">PDF document attached</string>
+    <string name="pdf_document_attachment_label">PDF Attachment: %1$s (see attached pages)</string>
+    <string name="pdf_attachment_page_header">Attachment: %1$s (Page %2$d / %3$d)</string>
     <string name="camera">Camera</string>
     <string name="upload">Upload</string>
     <string name="remove">Remove</string>
@@ -254,7 +276,7 @@
     <string name="license_agreement">License Agreement</string>
     <string name="menu_license">License Agreement</string>
     <string name="accept_license">Accept &amp; Agree</string>
-    <string name="license_text_content">"Thank you for installing **pobvol My Checks**. The app is Free Software, delivered as open source. The app was developed with Google Android Studio and Gemini 3.5 Flash Lite and Gemini 3.6 Flash. The source code is published at GitHub.
+    <string name="license_text_content">"Thank you for installing **pobvol My Checks**. The app is Free Software, delivered as open source. The app was developed with Google Android Studio, Gemini and Antigravity. The source code is published at GitHub.
 
 1. LICENSE GRANT
 You can download, install, operate, modify, and redistribute the app under the terms of the GNU General Public License v3. See https://www.gnu.org/licenses/gpl-3.0
@@ -285,6 +307,8 @@ By clicking [Accept &amp; Agree], you confirm that you have read, understood and
     <string name="template_none">None (Empty Checklist)</string>
     <string name="pdf_include_question_description">Include Question Description</string>
     <string name="capture_signature">Capture Signature</string>
+    <string name="pdf_signature_section">Signature</string>
+    <string name="saved_signature_preview">Saved signature preview:</string>
     <string name="clear">Clear</string>
     <string name="add_new_submission">Add New Submission</string>
     <string name="pdf_include_checklist_description">Include Checklist description</string>

@@ -5,7 +5,10 @@
 package com.pobvol.mychecks.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -41,9 +44,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.CategoryEntity
 import com.pobvol.mychecks.data.repository.ThemeMode
@@ -76,67 +84,83 @@ fun SettingsScreen(
         }
     }
 
-    Scaffold(
-        topBar = {
-            CenterAlignedTopAppBar(
-                title = {
-                    Text(
-                        text = stringResource(R.string.general_settings),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBackClick) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = stringResource(R.string.back),
+    val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    val cardBorder = if (isDark) {
+        BorderStroke(1.dp, Color.White.copy(alpha = 0.35f))
+    } else {
+        BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+    }
+    val cardElevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+
+    Box(modifier = modifier.fillMaxSize()) {
+        Image(
+            painter = painterResource(id = R.drawable.clouds),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize(),
+        )
+
+        Scaffold(
+            topBar = {
+                CenterAlignedTopAppBar(
+                    title = {
+                        Text(
+                            text = stringResource(R.string.general_settings),
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = FontWeight.Bold,
                         )
-                    }
-                },
-                actions = {
-                    IconButton(onClick = onOpenHelpClick) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.Help,
-                            contentDescription = stringResource(R.string.help),
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                ),
-            )
-        },
-        snackbarHost = { com.pobvol.mychecks.ui.components.CustomSnackbarHost(hostState = snackbarHostState) },
-        modifier = modifier,
-    ) { innerPadding ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            // 1. Preferred Screen Mode (Theme Mode)
-            item(key = "theme_mode") {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                    },
+                    navigationIcon = {
+                        IconButton(onClick = onBackClick) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                                contentDescription = stringResource(R.string.back),
+                            )
+                        }
+                    },
+                    actions = {
+                        IconButton(onClick = onOpenHelpClick) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.Help,
+                                contentDescription = stringResource(R.string.help),
+                            )
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
                     ),
-                ) {
+                )
+            },
+            snackbarHost = { com.pobvol.mychecks.ui.components.CustomSnackbarHost(hostState = snackbarHostState) },
+            containerColor = Color.Transparent,
+            modifier = Modifier.fillMaxSize(),
+        ) { innerPadding ->
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                // 1. Preferred Screen Mode (Theme Mode)
+                item(key = "theme_mode") {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                        ),
+                        border = cardBorder,
+                        elevation = cardElevation,
+                    ) {
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Text(
+                        CardSectionTitle(
                             text = stringResource(R.string.preferred_screen_mode),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface,
                         )
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -168,6 +192,8 @@ fun SettingsScreen(
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                     ),
+                    border = cardBorder,
+                    elevation = cardElevation,
                 ) {
                     Column(
                         modifier = Modifier
@@ -175,11 +201,8 @@ fun SettingsScreen(
                             .padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Text(
+                        CardSectionTitle(
                             text = stringResource(R.string.preferred_language),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface,
                         )
                         LanguageSelector(
                             languages = uiState.availableLanguages,
@@ -190,7 +213,7 @@ fun SettingsScreen(
                 }
             }
 
-            // 3. User Name & Audio Feedback
+                // 3. User Name
             item(key = "user_info") {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
@@ -198,6 +221,8 @@ fun SettingsScreen(
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                     ),
+                    border = cardBorder,
+                    elevation = cardElevation,
                 ) {
                     Column(
                         modifier = Modifier
@@ -205,11 +230,8 @@ fun SettingsScreen(
                             .padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        Text(
+                        CardSectionTitle(
                             text = stringResource(R.string.user_name),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface,
                         )
                         var nameText by remember(uiState.userSettings.userName) {
                             mutableStateOf(
@@ -222,29 +244,44 @@ fun SettingsScreen(
                                 nameText = newText
                                 onUserNameChanged(newText)
                             },
-                            label = { Text(stringResource(R.string.user_name)) },
                             placeholder = { Text(stringResource(R.string.enter_user_name)) },
                             singleLine = true,
-                            shape = RoundedCornerShape(12.dp),
+                            colors = checklistEditableFieldColors(),
+                            shape = EditableFieldShape,
                             modifier = Modifier.fillMaxWidth(),
                         )
+                    }
+                }
+            }
 
+                // 4. Audio Feedback
+                item(key = "audio_feedback") {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                        ),
+                        border = cardBorder,
+                        elevation = cardElevation,
+                    ) {
                         Row(
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text(
+                            CardSectionTitle(
                                 text = stringResource(R.string.audio_feedback_label),
-                                style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface,
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .padding(end = 12.dp),
                             )
                             Switch(
                                 checked = uiState.userSettings.audioFeedback,
                                 onCheckedChange = onAudioFeedbackChanged,
                             )
-                        }
                     }
                 }
             }
@@ -258,6 +295,8 @@ fun SettingsScreen(
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                     ),
+                    border = cardBorder,
+                    elevation = cardElevation,
                 ) {
                     Column(
                         modifier = Modifier
@@ -265,11 +304,8 @@ fun SettingsScreen(
                             .padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        Text(
+                        CardSectionTitle(
                             text = stringResource(R.string.manage_categories),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurface,
                         )
                         var newCatText by remember { mutableStateOf("") }
                         Row(
@@ -280,9 +316,10 @@ fun SettingsScreen(
                             OutlinedTextField(
                                 value = newCatText,
                                 onValueChange = { newCatText = it },
-                                label = { Text(stringResource(R.string.new_category)) },
+                                placeholder = { Text(stringResource(R.string.new_category)) },
                                 singleLine = true,
-                                shape = RoundedCornerShape(12.dp),
+                                colors = checklistEditableFieldColors(),
+                                shape = EditableFieldShape,
                                 modifier = Modifier.weight(1f),
                             )
                             Button(
@@ -292,6 +329,7 @@ fun SettingsScreen(
                                         newCatText = ""
                                     }
                                 },
+                                colors = appPrimaryButtonColors(),
                                 shape = RoundedCornerShape(12.dp),
                             ) {
                                 Text(stringResource(R.string.add))
@@ -312,19 +350,37 @@ fun SettingsScreen(
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurface,
                                     )
-                                    IconButton(onClick = { onDeleteCategory(cat) }) {
-                                        Icon(
-                                            imageVector = Icons.Rounded.Delete,
-                                            contentDescription = stringResource(R.string.delete_category_desc),
-                                            tint = MaterialTheme.colorScheme.error,
-                                        )
-                                    }
+                                    EditableFieldActionIconButton(
+                                        imageVector = Icons.Rounded.Delete,
+                                        contentDescription = stringResource(R.string.delete_category_desc),
+                                        onClick = { onDeleteCategory(cat) },
+                                    )
                                 }
                             }
                         }
                     }
                 }
             }
+            }
         }
     }
+}
+
+@Composable
+internal fun CardSectionTitle(
+    text: String,
+    modifier: Modifier = Modifier,
+) {
+    val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    val titleColor = if (isDark) Color(0xFFCBB6FF) else Color(0xFF5E35B1)
+    Text(
+        text = text,
+        style = MaterialTheme.typography.titleLarge.copy(
+            fontSize = 20.sp,
+            lineHeight = 26.sp,
+        ),
+        fontWeight = FontWeight.SemiBold,
+        color = titleColor,
+        modifier = modifier,
+    )
 }

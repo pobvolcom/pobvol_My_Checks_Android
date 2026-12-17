@@ -55,7 +55,7 @@ import com.pobvol.mychecks.util.FormulaUtil
 fun AddEditQuestionDialog(
     questionToEdit: ChecklistQuestionEntity?,
     onDismiss: () -> Unit,
-    onSave: (title: String, description: String, type: String, options: String, required: Boolean, sortno: Int, minValue: Double?, maxValue: Double?, pos: String?, displayInOverview: String, showInCharts: Boolean) -> Unit,
+    onSave: (title: String, description: String, type: String, options: String, required: Boolean, sortno: Int, minValue: Double?, maxValue: Double?, pos: String?, displayInOverview: String, showInCharts: Boolean, sortInOverview: String) -> Unit,
     modifier: Modifier = Modifier,
     existingQuestions: List<ChecklistQuestionEntity> = emptyList(),
 ) {
@@ -94,6 +94,7 @@ fun AddEditQuestionDialog(
     var required by remember { mutableStateOf(questionToEdit?.required ?: true) }
     var displayInOverview by remember { mutableStateOf(questionToEdit?.displayInOverview ?: "NO") }
     var showInCharts by remember { mutableStateOf(questionToEdit?.showInCharts ?: true) }
+    var sortInOverview by remember { mutableStateOf(questionToEdit?.sortInOverview ?: "NONE") }
     var sortnoText by remember { mutableStateOf(questionToEdit?.sortno?.toString() ?: "") }
     var minValueText by remember { mutableStateOf(questionToEdit?.minValue?.toString() ?: "") }
     var maxValueText by remember { mutableStateOf(questionToEdit?.maxValue?.toString() ?: "") }
@@ -241,7 +242,7 @@ fun AddEditQuestionDialog(
                     }
                 }
 
-                if (type == "number") {
+                if (type.equals("number", ignoreCase = true)) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -585,7 +586,11 @@ fun AddEditQuestionDialog(
                     }
                 }
 
-                if (type == "number" || type == "formula") {
+                if (type.equals("number", ignoreCase = true) || type.equals(
+                        "formula",
+                        ignoreCase = true
+                    )
+                ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -675,6 +680,80 @@ fun AddEditQuestionDialog(
                             }
                         }
                     }
+
+                    var sortDropdownExpanded by remember { mutableStateOf(false) }
+                    val sortOptions = listOf(
+                        "NONE" to stringResource(R.string.sort_in_overview_none),
+                        "ASC" to stringResource(R.string.sort_in_overview_asc),
+                        "DESC" to stringResource(R.string.sort_in_overview_desc),
+                    )
+                    val currentSortLabel = sortOptions.find {
+                        it.first.equals(sortInOverview, ignoreCase = true)
+                    }?.second ?: stringResource(R.string.sort_in_overview_none)
+
+                    ExposedDropdownMenuBox(
+                        expanded = sortDropdownExpanded,
+                        onExpandedChange = { sortDropdownExpanded = !sortDropdownExpanded },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        OutlinedTextField(
+                            value = currentSortLabel,
+                            onValueChange = {},
+                            readOnly = true,
+                            label = { Text(stringResource(R.string.sort_in_overview_label)) },
+                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = sortDropdownExpanded) },
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier
+                                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, true)
+                                .fillMaxWidth(),
+                        )
+
+                        ExposedDropdownMenu(
+                            expanded = sortDropdownExpanded,
+                            onDismissRequest = { sortDropdownExpanded = false },
+                        ) {
+                            sortOptions.forEach { (code, label) ->
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(
+                                            text = label,
+                                            fontWeight = if (code.equals(
+                                                    sortInOverview,
+                                                    ignoreCase = true
+                                                )
+                                            ) FontWeight.Bold else FontWeight.Normal
+                                        )
+                                    },
+                                    onClick = {
+                                        sortInOverview = code
+                                        sortDropdownExpanded = false
+                                    },
+                                )
+                            }
+                        }
+                    }
+
+                    val existingSortQuestion = remember(existingQuestions, questionToEdit?.id) {
+                        existingQuestions.firstOrNull {
+                            it.id != questionToEdit?.id &&
+                                    (it.sortInOverview.equals("ASC", ignoreCase = true) ||
+                                            it.sortInOverview.equals("DESC", ignoreCase = true))
+                        }
+                    }
+                    if (!sortInOverview.equals(
+                            "NONE",
+                            ignoreCase = true
+                        ) && existingSortQuestion != null
+                    ) {
+                        Text(
+                            text = stringResource(
+                                R.string.sort_in_overview_replaces_hint,
+                                existingSortQuestion.title,
+                            ),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
                 }
             }
         },
@@ -695,7 +774,11 @@ fun AddEditQuestionDialog(
                         val minVal = minValueText.replace(',', '.').toDoubleOrNull()
                         val maxVal = maxValueText.replace(',', '.').toDoubleOrNull()
                         val trimmedDefault = defaultNumberText.trim()
-                        if (type == "number" && trimmedDefault.isNotBlank()) {
+                        if (type.equals(
+                                "number",
+                                ignoreCase = true
+                            ) && trimmedDefault.isNotBlank()
+                        ) {
                             val parsedDefault = trimmedDefault.replace(',', '.').toDoubleOrNull()
                             val outOfRange = parsedDefault == null ||
                                     (minVal != null && parsedDefault < minVal) ||
@@ -705,7 +788,7 @@ fun AddEditQuestionDialog(
                                 return@Button
                             }
                         }
-                        val effectiveOptions = when (type) {
+                        val effectiveOptions = when (type.lowercase()) {
                             "formula" -> FormulaUtil.serialize(
                                 FormulaConfig(
                                     operation = formulaOperation,
@@ -733,6 +816,7 @@ fun AddEditQuestionDialog(
                             null,
                             displayInOverview,
                             showInCharts,
+                            if (type == "header") "NONE" else sortInOverview,
                         )
                     }
                 },
@@ -759,7 +843,7 @@ fun AddEditQuestionDialogPreview() {
         AddEditQuestionDialog(
             questionToEdit = null,
             onDismiss = {},
-            onSave = { _, _, _, _, _, _, _, _, _, _, _ -> },
+            onSave = { _, _, _, _, _, _, _, _, _, _, _, _ -> },
         )
     }
 }

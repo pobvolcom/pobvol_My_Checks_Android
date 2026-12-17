@@ -32,6 +32,9 @@ import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.util.DateUtil
 import com.pobvol.mychecks.util.PdfExporter
 import com.pobvol.mychecks.util.SqlExporter
+import com.pobvol.mychecks.util.SubmissionSortDirection
+import com.pobvol.mychecks.util.SubmissionSortSpec
+import com.pobvol.mychecks.util.SubmissionSortUtil
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -98,6 +101,7 @@ class MainViewModel(
     private val _selectedChecklistForSubmissions = MutableStateFlow<ChecklistEntity?>(null)
     private val _selectedSubmissionStatus = MutableStateFlow<String?>(null)
     private val _selectedSubmissionMonth = MutableStateFlow<String?>(null)
+    private val _submissionSortOverride = MutableStateFlow<SubmissionSortSpec?>(null)
 
     private val _isSettingsDialogVisible = MutableStateFlow(false)
     private val _isPdfSettingsVisible = MutableStateFlow(false)
@@ -181,6 +185,7 @@ class MainViewModel(
         _deepLinkPrefilledNotes,
         _deepLinkPrefilledDate,
         _selectedSubmissionMonth,
+        _submissionSortOverride,
     ) { flows ->
         @Suppress("UNCHECKED_CAST")
         val checklists = flows[0] as List<ChecklistEntity>
@@ -250,6 +255,7 @@ class MainViewModel(
         val deepLinkPrefilledNotes = flows[45] as String
         val deepLinkPrefilledDate = flows[46] as String
         val selectedMonth = flows[47] as String?
+        val submissionSortOverride = flows[48] as SubmissionSortSpec?
 
         val targetLangCode = normalizeLanguage(userSettings.preferredLanguage)
         val effectiveChecklists =
@@ -375,6 +381,30 @@ class MainViewModel(
             matchesChecklist && matchesSearch && matchesStatus && matchesMonth
         }
 
+        val defaultSubmissionSort = SubmissionSortUtil.resolveDefaultSortForChecklist(
+            allQuestions = allQuestionsList,
+            checklistId = selectedChecklistSub?.id,
+        )
+        val validOverride = submissionSortOverride?.takeIf { spec ->
+            spec.questionId == null || allQuestionsList.any { q ->
+                q.id == spec.questionId &&
+                        !q.type.equals("header", ignoreCase = true) &&
+                        (selectedChecklistSub == null || q.checklistid == selectedChecklistSub.id)
+            }
+        }
+        val activeSubmissionSort = validOverride ?: defaultSubmissionSort
+        val isSubmissionSortOverridden =
+            validOverride != null && validOverride != defaultSubmissionSort
+
+        val questionsById = allQuestionsList.associateBy { it.id }
+        val sortedFilteredSubmissions = SubmissionSortUtil.sortSubmissions(
+            submissions = filteredSubmissions,
+            answers = answers,
+            questionsById = questionsById,
+            sortSpec = activeSubmissionSort,
+            preferredLang = userSettings.preferredLanguage,
+        )
+
         val effectiveTextBlocks = textBlocks.filter {
             normalizeLanguage(it.language) == targetLangCode
         }.sortedBy { it.sortno }
@@ -399,8 +429,8 @@ class MainViewModel(
             userSettings = userSettings,
             categories = categories,
             selectedChecklistToAnswer = selectedChecklistToAnswer,
-            submissions = filteredSubmissions.take(limit),
-            totalMatchingSubmissionsCount = filteredSubmissions.size,
+            submissions = sortedFilteredSubmissions.take(limit),
+            totalMatchingSubmissionsCount = sortedFilteredSubmissions.size,
             submissionLimit = limit,
             allSubmissions = sortedSubmissions,
             languageSubmissions = languageSubmissions,
@@ -411,6 +441,9 @@ class MainViewModel(
             isChecklistListVisible = isChecklistListVisible,
             selectedSubmissionStatus = selectedStatus,
             selectedSubmissionMonth = selectedMonth,
+            activeSubmissionSort = activeSubmissionSort,
+            defaultSubmissionSort = defaultSubmissionSort,
+            isSubmissionSortOverridden = isSubmissionSortOverridden,
             scannedNfcTag = scannedNfcTag,
             selectedChecklistForSubmissions = selectedChecklistSub,
             selectedChecklistForChart = selectedChecklistForChart,
@@ -528,6 +561,7 @@ class MainViewModel(
         _submissionSearchQuery.value = ""
         _selectedSubmissionStatus.value = status
         _selectedSubmissionMonth.value = null
+        _submissionSortOverride.value = null
         _isSubmissionsOverviewVisible.value = true
     }
 
@@ -536,6 +570,7 @@ class MainViewModel(
         _submissionSearchQuery.value = ""
         _selectedSubmissionStatus.value = null
         _selectedSubmissionMonth.value = yearMonth
+        _submissionSortOverride.value = null
         _isSubmissionsOverviewVisible.value = true
     }
 
@@ -543,10 +578,12 @@ class MainViewModel(
         _isSubmissionsOverviewVisible.value = false
         _selectedChecklistForSubmissions.value = null
         _selectedSubmissionMonth.value = null
+        _submissionSortOverride.value = null
     }
 
     fun clearChecklistSubmissionsFilter() {
         _selectedChecklistForSubmissions.value = null
+        _submissionSortOverride.value = null
     }
 
     fun clearMonthSubmissionsFilter() {
@@ -556,7 +593,21 @@ class MainViewModel(
     fun openSubmissionsForChecklist(c: ChecklistEntity) {
         _selectedChecklistForSubmissions.value = c
         _selectedSubmissionMonth.value = null
+        _submissionSortOverride.value = null
         _isSubmissionsOverviewVisible.value = true
+    }
+
+    fun onSubmissionSortChange(questionId: String?, direction: SubmissionSortDirection) {
+        _submissionSortOverride.value = SubmissionSortSpec(questionId, direction)
+    }
+
+    fun onToggleSubmissionSortDirection() {
+        val current = uiState.value.activeSubmissionSort
+        _submissionSortOverride.value = current.copy(direction = current.direction.toggle())
+    }
+
+    fun resetSubmissionSortToDefault() {
+        _submissionSortOverride.value = null
     }
 
     fun openChartForChecklist(c: ChecklistEntity) {
@@ -879,6 +930,9 @@ class MainViewModel(
                                 minValue = q.minValue,
                                 maxValue = q.maxValue,
                                 pos = q.pos,
+                                displayInOverview = q.displayInOverview,
+                                showInCharts = q.showInCharts,
+                                sortInOverview = q.sortInOverview,
                             )
                         )
                     }
@@ -949,6 +1003,7 @@ class MainViewModel(
                         pos = q.pos,
                         displayInOverview = q.displayInOverview,
                         showInCharts = q.showInCharts,
+                        sortInOverview = q.sortInOverview,
                     )
                 )
             }
@@ -972,6 +1027,7 @@ class MainViewModel(
         pos: String? = null,
         displayInOverview: String = "NO",
         showInCharts: Boolean = true,
+        sortInOverview: String = "NONE",
     ) {
         val checklist = _selectedChecklistForQuestions.value ?: return
         val currentEdit = _questionToEdit.value
@@ -979,11 +1035,17 @@ class MainViewModel(
             !type.equals("header", ignoreCase = true) &&
                     !type.equals("formula", ignoreCase = true) &&
                     required
+        val effectiveSortInOverview = if (type.equals("header", ignoreCase = true)) {
+            "NONE"
+        } else {
+            SubmissionSortDirection.fromCode(sortInOverview)?.code ?: "NONE"
+        }
         viewModelScope.launch(Dispatchers.IO) {
             val questionsList = questionRepository.getQuestionsListByChecklistId(checklist.id)
                 .sortedWith(compareBy({ it.sortno }, { it.id }))
                 .toMutableList()
 
+            val targetQuestionId: String
             if (currentEdit == null) {
                 val newQuestion = ChecklistQuestionEntity(
                     checklistid = checklist.id,
@@ -998,7 +1060,9 @@ class MainViewModel(
                     pos = pos,
                     displayInOverview = displayInOverview,
                     showInCharts = showInCharts,
+                    sortInOverview = effectiveSortInOverview,
                 )
+                targetQuestionId = newQuestion.id
                 if (sortno > 0) {
                     val targetIndex = (sortno - 1).coerceIn(0, questionsList.size)
                     questionsList.add(targetIndex, newQuestion)
@@ -1017,8 +1081,10 @@ class MainViewModel(
                     pos = pos,
                     displayInOverview = displayInOverview,
                     showInCharts = showInCharts,
+                    sortInOverview = effectiveSortInOverview,
                     timestamp = System.currentTimeMillis(),
                 )
+                targetQuestionId = updatedQuestion.id
                 val existingIndex = questionsList.indexOfFirst { it.id == currentEdit.id }
                 if (existingIndex >= 0) {
                     questionsList.removeAt(existingIndex)
@@ -1035,9 +1101,15 @@ class MainViewModel(
                 }
             }
 
-            // Re-index all questions sequentially (1, 2, 3...) and save to DB in 1 single batch
+            // Re-index all questions sequentially (1, 2, 3...) and ensure at most one default sort question per checklist
             val updatedQuestions = questionsList.mapIndexed { index, q ->
-                q.copy(sortno = index + 1)
+                val clearedSort =
+                    if (effectiveSortInOverview != "NONE" && q.id != targetQuestionId && q.sortInOverview != "NONE") {
+                        "NONE"
+                    } else {
+                        q.sortInOverview
+                    }
+                q.copy(sortno = index + 1, sortInOverview = clearedSort)
             }
             questionRepository.insertChecklistQuestions(updatedQuestions)
 
@@ -1127,7 +1199,7 @@ class MainViewModel(
 
             val questionsMap = questions.associateBy { it.id }
             answers.forEach { (questionId, answerInput) ->
-                if (answerInput.value.isNotBlank() || !answerInput.notes.isNullOrBlank() || !answerInput.imageUri.isNullOrBlank()) {
+                if (answerInput.value.isNotBlank() || !answerInput.notes.isNullOrBlank() || !answerInput.imageUri.isNullOrBlank() || !answerInput.documentUri.isNullOrBlank()) {
                     val q = questionsMap[questionId]
                     val normalizedVal =
                         if (q?.type?.lowercase() == "number") answerInput.value.trim()
@@ -1143,6 +1215,8 @@ class MainViewModel(
                     )
                     answerRepository.insertChecklistAnswer(answer)
 
+                    var savedAnswer = answer
+                    var needsUpdate = false
                     if (!answerInput.imageUri.isNullOrBlank()) {
                         val savedFileName = SqlExporter.savePictureToMyChecks(
                             context,
@@ -1151,9 +1225,24 @@ class MainViewModel(
                             answerInput.imageUri.toUri()
                         )
                         if (savedFileName != null) {
-                            val updatedAnswer = answer.copy(imagePath = savedFileName)
-                            answerRepository.updateChecklistAnswer(updatedAnswer)
+                            savedAnswer = savedAnswer.copy(imagePath = savedFileName)
+                            needsUpdate = true
                         }
+                    }
+                    if (!answerInput.documentUri.isNullOrBlank()) {
+                        val savedDocName = SqlExporter.saveDocumentToMyChecks(
+                            context,
+                            submission.id,
+                            answer.id,
+                            answerInput.documentUri.toUri()
+                        )
+                        if (savedDocName != null) {
+                            savedAnswer = savedAnswer.copy(documentPath = savedDocName)
+                            needsUpdate = true
+                        }
+                    }
+                    if (needsUpdate) {
+                        answerRepository.updateChecklistAnswer(savedAnswer)
                     }
                 }
             }
@@ -1252,17 +1341,41 @@ class MainViewModel(
                     } else if (newAnswerInput.imageUri.isNullOrBlank() && newAnswerInput.imagePath.isNullOrBlank() && existingAnswer.imagePath != null) {
                         imagePathToUse = null
                     }
-                    if (normalizedVal != existingAnswer.value || newAnswerInput.notes != existingAnswer.notes || imagePathToUse != existingAnswer.imagePath || newAnswerInput.pictureSize != existingAnswer.pictureSize) {
+
+                    var documentPathToUse = existingAnswer.documentPath
+                    if (!newAnswerInput.documentUri.isNullOrBlank() && newAnswerInput.documentUri != existingAnswer.documentPath) {
+                        if (newAnswerInput.documentUri.startsWith("content://") || newAnswerInput.documentUri.startsWith(
+                                "file://"
+                            )
+                        ) {
+                            val savedDocName = SqlExporter.saveDocumentToMyChecks(
+                                context,
+                                finalSubmission.id,
+                                existingAnswer.id,
+                                newAnswerInput.documentUri.toUri()
+                            )
+                            if (savedDocName != null) {
+                                documentPathToUse = savedDocName
+                            }
+                        } else {
+                            documentPathToUse = newAnswerInput.documentUri
+                        }
+                    } else if (newAnswerInput.documentUri.isNullOrBlank() && newAnswerInput.documentPath.isNullOrBlank() && existingAnswer.documentPath != null) {
+                        documentPathToUse = null
+                    }
+
+                    if (normalizedVal != existingAnswer.value || newAnswerInput.notes != existingAnswer.notes || imagePathToUse != existingAnswer.imagePath || newAnswerInput.pictureSize != existingAnswer.pictureSize || documentPathToUse != existingAnswer.documentPath) {
                         val modifiedAnswer = existingAnswer.copy(
                             value = normalizedVal,
                             notes = newAnswerInput.notes?.ifBlank { null },
                             imagePath = imagePathToUse,
                             pictureSize = newAnswerInput.pictureSize,
+                            documentPath = documentPathToUse,
                             timestamp = System.currentTimeMillis(),
                         )
                         answerRepository.updateChecklistAnswer(modifiedAnswer)
                     }
-                } else if (normalizedVal.isNotBlank() || !newAnswerInput.notes.isNullOrBlank() || !newAnswerInput.imageUri.isNullOrBlank()) {
+                } else if (normalizedVal.isNotBlank() || !newAnswerInput.notes.isNullOrBlank() || !newAnswerInput.imageUri.isNullOrBlank() || !newAnswerInput.documentUri.isNullOrBlank()) {
                     val newAnswer = ChecklistAnswerEntity(
                         submissionid = finalSubmission.id,
                         questionid = questionId,
@@ -1272,6 +1385,8 @@ class MainViewModel(
                         timestamp = System.currentTimeMillis(),
                     )
                     answerRepository.insertChecklistAnswer(newAnswer)
+                    var savedNewAnswer = newAnswer
+                    var needsUpdate = false
                     if (!newAnswerInput.imageUri.isNullOrBlank()) {
                         val savedFileName = SqlExporter.savePictureToMyChecks(
                             context,
@@ -1280,10 +1395,24 @@ class MainViewModel(
                             newAnswerInput.imageUri.toUri()
                         )
                         if (savedFileName != null) {
-                            val updatedNewAnswer =
-                                newAnswer.copy(imagePath = savedFileName)
-                            answerRepository.updateChecklistAnswer(updatedNewAnswer)
+                            savedNewAnswer = savedNewAnswer.copy(imagePath = savedFileName)
+                            needsUpdate = true
                         }
+                    }
+                    if (!newAnswerInput.documentUri.isNullOrBlank()) {
+                        val savedDocName = SqlExporter.saveDocumentToMyChecks(
+                            context,
+                            finalSubmission.id,
+                            newAnswer.id,
+                            newAnswerInput.documentUri.toUri()
+                        )
+                        if (savedDocName != null) {
+                            savedNewAnswer = savedNewAnswer.copy(documentPath = savedDocName)
+                            needsUpdate = true
+                        }
+                    }
+                    if (needsUpdate) {
+                        answerRepository.updateChecklistAnswer(savedNewAnswer)
                     }
                 }
             }

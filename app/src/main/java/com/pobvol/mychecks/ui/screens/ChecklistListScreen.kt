@@ -8,6 +8,8 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,9 +37,12 @@ import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SearchOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -56,6 +61,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -149,146 +158,183 @@ fun ChecklistListScreen(
         }
     }
 
-    Scaffold(
-        modifier = modifier.fillMaxSize(),
-        topBar = {
-            CenterAlignedTopAppBar(
-                title = {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        Text(
-                            text = stringResource(R.string.checklists),
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBackClick) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = stringResource(R.string.back_to_dashboard),
-                        )
-                    }
-                },
-                actions = {
+    val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    val cardBorder = if (isDark) {
+        BorderStroke(1.dp, Color.White.copy(alpha = 0.35f))
+    } else {
+        BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+    }
+    val cardElevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
 
-                    /*IconButton(onClick = onOpenHelpClick) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.Help,
-                            contentDescription = stringResource(R.string.help),
-                        )
-                    }*/
+    Box(modifier = modifier.fillMaxSize()) {
+        Image(
+            painter = painterResource(id = R.drawable.clouds),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize(),
+        )
 
-                    /*IconButton(onClick = onOpenSettingsClick) {
-                        Icon(
-                            imageVector = Icons.Rounded.Settings,
-                            contentDescription = stringResource(R.string.settings_content_description),
-                        )
-                    }*/
-
-                    IconButton(
-                        onClick = {
-                            isSearchActive = !isSearchActive
-                            if (!isSearchActive) {
-                                onSearchQueryChange("")
-                            }
-                        }
-                    ) {
-                        Icon(
-                            imageVector = if (isSearchActive) Icons.Rounded.Close else Icons.Rounded.Search,
-                            contentDescription = stringResource(R.string.search)
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface
-                )
-            )
-        },
-        floatingActionButton = {
-            FloatingActionButton(
-                onClick = onAddClick,
-                shape = CircleShape,
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Add,
-                    contentDescription = stringResource(R.string.add_new_checklist)
-                )
-            }
-        },
-        snackbarHost = { com.pobvol.mychecks.ui.components.CustomSnackbarHost(hostState = snackbarHostState) }
-    ) { innerPadding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-        ) {
-            AnimatedVisibility(
-                visible = isSearchActive || uiState.checklistSearchQuery.isNotEmpty(),
-                enter = fadeIn(),
-                exit = fadeOut()
-            ) {
-                OutlinedTextField(
-                    value = uiState.checklistSearchQuery,
-                    onValueChange = onSearchQueryChange,
-                    placeholder = { Text(stringResource(R.string.search_checklists_placeholder)) },
-                    leadingIcon = {
-                        Icon(
-                            imageVector = Icons.Rounded.Search,
-                            contentDescription = null
-                        )
-                    },
-                    trailingIcon = {
-                        if (uiState.checklistSearchQuery.isNotEmpty()) {
-                            IconButton(onClick = { onSearchQueryChange("") }) {
-                                Icon(
-                                    imageVector = Icons.Rounded.Clear,
-                                    contentDescription = stringResource(R.string.clear_search)
-                                )
-                            }
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            containerColor = Color.Transparent,
+            topBar = {
+                CenterAlignedTopAppBar(
+                    title = {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                text = stringResource(R.string.checklists),
+                                fontWeight = FontWeight.Bold
+                            )
                         }
                     },
-                    singleLine = true,
-                    shape = RoundedCornerShape(16.dp),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp)
-                )
-            }
+                    navigationIcon = {
+                        IconButton(onClick = onBackClick) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                                contentDescription = stringResource(R.string.back_to_dashboard),
+                            )
+                        }
+                    },
+                    actions = {
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp, vertical = 4.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
+                        /*IconButton(onClick = onOpenHelpClick) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.Help,
+                                contentDescription = stringResource(R.string.help),
+                            )
+                        }*/
 
-                categories.forEach { category ->
-                    val isSelected = if (category == "All") {
-                        uiState.selectedCategory == null || uiState.selectedCategory == "All"
-                    } else {
-                        uiState.selectedCategory.equals(category, ignoreCase = true)
-                    }
+                        /*IconButton(onClick = onOpenSettingsClick) {
+                            Icon(
+                                imageVector = Icons.Rounded.Settings,
+                                contentDescription = stringResource(R.string.settings_content_description),
+                            )
+                        }*/
 
-                    FilterChip(
-                        selected = isSelected,
-                        onClick = {
-                            if (category == "All") {
-                                onCategoryFilterChange(null)
-                            } else {
-                                onCategoryFilterChange(category)
+                        IconButton(
+                            onClick = {
+                                isSearchActive = !isSearchActive
+                                if (!isSearchActive) {
+                                    onSearchQueryChange("")
+                                }
                             }
-                        },
-                        label = { Text(category) },
-                        shape = RoundedCornerShape(12.dp),
+                        ) {
+                            Icon(
+                                imageVector = if (isSearchActive) Icons.Rounded.Close else Icons.Rounded.Search,
+                                contentDescription = stringResource(R.string.search)
+                            )
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f)
+                    )
+                )
+            },
+            floatingActionButton = {
+                FloatingActionButton(
+                    onClick = onAddClick,
+                    shape = CircleShape,
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Add,
+                        contentDescription = stringResource(R.string.add_new_checklist)
                     )
                 }
+            },
+            snackbarHost = { com.pobvol.mychecks.ui.components.CustomSnackbarHost(hostState = snackbarHostState) }
+        ) { innerPadding ->
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+            ) {
+                AnimatedVisibility(
+                    visible = isSearchActive || uiState.checklistSearchQuery.isNotEmpty(),
+                    enter = fadeIn(),
+                    exit = fadeOut()
+                ) {
+                    OutlinedTextField(
+                        value = uiState.checklistSearchQuery,
+                        onValueChange = onSearchQueryChange,
+                        placeholder = { Text(stringResource(R.string.search_checklists_placeholder)) },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Rounded.Search,
+                                contentDescription = null,
+                                tint = Color(0xFF1C1B1F),
+                            )
+                        },
+                        trailingIcon = {
+                            if (uiState.checklistSearchQuery.isNotEmpty()) {
+                                IconButton(onClick = { onSearchQueryChange("") }) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Clear,
+                                        contentDescription = stringResource(R.string.clear_search),
+                                        tint = Color(0xFF1C1B1F),
+                                    )
+                                }
+                            }
+                        },
+                        singleLine = true,
+                        colors = checklistEditableFieldColors(),
+                        shape = EditableFieldShape,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp, vertical = 8.dp)
+                    )
+                }
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .horizontalScroll(rememberScrollState())
+                        .padding(horizontal = 16.dp, vertical = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+
+                    categories.forEach { category ->
+                        val isSelected = if (category == "All") {
+                            uiState.selectedCategory == null || uiState.selectedCategory == "All"
+                        } else {
+                            uiState.selectedCategory.equals(category, ignoreCase = true)
+                        }
+
+                        FilterChip(
+                            selected = isSelected,
+                            onClick = {
+                                if (category == "All") {
+                                    onCategoryFilterChange(null)
+                                } else {
+                                    onCategoryFilterChange(category)
+                                }
+                            },
+                            label = { Text(category) },
+                            colors = FilterChipDefaults.filterChipColors(
+                                containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
+                                labelColor = MaterialTheme.colorScheme.onSurface,
+                                selectedContainerColor = Color(0xFF3B63B2),
+                                selectedLabelColor = Color.White,
+                                selectedLeadingIconColor = Color.White,
+                            ),
+                            border = FilterChipDefaults.filterChipBorder(
+                                enabled = true,
+                                selected = isSelected,
+                                borderColor = if (isDark) {
+                                    Color.White.copy(alpha = 0.45f)
+                                } else {
+                                    MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
+                                },
+                                selectedBorderColor = Color.White.copy(alpha = 0.6f),
+                            ),
+                            shape = RoundedCornerShape(12.dp),
+                        )
+                    }
 
                 /* Button to add new categories has been disabled by author. Creates errors!
                 AssistChip(
@@ -368,6 +414,8 @@ fun ChecklistListScreen(
                         onSearchQueryChange("")
                         onCategoryFilterChange(null)
                     },
+                    cardBorder = cardBorder,
+                    cardElevation = cardElevation,
                     modifier = Modifier
                         .fillMaxSize()
                         .weight(1f)
@@ -375,7 +423,12 @@ fun ChecklistListScreen(
             } else {
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(16.dp),
+                    contentPadding = PaddingValues(
+                        start = 16.dp,
+                        top = 12.dp,
+                        end = 16.dp,
+                        bottom = 88.dp,
+                    ),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     items(
@@ -429,6 +482,7 @@ fun ChecklistListScreen(
         }
 
 
+        }
     }
 }
 
@@ -437,65 +491,81 @@ private fun EmptyStateView(
     isFiltering: Boolean,
     onAddClick: () -> Unit,
     onClearFilter: () -> Unit,
+    cardBorder: BorderStroke,
+    cardElevation: androidx.compose.material3.CardElevation,
     modifier: Modifier = Modifier
 ) {
     Box(
         modifier = modifier.padding(24.dp),
         contentAlignment = Alignment.Center
     ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.Center
+        Card(
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            ),
+            border = cardBorder,
+            elevation = cardElevation,
         ) {
-            Icon(
-                imageVector = if (isFiltering) Icons.Rounded.SearchOff else Icons.AutoMirrored.Rounded.NoteAdd,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
-                modifier = Modifier.size(80.dp)
-            )
+            Column(
+                modifier = Modifier.padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Icon(
+                    imageVector = if (isFiltering) Icons.Rounded.SearchOff else Icons.AutoMirrored.Rounded.NoteAdd,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.75f),
+                    modifier = Modifier.size(72.dp)
+                )
 
-            Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(16.dp))
 
-            Text(
-                text = if (isFiltering) stringResource(R.string.no_matching_checklists) else stringResource(R.string.no_checklists_found),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
-            )
+                Text(
+                    text = if (isFiltering) stringResource(R.string.no_matching_checklists) else stringResource(
+                        R.string.no_checklists_found
+                    ),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
 
-            Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
-            Text(
-                text = if (isFiltering) {
-                    "Try searching for something else or clear active filters."
+                Text(
+                    text = if (isFiltering) {
+                        "Try searching for something else or clear active filters."
+                    } else {
+                        stringResource(R.string.empty_checklists_hint)
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
+                )
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                if (isFiltering) {
+                    Button(
+                        onClick = onClearFilter,
+                        colors = appPrimaryButtonColors(),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        Text(stringResource(R.string.clear_filters))
+                    }
                 } else {
-                    stringResource(R.string.empty_checklists_hint)
-                },
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
-            )
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            if (isFiltering) {
-                Button(
-                    onClick = onClearFilter,
-                    shape = RoundedCornerShape(12.dp)
-                ) {
-                    Text(stringResource(R.string.clear_filters))
-                }
-            } else {
-                Button(
-                    onClick = onAddClick,
-                    shape = RoundedCornerShape(12.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Add,
-                        contentDescription = null,
-                        modifier = Modifier.padding(end = 4.dp)
-                    )
-                    Text(stringResource(R.string.add_checklist))
+                    Button(
+                        onClick = onAddClick,
+                        colors = appPrimaryButtonColors(),
+                        shape = RoundedCornerShape(12.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Add,
+                            contentDescription = null,
+                            modifier = Modifier.padding(end = 4.dp)
+                        )
+                        Text(stringResource(R.string.add_checklist))
+                    }
                 }
             }
         }

@@ -31,19 +31,22 @@ L'application a été développée avec Google Android Studio ainsi que Gemini.
       sélection (Combobox), Sélection multiple, balises NFC, codes QR, coordonnées GPS et Calculs.
     * Configurer des champs obligatoires ou facultatifs
     * Définir un ordre de tri personnalisé avec réindexation automatique
-    * Options pour « Afficher dans l'aperçu des protocoles » et « Afficher dans les graphiques »
+  * Options pour « Afficher dans l'aperçu des protocoles », « Trier l'aperçu des protocoles par
+    cette question » et « Afficher dans les graphiques »
 
 * 🔍 **[Effectuer une inspection](#effectuer-une-inspection)**
     * Saisir directement sur place les données d'inspection, les remarques client et appareil,
       l'horodatage en un geste (« Maintenant »), les positions GPS, les calculs automatiques, les
-      scans NFC/QR ainsi que la documentation photo.
+      scans NFC/QR, la documentation photo ainsi que des documents PDF facultatifs (p. ex.
+      justificatifs).
 
 * 🔍 **[Mes journaux](#mes-journaux)**
-    * Filtrer et rechercher des journaux d'inspection
+  * Filtrer, rechercher et trier librement les journaux d'inspection par date ou par n'importe
+    quelle question/réponse (croissant/décroissant)
     * Afficher des résumés mis en évidence directement sur les cartes de journal (jusqu'à 2 lignes
       concaténées)
-    * **Rapports d'inspection PDF** prêts à être envoyés, avec images et vignettes de contrôle
-      numériques
+  * **Rapports d'inspection PDF** prêts à être envoyés, avec images, documents PDF joints et
+    vignettes de contrôle numériques
 
 * 🔗 **[Deep Links](#deep-links)**
     * Ouvrir directement des listes de contrôle via `pobvolmychecks://fill?...` (ou
@@ -81,14 +84,16 @@ Utilisez les cartes du tableau de bord pour accéder à vos
 - **Listes de contrôle** : Affiche le nombre de listes de contrôle et ouvre l'écran
   [Mes listes de contrôle](#mes-listes-de-contrôle).
 - **Mes journaux par statut** : Affiche le nombre de journaux par statut (**Tous**, **Signé**,
-  **Terminé**, **En cours**) sous forme de graphique en barres. Appuyer sur une barre ouvre
-  [Mes journaux](#mes-journaux) directement filtré sur le statut choisi ; appuyer sur l'en-tête de
-  la carte ouvre tous les journaux.
+  **Terminé**, **En cours**) sous forme de graphique en barres, chaque valeur étant affichée
+  directement au-dessus de sa barre. Appuyer sur une barre ouvre [Mes journaux](#mes-journaux)
+  directement filtré sur le statut choisi ; appuyer sur l'en-tête de la carte ouvre tous les
+  journaux.
 - **Mes journaux par mois** : Affiche le nombre de journaux par mois sous forme de graphique en
-  barres pour les 6 derniers mois contenant des données. Si plus de 6 mois contiennent des valeurs,
-  vous pouvez faire défiler vers la gauche et la droite par glissement ou à l'aide des boutons
-  fléchés. Appuyer sur une barre de mois ouvre [Mes journaux](#mes-journaux) directement filtré sur
-  le mois sélectionné ; appuyer sur l'en-tête de la carte ouvre tous les journaux.
+  barres (avec chaque valeur directement au-dessus de sa barre) pour les 6 derniers mois contenant
+  des données. Si plus de 6 mois contiennent des valeurs, vous pouvez faire défiler vers la gauche
+  et la droite par glissement ou à l'aide des boutons fléchés. Appuyer sur une barre de mois ouvre
+  [Mes journaux](#mes-journaux) directement filtré sur le mois sélectionné ; appuyer sur l'en-tête
+  de la carte ouvre tous les journaux.
 
 L'icône du menu en haut à gauche ouvre un menu donnant accès à
 
@@ -223,15 +228,19 @@ d'autres informations sont requises ou facultatives. Vous pouvez saisir une cour
 numéro de tri (attribué automatiquement sinon). Les nouvelles questions sont marquées comme requises
 par défaut ; modifiez ce réglage si la réponse est facultative. L'option **Afficher dans l'aperçu
 des protocoles** (*Non*, *Oui (valeur seule)* ou *Oui (Titre : Valeur)*) détermine si la réponse
-s'affiche directement sur les cartes des journaux. Appuyez sur « Enregistrer » pour valider.
+s'affiche directement sur les cartes des journaux. L'option **Trier l'aperçu des protocoles par
+cette question** (*Non (Par défaut : Date ↓)*, *Croissant (↑)* ou *Décroissant (↓)*) permet en
+outre de définir cette question comme critère de tri par défaut pour les journaux de la liste (une
+seule question par liste au maximum fait office de tri par défaut ; elle est signalée dans la liste
+des questions par le badge **Tri ↑** ou **Tri ↓**). Appuyez sur « Enregistrer » pour valider.
 
 **Ajuster l'ordre** : Un numéro de tri s'affiche pour chaque entrée (par exemple `#1`, `#2`).
 Utilisez les flèches haut (↑) / bas (↓) pour réorganiser les questions ; les numéros des autres
 entrées sont mis à jour automatiquement.
 
 **Modifier un point de contrôle/question** : Appuyez sur l'icône Modifier (✏️) pour ajuster le
-titre, la description, l'ordre de tri, le type de réponse, l'affichage dans l'aperçu des protocoles
-ainsi que le caractère requis ou optionnel.
+titre, la description, l'ordre de tri, le type de réponse, l'affichage et le tri par défaut dans
+l'aperçu des protocoles ainsi que le caractère requis ou optionnel.
 
 **Supprimer un point de contrôle/question** : Appuyez sur l'icône Supprimer (🗑️) et confirmez la
 suppression.
@@ -268,12 +277,12 @@ pour ouvrir ses journaux. Démarrez la saisie d'une inspection en appuyant sur l
 - **Remarques de réponse & blocs de texte** : Pour chaque point de contrôle / question, vous pouvez
   ajouter des **Remarques de réponse** facultatives (jusqu'à 1 000 caractères), imprimées dans le
   PDF si l'option est activée. Pour un formulaire plus clair et plus compact, les remarques de
-  réponse et les commandes photo sont repliées par défaut tant qu'aucune remarque ni image n'a été
-  ajoutée : appuyez sur **`+ Remarques / Image`** sous le champ de réponse pour les afficher (tant
-  que les deux sont vides, vous pouvez les replier à nouveau via **`−`**). Dès qu'une remarque ou
-  une image existe, cette section s'affiche automatiquement dépliée. Pour les réponses texte comme
-  pour les remarques de réponse, appuyez sur l'icône de blocs de texte à droite du champ pour
-  insérer directement un texte standard issu de vos [Blocs de texte](#blocs-de-texte).
+  réponse et les commandes photo et PDF sont repliées par défaut tant qu'aucun élément n'a été
+  ajouté : appuyez sur **`+ Remarques / Image / PDF`** sous le champ de réponse pour les afficher
+  (tant que tous sont vides, vous pouvez les replier à nouveau via **`−`**). Dès qu'une remarque,
+  une image ou un document PDF existe, cette section s'affiche automatiquement dépliée. Pour les
+  réponses texte comme pour les remarques de réponse, appuyez sur l'icône de blocs de texte à droite
+  du champ pour insérer directement un texte standard issu de vos [Blocs de texte](#blocs-de-texte).
 
 - **Date et heure (« Maintenant »)** : Pour les questions de type *Date et heure*, appuyez sur le
   bouton **Maintenant** pour insérer la date et l'heure actuelles en un seul geste (idéal par
@@ -303,17 +312,25 @@ pour ouvrir ses journaux. Démarrez la saisie d'une inspection en appuyant sur l
   web (URL), le bouton **Ouvrir le lien dans le navigateur** s'affiche automatiquement pour ouvrir
   la page directement.
 
-- **Ajouter une image** : Si aucune remarque ni image n'a encore été ajoutée, appuyez d'abord sur **
-  `+ Remarques / Image`**, puis sur « Caméra » ou « Télécharger » pour joindre une photo à une
-  réponse. Les images sont enregistrées dans le dossier `/Download/pobvolMyChecks/pictures`.
+- **Ajouter une image** : Si aucune remarque, image ni PDF n'a encore été ajouté, appuyez d'abord
+  sur **`+ Remarques / Image / PDF`**, puis sur « Caméra » ou « Télécharger » pour joindre une photo
+  à une réponse. Les images sont enregistrées dans le dossier `/Download/pobvolMyChecks/pictures`.
   Choisissez via « S », « M » et « L » la taille d'affichage dans le PDF (par défaut : S = 75px, M =
   150px, L = 300px) individuellement pour chaque image/réponse.
+
+- **Joindre un document PDF** : Dans **`+ Remarques / Image / PDF`**, vous pouvez également joindre
+  un **document PDF** facultatif à n'importe quelle réponse (par exemple des reçus, factures ou
+  justificatifs ; plusieurs pièces peuvent être regroupées au préalable dans un seul PDF). Le PDF
+  joint peut être ouvert directement dans une visionneuse PDF, remplacé par un autre ou supprimé
+  depuis la carte de réponse. Le fichier est enregistré dans `/Download/pobvolMyChecks/documents`.
+  Lors de la génération du rapport PDF, une mention apparaît sous la réponse et toutes les pages des
+  PDF joints sont ajoutées automatiquement en annexe à la fin du rapport.
 
 - **Fichiers PDF et SQL** : Les fichiers PDF et SQL sont créés automatiquement pour les listes
   entièrement remplies dès que toutes les données requises sont enregistrées, et le statut passe à
   « Terminé ». Le fichier PDF est enregistré dans `Download/pobvolMyChecks/pdf` et le fichier SQL
   dans `Download/pobvolMyChecks/sql` (accompagné de son fichier de somme de contrôle et d'une copie
-  des images jointes).
+  des images et documents PDF joints).
 
 [Haut ↑](#-pobvol-my-checks---aide-utilisateur)
 
@@ -339,23 +356,42 @@ S, 150px pour M et 300px pour L).
 voir le chapitre [Effectuer une inspection](#effectuer-une-inspection).
 
 **Rechercher des journaux** : Appuyez sur l'icône de recherche (🔍) dans la barre supérieure pour
-rechercher par date, titre ou remarques.
+rechercher par date, titre de la liste, inspecteur, remarques, ainsi que dans toutes les réponses
+affichées dans l'aperçu des protocoles (y compris le titre de la question lorsque l'option *Oui (
+Titre : Valeur)* est sélectionnée).
 
 **Filtrer par statut** : Filtrez la liste en appuyant sur un statut (Signé, Terminé, En cours).
 Appuyer sur Tous annule le filtre.
 
+**Trier les journaux** : Par défaut, les journaux sont triés par date décroissante — ou selon la
+question définie comme critère de tri par défaut pour la liste sous
+[Points de contrôle / Questions](#points-de-contrôle--questions). Appuyez sur la puce **Tri** située
+sous les filtres de statut pour basculer à tout moment entre **Date** et n'importe quelle
+question/réponse et choisir le sens de tri. La puce **Croissant / Décroissant** inverse le sens en
+un geste et **Par défaut** rétablit l'ordre initial. Le tri tient automatiquement compte du type de
+données (nombres et calculs de manière numérique, dates/heures chronologiquement, textes par ordre
+alphabétique insensible à la casse) ; les réponses vides apparaissent toujours en bas de liste et,
+en cas d'égalité, la date décroissante reste prioritaire. Lorsqu'un tri porte sur une question qui
+n'est pas affichée autrement dans l'aperçu, sa valeur s'affiche automatiquement sur les cartes de
+journal.
+
 **Modifier un journal** : Sur une carte, appuyez sur l'icône Modifier (✏️) pour ouvrir « Modifier la
-soumission » et adapter vos saisies.
+soumission » et adapter vos saisies. Les journaux déjà signés peuvent également être modifiés : lors
+d'un nouvel enregistrement, le statut repasse à **Terminé** (ou **En cours** si des champs requis
+sont vides). Après vérification, le PDF peut ensuite être signé à nouveau.
 
 **Supprimer un journal** : Sur une carte, appuyez sur l'icône Supprimer (🗑️) et confirmez la
-suppression. Supprimer un journal efface toutes les réponses associées. Remarque : les journaux déjà
-signés ne peuvent plus être supprimés.
+suppression. Supprimer un journal efface toutes les réponses associées. Remarque : au statut
+**Signé**, les journaux sont protégés contre toute suppression directe. Si vous souhaitez malgré
+tout supprimer un journal signé, ouvrez-le via l'icône Modifier (✏️) et enregistrez-le à nouveau ;
+le statut repassera alors à **Terminé** (ou **En cours**) et le journal pourra ensuite être
+supprimé.
 
-**Voir le PDF** : Sur une carte, appuyez sur l'icône PDF pour ouvrir le document généré dans une
-visionneuse PDF afin de l'imprimer ou de le partager. Pour générer une nouvelle version du PDF,
-modifiez le journal (✏️) et enregistrez-le à nouveau. Lorsque toutes les questions requises sont
-remplies, un nouveau PDF est créé. Attendez la disparition du message de l'application avant
-d'appuyer sur l'icône PDF.
+**Voir le PDF** : Sur une carte, appuyez sur l'icône PDF pour ouvrir le document généré (y compris
+toutes les pages des PDF joints annexées à la fin) dans une visionneuse PDF afin de l'imprimer ou
+de le partager. Pour générer une nouvelle version du PDF, modifiez le journal (✏️) et enregistrez-le
+à nouveau. Lorsque toutes les questions requises sont remplies, un nouveau PDF est créé. Attendez
+la disparition du message de l'application avant d'appuyer sur l'icône PDF.
 
 <img src="./images/fr/pdf-report-fr.png" alt="Rapport PDF">
 
@@ -454,10 +490,15 @@ Les **images** jointes à vos réponses se trouvent dans votre dossier **Downloa
 `pobvolMyChecks/pictures`, et sont utilisées lors de la régénération d'un PDF. Vous pouvez supprimer
 les images inutiles, mais les images supprimées ne figureront plus dans les nouveaux PDF générés.
 
+Les **documents PDF (pièces jointes)** ajoutés à des réponses individuelles se trouvent dans votre
+dossier **Download**, sous-dossier `pobvolMyChecks/documents`. L'application annexe automatiquement
+leurs pages lors de la génération du rapport PDF. Veuillez noter que les documents supprimés ne
+pourront plus être joints lors d'une nouvelle génération du rapport PDF.
+
 L'application crée automatiquement des **fichiers SQL** dès qu'un journal terminé est enregistré,
 dans votre dossier **Download**, sous-dossier `pobvolMyChecks/sql`, avec un fichier de somme de
-contrôle pour chaque SQL et des copies des images utilisées. Les fichiers SQL sont régénérés à
-chaque nouvel enregistrement d'un journal terminé.
+contrôle pour chaque SQL et des copies des images et documents PDF utilisés. Les fichiers SQL sont
+régénérés à chaque nouvel enregistrement d'un journal terminé.
 
 Les données situées dans votre dossier de téléchargement peuvent être synchronisées vers un PC ou le
 cloud avec une autre application (par ex. Autosync). **L'application pobvol My Checks ne transmet
@@ -502,10 +543,13 @@ l'icône d'engrenage (⚙) sur l'écran [Mes journaux](#mes-journaux).
 - **Taille d'image dans le PDF** : Ajustez les tailles en pixels pour **S**, **M** et **L** selon
   vos préférences (par défaut : S = 75px, M = 150px, L = 300px).
 
-- **Design de Pied de Page & Signature** : Saisissez un texte de pied de page / avertissement et
-  choisissez d'imprimer ou non l'horodatage, les numéros de page, la date d'inspection et le nom de
-  l'inspecteur. Le bouton **Capturer la signature** vous permet de dessiner et d'enregistrer votre
-  signature personnelle pour signer ultérieurement vos rapports PDF terminés.
+- **Design de Pied de Page** : Saisissez un texte de pied de page / avertissement et choisissez
+  d'imprimer ou non l'horodatage, les numéros de page, la date d'inspection et le nom de
+  l'inspecteur.
+
+- **Signature** : Dans une section dédiée, le bouton **Capturer la signature** vous permet de
+  dessiner et d'enregistrer votre signature personnelle pour signer ultérieurement vos rapports PDF
+  terminés.
 
 [Haut ↑](#-pobvol-my-checks---aide-utilisateur)
 
@@ -546,7 +590,8 @@ texte » et adapter son contenu.
 - **Base de données** : Room Persistence Library (SQLite avec migrations automatiques de schéma et
   suppressions en cascade)
 
-- **Création de documents** : API `PdfDocument` Android (rendu vectoriel A4)
+- **Création de documents** : APIs Android `PdfDocument` & `PdfRenderer` (rendu vectoriel A4 avec
+  ajout automatique des pages PDF jointes)
 
 - **Traitement d'images** : Coil Compose
 
@@ -565,7 +610,7 @@ texte » et adapter son contenu.
 
 L'application **pobvol My Checks** est un
 [Logiciel Libre](https://fr.wikipedia.org/wiki/Logiciel_libre)☯ livré en open source. Développée
-avec Google Android Studio ainsi que Gemini 3.5 Flash Lite et Gemini 3.6 Flash. Le code source est
+avec Google Android Studio, Gemini et Antigravity. Le code source est
 publié sur [GitHub](https://github.com/pobvolcom/pobvol_My_Checks_Android)☯.
 
 ## ⚖️ Licence

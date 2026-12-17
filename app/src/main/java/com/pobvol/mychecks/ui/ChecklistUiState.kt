@@ -13,6 +13,7 @@ import com.pobvol.mychecks.data.local.DeviceEntity
 import com.pobvol.mychecks.data.local.LanguageEntity
 import com.pobvol.mychecks.data.local.TextBlockEntity
 import com.pobvol.mychecks.data.repository.UserSettings
+import com.pobvol.mychecks.util.SubmissionSortSpec
 
 data class ChecklistUiState(
     val checklists: List<ChecklistEntity> = emptyList(),
@@ -55,6 +56,9 @@ data class ChecklistUiState(
     val isChecklistListVisible: Boolean = false,
     val selectedSubmissionStatus: String? = null,
     val selectedSubmissionMonth: String? = null,
+    val activeSubmissionSort: SubmissionSortSpec = SubmissionSortSpec(),
+    val defaultSubmissionSort: SubmissionSortSpec = SubmissionSortSpec(),
+    val isSubmissionSortOverridden: Boolean = false,
     val scannedNfcTag: String? = null,
     val selectedChecklistForSubmissions: ChecklistEntity? = null,
     val selectedChecklistForChart: ChecklistEntity? = null,
@@ -75,6 +79,8 @@ data class AnswerInput(
     val notes: String? = null,
     val imageUri: String? = null,
     val imagePath: String? = null,
-    val pictureSize: String = "medium"
+    val pictureSize: String = "medium",
+    val documentUri: String? = null,
+    val documentPath: String? = null,
 )
 

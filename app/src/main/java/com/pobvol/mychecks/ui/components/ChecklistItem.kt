@@ -4,6 +4,7 @@
 
 package com.pobvol.mychecks.ui.components
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -29,11 +30,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.ChecklistEntity
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
@@ -53,16 +57,26 @@ fun ChecklistItem(
     onCopyClick: (ChecklistEntity) -> Unit = {},
     onChartClick: (ChecklistEntity) -> Unit = {},
 ) {
+    val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    val cardBorder = if (isDark) {
+        BorderStroke(1.dp, Color.White.copy(alpha = 0.35f))
+    } else {
+        BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+    }
+    val titleColor = if (isDark) Color(0xFFCBB6FF) else Color(0xFF5E35B1)
+    val iconTint = MaterialTheme.colorScheme.primary
+
     Card(
         modifier = modifier
             .fillMaxWidth()
             .clickable { onSelectChecklist(checklist) },
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            contentColor = MaterialTheme.colorScheme.onSurface,
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        border = cardBorder,
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
     ) {
         Column(
             modifier = Modifier
@@ -76,12 +90,17 @@ fun ChecklistItem(
             ) {
                 Text(
                     text = checklist.title,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    maxLines = 1,
+                    style = MaterialTheme.typography.titleLarge.copy(
+                        fontSize = 20.sp,
+                        lineHeight = 26.sp,
+                    ),
+                    fontWeight = FontWeight.SemiBold,
+                    color = titleColor,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 8.dp),
                 )
 
                 AssistChip(
@@ -93,9 +112,14 @@ fun ChecklistItem(
                         )
                     },
                     colors = AssistChipDefaults.assistChipColors(
-                        containerColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.15f),
+                        containerColor = MaterialTheme.colorScheme.primaryContainer,
                         labelColor = MaterialTheme.colorScheme.onPrimaryContainer,
                     ),
+                    border = if (isDark) {
+                        BorderStroke(1.dp, Color.White.copy(alpha = 0.25f))
+                    } else {
+                        null
+                    },
                     shape = RoundedCornerShape(12.dp),
                 )
             }
@@ -104,31 +128,12 @@ fun ChecklistItem(
                 Text(
                     text = checklist.description,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(top = 4.dp),
                 )
             }
-
-            // Timestamp
-            /*
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Schedule,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f),
-                    modifier = Modifier.size(18.dp),
-                )
-                Text(
-                    text = formatTimestamp(checklist.timestamp),
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.Bold,
-                )
-            }*/
 
             Row(
                 modifier = Modifier
@@ -147,7 +152,7 @@ fun ChecklistItem(
                         Icon(
                             imageVector = Icons.Rounded.Edit,
                             contentDescription = stringResource(R.string.edit_checklist),
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
+                            tint = iconTint,
                             modifier = Modifier.size(28.dp)
                         )
                     }
@@ -157,7 +162,7 @@ fun ChecklistItem(
                         Icon(
                             imageVector = Icons.Rounded.ContentCopy,
                             contentDescription = stringResource(R.string.copy_checklist),
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
+                            tint = iconTint,
                             modifier = Modifier.size(28.dp)
                         )
                     }
@@ -167,7 +172,7 @@ fun ChecklistItem(
                         Icon(
                             imageVector = Icons.Rounded.QuestionAnswer,
                             contentDescription = stringResource(R.string.manage_questions),
-                            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                            tint = iconTint,
                             modifier = Modifier.size(28.dp)
                         )
                     }
@@ -190,7 +195,7 @@ fun ChecklistItem(
                             Icon(
                                 imageVector = Icons.Rounded.Analytics,
                                 contentDescription = stringResource(R.string.checklist_analytics),
-                                tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                tint = iconTint,
                                 modifier = Modifier.size(28.dp)
                             )
                         }

@@ -6,13 +6,15 @@ package com.pobvol.mychecks.ui.screens
 
 import android.graphics.BitmapFactory
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -46,8 +48,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -92,95 +96,121 @@ fun PdfSettingsScreen(
     val userSettings = uiState.userSettings
     BackHandler(onBack = onBackClick)
 
-    Scaffold(
-        topBar = {
-            CenterAlignedTopAppBar(
-                title = {
-                    Text(
-                        text = stringResource(R.string.pdf_report_designer),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBackClick) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                            contentDescription = stringResource(R.string.back),
-                        )
-                    }
-                },
-                actions = {
-                    IconButton(onClick = onOpenHelpClick) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.Help,
-                            contentDescription = stringResource(R.string.help),
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
-                ),
-            )
-        },
-        modifier = modifier,
-    ) { innerPadding ->
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            // 1. Header Design Card
-            item(key = "pdf_header_section") {
-                Card(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(16.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                    ),
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp),
-                    ) {
+    val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    val cardBorder = if (isDark) {
+        BorderStroke(1.dp, Color.White.copy(alpha = 0.35f))
+    } else {
+        BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+    }
+    val cardElevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+
+    Box(modifier = modifier.fillMaxSize()) {
+        Image(
+            painter = painterResource(id = R.drawable.clouds),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize(),
+        )
+
+        Scaffold(
+            topBar = {
+                CenterAlignedTopAppBar(
+                    title = {
                         Text(
-                            text = stringResource(R.string.pdf_header_section),
-                            style = MaterialTheme.typography.titleMedium,
+                            text = stringResource(R.string.pdf_report_designer),
+                            style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary,
                         )
-                        var headerTitleText by remember(userSettings.pdfHeaderTitle) {
-                            mutableStateOf(userSettings.pdfHeaderTitle)
+                    },
+                    navigationIcon = {
+                        IconButton(onClick = onBackClick) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                                contentDescription = stringResource(R.string.back),
+                            )
                         }
-                        OutlinedTextField(
-                            value = headerTitleText,
-                            onValueChange = { newText ->
-                                headerTitleText = newText
-                                onPdfHeaderTitleChanged(newText)
-                            },
-                            label = { Text(stringResource(R.string.pdf_header_title_label)) },
-                            singleLine = true,
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                        var defaultLocationText by remember(userSettings.pdfDefaultLocation) {
-                            mutableStateOf(userSettings.pdfDefaultLocation)
+                    },
+                    actions = {
+                        IconButton(onClick = onOpenHelpClick) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.Help,
+                                contentDescription = stringResource(R.string.help),
+                            )
                         }
-                        OutlinedTextField(
-                            value = defaultLocationText,
-                            onValueChange = { newText ->
-                                defaultLocationText = newText
-                                onPdfDefaultLocationChanged(newText)
-                            },
-                            label = { Text(stringResource(R.string.pdf_default_location_label)) },
-                            singleLine = true,
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.fillMaxWidth(),
-                        )
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+                    ),
+                )
+            },
+            containerColor = Color.Transparent,
+            modifier = Modifier.fillMaxSize(),
+        ) { innerPadding ->
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
+                contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                // 1. Header Design Card
+                item(key = "pdf_header_section") {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                        ),
+                        border = cardBorder,
+                        elevation = cardElevation,
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            CardSectionTitle(
+                                text = stringResource(R.string.pdf_header_section),
+                            )
+                            var headerTitleText by remember(userSettings.pdfHeaderTitle) {
+                                mutableStateOf(userSettings.pdfHeaderTitle)
+                            }
+                            Column(modifier = Modifier.fillMaxWidth()) {
+                                EditableFieldHeaderLabel(
+                                    text = stringResource(R.string.pdf_header_title_label),
+                                )
+                                OutlinedTextField(
+                                    value = headerTitleText,
+                                    onValueChange = { newText ->
+                                        headerTitleText = newText
+                                        onPdfHeaderTitleChanged(newText)
+                                    },
+                                    singleLine = true,
+                                    colors = checklistEditableFieldColors(),
+                                    shape = EditableFieldShape,
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            }
+                            var defaultLocationText by remember(userSettings.pdfDefaultLocation) {
+                                mutableStateOf(userSettings.pdfDefaultLocation)
+                            }
+                            Column(modifier = Modifier.fillMaxWidth()) {
+                                EditableFieldHeaderLabel(
+                                    text = stringResource(R.string.pdf_default_location_label),
+                                )
+                                OutlinedTextField(
+                                    value = defaultLocationText,
+                                    onValueChange = { newText ->
+                                        defaultLocationText = newText
+                                        onPdfDefaultLocationChanged(newText)
+                                    },
+                                    singleLine = true,
+                                    colors = checklistEditableFieldColors(),
+                                    shape = EditableFieldShape,
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            }
                         PdfSwitchRow(
                             stringResource(R.string.pdf_include_checklist_title),
                             userSettings.pdfIncludeChecklistTitle,
@@ -218,6 +248,8 @@ fun PdfSettingsScreen(
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                     ),
+                    border = cardBorder,
+                    elevation = cardElevation,
                 ) {
                     Column(
                         modifier = Modifier
@@ -225,11 +257,8 @@ fun PdfSettingsScreen(
                             .padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        Text(
+                        CardSectionTitle(
                             text = stringResource(R.string.pdf_answer_section),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary,
                         )
                         PdfSwitchRow(
                             stringResource(R.string.include_unanswered_questions),
@@ -273,6 +302,8 @@ fun PdfSettingsScreen(
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                     ),
+                    border = cardBorder,
+                    elevation = cardElevation,
                 ) {
                     Column(
                         modifier = Modifier
@@ -280,15 +311,13 @@ fun PdfSettingsScreen(
                             .padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        Text(
+                        CardSectionTitle(
                             text = stringResource(R.string.pdf_picture_size_label),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary,
                         )
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.Bottom,
                         ) {
                             var smallText by remember(userSettings.pdfPictureSizeSmall) {
                                 mutableStateOf(userSettings.pdfPictureSizeSmall.toString())
@@ -300,48 +329,66 @@ fun PdfSettingsScreen(
                                 mutableStateOf(userSettings.pdfPictureSizeLarge.toString())
                             }
 
-                            OutlinedTextField(
-                                value = smallText,
-                                onValueChange = { newVal ->
-                                    smallText = newVal
-                                    newVal.toIntOrNull()?.let { onPdfPictureSizeSmallChanged(it) }
-                                },
-                                label = { Text(stringResource(R.string.pdf_picture_size_s_label)) },
-                                singleLine = true,
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                shape = RoundedCornerShape(12.dp),
-                                modifier = Modifier.weight(1f),
-                            )
-                            OutlinedTextField(
-                                value = mediumText,
-                                onValueChange = { newVal ->
-                                    mediumText = newVal
-                                    newVal.toIntOrNull()?.let { onPdfPictureSizeMediumChanged(it) }
-                                },
-                                label = { Text(stringResource(R.string.pdf_picture_size_m_label)) },
-                                singleLine = true,
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                shape = RoundedCornerShape(12.dp),
-                                modifier = Modifier.weight(1f),
-                            )
-                            OutlinedTextField(
-                                value = largeText,
-                                onValueChange = { newVal ->
-                                    largeText = newVal
-                                    newVal.toIntOrNull()?.let { onPdfPictureSizeLargeChanged(it) }
-                                },
-                                label = { Text(stringResource(R.string.pdf_picture_size_l_label)) },
-                                singleLine = true,
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                shape = RoundedCornerShape(12.dp),
-                                modifier = Modifier.weight(1f),
-                            )
+                            Column(modifier = Modifier.weight(1f)) {
+                                EditableFieldHeaderLabel(
+                                    text = stringResource(R.string.pdf_picture_size_s_label),
+                                )
+                                OutlinedTextField(
+                                    value = smallText,
+                                    onValueChange = { newVal ->
+                                        smallText = newVal
+                                        newVal.toIntOrNull()
+                                            ?.let { onPdfPictureSizeSmallChanged(it) }
+                                    },
+                                    singleLine = true,
+                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                    colors = checklistEditableFieldColors(),
+                                    shape = EditableFieldShape,
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            }
+                            Column(modifier = Modifier.weight(1f)) {
+                                EditableFieldHeaderLabel(
+                                    text = stringResource(R.string.pdf_picture_size_m_label),
+                                )
+                                OutlinedTextField(
+                                    value = mediumText,
+                                    onValueChange = { newVal ->
+                                        mediumText = newVal
+                                        newVal.toIntOrNull()
+                                            ?.let { onPdfPictureSizeMediumChanged(it) }
+                                    },
+                                    singleLine = true,
+                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                    colors = checklistEditableFieldColors(),
+                                    shape = EditableFieldShape,
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            }
+                            Column(modifier = Modifier.weight(1f)) {
+                                EditableFieldHeaderLabel(
+                                    text = stringResource(R.string.pdf_picture_size_l_label),
+                                )
+                                OutlinedTextField(
+                                    value = largeText,
+                                    onValueChange = { newVal ->
+                                        largeText = newVal
+                                        newVal.toIntOrNull()
+                                            ?.let { onPdfPictureSizeLargeChanged(it) }
+                                    },
+                                    singleLine = true,
+                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                    colors = checklistEditableFieldColors(),
+                                    shape = EditableFieldShape,
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            }
                         }
                     }
                 }
             }
 
-            // 4. Footer Design & Signature Card
+                // 4. Footer Design Card
             item(key = "pdf_footer_section") {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
@@ -349,6 +396,8 @@ fun PdfSettingsScreen(
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                     ),
+                    border = cardBorder,
+                    elevation = cardElevation,
                 ) {
                     Column(
                         modifier = Modifier
@@ -356,27 +405,29 @@ fun PdfSettingsScreen(
                             .padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        Text(
+                        CardSectionTitle(
                             text = stringResource(R.string.pdf_footer_section),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.primary,
                         )
                         var footerText by remember(userSettings.pdfFooterText) {
                             mutableStateOf(userSettings.pdfFooterText)
                         }
 
-                        OutlinedTextField(
-                            value = footerText,
-                            onValueChange = { newText ->
-                                footerText = newText
-                                onPdfFooterTextChanged(newText)
-                            },
-                            label = { Text(stringResource(R.string.pdf_footer_text_label)) },
-                            singleLine = true,
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.fillMaxWidth(),
-                        )
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            EditableFieldHeaderLabel(
+                                text = stringResource(R.string.pdf_footer_text_label),
+                            )
+                            OutlinedTextField(
+                                value = footerText,
+                                onValueChange = { newText ->
+                                    footerText = newText
+                                    onPdfFooterTextChanged(newText)
+                                },
+                                singleLine = true,
+                                colors = checklistEditableFieldColors(),
+                                shape = EditableFieldShape,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
 
                         PdfSwitchRow(
                             stringResource(R.string.include_timestamp),
@@ -401,13 +452,36 @@ fun PdfSettingsScreen(
                             userSettings.pdfIncludeInspector,
                             onPdfIncludeInspectorChanged,
                         )
+                    }
+                }
+            }
 
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                // 5. Signature Card
+                item(key = "pdf_signature_section") {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                        ),
+                        border = cardBorder,
+                        elevation = cardElevation,
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            CardSectionTitle(
+                                text = stringResource(R.string.pdf_signature_section),
+                            )
+
                             var showSignatureDialog by remember { mutableStateOf(false) }
 
                             Button(
                                 onClick = { showSignatureDialog = true },
+                                colors = appPrimaryButtonColors(),
                                 shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
@@ -433,7 +507,7 @@ fun PdfSettingsScreen(
                                         }
                                     if (bitmap != null) {
                                         Text(
-                                            text = "Saved Signature Preview:",
+                                            text = stringResource(R.string.saved_signature_preview),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         )
@@ -444,7 +518,16 @@ fun PdfSettingsScreen(
                                                 .fillMaxWidth()
                                                 .height(80.dp)
                                                 .clip(RoundedCornerShape(8.dp))
-                                                .background(Color.White),
+                                                .background(Color.White)
+                                                .border(
+                                                    width = 1.dp,
+                                                    color = if (isDark) {
+                                                        Color.White.copy(alpha = 0.35f)
+                                                    } else {
+                                                        MaterialTheme.colorScheme.outlineVariant
+                                                    },
+                                                    shape = RoundedCornerShape(8.dp),
+                                                ),
                                             contentScale = ContentScale.Fit,
                                         )
                                     }
@@ -483,6 +566,9 @@ private fun PdfSwitchRow(
             text = label,
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurface,
+            modifier = Modifier
+                .weight(1f)
+                .padding(end = 12.dp),
         )
         Switch(
             checked = checked,

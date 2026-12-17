@@ -18,12 +18,16 @@ import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
+import android.graphics.pdf.PdfRenderer
 import android.os.Build
 import android.os.Environment
+import android.os.ParcelFileDescriptor
 import android.provider.MediaStore
 import androidx.core.content.FileProvider
+import androidx.core.graphics.createBitmap
 import androidx.core.graphics.scale
 import androidx.core.graphics.toColorInt
+import androidx.core.net.toUri
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.ChecklistAnswerEntity
 import com.pobvol.mychecks.data.local.ChecklistEntity
@@ -70,6 +74,87 @@ object PdfExporter {
         if (oldFile.exists()) return oldFile
 
         return null
+    }
+
+    fun getDocumentFile(context: Context, documentPath: String?): File? {
+        if (documentPath.isNullOrBlank()) return null
+
+        // 1. Check primary documents directory: /download/pobvolMyChecks/documents
+        val documentsDir = SqlExporter.getDocumentsDir(context)
+        val primaryFile = File(documentsDir, documentPath)
+        if (primaryFile.exists()) return primaryFile
+
+        val cacheFile = File(context.cacheDir, documentPath)
+        if (cacheFile.exists()) return cacheFile
+
+        // 2. Fallback to SQL export directory or PDF directory
+        val sqlDir = SqlExporter.getSqlDir(context)
+        val sqlFile = File(sqlDir, documentPath)
+        if (sqlFile.exists()) return sqlFile
+
+        val pdfDir = SqlExporter.getPdfDir(context)
+        val pdfFile = File(pdfDir, documentPath)
+        if (pdfFile.exists()) return pdfFile
+
+        return null
+    }
+
+    fun openPdfDocument(context: Context, documentPathOrUri: String): Boolean {
+        val authority = "${context.packageName}.fileprovider"
+        val contentUri = try {
+            if (documentPathOrUri.startsWith("content://")) {
+                val srcUri = documentPathOrUri.toUri()
+                val previewFile = File(context.cacheDir, "preview_attachment.pdf")
+                val copied = context.contentResolver.openInputStream(srcUri)?.use { input ->
+                    previewFile.outputStream().use { output -> input.copyTo(output) }
+                    true
+                } ?: false
+                if (copied && previewFile.exists() && previewFile.length() > 0) {
+                    FileProvider.getUriForFile(context, authority, previewFile)
+                } else {
+                    srcUri
+                }
+            } else if (documentPathOrUri.startsWith("file://")) {
+                val srcFile = File(documentPathOrUri.toUri().path ?: return false)
+                if (!srcFile.exists()) return false
+                val previewFile = File(context.cacheDir, srcFile.name)
+                srcFile.copyTo(previewFile, overwrite = true)
+                FileProvider.getUriForFile(context, authority, previewFile)
+            } else {
+                val existingFile = getDocumentFile(context, documentPathOrUri) ?: return false
+                val previewFile = File(context.cacheDir, existingFile.name)
+                existingFile.copyTo(previewFile, overwrite = true)
+                FileProvider.getUriForFile(context, authority, previewFile)
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            return false
+        }
+
+        val intent = Intent(Intent.ACTION_VIEW).apply {
+            setDataAndType(contentUri, "application/pdf")
+            clipData = ClipData.newUri(context.contentResolver, "PDF Document", contentUri)
+            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+
+        return try {
+            context.startActivity(intent)
+            true
+        } catch (_: Exception) {
+            try {
+                val chooser =
+                    Intent.createChooser(intent, context.getString(R.string.open_pdf_document))
+                        .apply {
+                            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        }
+                context.startActivity(chooser)
+                true
+            } catch (e: Exception) {
+                e.printStackTrace()
+                false
+            }
+        }
     }
 
     private fun truncateText(paint: Paint, text: String, maxWidth: Float): String {
@@ -600,9 +685,13 @@ object PdfExporter {
             if (q.type.lowercase() == "header") return false
             val answerEntity = answersMap[q.id]
             val hasAnswer =
-                !answerEntity?.value.isNullOrBlank() || !answerEntity?.imagePath.isNullOrBlank()
+                !answerEntity?.value.isNullOrBlank() ||
+                        !answerEntity?.imagePath.isNullOrBlank() ||
+                        !answerEntity?.documentPath.isNullOrBlank()
             return settings.includeUnansweredQuestions || hasAnswer
         }
+
+        val attachedDocuments = mutableListOf<Pair<String, File>>()
 
         val validHeaderIds = mutableSetOf<String>()
         var currentHeaderId: String? = null
@@ -680,6 +769,9 @@ object PdfExporter {
                         }
                         if (settings.pdfIncludeAnswerPicture && !nextAnsObj?.imagePath.isNullOrBlank()) {
                             nextLeftH += 100f
+                        }
+                        if (!nextAnsObj?.documentPath.isNullOrBlank()) {
+                            nextLeftH += 20f
                         }
 
                         val nextIsLast = (qIndex + 1 == sortedQuestions.lastIndex)
@@ -878,6 +970,23 @@ object PdfExporter {
                 }
             }
 
+            val attachedDocFile = getDocumentFile(context, answerEntity?.documentPath)
+            val hasAttachedDocument = !answerEntity?.documentPath.isNullOrBlank()
+            if (hasAttachedDocument) {
+                paint.textSize = 9.5f
+                paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.ITALIC)
+                val docLabelText = "    " + context.getString(
+                    R.string.pdf_document_attachment_label,
+                    attachedDocFile?.name ?: answerEntity.documentPath.orEmpty()
+                )
+                leftBlockHeight += calculateMultiLineHeight(
+                    docLabelText,
+                    paint,
+                    320f,
+                    noteLineHeight
+                ) + 4f
+            }
+
             // Calculate Right Block Height
             var rightBlockHeight = 0f
             if (hasValue && isRightAlignedType) {
@@ -1017,6 +1126,32 @@ object PdfExporter {
                         e.printStackTrace()
                     } finally {
                         picBitmap.recycle()
+                    }
+                }
+
+                // PDF DOCUMENT ATTACHMENT NOTE (and queue for appended pages)
+                if (hasAttachedDocument) {
+                    paint.textSize = 9.5f
+                    paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.ITALIC)
+                    paint.color = "#1F4E79".toColorInt()
+                    val docLabelText = "    " + context.getString(
+                        R.string.pdf_document_attachment_label,
+                        attachedDocFile?.name ?: answerEntity.documentPath.orEmpty()
+                    )
+                    leftY = drawMultiLineText(
+                        getCanvas = { canvas },
+                        text = docLabelText,
+                        startX = startX + 40f,
+                        startY = leftY,
+                        paint = paint,
+                        maxWidth = 320f,
+                        lineHeight = noteLineHeight,
+                        bottomLimit = bottomLimit,
+                        onPageOverflow = { startNewPage() }
+                    )
+                    leftY += 4f
+                    if (attachedDocFile != null && attachedDocFile.exists()) {
+                        attachedDocuments.add(q.title to attachedDocFile)
                     }
                 }
 
@@ -1219,6 +1354,97 @@ object PdfExporter {
         // print Footer
         drawFooter()
         pdfDocument.finishPage(page)
+
+        //----------------------------------------------
+        // Append uploaded PDF documents as attachment pages
+        attachedDocuments.forEach { (questionTitle, docFile) ->
+            try {
+                ParcelFileDescriptor.open(docFile, ParcelFileDescriptor.MODE_READ_ONLY).use { pfd ->
+                    PdfRenderer(pfd).use { renderer ->
+                        val totalDocPages = renderer.pageCount
+                        for (docPageIdx in 0 until totalDocPages) {
+                            renderer.openPage(docPageIdx).use { srcPage ->
+                                pageNum++
+                                pageInfo =
+                                    PdfDocument.PageInfo.Builder(pageWidth, pageHeight, pageNum)
+                                        .create()
+                                page = pdfDocument.startPage(pageInfo)
+                                canvas = page.canvas
+
+                                // Attachment Header Banner
+                                paint.textAlign = Paint.Align.LEFT
+                                paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+                                paint.textSize = 10f
+                                paint.color = "#1F4E79".toColorInt()
+                                val headerText = truncateText(
+                                    paint,
+                                    context.getString(
+                                        R.string.pdf_attachment_page_header,
+                                        questionTitle,
+                                        docPageIdx + 1,
+                                        totalDocPages
+                                    ),
+                                    endX - startX
+                                )
+                                canvas.drawText(headerText, startX, 38f, paint)
+                                canvas.drawLine(startX, 46f, endX, 46f, dividerPaint)
+
+                                // Render source PDF page onto white-backed bitmap
+                                val availTop = 54f
+                                val availBottom = 782f
+                                val availWidth = endX - startX
+                                val availHeight = availBottom - availTop
+
+                                val srcW = srcPage.width.coerceAtLeast(1)
+                                val srcH = srcPage.height.coerceAtLeast(1)
+                                val fitScale =
+                                    minOf(availWidth / srcW.toFloat(), availHeight / srcH.toFloat())
+                                val drawWidth = srcW * fitScale
+                                val drawHeight = srcH * fitScale
+                                val drawLeft = startX + (availWidth - drawWidth) / 2f
+                                val drawTop = availTop
+
+                                // Render at ~2x PDF points (144 DPI), capped at 1600px on longest side
+                                val maxRenderPx = 1600f
+                                val renderScale =
+                                    minOf(2f, maxRenderPx / maxOf(srcW, srcH).toFloat())
+                                val bmpWidth = (srcW * renderScale).toInt().coerceAtLeast(1)
+                                val bmpHeight = (srcH * renderScale).toInt().coerceAtLeast(1)
+                                val renderedBitmap = createBitmap(bmpWidth, bmpHeight)
+                                try {
+                                    renderedBitmap.eraseColor(Color.WHITE)
+                                    srcPage.render(
+                                        renderedBitmap,
+                                        null,
+                                        null,
+                                        PdfRenderer.Page.RENDER_MODE_FOR_PRINT
+                                    )
+                                    val bitmapPaint = Paint().apply {
+                                        isAntiAlias = true
+                                        isFilterBitmap = true
+                                    }
+                                    val destRect = RectF(
+                                        drawLeft,
+                                        drawTop,
+                                        drawLeft + drawWidth,
+                                        drawTop + drawHeight
+                                    )
+                                    canvas.drawBitmap(renderedBitmap, null, destRect, bitmapPaint)
+                                } finally {
+                                    renderedBitmap.recycle()
+                                }
+
+                                drawFooter()
+                                pdfDocument.finishPage(page)
+                            }
+                        }
+                    }
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
+
         return pdfDocument
     }
 

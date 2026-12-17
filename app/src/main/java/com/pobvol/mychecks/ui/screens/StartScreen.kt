@@ -5,6 +5,7 @@
 package com.pobvol.mychecks.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -77,6 +79,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.CategoryEntity
 import com.pobvol.mychecks.data.local.ChecklistSubmissionEntity
@@ -197,8 +200,19 @@ fun StartScreen(
         )
     }
 
+    val isLightTheme = MaterialTheme.colorScheme.surface.luminance() >= 0.5f
+
+    Box(modifier = modifier.fillMaxSize()) {
+        Image(
+            painter = painterResource(id = R.drawable.clouds),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize(),
+        )
+
     Scaffold(
-        modifier = modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize(),
+        containerColor = Color.Transparent,
         topBar = {
             TopAppBar(
                 navigationIcon = {
@@ -312,12 +326,24 @@ fun StartScreen(
                 },
 
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
+                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
                 ),
             )
         },
         snackbarHost = { com.pobvol.mychecks.ui.components.CustomSnackbarHost(hostState = snackbarHostState) },
     ) { innerPadding ->
+        val textBannerContainerColor = if (isLightTheme) {
+            Color(0xFFEAF1FB).copy(alpha = 0.90f)
+        } else {
+            Color(0xFF1E325C).copy(alpha = 0.90f)
+        }
+        val textBannerBorderColor = if (isLightTheme) {
+            Color(0xFF3B63B2).copy(alpha = 0.40f)
+        } else {
+            Color(0xFF8FB3F0).copy(alpha = 0.55f)
+        }
+        val textBannerContentColor = if (isLightTheme) Color(0xFF102A43) else Color.White
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -328,13 +354,21 @@ fun StartScreen(
         ) {
             Spacer(modifier = Modifier.height(0.1.dp))
 
-            Text(
-                text = stringResource(R.string.start_description),
-                fontWeight = FontWeight.Normal,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-            )
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = textBannerContainerColor,
+                border = BorderStroke(1.dp, textBannerBorderColor),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(
+                    text = stringResource(R.string.start_description),
+                    fontWeight = FontWeight.Medium,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = textBannerContentColor,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp),
+                )
+            }
 
             // Box 1: Checklists
             StartOptionBox(
@@ -343,8 +377,21 @@ fun StartScreen(
                 imageResId = R.drawable.checklist,
                 badgeCount = uiState.checklists.size,
                 badgeLabel = stringResource(R.string.records),
-                containerColor = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                containerColor = if (isLightTheme) {
+                    MaterialTheme.colorScheme.primaryContainer
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainerHigh
+                },
+                contentColor = if (isLightTheme) {
+                    MaterialTheme.colorScheme.onPrimaryContainer
+                } else {
+                    Color.White
+                },
+                border = if (isLightTheme) {
+                    null
+                } else {
+                    BorderStroke(1.dp, Color.White.copy(alpha = 0.35f))
+                },
                 onClick = onOpenChecklistsClick,
             )
 
@@ -378,15 +425,23 @@ fun StartScreen(
                 onClick = onOpenSendDataClick,
             )*/
 
-            Text(
-                text = stringResource(R.string.copyright_text),
-                fontWeight = FontWeight.Normal,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = textBannerContainerColor,
+                border = BorderStroke(1.dp, textBannerBorderColor),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(
+                    text = stringResource(R.string.copyright_text),
+                    fontWeight = FontWeight.Normal,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = textBannerContentColor,
+                    textAlign = TextAlign.Center,
+                    maxLines = 3,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                )
+            }
 
         }
 
@@ -407,6 +462,7 @@ fun StartScreen(
 
 
     }
+    }
 }
 
 @Composable
@@ -420,6 +476,7 @@ fun StartOptionBox(
     contentColor: Color,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    border: BorderStroke? = null,
 ) {
     Card(
         modifier = modifier
@@ -427,6 +484,7 @@ fun StartOptionBox(
             .clickable(onClick = onClick),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = containerColor),
+        border = border,
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
     ) {
         Row(
@@ -575,6 +633,7 @@ fun LogsByStatusCard(
             containerColor = containerColor,
             contentColor = contentColor,
         ),
+        border = if (isDark) BorderStroke(1.dp, Color.White.copy(alpha = 0.35f)) else null,
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
     ) {
         Column(
@@ -665,40 +724,45 @@ fun LogsByStatusCard(
                             .padding(vertical = 6.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        Text(
-                            text = item.count.toString(),
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.Bold,
-                            color = if (item.count > 0) {
-                                contentColor
-                            } else {
-                                contentColor.copy(alpha = 0.65f)
-                            },
-                            maxLines = 1,
-                        )
-
-                        Spacer(modifier = Modifier.height(6.dp))
-
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(maxBarHeight),
+                                .height(maxBarHeight + 26.dp),
                             contentAlignment = Alignment.BottomCenter,
                         ) {
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxWidth(0.55f)
-                                    .widthIn(min = 24.dp, max = 48.dp)
-                                    .height(barHeight)
-                                    .clip(RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp))
-                                    .background(
-                                        if (item.count > 0) {
-                                            item.color
-                                        } else {
-                                            item.color.copy(alpha = 0.25f)
-                                        }
-                                    ),
-                            )
+                            Column(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                            ) {
+                                Text(
+                                    text = item.count.toString(),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.Bold,
+                                    color = if (item.count > 0) {
+                                        contentColor
+                                    } else {
+                                        contentColor.copy(alpha = 0.65f)
+                                    },
+                                    maxLines = 1,
+                                )
+
+                                Spacer(modifier = Modifier.height(4.dp))
+
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxWidth(0.55f)
+                                        .widthIn(min = 24.dp, max = 48.dp)
+                                        .height(barHeight)
+                                        .clip(RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp))
+                                        .background(
+                                            if (item.count > 0) {
+                                                item.color
+                                            } else {
+                                                item.color.copy(alpha = 0.25f)
+                                            }
+                                        ),
+                                )
+                            }
                         }
 
                         HorizontalDivider(
@@ -708,16 +772,24 @@ fun LogsByStatusCard(
 
                         Spacer(modifier = Modifier.height(8.dp))
 
+                        val isMultiWord = item.label.contains(' ')
+                        val labelTextStyle = MaterialTheme.typography.labelSmall
                         Text(
                             text = item.label,
-                            style = MaterialTheme.typography.labelSmall,
+                            style = if (!isMultiWord && item.label.length >= 11) {
+                                labelTextStyle.copy(fontSize = 9.5.sp)
+                            } else {
+                                labelTextStyle
+                            },
                             fontWeight = FontWeight.Medium,
                             color = contentColor,
                             textAlign = TextAlign.Center,
-                            maxLines = 2,
-                            minLines = 2,
+                            maxLines = if (isMultiWord) 2 else 1,
+                            minLines = if (isMultiWord) 2 else 1,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(horizontal = 4.dp),
+                            modifier = Modifier
+                                .heightIn(min = 32.dp)
+                                .padding(horizontal = 2.dp),
                         )
                     }
                 }
@@ -809,6 +881,8 @@ fun LogsByMonthCard(
         }
     }
 
+    val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
@@ -816,6 +890,7 @@ fun LogsByMonthCard(
             containerColor = containerColor,
             contentColor = contentColor,
         ),
+        border = if (isDark) BorderStroke(1.dp, Color.White.copy(alpha = 0.35f)) else null,
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
     ) {
         Column(
@@ -971,35 +1046,40 @@ fun LogsByMonthCard(
                                         .padding(vertical = 6.dp),
                                     horizontalAlignment = Alignment.CenterHorizontally,
                                 ) {
-                                    Text(
-                                        text = item.count.toString(),
-                                        style = MaterialTheme.typography.titleSmall,
-                                        fontWeight = FontWeight.Bold,
-                                        color = contentColor,
-                                        maxLines = 1,
-                                    )
-
-                                    Spacer(modifier = Modifier.height(6.dp))
-
                                     Box(
                                         modifier = Modifier
                                             .fillMaxWidth()
-                                            .height(maxBarHeight),
+                                            .height(maxBarHeight + 26.dp),
                                         contentAlignment = Alignment.BottomCenter,
                                     ) {
-                                        Box(
-                                            modifier = Modifier
-                                                .fillMaxWidth(0.55f)
-                                                .widthIn(min = 18.dp, max = 44.dp)
-                                                .height(barHeight)
-                                                .clip(
-                                                    RoundedCornerShape(
-                                                        topStart = 8.dp,
-                                                        topEnd = 8.dp,
+                                        Column(
+                                            modifier = Modifier.fillMaxWidth(),
+                                            horizontalAlignment = Alignment.CenterHorizontally,
+                                        ) {
+                                            Text(
+                                                text = item.count.toString(),
+                                                style = MaterialTheme.typography.titleSmall,
+                                                fontWeight = FontWeight.Bold,
+                                                color = contentColor,
+                                                maxLines = 1,
+                                            )
+
+                                            Spacer(modifier = Modifier.height(4.dp))
+
+                                            Box(
+                                                modifier = Modifier
+                                                    .fillMaxWidth(0.55f)
+                                                    .widthIn(min = 18.dp, max = 44.dp)
+                                                    .height(barHeight)
+                                                    .clip(
+                                                        RoundedCornerShape(
+                                                            topStart = 8.dp,
+                                                            topEnd = 8.dp,
+                                                        )
                                                     )
-                                                )
-                                                .background(barColor),
-                                        )
+                                                    .background(barColor),
+                                            )
+                                        }
                                     }
 
                                     HorizontalDivider(

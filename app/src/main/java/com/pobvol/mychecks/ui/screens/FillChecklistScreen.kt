@@ -6,10 +6,14 @@ package com.pobvol.mychecks.ui.screens
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.provider.OpenableColumns
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -40,6 +44,7 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Map
 import androidx.compose.material.icons.rounded.MyLocation
+import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material.icons.rounded.QrCodeScanner
 import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.Schedule
@@ -47,6 +52,8 @@ import androidx.compose.material.icons.rounded.Upload
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonColors
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
@@ -57,7 +64,6 @@ import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -71,6 +77,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextFieldColors
 import androidx.compose.material3.TimeInput
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerDialog
@@ -93,9 +100,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -105,6 +117,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupProperties
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import androidx.core.net.toUri
 import coil.compose.AsyncImage
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.ChecklistEntity
@@ -125,6 +138,200 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
 import java.util.TimeZone
+
+private val EditableFieldBackground = Color(0xFFFFFF99)
+private val EditableFieldText = Color.Black
+private val EditableFieldSecondaryText = Color(0xFF4F4F4F)
+private val EditableFieldBorder = Color(0xFF666666)
+private val EditableFieldIconBackground = Color(0xFF3B63B2)
+private val EditableFieldIconContent = Color.White
+internal val EditableFieldShape = RoundedCornerShape(4.dp)
+
+@Composable
+internal fun appPrimaryButtonColors(): ButtonColors = ButtonDefaults.buttonColors(
+    containerColor = EditableFieldIconBackground,
+    contentColor = EditableFieldIconContent,
+)
+
+@Composable
+internal fun checklistEditableFieldColors(): TextFieldColors {
+    val isLight = MaterialTheme.colorScheme.surface.luminance() >= 0.5f
+    val focusedBorder = if (isLight) EditableFieldText else Color.White
+    val unfocusedBorder = if (isLight) EditableFieldBorder else Color.White
+    return OutlinedTextFieldDefaults.colors(
+        focusedTextColor = EditableFieldText,
+        unfocusedTextColor = EditableFieldText,
+        disabledTextColor = EditableFieldText,
+        errorTextColor = EditableFieldText,
+        focusedContainerColor = EditableFieldBackground,
+        unfocusedContainerColor = EditableFieldBackground,
+        disabledContainerColor = EditableFieldBackground,
+        errorContainerColor = EditableFieldBackground,
+        focusedBorderColor = focusedBorder,
+        unfocusedBorderColor = unfocusedBorder,
+        disabledBorderColor = unfocusedBorder,
+        cursorColor = EditableFieldText,
+        focusedPlaceholderColor = EditableFieldSecondaryText,
+        unfocusedPlaceholderColor = EditableFieldSecondaryText,
+        disabledPlaceholderColor = EditableFieldSecondaryText,
+        focusedTrailingIconColor = EditableFieldIconContent,
+        unfocusedTrailingIconColor = EditableFieldIconContent,
+        disabledTrailingIconColor = EditableFieldIconContent,
+        focusedLeadingIconColor = EditableFieldText,
+        unfocusedLeadingIconColor = EditableFieldSecondaryText,
+        disabledLeadingIconColor = EditableFieldSecondaryText,
+    )
+}
+
+@Composable
+internal fun checklistReadOnlyFieldColors(): TextFieldColors {
+    val isLight = MaterialTheme.colorScheme.surface.luminance() >= 0.5f
+    val containerColor =
+        if (isLight) Color.White else MaterialTheme.colorScheme.surfaceContainerHigh
+    val textColor = if (isLight) EditableFieldText else Color.White
+    val secondaryColor = if (isLight) EditableFieldSecondaryText else Color(0xFFE0E0E0)
+    val borderColor = if (isLight) Color.Transparent else Color.White
+    return OutlinedTextFieldDefaults.colors(
+        disabledTextColor = textColor,
+        disabledContainerColor = containerColor,
+        disabledBorderColor = borderColor,
+        disabledSupportingTextColor = secondaryColor,
+        disabledLeadingIconColor = secondaryColor,
+    )
+}
+
+@Composable
+internal fun EditableFieldHeaderLabel(
+    text: String,
+    modifier: Modifier = Modifier,
+) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = modifier.padding(bottom = 4.dp),
+    )
+}
+
+@Composable
+internal fun EditableFieldActionIconButton(
+    imageVector: ImageVector,
+    contentDescription: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier = modifier
+            .size(48.dp)
+            .clickable(role = Role.Button, onClick = onClick),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(44.dp)
+                .clip(RoundedCornerShape(4.dp))
+                .background(EditableFieldIconBackground),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = imageVector,
+                contentDescription = contentDescription,
+                tint = EditableFieldIconContent,
+            )
+        }
+    }
+}
+
+@Composable
+internal fun EditableFieldTrailingIconButton(
+    imageVector: ImageVector,
+    contentDescription: String,
+    onClick: () -> Unit,
+    isMultiline: Boolean = false,
+) {
+    if (isMultiline) {
+        EditableFieldActionIconButton(
+            imageVector = imageVector,
+            contentDescription = contentDescription,
+            onClick = onClick,
+            modifier = Modifier.padding(end = 4.dp),
+        )
+    } else {
+        Box(
+            modifier = Modifier
+                .padding(top = 1.dp, bottom = 1.dp, end = 1.dp)
+                .size(width = 52.dp, height = 54.dp)
+                .clip(RoundedCornerShape(topEnd = 3.dp, bottomEnd = 3.dp))
+                .background(EditableFieldIconBackground)
+                .clickable(role = Role.Button, onClick = onClick),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = imageVector,
+                contentDescription = contentDescription,
+                tint = EditableFieldIconContent,
+            )
+        }
+    }
+}
+
+@Composable
+internal fun TextBlockPickerTrailingIcon(
+    textBlocks: List<TextBlockEntity>,
+    onTextBlockSelected: (String) -> Unit,
+) {
+    var menuExpanded by remember { mutableStateOf(false) }
+
+    Box {
+        EditableFieldTrailingIconButton(
+            imageVector = Icons.AutoMirrored.Rounded.Note,
+            contentDescription = stringResource(R.string.text_blocks),
+            onClick = { menuExpanded = true },
+            isMultiline = true,
+        )
+        if (menuExpanded) {
+            DropdownMenu(
+                expanded = true,
+                onDismissRequest = { menuExpanded = false },
+                properties = PopupProperties(focusable = false),
+            ) {
+                if (textBlocks.isEmpty()) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.no_text_blocks_recorded)) },
+                        onClick = { menuExpanded = false },
+                    )
+                } else {
+                    textBlocks.forEachIndexed { index, block ->
+                        if (index > 0) {
+                            HorizontalDivider(
+                                modifier = Modifier.padding(
+                                    horizontal = 8.dp,
+                                    vertical = 4.dp,
+                                ),
+                                color = MaterialTheme.colorScheme.outlineVariant,
+                            )
+                        }
+                        DropdownMenuItem(
+                            text = {
+                                Text(
+                                    text = block.text,
+                                    maxLines = 3,
+                                    overflow = TextOverflow.Ellipsis,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                            },
+                            onClick = {
+                                menuExpanded = false
+                                onTextBlockSelected(block.text)
+                            },
+                            modifier = Modifier.padding(vertical = 4.dp),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -181,17 +388,25 @@ fun FillChecklistScreen(
     val answersMap = remember(checklist.id) {
         mutableStateMapOf<String, AnswerInput>()
     }
+    var defaultsInitialized by remember(checklist.id) { mutableStateOf(false) }
 
     LaunchedEffect(
         checklist.id,
         uiState.questionsForSelectedChecklist,
-        uiState.deepLinkPrefilledAnswers
+        uiState.deepLinkPrefilledAnswers,
     ) {
-        if (answersMap.isEmpty() && uiState.questionsForSelectedChecklist.isNotEmpty()) {
+        val checklistQuestions =
+            uiState.questionsForSelectedChecklist.filter { it.checklistid == checklist.id }
+        if (!defaultsInitialized && checklistQuestions.isNotEmpty()) {
             if (uiState.deepLinkPrefilledAnswers.isNotEmpty()) {
-                answersMap.putAll(uiState.deepLinkPrefilledAnswers)
+                uiState.deepLinkPrefilledAnswers.forEach { (qId, input) ->
+                    val current = answersMap[qId]
+                    if (current == null || current.value.isBlank()) {
+                        answersMap[qId] = input
+                    }
+                }
             }
-            uiState.questionsForSelectedChecklist.forEach { q ->
+            checklistQuestions.forEach { q ->
                 when (q.type.lowercase()) {
                     "combobox" -> {
                         val options =
@@ -216,6 +431,7 @@ fun FillChecklistScreen(
                     }
                 }
             }
+            defaultsInitialized = true
         }
     }
 
@@ -286,9 +502,25 @@ fun FillChecklistScreen(
         else -> status
     }
     val titleWithStatus = "${checklist.title} ($localizedStatus)"
+    val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    val cardBorder = if (isDark) {
+        BorderStroke(1.dp, Color.White.copy(alpha = 0.35f))
+    } else {
+        BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+    }
+    val cardElevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+
+    Box(modifier = modifier.fillMaxSize()) {
+        Image(
+            painter = painterResource(id = R.drawable.clouds),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize(),
+        )
 
     Scaffold(
-        modifier = modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize(),
+        containerColor = Color.Transparent,
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
@@ -350,6 +582,7 @@ fun FillChecklistScreen(
                                 )
                             }
                         },
+                        colors = appPrimaryButtonColors(),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.padding(end = 8.dp),
                     ) {
@@ -362,7 +595,7 @@ fun FillChecklistScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
+                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
                 ),
             )
         },
@@ -377,32 +610,40 @@ fun FillChecklistScreen(
         ) {
             // Header item: Title and subtitle in scroll area
             item {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 4.dp, vertical = 4.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                    ),
+                    border = cardBorder,
+                    elevation = cardElevation,
                 ) {
-                    Text(
-                        text = stringResource(R.string.fill_out_checklist),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Text(
-                        text = titleWithStatus,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontWeight = FontWeight.Medium,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    if (validationError != null) {
-                        Spacer(modifier = Modifier.height(4.dp))
-                        Text(
-                            text = validationError!!,
-                            color = MaterialTheme.colorScheme.error,
-                            style = MaterialTheme.typography.bodySmall,
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        CardSectionTitle(
+                            text = stringResource(R.string.fill_out_checklist),
                         )
+                        Text(
+                            text = titleWithStatus,
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontWeight = FontWeight.Medium,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        if (validationError != null) {
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Text(
+                                text = validationError!!,
+                                color = MaterialTheme.colorScheme.error,
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
                     }
                 }
             }
@@ -415,7 +656,8 @@ fun FillChecklistScreen(
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                     ),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                    border = cardBorder,
+                    elevation = cardElevation,
                 ) {
                     Column(
                         modifier = Modifier
@@ -424,30 +666,34 @@ fun FillChecklistScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
 
-                        Text(
+                        CardSectionTitle(
                             text = stringResource(R.string.submission_details_header),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
                         )
 
-                        OutlinedTextField(
-                            value = inspectorName,
-                            onValueChange = { inspectorName = it },
-                            label = { Text(stringResource(R.string.inspector_user_name)) },
-                            singleLine = true,
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.fillMaxWidth(),
-                        )
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            EditableFieldHeaderLabel(stringResource(R.string.inspector_user_name))
+                            OutlinedTextField(
+                                value = inspectorName,
+                                onValueChange = { inspectorName = it },
+                                singleLine = true,
+                                colors = checklistEditableFieldColors(),
+                                shape = EditableFieldShape,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
 
-                        OutlinedTextField(
-                            value = inspectionLocation,
-                            onValueChange = { inspectionLocation = it },
-                            label = { Text(stringResource(R.string.inspection_location)) },
-                            placeholder = { Text(stringResource(R.string.pdf_default_location_label)) },
-                            singleLine = true,
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.fillMaxWidth(),
-                        )
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            EditableFieldHeaderLabel(stringResource(R.string.inspection_location))
+                            OutlinedTextField(
+                                value = inspectionLocation,
+                                onValueChange = { inspectionLocation = it },
+                                placeholder = { Text(stringResource(R.string.pdf_default_location_label)) },
+                                singleLine = true,
+                                colors = checklistEditableFieldColors(),
+                                shape = EditableFieldShape,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
 
                         var showDatePicker by remember { mutableStateOf(false) }
 
@@ -506,26 +752,29 @@ fun FillChecklistScreen(
                             }
                         }
 
-                        OutlinedTextField(
-                            value = checkDate,
-                            onValueChange = { },
-                            readOnly = true,
-                            label = { Text(stringResource(R.string.check_date)) },
-                            trailingIcon = {
-                                IconButton(onClick = { showDatePicker = true }) {
-                                    Icon(
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            EditableFieldHeaderLabel(stringResource(R.string.check_date))
+                            OutlinedTextField(
+                                value = checkDate,
+                                onValueChange = { },
+                                readOnly = true,
+                                trailingIcon = {
+                                    EditableFieldTrailingIconButton(
                                         imageVector = Icons.Rounded.CalendarToday,
                                         contentDescription = stringResource(R.string.check_date),
+                                        onClick = { showDatePicker = true },
+                                        isMultiline = false,
                                     )
-                                }
-                            },
-                            singleLine = true,
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .focusProperties { canFocus = false }
-                                .clickable { showDatePicker = true },
-                        )
+                                },
+                                singleLine = true,
+                                colors = checklistEditableFieldColors(),
+                                shape = EditableFieldShape,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .focusProperties { canFocus = false }
+                                    .clickable { showDatePicker = true },
+                            )
+                        }
 
                         /*
                         ExposedDropdownMenuBox(
@@ -561,35 +810,55 @@ fun FillChecklistScreen(
                             }
                         }*/
 
-                        OutlinedTextField(
-                            value = notes,
-                            onValueChange = { notes = it },
-                            label = { Text(stringResource(R.string.notes_optional)) },
-                            minLines = 3,
-                            maxLines = 4,
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.fillMaxWidth(),
-                        )
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            EditableFieldHeaderLabel(stringResource(R.string.notes_optional))
+                            OutlinedTextField(
+                                value = notes,
+                                onValueChange = { notes = it },
+                                trailingIcon = {
+                                    TextBlockPickerTrailingIcon(
+                                        textBlocks = uiState.textBlocks,
+                                        onTextBlockSelected = { blockText ->
+                                            notes =
+                                                if (notes.isBlank()) blockText else "$notes\n$blockText"
+                                        },
+                                    )
+                                },
+                                minLines = 3,
+                                maxLines = 4,
+                                colors = checklistEditableFieldColors(),
+                                shape = EditableFieldShape,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
                     }
                 }
             }
 
             if (uiState.questionsForSelectedChecklist.isEmpty()) {
                 item {
-                    Box(
+                    Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(32.dp),
-                        contentAlignment = Alignment.Center,
+                            .padding(vertical = 8.dp),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                        ),
+                        border = cardBorder,
+                        elevation = cardElevation,
                     ) {
                         Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(24.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center,
                         ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Rounded.HelpCenter,
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
+                                tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.75f),
                                 modifier = Modifier.size(64.dp),
                             )
                             Spacer(modifier = Modifier.height(16.dp))
@@ -597,6 +866,7 @@ fun FillChecklistScreen(
                                 text = stringResource(R.string.no_questions_in_checklist),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
                             )
                             Text(
                                 text = stringResource(R.string.questions_need_to_be_added),
@@ -613,11 +883,25 @@ fun FillChecklistScreen(
                     key = { it.id },
                 ) { question ->
                     if (question.type.lowercase() == "header") {
+                        val headerBannerContainerColor = if (isDark) {
+                            Color(0xFF1E325C).copy(alpha = 0.94f)
+                        } else {
+                            Color(0xFFEAF1FB).copy(alpha = 0.94f)
+                        }
+                        val headerBannerBorderColor = if (isDark) {
+                            Color(0xFF8FB3F0).copy(alpha = 0.55f)
+                        } else {
+                            Color(0xFF3B63B2).copy(alpha = 0.40f)
+                        }
+                        val headerBannerContentColor =
+                            if (isDark) Color.White else Color(0xFF102A43)
+
                         Surface(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(top = 12.dp, bottom = 4.dp),
-                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
+                            color = headerBannerContainerColor,
+                            border = BorderStroke(1.dp, headerBannerBorderColor),
                             shape = RoundedCornerShape(12.dp)
                         ) {
                             Column(modifier = Modifier.padding(14.dp)) {
@@ -626,15 +910,15 @@ fun FillChecklistScreen(
                                     text = headerTitleDisplay,
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                                    color = headerBannerContentColor
                                 )
                                 if (!question.description.isNullOrBlank()) {
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Text(
                                         text = question.description,
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(
-                                            alpha = 0.8f
+                                        color = headerBannerContentColor.copy(
+                                            alpha = 0.85f
                                         )
                                     )
                                 }
@@ -662,6 +946,15 @@ fun FillChecklistScreen(
                                 )
                             }
                         }
+                        val onDocumentChangedForQ = remember(question.id) {
+                            { uri: String? ->
+                                val current = answersMap[question.id] ?: AnswerInput()
+                                answersMap[question.id] = current.copy(
+                                    documentUri = uri,
+                                    documentPath = if (uri == null) null else current.documentPath
+                                )
+                            }
+                        }
                         val onActivateNfcScanForQ = remember(question.id) {
                             {
                                 activeNfcQuestionId = question.id
@@ -683,6 +976,9 @@ fun FillChecklistScreen(
                             currentImageUri = answersMap[question.id]?.imageUri
                                 ?: answersMap[question.id]?.imagePath,
                             onImageChanged = onImageChangedForQ,
+                            currentDocumentUri = answersMap[question.id]?.documentUri
+                                ?: answersMap[question.id]?.documentPath,
+                            onDocumentChanged = onDocumentChangedForQ,
                             isActiveNfcTarget = (activeNfcQuestionId == question.id),
                             onActivateNfcScan = onActivateNfcScanForQ,
                             textBlocks = uiState.textBlocks,
@@ -705,12 +1001,23 @@ fun FillChecklistScreen(
                                 .padding(16.dp),
                         ) {
                             if (validationError != null) {
-                                Text(
-                                    text = validationError!!,
-                                    color = MaterialTheme.colorScheme.error,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    modifier = Modifier.padding(bottom = 8.dp),
-                                )
+                                Surface(
+                                    color = MaterialTheme.colorScheme.errorContainer,
+                                    shape = RoundedCornerShape(8.dp),
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(bottom = 8.dp),
+                                ) {
+                                    Text(
+                                        text = validationError!!,
+                                        color = MaterialTheme.colorScheme.onErrorContainer,
+                                        style = MaterialTheme.typography.bodySmall,
+                                        modifier = Modifier.padding(
+                                            horizontal = 12.dp,
+                                            vertical = 8.dp
+                                        ),
+                                    )
+                                }
                             }
                             Button(
                                 onClick = {
@@ -749,6 +1056,7 @@ fun FillChecklistScreen(
                                         )
                                     }
                                 },
+                                colors = appPrimaryButtonColors(),
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(12.dp),
                             ) {
@@ -766,6 +1074,7 @@ fun FillChecklistScreen(
 
         }
     }
+    }
 }
 
 
@@ -780,6 +1089,8 @@ fun AnswerQuestionItem(
     modifier: Modifier = Modifier,
     currentImageUri: String? = null,
     onImageChanged: (String?) -> Unit = {},
+    currentDocumentUri: String? = null,
+    onDocumentChanged: (String?) -> Unit = {},
     isActiveNfcTarget: Boolean = false,
     onActivateNfcScan: () -> Unit = {},
     textBlocks: List<TextBlockEntity> = emptyList(),
@@ -788,6 +1099,13 @@ fun AnswerQuestionItem(
     preferredLang: String = "en",
 ) {
     val context = LocalContext.current
+    val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    val cardBorder = if (isDark) {
+        BorderStroke(1.dp, Color.White.copy(alpha = 0.35f))
+    } else {
+        BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+    }
+    val questionTitleColor = if (isDark) Color(0xFFCBB6FF) else Color(0xFF5E35B1)
 
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -795,7 +1113,8 @@ fun AnswerQuestionItem(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        border = cardBorder,
+        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
     ) {
         Column(
             modifier = Modifier
@@ -811,8 +1130,11 @@ fun AnswerQuestionItem(
                 Text(
                     text = titleDisplay,
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.weight(1f),
+                    fontWeight = FontWeight.SemiBold,
+                    color = questionTitleColor,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 8.dp),
                 )
                 if (question.type.equals("formula", ignoreCase = true)) {
                     AssistChip(
@@ -967,15 +1289,19 @@ fun AnswerQuestionItem(
                         else -> null
                     }
 
+                    if (question.minValue != null || question.maxValue != null) {
+                        EditableFieldHeaderLabel(labelText)
+                    }
                     OutlinedTextField(
                         value = currentAnswer,
                         onValueChange = onAnswerChanged,
-                        label = { Text(labelText) },
+                        placeholder = { Text(labelText) },
                         isError = hasError,
                         supportingText = errorMessage?.let { { Text(it) } },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         singleLine = true,
-                        shape = RoundedCornerShape(12.dp),
+                        colors = checklistEditableFieldColors(),
+                        shape = EditableFieldShape,
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
@@ -1056,23 +1382,17 @@ fun AnswerQuestionItem(
                             onValueChange = {},
                             readOnly = true,
                             enabled = false,
-                            label = { Text(stringResource(R.string.answer_type_date)) },
+                            placeholder = { Text(stringResource(R.string.answer_type_date)) },
                             trailingIcon = {
-                                IconButton(onClick = { showDatePicker = true }) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.CalendarToday,
-                                        contentDescription = stringResource(R.string.answer_type_date),
-                                        tint = MaterialTheme.colorScheme.primary
-                                    )
-                                }
+                                EditableFieldTrailingIconButton(
+                                    imageVector = Icons.Rounded.CalendarToday,
+                                    contentDescription = stringResource(R.string.answer_type_date),
+                                    onClick = { showDatePicker = true },
+                                    isMultiline = false,
+                                )
                             },
-                            colors = OutlinedTextFieldDefaults.colors(
-                                disabledTextColor = MaterialTheme.colorScheme.onSurface,
-                                disabledBorderColor = MaterialTheme.colorScheme.outline,
-                                disabledLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                disabledTrailingIconColor = MaterialTheme.colorScheme.primary,
-                            ),
-                            shape = RoundedCornerShape(12.dp),
+                            colors = checklistEditableFieldColors(),
+                            shape = EditableFieldShape,
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
@@ -1239,28 +1559,22 @@ fun AnswerQuestionItem(
                                 onValueChange = {},
                                 readOnly = true,
                                 enabled = false,
-                                label = { Text(stringResource(R.string.answer_type_date_time)) },
+                                placeholder = { Text(stringResource(R.string.answer_type_date_time)) },
                                 trailingIcon = {
-                                    IconButton(onClick = { showDatePicker = true }) {
-                                        Icon(
-                                            imageVector = Icons.Rounded.Schedule,
-                                            contentDescription = stringResource(R.string.answer_type_date_time),
-                                            tint = MaterialTheme.colorScheme.primary
-                                        )
-                                    }
+                                    EditableFieldTrailingIconButton(
+                                        imageVector = Icons.Rounded.Schedule,
+                                        contentDescription = stringResource(R.string.answer_type_date_time),
+                                        onClick = { showDatePicker = true },
+                                        isMultiline = false,
+                                    )
                                 },
-                                colors = OutlinedTextFieldDefaults.colors(
-                                    disabledTextColor = MaterialTheme.colorScheme.onSurface,
-                                    disabledBorderColor = MaterialTheme.colorScheme.outline,
-                                    disabledLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    disabledTrailingIconColor = MaterialTheme.colorScheme.primary,
-                                ),
-                                shape = RoundedCornerShape(12.dp),
+                                colors = checklistEditableFieldColors(),
+                                shape = EditableFieldShape,
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
 
-                        FilledTonalButton(
+                        Button(
                             onClick = {
                                 val now = Calendar.getInstance()
                                 val isoDateTime = String.format(
@@ -1274,6 +1588,7 @@ fun AnswerQuestionItem(
                                 )
                                 onAnswerChanged(isoDateTime)
                             },
+                            colors = appPrimaryButtonColors(),
                             shape = RoundedCornerShape(12.dp),
                         ) {
                             Text(stringResource(R.string.now))
@@ -1286,16 +1601,17 @@ fun AnswerQuestionItem(
                         OutlinedTextField(
                             value = currentAnswer,
                             onValueChange = { if (it.length <= 1000) onAnswerChanged(it) },
-                            label = { Text(stringResource(R.string.nfc_tag_content)) },
                             placeholder = { Text(stringResource(R.string.scan_or_enter_nfc)) },
                             singleLine = false,
                             minLines = 3,
                             maxLines = 6,
-                            shape = RoundedCornerShape(12.dp),
+                            colors = checklistEditableFieldColors(),
+                            shape = EditableFieldShape,
                             modifier = Modifier.fillMaxWidth(),
                         )
                         Button(
                             onClick = onActivateNfcScan,
+                            colors = appPrimaryButtonColors(),
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.fillMaxWidth(),
                         ) {
@@ -1312,34 +1628,34 @@ fun AnswerQuestionItem(
                         OutlinedTextField(
                             value = currentAnswer,
                             onValueChange = { if (it.length <= 1000) onAnswerChanged(it) },
-                            label = { Text(stringResource(R.string.qr_code_content)) },
                             placeholder = { Text(stringResource(R.string.scan_or_enter_qr)) },
                             singleLine = false,
                             minLines = 3,
                             maxLines = 6,
                             trailingIcon = if (urlToOpen != null) {
                                 {
-                                    IconButton(onClick = {
-                                        UrlUtil.openInBrowser(
-                                            context,
-                                            urlToOpen
-                                        )
-                                    }) {
-                                        Icon(
-                                            imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
-                                            contentDescription = stringResource(R.string.open_in_browser),
-                                            tint = MaterialTheme.colorScheme.primary,
-                                        )
-                                    }
+                                    EditableFieldTrailingIconButton(
+                                        imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                                        contentDescription = stringResource(R.string.open_in_browser),
+                                        onClick = {
+                                            UrlUtil.openInBrowser(
+                                                context,
+                                                urlToOpen,
+                                            )
+                                        },
+                                        isMultiline = true,
+                                    )
                                 }
                             } else null,
-                            shape = RoundedCornerShape(12.dp),
+                            colors = checklistEditableFieldColors(),
+                            shape = EditableFieldShape,
                             modifier = Modifier.fillMaxWidth(),
                         )
 
                         if (urlToOpen != null) {
-                            FilledTonalButton(
+                            Button(
                                 onClick = { UrlUtil.openInBrowser(context, urlToOpen) },
+                                colors = appPrimaryButtonColors(),
                                 shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
@@ -1354,6 +1670,7 @@ fun AnswerQuestionItem(
 
                         Button(
                             onClick = { isQrScannerOpen = true },
+                            colors = appPrimaryButtonColors(),
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.fillMaxWidth(),
                         ) {
@@ -1434,31 +1751,28 @@ fun AnswerQuestionItem(
                                     onAnswerChanged(it)
                                 }
                             },
-                            label = { Text(stringResource(R.string.answer_type_gps)) },
                             placeholder = { Text(stringResource(R.string.gps_coordinates_placeholder)) },
                             singleLine = false,
                             minLines = 1,
                             maxLines = 3,
                             trailingIcon = if (coordinates != null) {
                                 {
-                                    IconButton(
+                                    EditableFieldTrailingIconButton(
+                                        imageVector = Icons.Rounded.Map,
+                                        contentDescription = stringResource(R.string.open_in_map),
                                         onClick = {
                                             LocationUtil.openInMaps(
                                                 context,
                                                 coordinates.first,
                                                 coordinates.second,
                                             )
-                                        }
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Rounded.Map,
-                                            contentDescription = stringResource(R.string.open_in_map),
-                                            tint = MaterialTheme.colorScheme.primary,
-                                        )
-                                    }
+                                        },
+                                        isMultiline = true,
+                                    )
                                 }
                             } else null,
-                            shape = RoundedCornerShape(12.dp),
+                            colors = checklistEditableFieldColors(),
+                            shape = EditableFieldShape,
                             modifier = Modifier.fillMaxWidth(),
                         )
 
@@ -1481,7 +1795,7 @@ fun AnswerQuestionItem(
                         }
 
                         if (coordinates != null) {
-                            FilledTonalButton(
+                            Button(
                                 onClick = {
                                     LocationUtil.openInMaps(
                                         context,
@@ -1489,6 +1803,7 @@ fun AnswerQuestionItem(
                                         coordinates.second,
                                     )
                                 },
+                                colors = appPrimaryButtonColors(),
                                 shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
@@ -1518,6 +1833,7 @@ fun AnswerQuestionItem(
                                     )
                                 }
                             },
+                            colors = appPrimaryButtonColors(),
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.fillMaxWidth(),
                         ) {
@@ -1527,7 +1843,7 @@ fun AnswerQuestionItem(
                                         .padding(end = 8.dp)
                                         .size(18.dp),
                                     strokeWidth = 2.dp,
-                                    color = MaterialTheme.colorScheme.onPrimary,
+                                    color = EditableFieldIconContent,
                                 )
                                 Text(stringResource(R.string.getting_gps_position))
                             } else {
@@ -1543,109 +1859,53 @@ fun AnswerQuestionItem(
                 }
 
                 "formula" -> {
-                    OutlinedTextField(
-                        value = currentAnswer.ifBlank { "—" },
-                        onValueChange = {},
-                        readOnly = true,
-                        enabled = false,
-                        label = { Text(stringResource(R.string.answer_type_formula)) },
-                        supportingText = if (currentAnswer.isBlank()) {
-                            { Text(stringResource(R.string.formula_auto_calculated)) }
-                        } else null,
-                        leadingIcon = {
-                            Icon(
-                                imageVector = Icons.Rounded.Calculate,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                            )
-                        },
-                        textStyle = MaterialTheme.typography.titleMedium.copy(
-                            fontWeight = FontWeight.Bold,
-                        ),
-                        colors = OutlinedTextFieldDefaults.colors(
-                            disabledTextColor = if (currentAnswer.isBlank()) {
-                                MaterialTheme.colorScheme.onSurfaceVariant
-                            } else {
-                                MaterialTheme.colorScheme.primary
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        EditableFieldHeaderLabel(stringResource(R.string.answer_type_formula))
+                        OutlinedTextField(
+                            value = currentAnswer.ifBlank { "—" },
+                            onValueChange = {},
+                            readOnly = true,
+                            enabled = false,
+                            supportingText = if (currentAnswer.isBlank()) {
+                                { Text(stringResource(R.string.formula_auto_calculated)) }
+                            } else null,
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Rounded.Calculate,
+                                    contentDescription = null,
+                                )
                             },
-                            disabledBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.5f),
-                            disabledLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            disabledSupportingTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            disabledLeadingIconColor = MaterialTheme.colorScheme.primary,
-                        ),
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.fillMaxWidth(),
-                    )
+                            textStyle = MaterialTheme.typography.titleMedium.copy(
+                                fontWeight = FontWeight.Bold,
+                            ),
+                            colors = checklistReadOnlyFieldColors(),
+                            shape = EditableFieldShape,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
                 }
 
                 else -> { // text
-                    var answerTextBlockMenuExpanded by remember { mutableStateOf(false) }
-
                     OutlinedTextField(
                         value = currentAnswer,
                         onValueChange = { if (it.length <= 1000) onAnswerChanged(it) },
-                        label = { Text(stringResource(R.string.enter_response)) },
+                        placeholder = { Text(stringResource(R.string.enter_response)) },
                         supportingText = { Text("${currentAnswer.length} / 1000") },
                         trailingIcon = {
-                            Box {
-                                IconButton(onClick = { answerTextBlockMenuExpanded = true }) {
-                                    Icon(
-                                        imageVector = Icons.AutoMirrored.Rounded.Note,
-                                        contentDescription = stringResource(R.string.text_blocks),
-                                        tint = if (textBlocks.isNotEmpty()) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(
-                                            alpha = 0.6f
-                                        ),
-                                    )
-                                }
-                                if (answerTextBlockMenuExpanded) {
-                                    DropdownMenu(
-                                        expanded = true,
-                                        onDismissRequest = { answerTextBlockMenuExpanded = false },
-                                        properties = PopupProperties(focusable = false)
-                                    ) {
-                                        if (textBlocks.isEmpty()) {
-                                            DropdownMenuItem(
-                                                text = { Text(stringResource(R.string.no_text_blocks_recorded)) },
-                                                onClick = { answerTextBlockMenuExpanded = false },
-                                            )
-                                        } else {
-                                            textBlocks.forEachIndexed { index, block ->
-                                                if (index > 0) {
-                                                    HorizontalDivider(
-                                                        modifier = Modifier.padding(
-                                                            horizontal = 8.dp,
-                                                            vertical = 4.dp
-                                                        ),
-                                                        color = MaterialTheme.colorScheme.outlineVariant,
-                                                    )
-                                                }
-                                                DropdownMenuItem(
-                                                    text = {
-                                                        Text(
-                                                            text = block.text,
-                                                            maxLines = 3,
-                                                            overflow = TextOverflow.Ellipsis,
-                                                            style = MaterialTheme.typography.bodyMedium,
-                                                        )
-                                                    },
-                                                    onClick = {
-                                                        answerTextBlockMenuExpanded = false
-                                                        val updatedAnswer =
-                                                            if (currentAnswer.isBlank()) block.text else "$currentAnswer\n${block.text}"
-                                                        onAnswerChanged(updatedAnswer.take(1000))
-                                                    },
-                                                    modifier = Modifier.padding(vertical = 4.dp),
-                                                )
-                                            }
-                                        }
-                                    }
-                                }
-                            }
+                            TextBlockPickerTrailingIcon(
+                                textBlocks = textBlocks,
+                                onTextBlockSelected = { blockText ->
+                                    val updatedAnswer =
+                                        if (currentAnswer.isBlank()) blockText else "$currentAnswer\n$blockText"
+                                    onAnswerChanged(updatedAnswer.take(1000))
+                                },
+                            )
                         },
                         singleLine = false,
                         minLines = 3,
                         maxLines = 8,
-                        shape = RoundedCornerShape(12.dp),
+                        colors = checklistEditableFieldColors(),
+                        shape = EditableFieldShape,
                         modifier = Modifier.fillMaxWidth(),
                     )
 
@@ -1653,8 +1913,9 @@ fun AnswerQuestionItem(
                         remember(currentAnswer) { UrlUtil.extractUrl(currentAnswer) }
                     if (textUrlToOpen != null) {
                         Spacer(modifier = Modifier.height(8.dp))
-                        FilledTonalButton(
+                        Button(
                             onClick = { UrlUtil.openInBrowser(context, textUrlToOpen) },
+                            colors = appPrimaryButtonColors(),
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.fillMaxWidth(),
                         ) {
@@ -1669,7 +1930,9 @@ fun AnswerQuestionItem(
                 }
             }
 
-            val hasExtras = currentNotes.isNotBlank() || !currentImageUri.isNullOrBlank()
+            val hasExtras = currentNotes.isNotBlank() ||
+                    !currentImageUri.isNullOrBlank() ||
+                    !currentDocumentUri.isNullOrBlank()
             var isExtrasExpanded by rememberSaveable(question.id) { mutableStateOf(false) }
             val showExtras = hasExtras || isExtrasExpanded
 
@@ -1704,6 +1967,8 @@ fun AnswerQuestionItem(
                     onNotesChanged = onNotesChanged,
                     currentImageUri = currentImageUri,
                     onImageChanged = onImageChanged,
+                    currentDocumentUri = currentDocumentUri,
+                    onDocumentChanged = onDocumentChanged,
                     textBlocks = textBlocks,
                     currentPictureSize = currentPictureSize,
                     onPictureSizeChanged = onPictureSizeChanged,
@@ -1721,6 +1986,8 @@ private fun AnswerExtrasSection(
     onNotesChanged: (String) -> Unit,
     currentImageUri: String?,
     onImageChanged: (String?) -> Unit,
+    currentDocumentUri: String?,
+    onDocumentChanged: (String?) -> Unit,
     textBlocks: List<TextBlockEntity>,
     currentPictureSize: String,
     onPictureSizeChanged: (String) -> Unit,
@@ -1728,7 +1995,6 @@ private fun AnswerExtrasSection(
     onCollapse: () -> Unit,
 ) {
     val context = LocalContext.current
-    var textBlockMenuExpanded by remember { mutableStateOf(false) }
     var tempCameraUri by rememberSaveable { mutableStateOf<String?>(null) }
 
     val cameraLauncher =
@@ -1742,6 +2008,13 @@ private fun AnswerExtrasSection(
         rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
             if (uri != null) {
                 onImageChanged(uri.toString())
+            }
+        }
+
+    val pdfPickerLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri != null) {
+                onDocumentChanged(uri.toString())
             }
         }
 
@@ -1809,71 +2082,26 @@ private fun AnswerExtrasSection(
             }
         }
 
+        EditableFieldHeaderLabel(stringResource(R.string.answer_notes_optional))
         OutlinedTextField(
             value = currentNotes,
             onValueChange = { if (it.length <= 1000) onNotesChanged(it) },
-            label = { Text(stringResource(R.string.answer_notes_optional)) },
             supportingText = { Text("${currentNotes.length} / 1000") },
             singleLine = false,
             minLines = 2,
             maxLines = 6,
             trailingIcon = {
-                Box {
-                    IconButton(onClick = { textBlockMenuExpanded = true }) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.Note,
-                            contentDescription = stringResource(R.string.text_blocks),
-                            tint = if (textBlocks.isNotEmpty()) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline.copy(
-                                alpha = 0.6f
-                            ),
-                        )
-                    }
-                    if (textBlockMenuExpanded) {
-                        DropdownMenu(
-                            expanded = true,
-                            onDismissRequest = { textBlockMenuExpanded = false },
-                            properties = PopupProperties(focusable = false)
-                        ) {
-                            if (textBlocks.isEmpty()) {
-                                DropdownMenuItem(
-                                    text = { Text(stringResource(R.string.no_text_blocks_recorded)) },
-                                    onClick = { textBlockMenuExpanded = false },
-                                )
-                            } else {
-                                textBlocks.forEachIndexed { index, block ->
-                                    if (index > 0) {
-                                        HorizontalDivider(
-                                            modifier = Modifier.padding(
-                                                horizontal = 8.dp,
-                                                vertical = 4.dp
-                                            ),
-                                            color = MaterialTheme.colorScheme.outlineVariant,
-                                        )
-                                    }
-                                    DropdownMenuItem(
-                                        text = {
-                                            Text(
-                                                text = block.text,
-                                                maxLines = 3,
-                                                overflow = TextOverflow.Ellipsis,
-                                                style = MaterialTheme.typography.bodyMedium,
-                                            )
-                                        },
-                                        onClick = {
-                                            textBlockMenuExpanded = false
-                                            val updatedNotes =
-                                                if (currentNotes.isBlank()) block.text else "$currentNotes\n${block.text}"
-                                            onNotesChanged(updatedNotes.take(1000))
-                                        },
-                                        modifier = Modifier.padding(vertical = 4.dp),
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
+                TextBlockPickerTrailingIcon(
+                    textBlocks = textBlocks,
+                    onTextBlockSelected = { blockText ->
+                        val updatedNotes =
+                            if (currentNotes.isBlank()) blockText else "$currentNotes\n$blockText"
+                        onNotesChanged(updatedNotes.take(1000))
+                    },
+                )
             },
-            shape = RoundedCornerShape(12.dp),
+            colors = checklistEditableFieldColors(),
+            shape = EditableFieldShape,
             modifier = Modifier.fillMaxWidth(),
         )
 
@@ -1960,26 +2188,23 @@ private fun AnswerExtrasSection(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        IconButton(onClick = { launchCamera() }) {
-                            Icon(
-                                imageVector = Icons.Rounded.CameraAlt,
-                                contentDescription = stringResource(R.string.camera),
-                            )
-                        }
+                        EditableFieldActionIconButton(
+                            imageVector = Icons.Rounded.CameraAlt,
+                            contentDescription = stringResource(R.string.camera),
+                            onClick = { launchCamera() },
+                        )
 
-                        IconButton(onClick = { galleryLauncher.launch("image/*") }) {
-                            Icon(
-                                imageVector = Icons.Rounded.Upload,
-                                contentDescription = stringResource(R.string.upload),
-                            )
-                        }
+                        EditableFieldActionIconButton(
+                            imageVector = Icons.Rounded.Upload,
+                            contentDescription = stringResource(R.string.upload),
+                            onClick = { galleryLauncher.launch("image/*") },
+                        )
 
-                        IconButton(onClick = { onImageChanged(null) }) {
-                            Icon(
-                                imageVector = Icons.Rounded.Delete,
-                                contentDescription = stringResource(R.string.remove),
-                            )
-                        }
+                        EditableFieldActionIconButton(
+                            imageVector = Icons.Rounded.Delete,
+                            contentDescription = stringResource(R.string.remove),
+                            onClick = { onImageChanged(null) },
+                        )
                     }
                 }
             } else {
@@ -1994,19 +2219,133 @@ private fun AnswerExtrasSection(
                         fontWeight = FontWeight.SemiBold,
                     )
 
-                    IconButton(onClick = { launchCamera() }) {
-                        Icon(
-                            imageVector = Icons.Rounded.CameraAlt,
-                            contentDescription = stringResource(R.string.camera),
-                        )
-                    }
+                    EditableFieldActionIconButton(
+                        imageVector = Icons.Rounded.CameraAlt,
+                        contentDescription = stringResource(R.string.camera),
+                        onClick = { launchCamera() },
+                    )
 
-                    IconButton(onClick = { galleryLauncher.launch("image/*") }) {
+                    EditableFieldActionIconButton(
+                        imageVector = Icons.Rounded.Upload,
+                        contentDescription = stringResource(R.string.upload),
+                        onClick = { galleryLauncher.launch("image/*") },
+                    )
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (!currentDocumentUri.isNullOrBlank()) {
+                val attachedFallback = stringResource(R.string.pdf_document_attached)
+                val documentDisplayName = remember(currentDocumentUri, attachedFallback) {
+                    if (currentDocumentUri.startsWith("content://")) {
+                        var queriedName: String? = null
+                        try {
+                            context.contentResolver.query(
+                                currentDocumentUri.toUri(),
+                                arrayOf(OpenableColumns.DISPLAY_NAME),
+                                null,
+                                null,
+                                null,
+                            )?.use { cursor ->
+                                if (cursor.moveToFirst()) {
+                                    val nameIdx =
+                                        cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                                    if (nameIdx >= 0) {
+                                        queriedName = cursor.getString(nameIdx)
+                                    }
+                                }
+                            }
+                        } catch (_: Exception) {
+                        }
+                        queriedName?.takeIf { it.isNotBlank() } ?: attachedFallback
+                    } else {
+                        File(currentDocumentUri).name.ifBlank { attachedFallback }
+                    }
+                }
+
+                Text(
+                    text = stringResource(R.string.pdf_document_optional),
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.SemiBold,
+                )
+
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            PdfExporter.openPdfDocument(context, currentDocumentUri)
+                        },
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 12.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
                         Icon(
-                            imageVector = Icons.Rounded.Upload,
-                            contentDescription = stringResource(R.string.upload),
+                            imageVector = Icons.Rounded.PictureAsPdf,
+                            contentDescription = null,
+                            tint = Color(0xFFD32F2F),
+                            modifier = Modifier.size(22.dp),
+                        )
+                        Text(
+                            text = documentDisplayName,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f),
                         )
                     }
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    EditableFieldActionIconButton(
+                        imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                        contentDescription = stringResource(R.string.open_pdf_document),
+                        onClick = { PdfExporter.openPdfDocument(context, currentDocumentUri) },
+                    )
+
+                    EditableFieldActionIconButton(
+                        imageVector = Icons.Rounded.Upload,
+                        contentDescription = stringResource(R.string.upload_pdf_document),
+                        onClick = { pdfPickerLauncher.launch(arrayOf("application/pdf")) },
+                    )
+
+                    EditableFieldActionIconButton(
+                        imageVector = Icons.Rounded.Delete,
+                        contentDescription = stringResource(R.string.remove_pdf_document),
+                        onClick = { onDocumentChanged(null) },
+                    )
+                }
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.pdf_document_optional),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+
+                    EditableFieldActionIconButton(
+                        imageVector = Icons.Rounded.Upload,
+                        contentDescription = stringResource(R.string.upload_pdf_document),
+                        onClick = { pdfPickerLauncher.launch(arrayOf("application/pdf")) },
+                    )
                 }
             }
         }

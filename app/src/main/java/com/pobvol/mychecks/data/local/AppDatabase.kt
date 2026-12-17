@@ -24,7 +24,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
         ChecklistSubmissionEntity::class,
         ChecklistAnswerEntity::class,
     ],
-    version = 12,
+    version = 14,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -282,6 +282,52 @@ abstract class AppDatabase : RoomDatabase() {
                             db.execSQL("DROP TABLE `checklist_questions`")
                             db.execSQL("ALTER TABLE `checklist_questions_new` RENAME TO `checklist_questions`")
                             db.execSQL("CREATE INDEX IF NOT EXISTS `index_checklist_questions_checklistid` ON `checklist_questions` (`checklistid`)")
+                        }
+                    },
+                    object : Migration(12, 13) {
+                        override fun migrate(db: SupportSQLiteDatabase) {
+                            db.execSQL("PRAGMA foreign_keys=OFF")
+                            try {
+                                val cursor = db.query("PRAGMA table_info(checklist_answers)")
+                                var hasDocumentPath = false
+                                while (cursor.moveToNext()) {
+                                    val nameCol = cursor.getColumnIndex("name")
+                                    if (nameCol >= 0 && cursor.getString(nameCol) == "documentPath") {
+                                        hasDocumentPath = true
+                                        break
+                                    }
+                                }
+                                cursor.close()
+                                if (!hasDocumentPath) {
+                                    db.execSQL("ALTER TABLE checklist_answers ADD COLUMN documentPath TEXT DEFAULT NULL")
+                                }
+                            } catch (e: Exception) {
+                                e.printStackTrace()
+                            }
+                            db.execSQL("PRAGMA foreign_keys=ON")
+                        }
+                    },
+                    object : Migration(13, 14) {
+                        override fun migrate(db: SupportSQLiteDatabase) {
+                            db.execSQL("PRAGMA foreign_keys=OFF")
+                            try {
+                                val cursor = db.query("PRAGMA table_info(checklist_questions)")
+                                var hasSortInOverview = false
+                                while (cursor.moveToNext()) {
+                                    val nameCol = cursor.getColumnIndex("name")
+                                    if (nameCol >= 0 && cursor.getString(nameCol) == "sortInOverview") {
+                                        hasSortInOverview = true
+                                        break
+                                    }
+                                }
+                                cursor.close()
+                                if (!hasSortInOverview) {
+                                    db.execSQL("ALTER TABLE checklist_questions ADD COLUMN sortInOverview TEXT NOT NULL DEFAULT 'NONE'")
+                                }
+                            } catch (e: Exception) {
+                                e.printStackTrace()
+                            }
+                            db.execSQL("PRAGMA foreign_keys=ON")
                         }
                     }
                 )

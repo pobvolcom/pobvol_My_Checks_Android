@@ -31,19 +31,21 @@ La aplicación fue desarrollada con Google Android Studio y Gemini.
       GPS y Cálculos.
     * Configurar campos obligatorios u opcionales
     * Definir un orden personalizado con reindexación automática
-    * Opciones para «Mostrar en el resumen del protocolo» y «Mostrar en gráficos»
+  * Opciones para «Mostrar en el resumen del protocolo», «Ordenar resumen del protocolo por esta
+    pregunta» y «Mostrar en gráficos»
 
 * 🔍 **[Realizar inspección](#realizar-inspección)**
     * Registrar datos de inspección, notas del cliente y del dispositivo, marcas de tiempo en un
-      toque («Ahora»), posiciones GPS, cálculos automáticos, escaneos NFC/QR y documentación
-      fotográfica directamente in situ.
+      toque («Ahora»), posiciones GPS, cálculos automáticos, escaneos NFC/QR, documentación
+      fotográfica y documentos PDF opcionales (p. ej., recibos) directamente in situ.
 
 * 🔍 **[Mis registros](#mis-registros)**
-    * Filtrar y buscar registros de inspección
+  * Filtrar, buscar y ordenar de forma flexible los registros de inspección por fecha o por
+    cualquier pregunta/respuesta (ascendente/descendente)
     * Mostrar resúmenes destacados directamente en las tarjetas de registro (hasta 2 líneas
       concatenadas)
-    * **Informes PDF de inspección** listos para enviar con imágenes y sellos de inspección
-      digitales
+  * **Informes PDF de inspección** listos para enviar con imágenes, documentos PDF adjuntos y
+    sellos de inspección digitales
 
 * 🔗 **[Deep Links](#deep-links)**
     * Abrir listas de control directamente mediante `pobvolmychecks://fill?...` (o
@@ -80,14 +82,14 @@ Utilice las tarjetas del panel para acceder a sus [Listas de control](#mis-lista
 - **Listas de verificación**: Muestra el número de listas de control y abre la pantalla
   [Mis listas de control](#mis-listas-de-control).
 - **Mis registros por estado**: Muestra el número de registros por estado (**Todos**, **Firmado**,
-  **Completado**, **En progreso**) en un gráfico de barras. Al pulsar una barra se abre
-  [Mis registros](#mis-registros) filtrado por el estado seleccionado; al pulsar el encabezado de
-  la tarjeta se abren todos los registros.
-- **Mis registros por mes**: Muestra el número de registros por mes en un gráfico de barras para
-  los últimos 6 meses con datos. Si hay registros en más de 6 meses, puede desplazarse hacia la
-  izquierda y la derecha deslizando o mediante los botones de flecha. Al pulsar una barra de mes se
-  abre [Mis registros](#mis-registros) filtrado por el mes seleccionado; al pulsar el encabezado de
-  la tarjeta se abren todos los registros.
+  **Completado**, **En progreso**) en un gráfico de barras con el valor situado directamente sobre
+  cada barra. Al pulsar una barra se abre [Mis registros](#mis-registros) filtrado por el estado
+  seleccionado; al pulsar el encabezado de la tarjeta se abren todos los registros.
+- **Mis registros por mes**: Muestra el número de registros por mes en un gráfico de barras (con el
+  valor situado directamente sobre cada barra) para los últimos 6 meses con datos. Si hay registros
+  en más de 6 meses, puede desplazarse hacia la izquierda y la derecha deslizando o mediante los
+  botones de flecha. Al pulsar una barra de mes se abre [Mis registros](#mis-registros) filtrado por
+  el mes seleccionado; al pulsar el encabezado de la tarjeta se abren todos los registros.
 
 A través del icono de menú en la parte superior izquierda se abre un menú con acceso a
 
@@ -224,16 +226,21 @@ de respuesta. Según el tipo elegido, se requerirán o permitirán datos adicion
 añada una breve descripción y un número de orden (la app también lo asigna automáticamente). Las
 nuevas preguntas se marcan por defecto como obligatorias; cambie esta opción si es opcional. Con la
 opción **Mostrar en el resumen del protocolo** (*No*, *Sí (solo valor)* o *Sí (Título: Valor)*)
-puede elegir si la respuesta se muestra directamente en las tarjetas de registros. Pulse "Guardar"
-para guardar la entrada.
+puede elegir si la respuesta se muestra directamente en las tarjetas de registros. Mediante
+**Ordenar resumen del protocolo por esta pregunta** (*No (Predeterminado: Fecha ↓)*,
+*Ascendente (↑)* o *Descendente (↓)*) puede definir además la pregunta como criterio de orden
+predeterminado
+para los registros de esta lista (como máximo una pregunta por lista actúa como orden
+predeterminado; la pregunta configurada se marca en la lista con la etiqueta **Orden ↑** u **Orden
+↓**). Pulse "Guardar" para guardar la entrada.
 
 **Ajustar orden**: En cada entrada se muestra el número de orden (p. ej., `#1`, `#2`). Use las
 flechas arriba (↑) / abajo (↓) para cambiar el orden de las preguntas; los números del resto de
 entradas se ajustan automáticamente.
 
 **Editar punto de control/pregunta**: Pulse el icono de editar (✏️) para modificar el título, la
-descripción, el orden, el tipo de respuesta, la visualización en el resumen del protocolo y si es
-obligatorio u opcional.
+descripción, el orden, el tipo de respuesta, la visualización y el orden predeterminado en el
+resumen del protocolo, así como si es obligatorio u opcional.
 
 **Eliminar punto de control/pregunta**: Pulse el icono de eliminar (🗑️) y confirme la eliminación.
 
@@ -268,12 +275,12 @@ derecha. Se abrirá el formulario "Rellenar lista".
 - **Notas de respuesta y bloques de texto**: En cada punto de control / pregunta puede añadir
   además **Notas de respuesta** opcionales (hasta 1.000 caracteres), que se imprimen en el PDF si
   está activado. Para mantener el formulario más limpio y compacto, las notas de respuesta y los
-  controles de foto permanecen contraídos por defecto mientras no haya ninguna nota ni foto
-  guardada; pulse **`+ Notas / Foto`** debajo del campo de respuesta para mostrarlos (mientras
-  ambos estén vacíos puede volver a contraerlos con **`−`**). En cuanto exista una nota o una foto,
-  esta sección se despliega automáticamente. Tanto en respuestas de texto como en notas de
-  respuesta puede pulsar el icono de bloques de texto a la derecha del campo para insertar
-  directamente textos guardados en sus [Bloques de texto](#bloques-de-texto).
+  controles de foto y documento PDF permanecen contraídos por defecto mientras no se haya añadido
+  ninguno de ellos; pulse **`+ Notas / Foto / PDF`** debajo del campo de respuesta para mostrarlos
+  (mientras todos estén vacíos puede volver a contraerlos con **`−`**). En cuanto exista una nota,
+  una foto o un documento PDF, esta sección se despliega automáticamente. Tanto en respuestas de
+  texto como en notas de respuesta puede pulsar el icono de bloques de texto a la derecha del campo
+  para insertar directamente textos guardados en sus [Bloques de texto](#bloques-de-texto).
 
 - **Fecha y hora («Ahora»)**: En preguntas de tipo *Fecha y hora*, pulse el botón **Ahora** para
   insertar la fecha y hora actuales con un solo toque (ideal, por ejemplo, para horas de salida y
@@ -303,17 +310,25 @@ derecha. Se abrirá el formulario "Rellenar lista".
   dirección web (URL), aparece automáticamente el botón **Abrir enlace en el navegador** para abrir
   la página directamente.
 
-- **Añadir foto**: Si aún no ha añadido ninguna nota ni foto, pulse primero **`+ Notas / Foto`** y
-  después el icono "Cámara" o "Subir" para adjuntar una foto a una respuesta. Las imágenes se
-  guardan en la carpeta `/Download/pobvolMyChecks/pictures`. Mediante los botones "S", "M" y "L"
+- **Añadir foto**: Si aún no ha añadido ninguna nota, foto ni PDF, pulse primero **`+ Notas / Foto /
+  PDF`** y después el icono "Cámara" o "Subir" para adjuntar una foto a una respuesta. Las imágenes
+  se guardan en la carpeta `/Download/pobvolMyChecks/pictures`. Mediante los botones "S", "M" y "L"
   puede elegir el tamaño de cada imagen en el PDF (por defecto: S = 75px, M = 150px, L = 300px) de
   forma individual por respuesta.
+
+- **Adjuntar documento PDF**: Dentro de **`+ Notas / Foto / PDF`** también puede subir un
+  **documento PDF** opcional para cualquier respuesta (p. ej., recibos, facturas o justificantes;
+  si tiene varios documentos, puede combinarlos previamente en un solo PDF). El PDF adjunto puede
+  abrirse directamente en un visor PDF, sustituirse por otro o eliminarse desde la propia tarjeta de
+  respuesta. El archivo se guarda en `/Download/pobvolMyChecks/documents`. Al generar el PDF del
+  protocolo se muestra una nota debajo de la respuesta y todas las páginas de los PDF adjuntos se
+  añaden automáticamente como páginas anexas al final del informe.
 
 - **Archivos PDF y SQL**: Los archivos PDF y SQL se crean automáticamente para las listas
   completadas en cuanto se guardan todos los datos obligatorios, cambiando el estado a "Completado".
   El archivo PDF se guarda en `Download/pobvolMyChecks/pdf` y el archivo SQL en
   `Download/pobvolMyChecks/sql` (junto con su archivo de suma de comprobación y copias de las
-  imágenes adjuntas).
+  imágenes y documentos PDF adjuntos).
 
 [Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
 
@@ -339,22 +354,42 @@ estado). Para las imágenes puede ajustar los valores S, M y L según sus prefer
 capítulo [Realizar inspección](#realizar-inspección).
 
 **Buscar registros**: Pulse el icono de búsqueda (🔍) en la barra superior para buscar registros por
-fecha, título o notas.
+fecha, título de la lista, inspector, notas y también por todas las respuestas habilitadas para
+mostrarse en el resumen del protocolo (incluido el título de la pregunta si está configurada la
+opción *Sí (Título: Valor)*).
 
 **Filtrar registros por estado**: Filtre la lista pulsando sobre un estado (Firmado, Completado, En
 progreso). Al pulsar en Todos se elimina el filtro.
 
+**Ordenar registros**: Por defecto, los registros se ordenan por fecha descendente — o según la
+pregunta configurada como orden predeterminado para esa lista en
+[Puntos de control / Preguntas](#puntos-de-control--preguntas). Pulse el chip **Orden** debajo de
+los filtros de estado para cambiar en cualquier momento entre **Fecha** y cualquier
+pregunta/respuesta
+y elegir el sentido. Con el chip **Ascendente / Descendente** puede invertir el orden con un toque,
+y
+con **Predeterminado** restablecer el orden inicial. La ordenación se adapta automáticamente al tipo
+de dato (números y fórmulas de forma numérica, fechas y horas cronológicamente, texto
+alfabéticamente sin distinguir mayúsculas/minúsculas); las respuestas vacías aparecen siempre al
+final y en caso de empate se ordena por fecha descendente. Si ordena por una pregunta que no se
+muestra habitualmente en el resumen, su valor aparece automáticamente en las tarjetas de registro.
+
 **Editar registro**: En una tarjeta, pulse el icono de editar (✏️) para abrir "Editar envío" y
-modificar sus entradas.
+modificar sus entradas. También pueden editarse los registros ya firmados: al volver a guardarlos,
+el estado cambia de nuevo a **Completado** (o **En progreso** si faltan campos obligatorios). Tras
+una nueva revisión, el PDF podrá volver a firmarse.
 
 **Eliminar registro**: En una tarjeta, pulse el icono de eliminar (🗑️) y confirme la eliminación. Al
-eliminar un registro se borran todas sus respuestas asociadas. Tenga en cuenta que los registros ya
-firmados no pueden eliminarse.
+eliminar un registro se borran todas sus respuestas asociadas. Tenga en cuenta que, en el estado
+**Firmado**, los registros están protegidos frente a la eliminación directa. Si aun así desea
+eliminar un registro firmado, ábralo con el icono de editar (✏️) y vuelva a guardarlo; de este modo
+el estado volverá a **Completado** (o **En progreso**) y podrá eliminarlo a continuación.
 
 **Ver PDF**: En una tarjeta, pulse el icono de PDF para abrir un visor PDF y consultar el documento
-generado, que podrá imprimir o compartir. Si necesita una nueva versión del PDF, edite el registro
-(✏️) y vuelva a guardarlo. Cuando todas las preguntas obligatorias estén respondidas se generará un
-nuevo archivo PDF. Espere a que desaparezca el mensaje de la app antes de pulsar el icono de PDF.
+generado (incluidas todas las páginas de los PDF adjuntos añadidas al final), que podrá imprimir o
+compartir. Si necesita una nueva versión del PDF, edite el registro (✏️) y vuelva a guardarlo.
+Cuando todas las preguntas obligatorias estén respondidas se generará un nuevo archivo PDF. Espere a
+que desaparezca el mensaje de la app antes de pulsar el icono de PDF.
 
 <img src="./images/es/pdf-report-es.png" alt="Informe PDF">
 
@@ -451,10 +486,15 @@ Las **imágenes** añadidas a sus respuestas se guardan en su carpeta **Download
 `pobvolMyChecks/pictures`, y la app las utiliza al regenerar un PDF. Puede borrar las imágenes que
 ya no necesite, pero las imágenes borradas no aparecerán en los PDF que se generen posteriormente.
 
+Los **documentos PDF (adjuntos)** añadidos a respuestas concretas se guardan en su carpeta
+**Download**, subcarpeta `pobvolMyChecks/documents`. La app anexa automáticamente sus páginas al
+generar el PDF del protocolo. Tenga en cuenta que los documentos eliminados no podrán incluirse al
+regenerar un informe PDF.
+
 La app genera automáticamente **archivos SQL** al completar y guardar un registro, en su carpeta
 **Download**, subcarpeta `pobvolMyChecks/sql`. En esa carpeta encontrará también el archivo de suma
-de comprobación de cada SQL y copias de las imágenes utilizadas. Los archivos SQL se regeneran cada
-vez que vuelva a guardar un registro completado.
+de comprobación de cada SQL y copias de las imágenes y documentos PDF utilizados. Los archivos SQL
+se regeneran cada vez que vuelva a guardar un registro completado.
 
 Los datos almacenados en su carpeta de Descargas pueden transferirse a un PC o a la nube mediante
 otra aplicación (p. ej., Autosync). **La aplicación pobvol My Checks no transmite ningún dato.**
@@ -498,10 +538,12 @@ engranaje (⚙) en la pantalla [Mis registros](#mis-registros).
 - **Tamaño de imagen en PDF**: Ajuste el tamaño en píxeles para **S**, **M** y **L** según sus
   preferencias (por defecto: S = 75px, M = 150px, L = 300px).
 
-- **Diseño de Pie de Página y Firma**: Introduzca un texto de pie de página / descargo y elija si se
+- **Diseño de Pie de Página**: Introduzca un texto de pie de página / descargo y elija si se
   imprimen la marca de tiempo, los números de página, la fecha de inspección y el nombre del
-  inspector. Con el botón **Capturar firma** puede dibujar y guardar su firma personal para firmar
-  posteriormente los informes PDF completados.
+  inspector.
+
+- **Firma**: En su propia sección dedicada, pulse **Capturar firma** para dibujar y guardar su
+  firma personal y poder firmar posteriormente los informes PDF completados.
 
 [Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
 
@@ -543,7 +585,8 @@ de confirmación.
 - **Base de datos**: Room Persistence Library (SQLite con migraciones automáticas de esquema y
   borrado en cascada)
 
-- **Creación de documentos**: API `PdfDocument` de Android (renderizado vectorial A4)
+- **Creación de documentos**: APIs `PdfDocument` y `PdfRenderer` de Android (renderizado vectorial
+  A4 con incorporación automática de páginas PDF adjuntas)
 
 - **Procesamiento de imágenes**: Coil Compose
 
@@ -562,8 +605,8 @@ de confirmación.
 
 La aplicación **pobvol My Checks** es [Software Libre](https://es.wikipedia.org/wiki/Software_libre)
 ☯
-y se entrega como código abierto. Desarrollada con Google Android Studio, así como Gemini 3.5 Flash
-Lite y Gemini 3.6 Flash. El código fuente se publica
+y se entrega como código abierto. Desarrollada con Google Android Studio, Gemini y Antigravity. El
+código fuente se publica
 en [GitHub](https://github.com/pobvolcom/pobvol_My_Checks_Android)☯.
 
 ## ⚖️ Licencia

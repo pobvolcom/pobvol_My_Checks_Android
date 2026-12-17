@@ -83,6 +83,15 @@ object SqlExporter {
         return dir
     }
 
+    fun getDocumentsDir(context: Context): File {
+        val dir = File(
+            Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
+            "pobvolMyChecks/documents"
+        )
+        if (!dir.exists()) dir.mkdirs()
+        return dir
+    }
+
     fun getDbBackupDir(context: Context): File {
         val dir = File(
             Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
@@ -269,7 +278,7 @@ object SqlExporter {
                 append("-- Questions\n")
                 questions.forEach { q ->
                     // minValue, not min_value
-                    append("INSERT OR REPLACE INTO `checklist_questions` (`id`, `checklistid`, `title`, `description`, `type`, `options`, `required`, `sortno`, `minValue`, `maxValue`, `displayInOverview`, `showInCharts`) VALUES (\n")
+                    append("INSERT OR REPLACE INTO `checklist_questions` (`id`, `checklistid`, `title`, `description`, `type`, `options`, `required`, `sortno`, `minValue`, `maxValue`, `displayInOverview`, `showInCharts`, `sortInOverview`) VALUES (\n")
                     append(
                         "  '${q.id}', '${q.checklistid}', '${escapeSql(q.title)}', '${escapeSql(q.description ?: "")}', '${
                             escapeSql(
@@ -279,7 +288,7 @@ object SqlExporter {
                             escapeSql(
                                 q.displayInOverview
                             )
-                        }', ${if (q.showInCharts) 1 else 0}\n);\n"
+                        }', ${if (q.showInCharts) 1 else 0}, '${escapeSql(q.sortInOverview)}'\n);\n"
                     )
                 }
                 append("\n")
@@ -305,13 +314,17 @@ object SqlExporter {
             if (submissionAnswers.isNotEmpty()) {
                 append("-- Answers\n")
                 submissionAnswers.forEach { a ->
-                    append("INSERT OR REPLACE INTO `checklist_answers` (`id`, `submissionid`, `questionid`, `value`, `notes`, `imagePath`, `pictureSize`, `timestamp`) VALUES (\n")
+                    append("INSERT OR REPLACE INTO `checklist_answers` (`id`, `submissionid`, `questionid`, `value`, `notes`, `imagePath`, `pictureSize`, `documentPath`, `timestamp`) VALUES (\n")
                     append(
                         "  '${a.id}', '${a.submissionid}', '${a.questionid}', '${escapeSql(a.value)}', '${
                             escapeSql(
                                 a.notes ?: ""
                             )
-                        }', '${escapeSql(a.imagePath ?: "")}', '${escapeSql(a.pictureSize)}', ${a.timestamp}\n);\n"
+                        }', '${escapeSql(a.imagePath ?: "")}', '${escapeSql(a.pictureSize)}', '${
+                            escapeSql(
+                                a.documentPath ?: ""
+                            )
+                        }', ${a.timestamp}\n);\n"
                     )
                 }
             }
@@ -326,8 +339,9 @@ object SqlExporter {
     ): String? {
         val fileName = "Submission_${submissionId}_Answer_${answerId}_Picture.jpg"
         try {
-            val inputStream = context.contentResolver.openInputStream(sourceUri) ?: return null
-            val picBytes = inputStream.readBytes()
+            val picBytes =
+                context.contentResolver.openInputStream(sourceUri)?.use { it.readBytes() }
+                    ?: return null
 
             // 1. Save primary copy in /download/pobvolMyChecks/pictures
             val picturesDir = getPicturesDir(context)
@@ -338,6 +352,36 @@ object SqlExporter {
             val sqlDir = getSqlDir(context)
             val targetFile = File(sqlDir, fileName)
             targetFile.writeBytes(picBytes)
+
+            return fileName
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+        return null
+    }
+
+    fun saveDocumentToMyChecks(
+        context: Context,
+        submissionId: String,
+        answerId: String,
+        sourceUri: Uri
+    ): String? {
+        val fileName = "Submission_${submissionId}_Answer_${answerId}_Document.pdf"
+        try {
+            val docBytes =
+                context.contentResolver.openInputStream(sourceUri)?.use { it.readBytes() }
+                    ?: return null
+            if (docBytes.isEmpty()) return null
+
+            // 1. Save primary copy in /download/pobvolMyChecks/documents
+            val documentsDir = getDocumentsDir(context)
+            val primaryFile = File(documentsDir, fileName)
+            primaryFile.writeBytes(docBytes)
+
+            // 2. Save export copy in /download/pobvolMyChecks/sql for data exchange
+            val sqlDir = getSqlDir(context)
+            val targetFile = File(sqlDir, fileName)
+            targetFile.writeBytes(docBytes)
 
             return fileName
         } catch (e: Exception) {
@@ -479,6 +523,16 @@ object SqlExporter {
                     } else {
                         "1"
                     }
+                    val sortInOverviewExpr = if ("sortInOverview" in existingCols) {
+                        """
+                        CASE
+                            WHEN UPPER(CAST(sortInOverview AS TEXT)) IN ('ASC', 'DESC') THEN UPPER(CAST(sortInOverview AS TEXT))
+                            ELSE 'NONE'
+                        END
+                        """.trimIndent()
+                    } else {
+                        "'NONE'"
+                    }
                     db.execSQL("DROP TABLE IF EXISTS `checklist_questions_new`")
                     db.execSQL(
                         """
@@ -496,6 +550,7 @@ object SqlExporter {
                             `maxValue` REAL,
                             `displayInOverview` TEXT NOT NULL,
                             `showInCharts` INTEGER NOT NULL,
+                            `sortInOverview` TEXT NOT NULL,
                             `timestamp` INTEGER NOT NULL,
                             PRIMARY KEY(`id`),
                             FOREIGN KEY(`checklistid`) REFERENCES `checklists`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE
@@ -506,7 +561,7 @@ object SqlExporter {
                         """
                         INSERT INTO `checklist_questions_new` (
                             `id`, `checklistid`, `sortno`, `pos`, `title`, `description`, `type`, `options`,
-                            `required`, `minValue`, `maxValue`, `displayInOverview`, `showInCharts`, `timestamp`
+                            `required`, `minValue`, `maxValue`, `displayInOverview`, `showInCharts`, `sortInOverview`, `timestamp`
                         )
                         SELECT
                             `id`,
@@ -522,6 +577,7 @@ object SqlExporter {
                             `maxValue`,
                             $displayExpr,
                             $showInChartsExpr,
+                            $sortInOverviewExpr,
                             COALESCE(`timestamp`, 0)
                         FROM `checklist_questions`
                         """.trimIndent()

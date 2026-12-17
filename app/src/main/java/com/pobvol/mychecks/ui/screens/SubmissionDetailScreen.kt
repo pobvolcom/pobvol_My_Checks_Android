@@ -5,6 +5,8 @@
 package com.pobvol.mychecks.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -53,7 +55,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -122,9 +128,11 @@ fun SubmissionDetailScreen(
     val answersMap = remember(submission.id) {
         mutableStateMapOf<String, AnswerInput>()
     }
+    var existingAnswersLoaded by remember(submission.id) { mutableStateOf(false) }
+    var defaultsApplied by remember(submission.id) { mutableStateOf(false) }
 
     LaunchedEffect(submission.id, uiState.answers, uiState.questionsForSelectedChecklist) {
-        if (answersMap.isEmpty()) {
+        if (!existingAnswersLoaded) {
             val existingMap =
                 uiState.answers.filter { it.submissionid == submission.id }.associate {
                     it.questionid to AnswerInput(
@@ -133,21 +141,43 @@ fun SubmissionDetailScreen(
                         imageUri = it.imagePath,
                         imagePath = it.imagePath,
                         pictureSize = it.pictureSize,
+                        documentUri = it.documentPath,
+                        documentPath = it.documentPath,
                     )
                 }
             answersMap.putAll(existingMap)
+            existingAnswersLoaded = true
+        }
 
-            uiState.questionsForSelectedChecklist.forEach { q ->
-                if (q.type.lowercase() == "combobox") {
-                    val options = q.options?.split(",")?.map { it.trim() }?.filter { it.isNotBlank() } ?: emptyList()
-                    if (options.isNotEmpty()) {
-                        val current = answersMap[q.id] ?: AnswerInput()
-                        if (current.value.isBlank()) {
-                            answersMap[q.id] = current.copy(value = options.first())
+        val submissionQuestions =
+            uiState.questionsForSelectedChecklist.filter { it.checklistid == submission.checklistid }
+        if (!defaultsApplied && submissionQuestions.isNotEmpty()) {
+            submissionQuestions.forEach { q ->
+                when (q.type.lowercase()) {
+                    "combobox" -> {
+                        val options =
+                            q.options?.split(",")?.map { it.trim() }?.filter { it.isNotBlank() }
+                                ?: emptyList()
+                        if (options.isNotEmpty()) {
+                            val current = answersMap[q.id] ?: AnswerInput()
+                            if (current.value.isBlank()) {
+                                answersMap[q.id] = current.copy(value = options.first())
+                            }
+                        }
+                    }
+
+                    "number" -> {
+                        val defaultVal = q.options?.trim().orEmpty()
+                        if (defaultVal.isNotBlank()) {
+                            val current = answersMap[q.id] ?: AnswerInput()
+                            if (current.value.isBlank()) {
+                                answersMap[q.id] = current.copy(value = defaultVal)
+                            }
                         }
                     }
                 }
             }
+            defaultsApplied = true
         }
     }
 
@@ -220,9 +250,25 @@ fun SubmissionDetailScreen(
     }
     val baseTitle = checklist?.title ?: "Submission #${submission.id}"
     val titleWithStatus = "$baseTitle ($localizedStatus)"
+    val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    val cardBorder = if (isDark) {
+        BorderStroke(1.dp, Color.White.copy(alpha = 0.35f))
+    } else {
+        BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+    }
+    val cardElevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+
+    Box(modifier = modifier.fillMaxSize()) {
+        Image(
+            painter = painterResource(id = R.drawable.clouds),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize(),
+        )
 
     Scaffold(
-        modifier = modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize(),
+        containerColor = Color.Transparent,
         topBar = {
             CenterAlignedTopAppBar(
                 title = {
@@ -271,6 +317,7 @@ fun SubmissionDetailScreen(
                             )
                             onSaveSubmission(updatedSubmission, answersMap.toMap())
                         },
+                        colors = appPrimaryButtonColors(),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.padding(end = 8.dp),
                     ) {
@@ -303,7 +350,7 @@ fun SubmissionDetailScreen(
 
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
+                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
                 ),
             )
         },
@@ -318,37 +365,33 @@ fun SubmissionDetailScreen(
         ) {
             // Header item: Title and subtitle in scroll area
             item {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 4.dp, vertical = 4.dp),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                    ),
+                    border = cardBorder,
+                    elevation = cardElevation,
                 ) {
-                    Text(
-                        text = stringResource(R.string.submission_detail_title),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Text(
-                        text = titleWithStatus,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        fontWeight = FontWeight.Medium,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-
-                    /*
-                    if (validationError != null) {
-                        Spacer(modifier = Modifier.height(4.dp))
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        CardSectionTitle(
+                            text = stringResource(R.string.submission_detail_title),
+                        )
                         Text(
-                            text = validationError!!,
-                            color = MaterialTheme.colorScheme.error,
-                            style = MaterialTheme.typography.bodySmall,
+                            text = titleWithStatus,
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            fontWeight = FontWeight.Medium,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
-                     */
-
                 }
             }
 
@@ -360,7 +403,8 @@ fun SubmissionDetailScreen(
                     colors = CardDefaults.cardColors(
                         containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
                     ),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                    border = cardBorder,
+                    elevation = cardElevation,
                 ) {
                     Column(
                         modifier = Modifier
@@ -368,30 +412,34 @@ fun SubmissionDetailScreen(
                             .padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        Text(
+                        CardSectionTitle(
                             text = stringResource(R.string.submission_details_header),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
                         )
 
-                        OutlinedTextField(
-                            value = inspectorName,
-                            onValueChange = { inspectorName = it },
-                            label = { Text(stringResource(R.string.inspector_user_name)) },
-                            singleLine = true,
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.fillMaxWidth(),
-                        )
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            EditableFieldHeaderLabel(stringResource(R.string.inspector_user_name))
+                            OutlinedTextField(
+                                value = inspectorName,
+                                onValueChange = { inspectorName = it },
+                                singleLine = true,
+                                colors = checklistEditableFieldColors(),
+                                shape = EditableFieldShape,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
 
-                        OutlinedTextField(
-                            value = inspectionLocation,
-                            onValueChange = { inspectionLocation = it },
-                            label = { Text(stringResource(R.string.inspection_location)) },
-                            placeholder = { Text(stringResource(R.string.pdf_default_location_label)) },
-                            singleLine = true,
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.fillMaxWidth(),
-                        )
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            EditableFieldHeaderLabel(stringResource(R.string.inspection_location))
+                            OutlinedTextField(
+                                value = inspectionLocation,
+                                onValueChange = { inspectionLocation = it },
+                                placeholder = { Text(stringResource(R.string.pdf_default_location_label)) },
+                                singleLine = true,
+                                colors = checklistEditableFieldColors(),
+                                shape = EditableFieldShape,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
 
                         var showDatePicker by remember { mutableStateOf(false) }
 
@@ -450,26 +498,29 @@ fun SubmissionDetailScreen(
                             }
                         }
 
-                        OutlinedTextField(
-                            value = checkDate,
-                            onValueChange = { },
-                            readOnly = true,
-                            label = { Text(stringResource(R.string.check_date)) },
-                            trailingIcon = {
-                                IconButton(onClick = { showDatePicker = true }) {
-                                    Icon(
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            EditableFieldHeaderLabel(stringResource(R.string.check_date))
+                            OutlinedTextField(
+                                value = checkDate,
+                                onValueChange = { },
+                                readOnly = true,
+                                trailingIcon = {
+                                    EditableFieldTrailingIconButton(
                                         imageVector = Icons.Rounded.CalendarToday,
                                         contentDescription = stringResource(R.string.check_date),
+                                        onClick = { showDatePicker = true },
+                                        isMultiline = false,
                                     )
-                                }
-                            },
-                            singleLine = true,
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .focusProperties { canFocus = false }
-                                .clickable { showDatePicker = true },
-                        )
+                                },
+                                singleLine = true,
+                                colors = checklistEditableFieldColors(),
+                                shape = EditableFieldShape,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .focusProperties { canFocus = false }
+                                    .clickable { showDatePicker = true },
+                            )
+                        }
 
                         /*
                         ExposedDropdownMenuBox(
@@ -506,32 +557,54 @@ fun SubmissionDetailScreen(
                         }
                         */
 
-                        OutlinedTextField(
-                            value = notes,
-                            onValueChange = { notes = it },
-                            label = { Text(stringResource(R.string.notes)) },
-                            minLines = 2,
-                            maxLines = 4,
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.fillMaxWidth(),
-                        )
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            EditableFieldHeaderLabel(stringResource(R.string.notes))
+                            OutlinedTextField(
+                                value = notes,
+                                onValueChange = { notes = it },
+                                trailingIcon = {
+                                    TextBlockPickerTrailingIcon(
+                                        textBlocks = uiState.textBlocks,
+                                        onTextBlockSelected = { blockText ->
+                                            notes =
+                                                if (notes.isBlank()) blockText else "$notes\n$blockText"
+                                        },
+                                    )
+                                },
+                                minLines = 2,
+                                maxLines = 4,
+                                colors = checklistEditableFieldColors(),
+                                shape = EditableFieldShape,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
                     }
                 }
             }
 
             if (uiState.questionsForSelectedChecklist.isEmpty()) {
                 item {
-                    Box(
+                    Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(32.dp),
-                        contentAlignment = Alignment.Center,
+                            .padding(vertical = 8.dp),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                        ),
+                        border = cardBorder,
+                        elevation = cardElevation,
                     ) {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(24.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                        ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Rounded.HelpCenter,
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.6f),
+                                tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.75f),
                                 modifier = Modifier.size(64.dp),
                             )
                             Spacer(modifier = Modifier.height(16.dp))
@@ -539,6 +612,7 @@ fun SubmissionDetailScreen(
                                 text = stringResource(R.string.no_questions_for_submission),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface,
                             )
                         }
                     }
@@ -549,11 +623,25 @@ fun SubmissionDetailScreen(
                     key = { it.id },
                 ) { question ->
                     if (question.type.lowercase() == "header") {
+                        val headerBannerContainerColor = if (isDark) {
+                            Color(0xFF1E325C).copy(alpha = 0.94f)
+                        } else {
+                            Color(0xFFEAF1FB).copy(alpha = 0.94f)
+                        }
+                        val headerBannerBorderColor = if (isDark) {
+                            Color(0xFF8FB3F0).copy(alpha = 0.55f)
+                        } else {
+                            Color(0xFF3B63B2).copy(alpha = 0.40f)
+                        }
+                        val headerBannerContentColor =
+                            if (isDark) Color.White else Color(0xFF102A43)
+
                         Surface(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(top = 12.dp, bottom = 4.dp),
-                            color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
+                            color = headerBannerContainerColor,
+                            border = BorderStroke(1.dp, headerBannerBorderColor),
                             shape = RoundedCornerShape(12.dp)
                         ) {
                             Column(modifier = Modifier.padding(14.dp)) {
@@ -562,15 +650,15 @@ fun SubmissionDetailScreen(
                                     text = headerTitleDisplay,
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onPrimaryContainer
+                                    color = headerBannerContentColor
                                 )
                                 if (!question.description.isNullOrBlank()) {
                                     Spacer(modifier = Modifier.height(2.dp))
                                     Text(
                                         text = question.description,
                                         style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onPrimaryContainer.copy(
-                                            alpha = 0.8f
+                                        color = headerBannerContentColor.copy(
+                                            alpha = 0.85f
                                         )
                                     )
                                 }
@@ -598,6 +686,15 @@ fun SubmissionDetailScreen(
                                 )
                             }
                         }
+                        val onDocumentChangedForQ = remember(question.id) {
+                            { uri: String? ->
+                                val current = answersMap[question.id] ?: AnswerInput()
+                                answersMap[question.id] = current.copy(
+                                    documentUri = uri,
+                                    documentPath = if (uri == null) null else current.documentPath
+                                )
+                            }
+                        }
                         val onActivateNfcScanForQ = remember(question.id) {
                             {
                                 activeNfcQuestionId = question.id
@@ -619,6 +716,9 @@ fun SubmissionDetailScreen(
                             currentImageUri = answersMap[question.id]?.imageUri
                                 ?: answersMap[question.id]?.imagePath,
                             onImageChanged = onImageChangedForQ,
+                            currentDocumentUri = answersMap[question.id]?.documentUri
+                                ?: answersMap[question.id]?.documentPath,
+                            onDocumentChanged = onDocumentChangedForQ,
                             isActiveNfcTarget = (activeNfcQuestionId == question.id),
                             onActivateNfcScan = onActivateNfcScanForQ,
                             textBlocks = uiState.textBlocks,
@@ -682,6 +782,7 @@ fun SubmissionDetailScreen(
                                     )
                                     onSaveSubmission(updatedSubmission, answersMap.toMap())
                                 },
+                                colors = appPrimaryButtonColors(),
                                 shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier.weight(1f),
                             ) {
@@ -698,6 +799,7 @@ fun SubmissionDetailScreen(
                 }
             }
         }
+    }
     }
 }
 

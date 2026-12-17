@@ -41,7 +41,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledIconButton
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
@@ -470,7 +469,7 @@ fun QrCodeScannerDialog(
                 )
 
                 if (manualUrl != null) {
-                    FilledTonalButton(
+                    Button(
                         onClick = { UrlUtil.openInBrowser(context, manualUrl) },
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.fillMaxWidth(),

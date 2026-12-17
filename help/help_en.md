@@ -28,16 +28,20 @@ The app was developed with Google Android Studio and Gemini.
       (Combobox), Multi-select, NFC tags, QR codes, GPS coordinates, and Calculations.
     * Configure required or optional fields
     * Define custom sort orders with automatic re-indexing
-    * Options for "Display in submission overview" and "Show in charts"
+  * Options for "Display in submission overview", "Sort submission overview by this question", and
+    "Show in charts"
 
 * 🔍 **[Perform Inspection](#perform-inspection)**
     * Record inspection data, customer and device notes, one-tap timestamps ("Now"), GPS positions,
-      automatic calculations, NFC/QR scans, and photo documentation directly on site.
+      automatic calculations, NFC/QR scans, photo documentation, and optional PDF documents (e.g.,
+      receipts) directly on site.
 
 * 🔍 **[My Logs](#my-logs)**
-    * Filter and search inspection logs
+  * Filter, search, and flexibly sort inspection logs by date or by any question/answer
+    (ascending/descending)
     * Display highlighted summaries directly on the log cards (up to 2 concatenated lines)
-    * Ready-to-send **PDF inspection reports** with images and digital inspection badges
+  * Ready-to-send **PDF inspection reports** with images, attached PDF documents, and digital
+    inspection badges
 
 * 🔗 **[Deep Links](#deep-links)**
     * Open checklists directly via `pobvolmychecks://fill?...` (or `mychecks://fill?...`) and
@@ -72,12 +76,14 @@ Use the dashboard cards to navigate to your [Checklists](#my-checklists) and [Lo
 - **My Checklists**: Shows the number of checklists and opens the [My Checklists](#my-checklists)
   screen.
 - **My Logs by Status**: Displays the number of submissions per status (**All**, **Signed**,
-  **Completed**, **In process**) as a bar chart. Tapping a bar opens [My Logs](#my-logs)
-  pre-filtered by the selected status; tapping the card header opens all logs.
-- **My Logs by Month**: Displays the number of submissions per month as a bar chart for the last
-  6 months with values. If values exist for more than 6 months, you can scroll left and right by
-  swiping or using the arrow buttons. Tapping a month bar opens [My Logs](#my-logs) pre-filtered to
-  the selected month; tapping the card header opens all logs.
+  **Completed**, **In process**) as a bar chart with each count shown directly above its bar.
+  Tapping a bar opens [My Logs](#my-logs) pre-filtered by the selected status; tapping the card
+  header opens all logs.
+- **My Logs by Month**: Displays the number of submissions per month as a bar chart (with each
+  count shown directly above its bar) for the last 6 months with values. If values exist for more
+  than 6 months, you can scroll left and right by swiping or using the arrow buttons. Tapping a
+  month bar opens [My Logs](#my-logs) pre-filtered to the selected month; tapping the card header
+  opens all logs.
 
 Tap the menu icon at the top left to open a menu. Here you have access to
 
@@ -211,15 +217,19 @@ optional. You may also enter a short description and a sort number, although the
 sort number automatically. New checkpoints/questions are automatically marked as required; change
 this setting if answering is optional. Use **Display in submission overview** (*No*, *Yes (Value
 only)*, or *Yes (Title: Value)*) to choose whether the answer is shown directly on the log cards.
-Tap "Save" to store your entries and display them in the overview.
+Use **Sort submission overview by this question** (*No (Default: Date ↓)*, *Ascending (↑)*, or
+*Descending (↓)*) to configure the question as the default sort criterion for this checklist's log
+overview (at most one question per checklist can be the default sort criterion; the configured
+question displays a **Sort ↑** or **Sort ↓** badge in the question list). Tap "Save" to store your
+entries and display them in the overview.
 
 **Adjust Order**: A sort number is displayed for each entry (e.g., `#1`, `#2`). This controls the
 position in the list. Use the Up (↑) / Down (↓) arrows to adjust the order of the questions. A
 change automatically updates the sort numbers of the other entries.
 
 **Edit Checkpoint/Question**: Tap the edit icon (✏️) on an entry to open the "Edit Question" dialog.
-Here you can adjust the title, description, sort number, answer type, display in submission
-overview, and whether the entry is required or optional.
+Here you can adjust the title, description, sort number, answer type, display and default sorting in
+the submission overview, and whether the entry is required or optional.
 
 **Delete Checkpoint/Question**: Tap the delete icon (🗑️) on an entry to open a confirmation window.
 
@@ -254,12 +264,12 @@ corner. The "Fill Out Checklist" form opens.
 
 - **Answer Notes & Text Blocks**: For every checkpoint/question, you can also enter optional
   **Answer Notes** (up to 1,000 characters), which can be printed in the PDF if enabled. To keep
-  the form clean and compact, answer notes and picture controls are collapsed by default as long as
-  neither a note nor a picture has been added — tap **`+ Notes / Picture`** below the answer field
-  to expand them (and tap **`−`** to collapse them again while both are empty). As soon as a note
-  or picture is saved for a question, this section opens automatically. For both text answers and
-  answer notes, tap the text-block icon on the right side of the input field to insert saved
-  standard texts from your [Text Blocks](#text-blocks) directly.
+  the form clean and compact, answer notes, picture, and PDF document controls are collapsed by
+  default as long as none of them has been added — tap **`+ Notes / Picture / PDF`** below the
+  answer field to expand them (and tap **`−`** to collapse them again while all are empty). As soon
+  as a note, picture, or PDF document is saved for a question, this section opens automatically.
+  For both text answers and answer notes, tap the text-block icon on the right side of the input
+  field to insert saved standard texts from your [Text Blocks](#text-blocks) directly.
 
 - **Date & Time ("Now")**: For *Date & Time* questions, tap the **Now** button to insert the
   current date and time with a single tap (ideal for departure and arrival times, for example). Tap
@@ -288,17 +298,25 @@ corner. The "Fill Out Checklist" form opens.
 - **Open Link in Browser**: If a text, NFC, or QR code answer contains a web address (URL), an
   **Open Link in Browser** button appears automatically so you can launch the page directly.
 
-- **Add Picture**: If no note or picture has been added yet, tap **`+ Notes / Picture`** first,
-  then tap the "Camera" or "Upload" icon to attach a photo to an answer. Pictures are saved in the
-  folder `/Download/pobvolMyChecks/pictures`. Use the "S", "M", and "L" buttons to choose the image
-  size in the PDF document (default: S = 75px, M = 150px, L = 300px) individually for each
-  image/answer.
+- **Add Picture**: If no note, picture, or PDF has been added yet, tap **`+ Notes / Picture / PDF`**
+  first, then tap the "Camera" or "Upload" icon to attach a photo to an answer. Pictures are saved
+  in the folder `/Download/pobvolMyChecks/pictures`. Use the "S", "M", and "L" buttons to choose
+  the image size in the PDF document (default: S = 75px, M = 150px, L = 300px) individually for
+  each image/answer.
+
+- **Attach PDF Document**: Inside **`+ Notes / Picture / PDF`**, you can also attach an optional
+  **PDF document** to any answer (for example, receipts, invoices, or supporting records; multiple
+  documents can be combined into a single PDF beforehand). An attached PDF can be opened directly in
+  a PDF viewer, replaced with another PDF, or removed right from the answer card. The file is saved
+  in `/Download/pobvolMyChecks/documents`. When the protocol PDF is generated, an attachment note is
+  shown below the answer and all pages of attached PDFs are automatically appended as attachment
+  pages at the end of the PDF report.
 
 - **PDF and SQL Files**: PDF and SQL files are automatically generated for completed checklists as
   soon as all required data is saved. The status is automatically set to "Completed". The PDF file
   is saved in `Download/pobvolMyChecks/pdf` and the SQL file in `Download/pobvolMyChecks/sql`. For
   each SQL file, a corresponding checksum file is also saved in the `sql` folder, and any attached
-  images are copied there as well.
+  images and PDF documents are copied there as well.
 
 [Top ↑](#-pobvol-my-checks---user-help)
 
@@ -322,21 +340,40 @@ for L.
 **Add Log**: Simply tap the **`+`** button in the lower right corner. For more information, see the
 chapter [Perform Inspection](#perform-inspection).
 
-**Search Logs**: Tap the search icon (🔍) in the top bar to find logs by date, title, or notes.
+**Search Logs**: Tap the search icon (🔍) in the top bar to find logs by date, checklist title,
+inspector, notes, as well as any answers enabled for display in the submission overview (including
+the question title when set to *Yes (Title: Value)*).
 
 **Filter Logs by Status**: Filter the list by tapping a status (Signed, Completed, In process).
 Tapping All clears the filter.
 
+**Sort Logs**: By default, logs are sorted by date descending — or by the question configured as the
+default sort criterion for that checklist under [Checkpoints / Questions](#checkpoints--questions).
+Tap the **Sort** chip right below the status filters at any time to switch between **Date** and any
+question/answer and pick the sort direction. Tap the **Ascending / Descending** chip to flip the
+direction with a single tap, or tap **Default** to restore the default sort order. Sorting is
+automatically type-aware (numbers and formulas numerically, dates/times chronologically, text
+alphabetically case-insensitively); empty answers are always placed at the bottom, with date
+descending used as the tie-breaker. When sorting by a question that is not otherwise shown in the
+overview, its answer value is automatically displayed on the log cards so the sort order is easy to
+verify.
+
 **Edit Log**: Tap the edit icon (✏️) on a card to open the "Edit Submission" window and adjust your
-entries.
+entries. Logs that have already been signed can also be edited: saving them again resets the status
+to **Completed** (or **In process** if required fields are empty). After reviewing the changes, the
+PDF can be signed again.
 
 **Delete Log**: Tap the delete icon (🗑️) on a card to open a confirmation window. Deleting a log
-removes all associated answers. Please note: Logs that have already been signed cannot be deleted.
+removes all associated answers. Please note: While in **Signed** status, logs are protected from
+direct deletion. If you still want to delete a signed log, open it via the edit icon (✏️) and save
+it again—this changes the status back to **Completed** (or **In process**), allowing the log to be
+deleted afterwards.
 
-**View PDF**: Tap the PDF icon on a card to open a PDF viewer displaying the generated PDF, which
-you can print or share. If you need a new version of the PDF, tap the edit icon (✏️) on a card and
-save the log again. When all required questions are answered, a new PDF file is created. Wait until
-the app message disappears before tapping the PDF icon.
+**View PDF**: Tap the PDF icon on a card to open a PDF viewer displaying the generated PDF
+(including any attached answer PDF pages appended at the end), which you can print or share. If you
+need a new version of the PDF, tap the edit icon (✏️) on a card and save the log again. When all
+required questions are answered, a new PDF file is created. Wait until the app message disappears
+before tapping the PDF icon.
 
 <img src="./images/en/pdf.png" alt="PDF Report">
 
@@ -428,10 +465,15 @@ can delete PDFs you no longer need; they are recreated whenever you save the log
 `pobvolMyChecks/pictures`. The app uses them when regenerating a PDF. You can delete pictures you no
 longer need, but deleted pictures will no longer appear in newly generated PDFs.
 
+**PDF documents (attachments)** uploaded for individual answers are stored in your **Download**
+folder, subfolder `pobvolMyChecks/documents`. The app automatically appends their pages when
+generating a protocol PDF. Please note that deleted documents can no longer be appended when a
+protocol PDF is regenerated.
+
 **SQL files** are created automatically by the app as soon as an inspection is completed and saved.
 They are stored in your **Download** folder, subfolder `pobvolMyChecks/sql`, together with a
-checksum file for each SQL file and copies of the used pictures. SQL files are recreated whenever
-you save a completed log again.
+checksum file for each SQL file and copies of the used pictures and PDF documents. SQL files are
+recreated whenever you save a completed log again.
 
 Data stored in your Download folder can be synced to a PC or the cloud using another app (such as
 Autosync). **The app pobvol My Checks does not transmit any data.**
@@ -474,9 +516,11 @@ the [My Logs](#my-logs) screen.
 - **Picture Size in PDF**: Adjust the pixel widths for sizes **S**, **M**, and **L** to your
   preferences (default: S = 75px, M = 150px, L = 300px).
 
-- **Footer Design & Signature**: Enter custom footer text / disclaimer and choose whether timestamp,
-  page numbers, inspection date, and inspector name are printed. Use the **Capture Signature**
-  button to draw and save your personal signature so you can sign completed PDF reports later.
+- **Footer Design**: Enter custom footer text / disclaimer and choose whether timestamp, page
+  numbers, inspection date, and inspector name are printed.
+
+- **Signature**: In its own dedicated section, use the **Capture Signature** button to draw and
+  save your personal signature so you can sign completed PDF reports later.
 
 [Top ↑](#-pobvol-my-checks---user-help)
 
@@ -516,7 +560,8 @@ modify the text.
 
 - **Database**: Room Persistence Library (SQLite with automatic schema migrations & cascade deletes)
 
-- **Document Generation**: Android `PdfDocument` API (A4 vector rendering)
+- **Document Generation**: Android `PdfDocument` & `PdfRenderer` API (A4 vector rendering
+  including automatic appending of attached PDF pages)
 
 - **Image Processing**: Coil Compose
 
@@ -534,8 +579,8 @@ modify the text.
 ## License and Copyright
 
 The app **pobvol My Checks** is [Free Software](https://en.wikipedia.org/wiki/Free_software)☯ and is
-delivered as open source. Developed with Google Android Studio as well as Gemini 3.5 Flash Lite and
-Gemini 3.6 Flash. The source code is published
+delivered as open source. Developed with Google Android Studio, Gemini and Antigravity. The source
+code is published
 on [GitHub](https://github.com/pobvolcom/pobvol_My_Checks_Android)☯.
 
 ## ⚖️ License

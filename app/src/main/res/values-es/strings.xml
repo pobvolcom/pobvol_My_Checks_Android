@@ -25,7 +25,7 @@
     <string name="logs_by_month">Mis registros por mes</string>
     <string name="scroll_left">Desplazar a la izquierda</string>
     <string name="scroll_right">Desplazar a la derecha</string>
-    <string name="copyright_text">© Copyright Volker Pobloth. Desarrollado con Google Android Studio y Gemini 3.6 Flash</string>
+    <string name="copyright_text">© Copyright Volker Pobloth. Desarrollado con Google Android Studio, Gemini y Antigravity</string>
     <string name="required">Obligatorio</string>
     <string name="optional">Opcional</string>
     <string name="options">Opciones</string>
@@ -116,6 +116,21 @@
     <string name="display_in_overview_no">No</string>
     <string name="display_in_overview_value">Sí (solo valor)</string>
     <string name="display_in_overview_title_value">Sí (Título: Valor)</string>
+    <string name="sort_in_overview_label">Ordenar resumen del protocolo por esta pregunta</string>
+    <string name="sort_in_overview_none">No (Predeterminado: Fecha ↓)</string>
+    <string name="sort_in_overview_asc">Ascendente (↑)</string>
+    <string name="sort_in_overview_desc">Descendente (↓)</string>
+    <string name="sort_in_overview_replaces_hint">Reemplaza el orden predeterminado por \"%1$s\"</string>
+    <string name="sort_badge_asc">Orden ↑</string>
+    <string name="sort_badge_desc">Orden ↓</string>
+    <string name="sort_by_date">Fecha</string>
+    <string name="sort_prefix">Orden: %1$s</string>
+    <string name="sort_direction_asc_short">Ascendente</string>
+    <string name="sort_direction_desc_short">Descendente</string>
+    <string name="sort_reset_default">Predeterminado</string>
+    <string name="sort_submissions_title">Ordenar protocolos</string>
+    <string name="sort_default_tag">Predeterminado</string>
+    <string name="apply">Aplicar</string>
     <string name="checklist_title_exists">Ya existe una lista de verificación con este título.</string>
     <string name="question_title_exists">Ya existe una pregunta/punto de control con este título en esta lista.</string>
     <string name="check_for_updates">Buscar actualizaciones</string>
@@ -199,8 +214,15 @@
     <string name="back">Volver</string>
     <!-- Strings used for fragments for navigation -->
     <string name="picture_optional">Foto (Opcional)</string>
-    <string name="add_notes_or_picture">Notas / Foto</string>
-    <string name="hide_notes_or_picture">Ocultar notas y foto</string>
+    <string name="add_notes_or_picture">Notas / Foto / PDF</string>
+    <string name="hide_notes_or_picture">Ocultar notas y adjuntos</string>
+    <string name="pdf_document_optional">Documento PDF (Opcional)</string>
+    <string name="upload_pdf_document">Subir PDF</string>
+    <string name="open_pdf_document">Abrir PDF</string>
+    <string name="remove_pdf_document">Eliminar PDF</string>
+    <string name="pdf_document_attached">Documento PDF adjuntado</string>
+    <string name="pdf_document_attachment_label">Adjunto PDF: %1$s (ver páginas adjuntas)</string>
+    <string name="pdf_attachment_page_header">Adjunto: %1$s (Página %2$d / %3$d)</string>
     <string name="camera">Cámara</string>
     <string name="upload">Subir</string>
     <string name="remove">Eliminar</string>
@@ -254,7 +276,7 @@
     <string name="license_agreement">Acuerdo de licencia</string>
     <string name="menu_license">Acuerdo de licencia</string>
     <string name="accept_license">Aceptar y acordar</string>
-    <string name="license_text_content">"Gracias por instalar **pobvol My Checks**. La app es software libre y se ofrece de código abierto. La app fue desarrollada con Google Android Studio y Gemini 3.5 Flash Lite y Gemini 3.6 Flash. El código fuente se publicó a través de GitHub.
+    <string name="license_text_content">"Gracias por instalar **pobvol My Checks**. La app es software libre y se ofrece de código abierto. La app fue desarrollada con Google Android Studio, Gemini y Antigravity. El código fuente se publicó a través de GitHub.
 
 1. CONCESIÓN DE LICENCIA
 Puedes descargar, instalar, operar, modificar y redistribuir la aplicación bajo los términos de la Licencia Pública General GNU v3. Ver https://www.gnu.org/licenses/gpl-3.0
@@ -285,6 +307,8 @@ Al hacer clic en [Aceptar y Aceptar], confirmas que has leído, entendido y acep
     <string name="template_none">Ninguna (Lista vacía)</string>
     <string name="pdf_include_question_description">Incluir descripción de la pregunta</string>
     <string name="capture_signature">Capturar firma</string>
+    <string name="pdf_signature_section">Firma</string>
+    <string name="saved_signature_preview">Vista previa de la firma guardada:</string>
     <string name="clear">Borrar</string>
     <string name="add_new_submission">Añadir nueva sumisión</string>
     <string name="pdf_include_checklist_description">Incluir descripción</string>

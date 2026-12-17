@@ -141,6 +141,7 @@ data class ChecklistQuestionEntity(
     val maxValue: Double? = null,
     val displayInOverview: String = "NO",
     val showInCharts: Boolean = true,
+    val sortInOverview: String = "NONE",
     val timestamp: Long = System.currentTimeMillis()
 )
 
@@ -202,5 +203,6 @@ data class ChecklistAnswerEntity(
     val notes: String? = null,
     val imagePath: String? = null,
     val pictureSize: String = "medium",
+    val documentPath: String? = null,
     val timestamp: Long = System.currentTimeMillis()
 )
