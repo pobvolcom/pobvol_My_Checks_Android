@@ -197,6 +197,7 @@ fun ChecklistQuestionsScreen(
                     itemsIndexed(
                         items = uiState.questionsForSelectedChecklist,
                         key = { _, question -> question.id },
+                        contentType = { _, question -> question.type.lowercase() },
                     ) { index, question ->
                         QuestionItem(
                             question = question,

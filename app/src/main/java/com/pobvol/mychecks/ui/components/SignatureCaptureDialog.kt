@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import androidx.core.graphics.createBitmap
 import com.pobvol.mychecks.R
+import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 import java.io.File
 import java.io.FileOutputStream
 import android.graphics.Canvas as AndroidCanvas
@@ -210,6 +211,6 @@ fun SignatureCaptureDialog(
             }
         },
         shape = RoundedCornerShape(20.dp),
-        modifier = modifier,
+        modifier = modifier.darkGoldDialogBorder(RoundedCornerShape(20.dp)),
     )
 }

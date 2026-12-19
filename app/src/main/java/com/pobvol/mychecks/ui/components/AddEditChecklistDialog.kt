@@ -37,10 +37,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.PopupProperties
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.CategoryEntity
 import com.pobvol.mychecks.data.local.ChecklistEntity
+import com.pobvol.mychecks.ui.screens.EditableFieldHeaderLabel
+import com.pobvol.mychecks.ui.screens.EditableFieldShape
+import com.pobvol.mychecks.ui.screens.checklistEditableFieldColors
+import com.pobvol.mychecks.ui.screens.checklistEditableFieldTextStyle
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
+import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 
 @Composable
 fun AddEditChecklistDialog(
@@ -51,26 +57,39 @@ fun AddEditChecklistDialog(
     onDismiss: () -> Unit,
     onSave: (title: String, language: String, description: String, category: String, icon: String, templateChecklistId: String?) -> Unit
 ) {
+    val categoriesList = remember(availableCategories, checklistToEdit) {
+        val dbCategories = availableCategories.map { it.title.ifBlank { it.category } }
+        val base = if (dbCategories.isEmpty()) listOf("UVV", "Health") else dbCategories
+        val current = checklistToEdit?.category?.trim().orEmpty()
+        if (current.isNotBlank() && base.none { it.equals(current, ignoreCase = true) }) {
+            listOf(current) + base
+        } else {
+            base
+        }
+    }
+
     var title by remember(checklistToEdit) { mutableStateOf(checklistToEdit?.title ?: "") }
     var language by remember(
         checklistToEdit,
         preferredLanguage
     ) { mutableStateOf(checklistToEdit?.language ?: preferredLanguage) }
     var description by remember(checklistToEdit) { mutableStateOf(checklistToEdit?.description ?: "") }
-    var category by remember(checklistToEdit) { mutableStateOf(checklistToEdit?.category ?: "UVV") }
+    var category by remember(checklistToEdit) {
+        mutableStateOf(
+            checklistToEdit?.category?.takeIf { it.isNotBlank() }
+                ?: categoriesList.firstOrNull()
+                ?: "UVV"
+        )
+    }
     var icon by remember(checklistToEdit) { mutableStateOf(checklistToEdit?.icon ?: "") }
     var selectedTemplateChecklist by remember { mutableStateOf<ChecklistEntity?>(null) }
     var isTitleError by remember { mutableStateOf(false) }
     var isTitleDuplicate by remember { mutableStateOf(false) }
     var templateDropdownExpanded by remember { mutableStateOf(false) }
 
-    val categoriesList = remember(availableCategories) {
-        val dbCategories = availableCategories.map { it.title.ifBlank { it.category } }
-        if (dbCategories.isEmpty()) listOf("UVV", "Health") else dbCategories
-    }
-
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.darkGoldDialogBorder(RoundedCornerShape(20.dp)),
         title = {
             Text(
                 text = if (checklistToEdit == null) stringResource(R.string.add_checklist) else stringResource(R.string.edit_checklist),
@@ -85,6 +104,9 @@ fun AddEditChecklistDialog(
                     .verticalScroll(rememberScrollState())
                     .padding(vertical = 8.dp)
             ) {
+                EditableFieldHeaderLabel(
+                    text = stringResource(R.string.title_required)
+                )
                 OutlinedTextField(
                     value = title,
                     onValueChange = {
@@ -92,7 +114,6 @@ fun AddEditChecklistDialog(
                         if (it.isNotBlank()) isTitleError = false
                         isTitleDuplicate = false
                     },
-                    label = { Text(stringResource(R.string.title_required)) },
                     isError = isTitleError || isTitleDuplicate,
                     supportingText = when {
                         isTitleError -> {
@@ -116,7 +137,9 @@ fun AddEditChecklistDialog(
                         else -> null
                     },
                     singleLine = true,
-                    shape = RoundedCornerShape(12.dp),
+                    textStyle = checklistEditableFieldTextStyle(),
+                    colors = checklistEditableFieldColors(),
+                    shape = EditableFieldShape,
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -147,7 +170,8 @@ fun AddEditChecklistDialog(
 
                         DropdownMenu(
                             expanded = templateDropdownExpanded,
-                            onDismissRequest = { templateDropdownExpanded = false }
+                            onDismissRequest = { templateDropdownExpanded = false },
+                            properties = PopupProperties(focusable = false),
                         ) {
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.template_none)) },
@@ -194,26 +218,19 @@ fun AddEditChecklistDialog(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(8.dp))
-
-                OutlinedTextField(
-                    value = category,
-                    onValueChange = { category = it },
-                    label = { Text(stringResource(R.string.custom_category)) },
-                    singleLine = true,
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier.fillMaxWidth()
-                )
-
                 Spacer(modifier = Modifier.height(16.dp))
 
+                EditableFieldHeaderLabel(
+                    text = stringResource(R.string.description_label)
+                )
                 OutlinedTextField(
                     value = description,
                     onValueChange = { description = it },
-                    label = { Text(stringResource(R.string.description_label)) },
                     minLines = 3,
                     maxLines = 5,
-                    shape = RoundedCornerShape(12.dp),
+                    textStyle = checklistEditableFieldTextStyle(),
+                    colors = checklistEditableFieldColors(),
+                    shape = EditableFieldShape,
                     modifier = Modifier.fillMaxWidth()
                 )
             }

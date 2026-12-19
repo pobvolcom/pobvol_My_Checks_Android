@@ -14,6 +14,7 @@ object DateUtil {
     }
 
     private val ISO_DATE_REGEX = Regex("\\d{4}-\\d{2}-\\d{2}.*")
+    private val DATETIME_SPLIT_REGEX = Regex("[-T: ]")
 
     fun toIsoDate(dateStr: String, preferredLang: String = "de"): String {
         if (dateStr.isBlank()) return SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
@@ -94,7 +95,7 @@ object DateUtil {
     fun formatDateTimeForDisplay(dateTimeStr: String, preferredLang: String): String {
         if (dateTimeStr.isBlank()) return dateTimeStr
         val clean = dateTimeStr.trim()
-        val parts = clean.split(Regex("[-T: ]")).filter { it.isNotBlank() }
+        val parts = clean.split(DATETIME_SPLIT_REGEX).filter { it.isNotBlank() }
         if (parts.size >= 5) {
             val year = parts[0]
             val month = parts[1].padStart(2, '0')

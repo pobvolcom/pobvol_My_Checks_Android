@@ -32,13 +32,16 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -49,7 +52,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.repository.UserSettings
+import com.pobvol.mychecks.ui.screens.EditableFieldHeaderLabel
+import com.pobvol.mychecks.ui.screens.EditableFieldShape
+import com.pobvol.mychecks.ui.screens.checklistEditableFieldColors
+import com.pobvol.mychecks.ui.screens.checklistEditableFieldTextStyle
+import com.pobvol.mychecks.ui.theme.darkGoldDialogBorderStroke
 import com.pobvol.mychecks.util.PdfExporter
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.io.File
 
 @Composable
@@ -86,6 +96,7 @@ fun PdfSettingsDialog(
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             ),
+            border = darkGoldDialogBorderStroke(),
             elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
         ) {
             Column(
@@ -155,17 +166,23 @@ fun PdfSettingsDialog(
                             userSettings.pdfHeaderTitle
                         )
                     }
-                    OutlinedTextField(
-                        value = headerTitleText,
-                        onValueChange = { newText ->
-                            headerTitleText = newText
-                            onPdfHeaderTitleChanged(newText)
-                        },
-                        label = { Text(stringResource(R.string.pdf_header_title_label)) },
-                        singleLine = true,
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.fillMaxWidth(),
-                    )
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        EditableFieldHeaderLabel(
+                            text = stringResource(R.string.pdf_header_title_label),
+                        )
+                        OutlinedTextField(
+                            value = headerTitleText,
+                            onValueChange = { newText ->
+                                headerTitleText = newText
+                                onPdfHeaderTitleChanged(newText)
+                            },
+                            singleLine = true,
+                            textStyle = checklistEditableFieldTextStyle(),
+                            colors = checklistEditableFieldColors(),
+                            shape = EditableFieldShape,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
                     PdfSwitchRow(
                         stringResource(R.string.pdf_include_checklist_title),
                         userSettings.pdfIncludeChecklistTitle,
@@ -236,37 +253,43 @@ fun PdfSettingsDialog(
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.primary,
                     )
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        var smallText by remember(userSettings.pdfPictureSizeSmall) {
-                            mutableStateOf(
-                                userSettings.pdfPictureSizeSmall.toString()
-                            )
-                        }
-                        var mediumText by remember(userSettings.pdfPictureSizeMedium) {
-                            mutableStateOf(
-                                userSettings.pdfPictureSizeMedium.toString()
-                            )
-                        }
-                        var largeText by remember(userSettings.pdfPictureSizeLarge) {
-                            mutableStateOf(
-                                userSettings.pdfPictureSizeLarge.toString()
-                            )
-                        }
+                    var smallText by remember(userSettings.pdfPictureSizeSmall) {
+                        mutableStateOf(
+                            userSettings.pdfPictureSizeSmall.toString()
+                        )
+                    }
+                    var mediumText by remember(userSettings.pdfPictureSizeMedium) {
+                        mutableStateOf(
+                            userSettings.pdfPictureSizeMedium.toString()
+                        )
+                    }
+                    var largeText by remember(userSettings.pdfPictureSizeLarge) {
+                        mutableStateOf(
+                            userSettings.pdfPictureSizeLarge.toString()
+                        )
+                    }
 
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        EditableFieldHeaderLabel(
+                            text = stringResource(R.string.pdf_picture_size_s_label),
+                        )
                         OutlinedTextField(
                             value = smallText,
                             onValueChange = { newVal ->
                                 smallText = newVal
                                 newVal.toIntOrNull()?.let { onPdfPictureSizeSmallChanged(it) }
                             },
-                            label = { Text(stringResource(R.string.pdf_picture_size_s_label)) },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.weight(1f),
+                            textStyle = checklistEditableFieldTextStyle(),
+                            colors = checklistEditableFieldColors(),
+                            shape = EditableFieldShape,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        EditableFieldHeaderLabel(
+                            text = stringResource(R.string.pdf_picture_size_m_label),
                         )
                         OutlinedTextField(
                             value = mediumText,
@@ -274,11 +297,17 @@ fun PdfSettingsDialog(
                                 mediumText = newVal
                                 newVal.toIntOrNull()?.let { onPdfPictureSizeMediumChanged(it) }
                             },
-                            label = { Text(stringResource(R.string.pdf_picture_size_m_label)) },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.weight(1f),
+                            textStyle = checklistEditableFieldTextStyle(),
+                            colors = checklistEditableFieldColors(),
+                            shape = EditableFieldShape,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        EditableFieldHeaderLabel(
+                            text = stringResource(R.string.pdf_picture_size_l_label),
                         )
                         OutlinedTextField(
                             value = largeText,
@@ -286,11 +315,12 @@ fun PdfSettingsDialog(
                                 largeText = newVal
                                 newVal.toIntOrNull()?.let { onPdfPictureSizeLargeChanged(it) }
                             },
-                            label = { Text(stringResource(R.string.pdf_picture_size_l_label)) },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.weight(1f),
+                            textStyle = checklistEditableFieldTextStyle(),
+                            colors = checklistEditableFieldColors(),
+                            shape = EditableFieldShape,
+                            modifier = Modifier.fillMaxWidth(),
                         )
                     }
                 }
@@ -310,17 +340,23 @@ fun PdfSettingsDialog(
                         )
                     }
 
-                    OutlinedTextField(
-                        value = footerText,
-                        onValueChange = { newText ->
-                            footerText = newText
-                            onPdfFooterTextChanged(newText)
-                        },
-                        label = { Text(stringResource(R.string.pdf_footer_text_label)) },
-                        singleLine = true,
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.fillMaxWidth(),
-                    )
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        EditableFieldHeaderLabel(
+                            text = stringResource(R.string.pdf_footer_text_label),
+                        )
+                        OutlinedTextField(
+                            value = footerText,
+                            onValueChange = { newText ->
+                                footerText = newText
+                                onPdfFooterTextChanged(newText)
+                            },
+                            singleLine = true,
+                            textStyle = checklistEditableFieldTextStyle(),
+                            colors = checklistEditableFieldColors(),
+                            shape = EditableFieldShape,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
 
                     PdfSwitchRow(
                         stringResource(R.string.include_timestamp),
@@ -362,37 +398,44 @@ fun PdfSettingsDialog(
                         }
 
                         //Show signature
-                        if (!userSettings.signaturePath.isBlank()) {
+                        var signatureVersion by remember { mutableIntStateOf(0) }
+                        if (userSettings.signaturePath.isNotBlank()) {
                             val context = LocalContext.current
-                            val sigFile = PdfExporter.getPictureFile(
-                                context,
-                                File(userSettings.signaturePath).name
-                            ) ?: File(userSettings.signaturePath)
-                            if (sigFile.exists()) {
-                                val sigLastModified =
-                                    remember(userSettings.signaturePath, sigFile.lastModified()) {
-                                        if (sigFile.exists()) sigFile.lastModified() else System.currentTimeMillis()
+                            val signatureBitmap by produceState<ImageBitmap?>(
+                                initialValue = null,
+                                key1 = userSettings.signaturePath,
+                                key2 = signatureVersion,
+                            ) {
+                                value = withContext(Dispatchers.IO) {
+                                    val sigFile = PdfExporter.getPictureFile(
+                                        context,
+                                        File(userSettings.signaturePath).name
+                                    ) ?: File(userSettings.signaturePath)
+                                    if (sigFile.exists()) {
+                                        BitmapFactory.decodeFile(sigFile.absolutePath)
+                                            ?.asImageBitmap()
+                                    } else {
+                                        null
                                     }
-                                val bitmap = remember(userSettings.signaturePath, sigLastModified) {
-                                    BitmapFactory.decodeFile(sigFile.absolutePath)
                                 }
-                                if (bitmap != null) {
-                                    Text(
-                                        text = "Saved Signature Preview:",
-                                        style = MaterialTheme.typography.labelSmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    )
-                                    Image(
-                                        bitmap = bitmap.asImageBitmap(),
-                                        contentDescription = null,
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .height(80.dp)
-                                            .clip(RoundedCornerShape(8.dp))
-                                            .background(Color.White),
-                                        contentScale = ContentScale.Fit,
-                                    )
-                                }
+                            }
+                            val bitmap = signatureBitmap
+                            if (bitmap != null) {
+                                Text(
+                                    text = "Saved Signature Preview:",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                                Image(
+                                    bitmap = bitmap,
+                                    contentDescription = null,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(80.dp)
+                                        .clip(RoundedCornerShape(8.dp))
+                                        .background(Color.White),
+                                    contentScale = ContentScale.Fit,
+                                )
                             }
                         }
 
@@ -401,6 +444,7 @@ fun PdfSettingsDialog(
                                 onDismiss = { showSignatureDialog = false },
                                 onSaveSignature = { path ->
                                     onSignatureCaptured(path)
+                                    signatureVersion++
                                     showSignatureDialog = false
                                 }
                             )

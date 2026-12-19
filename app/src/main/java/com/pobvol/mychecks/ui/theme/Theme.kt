@@ -5,15 +5,22 @@
 package com.pobvol.mychecks.ui.theme
 
 import android.os.Build
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 
 private val DarkColorScheme = darkColorScheme(
     primary = Purple80,
@@ -21,8 +28,12 @@ private val DarkColorScheme = darkColorScheme(
     tertiary = Pink80,
     background = Color(0xFF121212),
     surface = Color(0xFF1E1E1E),
-    onBackground = Color(0xFF121212),
-    onSurface = Color(0xFF121212),
+    onBackground = Color.White,
+    onSurface = Color.White,
+    onSurfaceVariant = Color.White,
+    onPrimaryContainer = Color.White,
+    onSecondaryContainer = Color.White,
+    onTertiaryContainer = Color.White,
     onPrimary = Color.Black,
     onSecondary = Color.Black,
 )
@@ -49,7 +60,18 @@ fun MyChecksTheme(
     val colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+            if (darkTheme) {
+                dynamicDarkColorScheme(context).copy(
+                    onBackground = Color.White,
+                    onSurface = Color.White,
+                    onSurfaceVariant = Color.White,
+                    onPrimaryContainer = Color.White,
+                    onSecondaryContainer = Color.White,
+                    onTertiaryContainer = Color.White,
+                )
+            } else {
+                dynamicLightColorScheme(context)
+            }
         }
 
         darkTheme -> DarkColorScheme
@@ -61,4 +83,16 @@ fun MyChecksTheme(
         typography = Typography,
         content = content
     )
+}
+
+@Composable
+fun Modifier.darkGoldDialogBorder(shape: Shape = RoundedCornerShape(20.dp)): Modifier {
+    val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    return if (isDark) this.border(1.dp, DarkCardBorderGold, shape) else this
+}
+
+@Composable
+fun darkGoldDialogBorderStroke(): BorderStroke? {
+    val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    return if (isDark) BorderStroke(1.dp, DarkCardBorderGold) else null
 }

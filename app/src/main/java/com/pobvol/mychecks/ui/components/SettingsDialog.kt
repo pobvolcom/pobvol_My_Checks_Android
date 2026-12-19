@@ -50,7 +50,11 @@ import com.pobvol.mychecks.data.local.CategoryEntity
 import com.pobvol.mychecks.data.local.LanguageEntity
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.data.repository.UserSettings
+import com.pobvol.mychecks.ui.screens.EditableFieldShape
+import com.pobvol.mychecks.ui.screens.checklistEditableFieldColors
+import com.pobvol.mychecks.ui.screens.checklistEditableFieldTextStyle
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
+import com.pobvol.mychecks.ui.theme.darkGoldDialogBorderStroke
 
 @Composable
 fun SettingsDialog(
@@ -79,6 +83,7 @@ fun SettingsDialog(
             colors = CardDefaults.cardColors(
                 containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
             ),
+            border = darkGoldDialogBorderStroke(),
             elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
         ) {
             Column(
@@ -152,9 +157,11 @@ fun SettingsDialog(
                             nameText = newText
                             onUserNameChanged(newText)
                         },
-                        label = { Text(stringResource(R.string.user_name)) },
                         placeholder = { Text(stringResource(R.string.enter_user_name)) },
                         singleLine = true,
+                        textStyle = checklistEditableFieldTextStyle(),
+                        colors = checklistEditableFieldColors(),
+                        shape = EditableFieldShape,
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
@@ -212,9 +219,11 @@ fun SettingsDialog(
                         OutlinedTextField(
                             value = newCatText,
                             onValueChange = { newCatText = it },
-                            label = { Text(stringResource(R.string.new_category)) },
+                            placeholder = { Text(stringResource(R.string.new_category)) },
                             singleLine = true,
-                            shape = RoundedCornerShape(12.dp),
+                            textStyle = checklistEditableFieldTextStyle(),
+                            colors = checklistEditableFieldColors(),
+                            shape = EditableFieldShape,
                             modifier = Modifier.weight(1f),
                         )
                         Button(

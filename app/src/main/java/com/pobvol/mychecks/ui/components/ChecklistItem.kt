@@ -40,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.ChecklistEntity
+import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -59,11 +60,11 @@ fun ChecklistItem(
 ) {
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val cardBorder = if (isDark) {
-        BorderStroke(1.dp, Color.White.copy(alpha = 0.35f))
+        BorderStroke(1.dp, DarkCardBorderGold)
     } else {
         BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
     }
-    val titleColor = if (isDark) Color(0xFFCBB6FF) else Color(0xFF5E35B1)
+    val titleColor = if (isDark) Color.White else Color(0xFF5E35B1)
     val iconTint = MaterialTheme.colorScheme.primary
 
     Card(

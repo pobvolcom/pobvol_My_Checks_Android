@@ -1,3 +1,7 @@
+/*
+ *  My software is <a href="https://en.wikipedia.org/wiki/Free_software" target="_blank" rel="nofollow">Free Software</a>☯ and delivered as open source via <a href="https://github.com/pobvolcom/" target="_blank" rel="nofollow">GitHub</a>☯. You can download, install, operate, modify, and redistribute my software under the terms of the <a href="https://www.gnu.org/licenses/gpl-3.0" target="_blank" rel="nofollow">GNU General Public License v3</a>☯. Copyright © 2026 Volker Pobloth, pobvol Software Services, poppi66292@gmail.com. Developed with Google Android Studio and Gemini 3.5 Flash Lite and Gemini 3.6 Flash
+ */
+
 package com.pobvol.mychecks.ui.components
 
 import androidx.compose.foundation.layout.Column
@@ -25,6 +29,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.ChecklistEntity
+import com.pobvol.mychecks.ui.screens.EditableFieldHeaderLabel
+import com.pobvol.mychecks.ui.screens.EditableFieldShape
+import com.pobvol.mychecks.ui.screens.checklistEditableFieldColors
+import com.pobvol.mychecks.ui.screens.checklistEditableFieldTextStyle
+import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 
 @Composable
 fun CopyChecklistDialog(
@@ -62,19 +71,28 @@ fun CopyChecklistDialog(
 
                 Spacer(modifier = Modifier.height(16.dp))
 
+                EditableFieldHeaderLabel(
+                    text = stringResource(R.string.title_required),
+                )
                 OutlinedTextField(
                     value = newTitle,
                     onValueChange = {
                         newTitle = it
                         if (it.isNotBlank()) isTitleError = false
                     },
-                    label = { Text(stringResource(R.string.title_required)) },
                     isError = isTitleError,
                     supportingText = if (isTitleError) {
-                        { Text(stringResource(R.string.title_is_required)) }
+                        {
+                            Text(
+                                stringResource(R.string.title_is_required),
+                                color = MaterialTheme.colorScheme.error,
+                            )
+                        }
                     } else null,
                     singleLine = true,
-                    shape = RoundedCornerShape(12.dp),
+                    textStyle = checklistEditableFieldTextStyle(),
+                    colors = checklistEditableFieldColors(),
+                    shape = EditableFieldShape,
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -102,6 +120,6 @@ fun CopyChecklistDialog(
             }
         },
         shape = RoundedCornerShape(20.dp),
-        modifier = modifier,
+        modifier = modifier.darkGoldDialogBorder(RoundedCornerShape(20.dp)),
     )
 }

@@ -5,6 +5,7 @@
 package com.pobvol.mychecks.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -36,6 +37,7 @@ import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -67,6 +69,7 @@ import com.pobvol.mychecks.data.local.ChecklistEntity
 import com.pobvol.mychecks.data.local.ChecklistSubmissionEntity
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.ChecklistUiState
+import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
 import com.pobvol.mychecks.util.ChartPdfExportData
 import com.pobvol.mychecks.util.ChartPdfExporter
 import com.pobvol.mychecks.util.DateUtil
@@ -281,8 +284,23 @@ fun ChecklistChartScreen(
         ThemeMode.SYSTEM -> systemDark
     }
 
-    var chartTimeMode by remember { mutableStateOf(ChartTimeMode.ONE_MONTH) }
+    var chartTimeMode by remember { mutableStateOf(ChartTimeMode.ALL) }
     val preferredLang = uiState.userSettings.preferredLanguage
+
+    val cardBorder = if (isDarkTheme) {
+        BorderStroke(1.dp, DarkCardBorderGold)
+    } else {
+        BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+    }
+    val cardElevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+    val filterChipColors = FilterChipDefaults.filterChipColors(
+        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
+        labelColor = MaterialTheme.colorScheme.onSurface,
+        iconColor = MaterialTheme.colorScheme.onSurface,
+        selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
+        selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer,
+        selectedLeadingIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
+    )
 
     val totalSubmissions = uiState.allSubmissions.filter { it.checklistid == checklist.id }
         .sortedWith(compareBy({ parseSubmissionDate(it.date, preferredLang) }, { it.timestamp }))
@@ -350,49 +368,49 @@ fun ChecklistChartScreen(
     val chartsPdfExportedFormat = stringResource(R.string.msg_charts_pdf_exported, "%s")
     val chartsPdfExportFailedMsg = stringResource(R.string.msg_charts_pdf_export_failed)
 
-    val singleSeriesAreaData = remember(filteredSubmissions, uiState.answers, numberQuestions) {
+    val answersBySubmission = remember(uiState.answers) {
+        uiState.answers
+            .groupBy { it.submissionid }
+            .mapValues { (_, list) -> list.associateBy { it.questionid } }
+    }
+
+    val singleSeriesAreaData = remember(filteredSubmissions, answersBySubmission, numberQuestions) {
         if (numberQuestions.isEmpty()) {
             emptyList()
         } else {
             val q1 = numberQuestions[0]
             filteredSubmissions.map { sub ->
-                val subAnswers = uiState.answers.filter { it.submissionid == sub.id }
-                val rawV1 = subAnswers.find { it.questionid == q1.id }?.value ?: ""
+                val rawV1 = answersBySubmission[sub.id]?.get(q1.id)?.value ?: ""
                 val v1 = FormulaUtil.extractNumericValue(rawV1) ?: 0.0
                 Pair(sub.date.ifBlank { "Sub #${sub.id}" }, v1)
             }
         }
     }
 
-    val singleSeriesLineData = remember(submissions, uiState.answers, numberQuestions) {
+    val singleSeriesLineData = remember(submissions, answersBySubmission, numberQuestions) {
         if (numberQuestions.size != 1) {
             emptyList()
         } else {
             val q1 = numberQuestions[0]
             submissions.mapNotNull { sub ->
-                val subAnswers = uiState.answers.filter { it.submissionid == sub.id }
                 val v1 = FormulaUtil.extractNumericValue(
-                    subAnswers.find { it.questionid == q1.id }?.value
+                    answersBySubmission[sub.id]?.get(q1.id)?.value
                 )
                 if (v1 != null) Pair(sub.date, v1) else null
             }
         }
     }
 
-    val dualSeriesLineData = remember(submissions, uiState.answers, numberQuestions) {
+    val dualSeriesLineData = remember(submissions, answersBySubmission, numberQuestions) {
         if (numberQuestions.size < 2) {
             emptyList()
         } else {
             val q1 = numberQuestions[0]
             val q2 = numberQuestions[1]
             submissions.mapNotNull { sub ->
-                val subAnswers = uiState.answers.filter { it.submissionid == sub.id }
-                val v1 = FormulaUtil.extractNumericValue(
-                    subAnswers.find { it.questionid == q1.id }?.value
-                )
-                val v2 = FormulaUtil.extractNumericValue(
-                    subAnswers.find { it.questionid == q2.id }?.value
-                )
+                val subAnswers = answersBySubmission[sub.id]
+                val v1 = FormulaUtil.extractNumericValue(subAnswers?.get(q1.id)?.value)
+                val v2 = FormulaUtil.extractNumericValue(subAnswers?.get(q2.id)?.value)
                 if (v1 != null || v2 != null) {
                     Triple(sub.date, v1 ?: 0.0, v2 ?: 0.0)
                 } else {
@@ -402,15 +420,14 @@ fun ChecklistChartScreen(
         }
     }
 
-    val extraSingleLineSeries = remember(submissions, uiState.answers, numberQuestions) {
+    val extraSingleLineSeries = remember(submissions, answersBySubmission, numberQuestions) {
         if (numberQuestions.size <= 2) {
             emptyList()
         } else {
             numberQuestions.drop(2).map { extraQuestion ->
                 val data = submissions.mapNotNull { sub ->
-                    val subAnswers = uiState.answers.filter { it.submissionid == sub.id }
                     val v = FormulaUtil.extractNumericValue(
-                        subAnswers.find { it.questionid == extraQuestion.id }?.value
+                        answersBySubmission[sub.id]?.get(extraQuestion.id)?.value
                     )
                     if (v != null) Pair(sub.date, v) else null
                 }
@@ -421,6 +438,7 @@ fun ChecklistChartScreen(
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
+        containerColor = Color.Transparent,
         snackbarHost = { com.pobvol.mychecks.ui.components.CustomSnackbarHost(hostState = snackbarHostState) },
         topBar = {
             CenterAlignedTopAppBar(
@@ -513,7 +531,7 @@ fun ChecklistChartScreen(
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface,
+                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
                 ),
             )
         },
@@ -526,7 +544,7 @@ fun ChecklistChartScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             // Time Mode Selector
-            item {
+            item(key = "time_mode_selector", contentType = "time_mode") {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -542,6 +560,7 @@ fun ChecklistChartScreen(
                             selected = chartTimeMode == mode,
                             onClick = { chartTimeMode = mode },
                             label = { Text(label) },
+                            colors = filterChipColors,
                             shape = RoundedCornerShape(12.dp),
                         )
                     }
@@ -550,50 +569,60 @@ fun ChecklistChartScreen(
 
             // Numeric / Formula Series Selector
             if (chartableQuestions.isNotEmpty()) {
-                item {
-                    Column(
+                item(key = "series_selector", contentType = "series_selector") {
+                    Card(
                         modifier = Modifier.fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+                        border = cardBorder,
+                        elevation = cardElevation,
                     ) {
-                        Text(
-                            text = stringResource(R.string.chart_select_series),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                        FlowRow(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 12.dp),
+                            verticalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
-                            chartableQuestions.forEach { q ->
-                                val isSelected = q.id in selectedQuestionIds
-                                FilterChip(
-                                    selected = isSelected,
-                                    onClick = {
-                                        selectedQuestionIds = if (isSelected) {
-                                            selectedQuestionIds - q.id
-                                        } else {
-                                            selectedQuestionIds + q.id
-                                        }
-                                    },
-                                    leadingIcon = if (isSelected) {
-                                        {
-                                            Icon(
-                                                imageVector = Icons.Rounded.Check,
-                                                contentDescription = null,
-                                                modifier = Modifier.size(16.dp),
+                            Text(
+                                text = stringResource(R.string.chart_select_series),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            FlowRow(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                chartableQuestions.forEach { q ->
+                                    val isSelected = q.id in selectedQuestionIds
+                                    FilterChip(
+                                        selected = isSelected,
+                                        onClick = {
+                                            selectedQuestionIds = if (isSelected) {
+                                                selectedQuestionIds - q.id
+                                            } else {
+                                                selectedQuestionIds + q.id
+                                            }
+                                        },
+                                        leadingIcon = if (isSelected) {
+                                            {
+                                                Icon(
+                                                    imageVector = Icons.Rounded.Check,
+                                                    contentDescription = null,
+                                                    modifier = Modifier.size(16.dp),
+                                                )
+                                            }
+                                        } else null,
+                                        label = {
+                                            Text(
+                                                text = q.title,
+                                                maxLines = 1,
+                                                overflow = TextOverflow.Ellipsis,
                                             )
-                                        }
-                                    } else null,
-                                    label = {
-                                        Text(
-                                            text = q.title,
-                                            maxLines = 1,
-                                            overflow = TextOverflow.Ellipsis,
-                                        )
-                                    },
-                                    shape = RoundedCornerShape(12.dp),
-                                )
+                                        },
+                                        shape = RoundedCornerShape(12.dp),
+                                    )
+                                }
                             }
                         }
                     }
@@ -601,12 +630,13 @@ fun ChecklistChartScreen(
             }
 
             // 1. Submissions per period chart
-            item {
+            item(key = "submissions_per_period", contentType = "chart_card") {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(16.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                    border = cardBorder,
+                    elevation = cardElevation,
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Row(
@@ -647,12 +677,13 @@ fun ChecklistChartScreen(
             if (numberQuestions.isNotEmpty()) {
                 val q1 = numberQuestions[0]
 
-                item {
+                item(key = "single_series_area", contentType = "chart_card") {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(16.dp),
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                        border = cardBorder,
+                        elevation = cardElevation,
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Text(
@@ -685,12 +716,13 @@ fun ChecklistChartScreen(
             if (numberQuestions.size == 1) {
                 val q1 = numberQuestions[0]
 
-                item {
+                item(key = "single_series_line", contentType = "chart_card") {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(16.dp),
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                        border = cardBorder,
+                        elevation = cardElevation,
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Text(
@@ -721,12 +753,13 @@ fun ChecklistChartScreen(
                 val q1 = numberQuestions[0]
                 val q2 = numberQuestions[1]
 
-                item {
+                item(key = "dual_series_line", contentType = "chart_card") {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(16.dp),
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                        border = cardBorder,
+                        elevation = cardElevation,
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Text(
@@ -763,12 +796,13 @@ fun ChecklistChartScreen(
 
             // 4. Additional selected numeric/formula series beyond the first two
             extraSingleLineSeries.forEach { (extraQuestion, extraData) ->
-                item(key = "extra_chart_${extraQuestion.id}") {
+                item(key = "extra_chart_${extraQuestion.id}", contentType = "chart_card") {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(16.dp),
                         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                        border = cardBorder,
+                        elevation = cardElevation,
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Text(

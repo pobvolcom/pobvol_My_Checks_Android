@@ -6,7 +6,6 @@ package com.pobvol.mychecks.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -57,9 +56,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -72,7 +69,9 @@ import com.pobvol.mychecks.data.local.ChecklistQuestionEntity
 import com.pobvol.mychecks.data.local.ChecklistSubmissionEntity
 import com.pobvol.mychecks.ui.AnswerInput
 import com.pobvol.mychecks.ui.ChecklistUiState
+import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
+import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 import com.pobvol.mychecks.util.DateUtil
 import com.pobvol.mychecks.util.FormulaUtil
 import java.text.SimpleDateFormat
@@ -252,20 +251,13 @@ fun SubmissionDetailScreen(
     val titleWithStatus = "$baseTitle ($localizedStatus)"
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val cardBorder = if (isDark) {
-        BorderStroke(1.dp, Color.White.copy(alpha = 0.35f))
+        BorderStroke(1.dp, DarkCardBorderGold)
     } else {
         BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
     }
     val cardElevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
 
     Box(modifier = modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(id = R.drawable.clouds),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize(),
-        )
-
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         containerColor = Color.Transparent,
@@ -364,7 +356,7 @@ fun SubmissionDetailScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             // Header item: Title and subtitle in scroll area
-            item {
+            item(key = "header_title", contentType = "header_card") {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(16.dp),
@@ -422,6 +414,7 @@ fun SubmissionDetailScreen(
                                 value = inspectorName,
                                 onValueChange = { inspectorName = it },
                                 singleLine = true,
+                                textStyle = checklistEditableFieldTextStyle(),
                                 colors = checklistEditableFieldColors(),
                                 shape = EditableFieldShape,
                                 modifier = Modifier.fillMaxWidth(),
@@ -435,6 +428,7 @@ fun SubmissionDetailScreen(
                                 onValueChange = { inspectionLocation = it },
                                 placeholder = { Text(stringResource(R.string.pdf_default_location_label)) },
                                 singleLine = true,
+                                textStyle = checklistEditableFieldTextStyle(),
                                 colors = checklistEditableFieldColors(),
                                 shape = EditableFieldShape,
                                 modifier = Modifier.fillMaxWidth(),
@@ -469,6 +463,8 @@ fun SubmissionDetailScreen(
 
                             DatePickerDialog(
                                 onDismissRequest = { showDatePicker = false },
+                                modifier = Modifier.darkGoldDialogBorder(RoundedCornerShape(28.dp)),
+                                shape = RoundedCornerShape(28.dp),
                                 confirmButton = {
                                     TextButton(
                                         onClick = {
@@ -513,6 +509,7 @@ fun SubmissionDetailScreen(
                                     )
                                 },
                                 singleLine = true,
+                                textStyle = checklistEditableFieldTextStyle(),
                                 colors = checklistEditableFieldColors(),
                                 shape = EditableFieldShape,
                                 modifier = Modifier
@@ -573,6 +570,7 @@ fun SubmissionDetailScreen(
                                 },
                                 minLines = 2,
                                 maxLines = 4,
+                                textStyle = checklistEditableFieldTextStyle(),
                                 colors = checklistEditableFieldColors(),
                                 shape = EditableFieldShape,
                                 modifier = Modifier.fillMaxWidth(),
@@ -621,6 +619,7 @@ fun SubmissionDetailScreen(
                 items(
                     items = uiState.questionsForSelectedChecklist,
                     key = { it.id },
+                    contentType = { it.type.lowercase() },
                 ) { question ->
                     if (question.type.lowercase() == "header") {
                         val headerBannerContainerColor = if (isDark) {

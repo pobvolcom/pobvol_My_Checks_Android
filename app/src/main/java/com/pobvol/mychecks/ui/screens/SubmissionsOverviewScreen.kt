@@ -6,7 +6,6 @@ package com.pobvol.mychecks.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -79,9 +78,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -96,7 +93,9 @@ import com.pobvol.mychecks.data.local.ChecklistQuestionEntity
 import com.pobvol.mychecks.data.local.ChecklistSubmissionEntity
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.ChecklistUiState
+import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
+import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 import com.pobvol.mychecks.util.DateUtil
 import com.pobvol.mychecks.util.SubmissionSortDirection
 import com.pobvol.mychecks.util.SubmissionSortSpec
@@ -196,7 +195,7 @@ fun SubmissionsOverviewScreen(
 
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val cardBorder = if (isDark) {
-        BorderStroke(1.dp, Color.White.copy(alpha = 0.35f))
+        BorderStroke(1.dp, DarkCardBorderGold)
     } else {
         BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
     }
@@ -222,13 +221,6 @@ fun SubmissionsOverviewScreen(
     )
 
     Box(modifier = modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(id = R.drawable.clouds),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize(),
-        )
-
         Scaffold(
             modifier = Modifier.fillMaxSize(),
             containerColor = Color.Transparent,
@@ -333,6 +325,7 @@ fun SubmissionsOverviewScreen(
                             }
                         },
                         singleLine = true,
+                        textStyle = checklistEditableFieldTextStyle(),
                         colors = checklistEditableFieldColors(),
                         shape = EditableFieldShape,
                         modifier = Modifier
@@ -606,6 +599,36 @@ fun SubmissionsOverviewScreen(
                             }
                         }
                     } else {
+                        val overviewQuestionsByChecklist = remember(
+                            uiState.allQuestions,
+                            activeSort.questionId
+                        ) {
+                            val grouped = uiState.allQuestions.groupBy { it.checklistid }
+                            val sortQId = activeSort.questionId
+                            grouped.mapValues { (_, questions) ->
+                                val baseOverview = questions.filter {
+                                    !it.displayInOverview.equals("NO", ignoreCase = true) &&
+                                            !it.displayInOverview.equals(
+                                                "false",
+                                                ignoreCase = true
+                                            ) &&
+                                            !it.displayInOverview.equals("0", ignoreCase = true)
+                                }
+                                val sortQ = sortQId?.let { id -> questions.find { it.id == id } }
+                                if (sortQ != null && baseOverview.none { it.id == sortQ.id }) {
+                                    listOf(sortQ) + baseOverview
+                                } else {
+                                    baseOverview
+                                }
+                            }
+                        }
+
+                        val answersBySubmission = remember(uiState.answers) {
+                            uiState.answers
+                                .groupBy { it.submissionid }
+                                .mapValues { (_, list) -> list.associateBy { it.questionid } }
+                        }
+
                         LazyColumn(
                             modifier = Modifier.fillMaxSize(),
                             contentPadding = PaddingValues(
@@ -619,49 +642,22 @@ fun SubmissionsOverviewScreen(
                         items(
                             items = uiState.submissions,
                             key = { it.id },
+                            contentType = { "submission" },
                         ) { submission ->
                             val checklistTitle = checklistMap[submission.checklistid]?.title ?: "Checklist #${submission.checklistid}"
-
                             val overviewQuestions =
-                                remember(
-                                    submission.checklistid,
-                                    uiState.allQuestions,
-                                    activeSort.questionId
-                                ) {
-                                    val baseOverview = uiState.allQuestions.filter {
-                                        it.checklistid == submission.checklistid &&
-                                                !it.displayInOverview.equals(
-                                                    "NO",
-                                                    ignoreCase = true
-                                                ) &&
-                                                !it.displayInOverview.equals(
-                                                    "false",
-                                                    ignoreCase = true
-                                                ) &&
-                                                !it.displayInOverview.equals("0", ignoreCase = true)
-                                    }
-                                    val sortQ = activeSort.questionId?.let { sortQId ->
-                                        uiState.allQuestions.find {
-                                            it.id == sortQId && it.checklistid == submission.checklistid
-                                        }
-                                    }
-                                    if (sortQ != null && baseOverview.none { it.id == sortQ.id }) {
-                                        listOf(sortQ) + baseOverview
-                                    } else {
-                                        baseOverview
-                                    }
-                                }
+                                overviewQuestionsByChecklist[submission.checklistid].orEmpty()
+                            val subAnswers = answersBySubmission[submission.id].orEmpty()
 
                             val overviewItemsText = remember(
                                 submission.id,
                                 overviewQuestions,
-                                uiState.answers,
+                                subAnswers,
                                 uiState.userSettings.preferredLanguage,
                                 activeSort.questionId
                             ) {
                                 val itemStrings = overviewQuestions.mapNotNull { q ->
-                                    val answer =
-                                        uiState.answers.find { it.submissionid == submission.id && it.questionid == q.id }
+                                    val answer = subAnswers[q.id]
                                     val rawValue = answer?.value
                                     if (!rawValue.isNullOrBlank()) {
                                         val formattedValue = when (q.type.lowercase()) {
@@ -835,7 +831,7 @@ fun SubmissionItem(
 ) {
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val cardBorder = if (isDark) {
-        BorderStroke(1.dp, Color.White.copy(alpha = 0.35f))
+        BorderStroke(1.dp, DarkCardBorderGold)
     } else {
         BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
     }
@@ -1073,6 +1069,7 @@ fun DeleteSubmissionConfirmationDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.darkGoldDialogBorder(RoundedCornerShape(20.dp)),
         title = {
             Text(
                 text = stringResource(R.string.delete_submission_title),
@@ -1119,6 +1116,7 @@ private fun SubmissionSortDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.darkGoldDialogBorder(RoundedCornerShape(20.dp)),
         title = {
             Text(
                 text = stringResource(R.string.sort_submissions_title),
@@ -1172,7 +1170,7 @@ private fun SubmissionSortDialog(
                         .heightIn(max = 320.dp),
                     verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
-                    item(key = "sort_by_date") {
+                    item(key = "sort_by_date", contentType = "sort_option") {
                         SortOptionRow(
                             title = stringResource(R.string.sort_by_date),
                             subtitle = if (defaultSort.questionId == null) {
@@ -1189,7 +1187,7 @@ private fun SubmissionSortDialog(
                         val checklist = group.first
                         val questions = group.second
                         if (showChecklistHeaders) {
-                            item(key = "header_${checklist.id}") {
+                            item(key = "header_${checklist.id}", contentType = "checklist_header") {
                                 Text(
                                     text = checklist.title,
                                     style = MaterialTheme.typography.labelMedium,
@@ -1205,6 +1203,7 @@ private fun SubmissionSortDialog(
                         items(
                             items = questions,
                             key = { "q_${it.id}" },
+                            contentType = { "sort_option" },
                         ) { question ->
                             val typeLabel = getAnswerTypeLabel(question.type)
                             val isDefault = defaultSort.questionId == question.id

@@ -9,7 +9,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -63,8 +62,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -79,7 +76,9 @@ import com.pobvol.mychecks.ui.components.AddEditChecklistDialog
 import com.pobvol.mychecks.ui.components.ChecklistItem
 import com.pobvol.mychecks.ui.components.CopyChecklistDialog
 import com.pobvol.mychecks.ui.components.DeleteChecklistConfirmationDialog
+import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
+import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -160,20 +159,13 @@ fun ChecklistListScreen(
 
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val cardBorder = if (isDark) {
-        BorderStroke(1.dp, Color.White.copy(alpha = 0.35f))
+        BorderStroke(1.dp, DarkCardBorderGold)
     } else {
         BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
     }
     val cardElevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
 
     Box(modifier = modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(id = R.drawable.clouds),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize(),
-        )
-
         Scaffold(
             modifier = Modifier.fillMaxSize(),
             containerColor = Color.Transparent,
@@ -281,6 +273,7 @@ fun ChecklistListScreen(
                             }
                         },
                         singleLine = true,
+                        textStyle = checklistEditableFieldTextStyle(),
                         colors = checklistEditableFieldColors(),
                         shape = EditableFieldShape,
                         modifier = Modifier
@@ -359,19 +352,24 @@ fun ChecklistListScreen(
 
                 AlertDialog(
                     onDismissRequest = { isAddCategoryDialogVisible = false },
+                    modifier = Modifier.darkGoldDialogBorder(RoundedCornerShape(20.dp)),
                     title = { Text(stringResource(R.string.add_new_category), fontWeight = FontWeight.Bold) },
                     text = {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            EditableFieldHeaderLabel(
+                                text = stringResource(R.string.category_name),
+                            )
                             OutlinedTextField(
                                 value = newCategoryName,
                                 onValueChange = {
                                     newCategoryName = it
                                     if (it.isNotBlank()) isError = false
                                 },
-                                label = { Text(stringResource(R.string.category_name)) },
                                 isError = isError,
                                 singleLine = true,
-                                shape = RoundedCornerShape(12.dp),
+                                textStyle = checklistEditableFieldTextStyle(),
+                                colors = checklistEditableFieldColors(),
+                                shape = EditableFieldShape,
                                 modifier = Modifier.fillMaxWidth(),
                             )
                             if (isError) {
@@ -421,6 +419,9 @@ fun ChecklistListScreen(
                         .weight(1f)
                 )
             } else {
+                val submissionCountByChecklist = remember(uiState.allSubmissions) {
+                    uiState.allSubmissions.groupingBy { it.checklistid }.eachCount()
+                }
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(
@@ -433,10 +434,10 @@ fun ChecklistListScreen(
                 ) {
                     items(
                         items = uiState.checklists,
-                        key = { it.id }
+                        key = { it.id },
+                        contentType = { "checklist" },
                     ) { checklist ->
-                        val subCount =
-                            uiState.allSubmissions.count { it.checklistid == checklist.id }
+                        val subCount = submissionCountByChecklist[checklist.id] ?: 0
                         ChecklistItem(
                             checklist = checklist,
                             submissionCount = subCount,

@@ -73,6 +73,11 @@ import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.common.InputImage
 import com.pobvol.mychecks.R
+import com.pobvol.mychecks.ui.screens.EditableFieldHeaderLabel
+import com.pobvol.mychecks.ui.screens.EditableFieldShape
+import com.pobvol.mychecks.ui.screens.checklistEditableFieldColors
+import com.pobvol.mychecks.ui.screens.checklistEditableFieldTextStyle
+import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 import com.pobvol.mychecks.util.UrlUtil
 import java.util.concurrent.Executors
 
@@ -275,7 +280,7 @@ fun QrCodeScannerDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        modifier = modifier,
+        modifier = modifier.darkGoldDialogBorder(RoundedCornerShape(20.dp)),
         shape = RoundedCornerShape(20.dp),
         title = {
             Row(
@@ -447,26 +452,37 @@ fun QrCodeScannerDialog(
 
                 val manualUrl = remember(manualQrText) { UrlUtil.extractUrl(manualQrText) }
 
-                OutlinedTextField(
-                    value = manualQrText,
-                    onValueChange = { manualQrText = it },
-                    label = { Text(stringResource(R.string.manual_qr_input)) },
-                    placeholder = { Text(stringResource(R.string.enter_simulate_qr)) },
-                    singleLine = true,
-                    trailingIcon = if (manualUrl != null) {
-                        {
-                            IconButton(onClick = { UrlUtil.openInBrowser(context, manualUrl) }) {
-                                Icon(
-                                    imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
-                                    contentDescription = stringResource(R.string.open_in_browser),
-                                    tint = MaterialTheme.colorScheme.primary,
-                                )
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    EditableFieldHeaderLabel(
+                        text = stringResource(R.string.manual_qr_input),
+                    )
+                    OutlinedTextField(
+                        value = manualQrText,
+                        onValueChange = { manualQrText = it },
+                        placeholder = { Text(stringResource(R.string.enter_simulate_qr)) },
+                        singleLine = true,
+                        trailingIcon = if (manualUrl != null) {
+                            {
+                                IconButton(onClick = {
+                                    UrlUtil.openInBrowser(
+                                        context,
+                                        manualUrl
+                                    )
+                                }) {
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                                        contentDescription = stringResource(R.string.open_in_browser),
+                                        tint = Color(0xFF1C1B1F),
+                                    )
+                                }
                             }
-                        }
-                    } else null,
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                        } else null,
+                        textStyle = checklistEditableFieldTextStyle(),
+                        colors = checklistEditableFieldColors(),
+                        shape = EditableFieldShape,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
 
                 if (manualUrl != null) {
                     Button(

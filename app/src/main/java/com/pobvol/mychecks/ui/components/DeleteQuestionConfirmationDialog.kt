@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.dp
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.ChecklistQuestionEntity
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
+import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 
 @Composable
 fun DeleteQuestionConfirmationDialog(
@@ -33,7 +34,7 @@ fun DeleteQuestionConfirmationDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        modifier = modifier,
+        modifier = modifier.darkGoldDialogBorder(RoundedCornerShape(20.dp)),
         icon = {
             Icon(
                 imageVector = Icons.Rounded.Warning,

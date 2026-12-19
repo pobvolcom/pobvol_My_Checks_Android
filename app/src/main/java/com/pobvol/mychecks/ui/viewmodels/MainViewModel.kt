@@ -43,6 +43,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -285,18 +286,36 @@ class MainViewModel(
         }
 
         val checklistMap = checklists.associateBy { it.id }
+        val parsedDateBySubId = HashMap<String, Long>(rawSubmissions.size)
+        for (sub in rawSubmissions) {
+            parsedDateBySubId[sub.id] =
+                parseSubmissionDate(sub.date, userSettings.preferredLanguage)
+        }
         val sortedSubmissions = rawSubmissions.sortedWith(
-            compareByDescending<ChecklistSubmissionEntity> {
-                parseSubmissionDate(
-                    it.date,
-                    userSettings.preferredLanguage
-                )
-            }
+            compareByDescending<ChecklistSubmissionEntity> { parsedDateBySubId[it.id] ?: 0L }
                 .thenByDescending { it.timestamp }
         )
 
         val languageSubmissions = sortedSubmissions.filter {
             it.checklistid in languageChecklistIds
+        }
+
+        val overviewQuestionsByChecklist: Map<String, List<ChecklistQuestionEntity>>
+        val answersBySubmissionAndQuestion: Map<String, Map<String, ChecklistAnswerEntity>>
+        if (submissionQuery.isNotBlank()) {
+            overviewQuestionsByChecklist = allQuestionsList
+                .filter {
+                    !it.displayInOverview.equals("NO", ignoreCase = true) &&
+                            !it.displayInOverview.equals("false", ignoreCase = true) &&
+                            !it.displayInOverview.equals("0", ignoreCase = true)
+                }
+                .groupBy { it.checklistid }
+            answersBySubmissionAndQuestion = answers
+                .groupBy { it.submissionid }
+                .mapValues { (_, list) -> list.associateBy { it.questionid } }
+        } else {
+            overviewQuestionsByChecklist = emptyMap()
+            answersBySubmissionAndQuestion = emptyMap()
         }
 
         val filteredSubmissions = sortedSubmissions.filter { submission ->
@@ -306,79 +325,77 @@ class MainViewModel(
                 submission.checklistid in languageChecklistIds
             }
 
-            val matchesOverviewFields = if (submissionQuery.isNotBlank()) {
-                val overviewQs = allQuestionsList.filter {
-                    it.checklistid == submission.checklistid &&
-                            !it.displayInOverview.equals("NO", ignoreCase = true) &&
-                            !it.displayInOverview.equals("false", ignoreCase = true) &&
-                            !it.displayInOverview.equals("0", ignoreCase = true)
-                }
-                overviewQs.any { q ->
-                    val ans =
-                        answers.find { it.submissionid == submission.id && it.questionid == q.id }
-                    val rawVal = ans?.value ?: ""
-                    if (rawVal.isNotBlank()) {
-                        val formattedVal = when (q.type.lowercase()) {
-                            "checkbox" -> if (rawVal.equals(
-                                    "true",
-                                    ignoreCase = true
-                                ) || rawVal.equals("yes", ignoreCase = true) || rawVal.equals(
-                                    "ja",
-                                    ignoreCase = true
-                                )
-                            ) "✓" else rawVal
-
-                            "date" -> DateUtil.formatDateForDisplay(
-                                rawVal,
-                                userSettings.preferredLanguage
-                            )
-
-                            "date_time", "datetime" -> DateUtil.formatDateTimeForDisplay(
-                                rawVal,
-                                userSettings.preferredLanguage
-                            )
-
-                            "number" -> DateUtil.formatNumberForPdf(
-                                rawVal,
-                                userSettings.preferredLanguage
-                            )
-
-                            else -> rawVal
-                        }
-                        val titleMatches = (q.displayInOverview.equals(
-                            "TITLE_VALUE",
-                            ignoreCase = true
-                        ) || q.displayInOverview.equals(
-                            "1",
-                            ignoreCase = true
-                        )) && q.title.contains(submissionQuery, ignoreCase = true)
-                        titleMatches || rawVal.contains(
-                            submissionQuery,
-                            ignoreCase = true
-                        ) || formattedVal.contains(submissionQuery, ignoreCase = true)
-                    } else false
-                }
-            } else false
-
-            val matchesSearch = submissionQuery.isBlank() ||
-                    submission.inspector?.contains(submissionQuery, ignoreCase = true) == true ||
-                    submission.notes?.contains(submissionQuery, ignoreCase = true) == true ||
-                    submission.date.contains(submissionQuery, ignoreCase = true) == true ||
-                    (checklistMap[submission.checklistid]?.title?.contains(
-                        submissionQuery,
-                        ignoreCase = true
-                    ) == true) ||
-                    matchesOverviewFields
+            if (!matchesChecklist) return@filter false
 
             val matchesStatus =
                 selectedStatus == null || selectedStatus.equals("All", ignoreCase = true) ||
                         submission.status.equals(selectedStatus, ignoreCase = true)
+            if (!matchesStatus) return@filter false
 
             val matchesMonth = selectedMonth == null ||
                     DateUtil.toIsoDate(submission.date, userSettings.preferredLanguage)
                         .startsWith("$selectedMonth-")
+            if (!matchesMonth) return@filter false
 
-            matchesChecklist && matchesSearch && matchesStatus && matchesMonth
+            if (submissionQuery.isBlank()) return@filter true
+
+            val matchesBasicSearch =
+                submission.inspector?.contains(submissionQuery, ignoreCase = true) == true ||
+                        submission.notes?.contains(submissionQuery, ignoreCase = true) == true ||
+                        submission.date.contains(submissionQuery, ignoreCase = true) ||
+                        (checklistMap[submission.checklistid]?.title?.contains(
+                            submissionQuery,
+                            ignoreCase = true
+                        ) == true)
+
+            if (matchesBasicSearch) return@filter true
+
+            val overviewQs = overviewQuestionsByChecklist[submission.checklistid].orEmpty()
+            val subAnswers = answersBySubmissionAndQuestion[submission.id].orEmpty()
+            overviewQs.any { q ->
+                val ans = subAnswers[q.id]
+                val rawVal = ans?.value ?: ""
+                if (rawVal.isNotBlank()) {
+                    val formattedVal = when (q.type.lowercase()) {
+                        "checkbox" -> if (rawVal.equals(
+                                "true",
+                                ignoreCase = true
+                            ) || rawVal.equals("yes", ignoreCase = true) || rawVal.equals(
+                                "ja",
+                                ignoreCase = true
+                            )
+                        ) "✓" else rawVal
+
+                        "date" -> DateUtil.formatDateForDisplay(
+                            rawVal,
+                            userSettings.preferredLanguage
+                        )
+
+                        "date_time", "datetime" -> DateUtil.formatDateTimeForDisplay(
+                            rawVal,
+                            userSettings.preferredLanguage
+                        )
+
+                        "number" -> DateUtil.formatNumberForPdf(
+                            rawVal,
+                            userSettings.preferredLanguage
+                        )
+
+                        else -> rawVal
+                    }
+                    val titleMatches = (q.displayInOverview.equals(
+                        "TITLE_VALUE",
+                        ignoreCase = true
+                    ) || q.displayInOverview.equals(
+                        "1",
+                        ignoreCase = true
+                    )) && q.title.contains(submissionQuery, ignoreCase = true)
+                    titleMatches || rawVal.contains(
+                        submissionQuery,
+                        ignoreCase = true
+                    ) || formattedVal.contains(submissionQuery, ignoreCase = true)
+                } else false
+            }
         }
 
         val defaultSubmissionSort = SubmissionSortUtil.resolveDefaultSortForChecklist(
@@ -464,7 +481,7 @@ class MainViewModel(
             deepLinkPrefilledNotes = deepLinkPrefilledNotes,
             deepLinkPrefilledDate = deepLinkPrefilledDate,
         )
-    }.stateIn(
+    }.flowOn(Dispatchers.Default).stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(5000),
         initialValue = ChecklistUiState()

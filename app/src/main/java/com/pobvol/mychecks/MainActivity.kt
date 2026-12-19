@@ -8,6 +8,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
+import android.graphics.drawable.ColorDrawable
 import android.nfc.NdefMessage
 import android.nfc.NdefRecord
 import android.nfc.NfcAdapter
@@ -23,6 +24,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -51,6 +53,8 @@ import com.pobvol.mychecks.data.repository.LanguageRepositoryImpl
 import com.pobvol.mychecks.data.repository.SettingsRepositoryImpl
 import com.pobvol.mychecks.data.repository.TextBlockRepositoryImpl
 import com.pobvol.mychecks.data.repository.ThemeMode
+import com.pobvol.mychecks.ui.components.CloudsBackground
+import com.pobvol.mychecks.ui.components.CloudsBackgroundCache
 import com.pobvol.mychecks.ui.screens.ChecklistChartScreen
 import com.pobvol.mychecks.ui.screens.ChecklistListScreen
 import com.pobvol.mychecks.ui.screens.ChecklistQuestionsScreen
@@ -82,7 +86,7 @@ class MainActivity : AppCompatActivity() {
     private var ttsHelper: TtsHelper? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        window.setBackgroundDrawableResource(R.drawable.clouds)
+        window.setBackgroundDrawable(ColorDrawable(0xFF28466E.toInt()))
         val prefs = getSharedPreferences("my_checks_prefs", MODE_PRIVATE)
         val savedLang = prefs.getString("saved_language", null)
         if (!savedLang.isNullOrBlank()) {
@@ -93,6 +97,7 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
 
         lifecycleScope.launch(Dispatchers.IO) {
+            CloudsBackgroundCache.loadSync(applicationContext)
             val helper = TtsHelper(applicationContext)
             withContext(Dispatchers.Main) {
                 ttsHelper = helper
@@ -145,6 +150,7 @@ class MainActivity : AppCompatActivity() {
             var isSplashVisible by rememberSaveable { mutableStateOf(true) }
 
             LaunchedEffect(Unit) {
+                window.setBackgroundDrawable(null)
                 if (intent?.data != null) {
                     viewModel.handleDeepLinkUri(intent.data)
                 }
@@ -161,18 +167,22 @@ class MainActivity : AppCompatActivity() {
                 val lang = uiState.userSettings.preferredLanguage
                 if (lang.isBlank()) return@LaunchedEffect
                 val prefs = getSharedPreferences("my_checks_prefs", MODE_PRIVATE)
-                prefs.edit { putString("saved_language", lang) }
+                if (prefs.getString("saved_language", null) != lang) {
+                    prefs.edit { putString("saved_language", lang) }
+                }
                 val locale = Locale.forLanguageTag(lang)
-                Locale.setDefault(locale)
-                val config = Configuration(resources.configuration)
-                config.setLocale(locale)
-                @Suppress("DEPRECATION")
-                resources.updateConfiguration(config, resources.displayMetrics)
-                @Suppress("DEPRECATION")
-                applicationContext.resources.updateConfiguration(
-                    config,
-                    applicationContext.resources.displayMetrics
-                )
+                if (Locale.getDefault().language != locale.language) {
+                    Locale.setDefault(locale)
+                    val config = Configuration(resources.configuration)
+                    config.setLocale(locale)
+                    @Suppress("DEPRECATION")
+                    resources.updateConfiguration(config, resources.displayMetrics)
+                    @Suppress("DEPRECATION")
+                    applicationContext.resources.updateConfiguration(
+                        config,
+                        applicationContext.resources.displayMetrics
+                    )
+                }
             }
 
             val darkTheme = when (uiState.userSettings.themeMode) {
@@ -208,6 +218,24 @@ class MainActivity : AppCompatActivity() {
                             }
                         }
                     }
+
+                    val usesCloudsBackground = !isSplashVisible &&
+                            uiState.userSettings.isLicenseAccepted &&
+                            !uiState.isLicenseScreenVisible &&
+                            !uiState.isHelpVisible &&
+                            (uiState.selectedChecklistForChart != null ||
+                                    uiState.isPdfSettingsVisible ||
+                                    uiState.isSettingsDialogVisible ||
+                                    uiState.isTextBlocksVisible ||
+                                    uiState.selectedSubmissionToEdit != null ||
+                                    uiState.selectedChecklistToAnswer != null ||
+                                    uiState.isSubmissionsOverviewVisible ||
+                                    uiState.selectedChecklistForQuestions == null)
+
+                    Box(modifier = Modifier.fillMaxSize()) {
+                        if (usesCloudsBackground) {
+                            CloudsBackground(modifier = Modifier.fillMaxSize())
+                        }
 
                 if (isSplashVisible) {
                     SplashScreen(onTimeout = { isSplashVisible = false })
@@ -381,13 +409,13 @@ class MainActivity : AppCompatActivity() {
                             onAddSubmissionClick = viewModel::openFillChecklist,
                             onLoadMoreClick = viewModel::loadMoreSubmissions,
                             onExportPdfClick = { submission ->
-                                viewModel.exportSubmissionPdf(this, submission)
+                                viewModel.exportSubmissionPdf(this@MainActivity, submission)
                             },
                             onSignPdfClick = { submission ->
-                                viewModel.signSubmissionPdf(this, submission)
+                                viewModel.signSubmissionPdf(this@MainActivity, submission)
                             },
                             onExportSqlClick = { submission ->
-                                viewModel.exportSubmissionSql(this, submission)
+                                viewModel.exportSubmissionSql(this@MainActivity, submission)
                             },
                             onEditSubmissionClick = viewModel::openEditSubmission,
                             onDeleteSubmissionClick = viewModel::requestDeleteSubmission,
@@ -580,8 +608,9 @@ class MainActivity : AppCompatActivity() {
                         )
                     }
                 }
+                    }
+                }
             }
-        }
     }
     }
 

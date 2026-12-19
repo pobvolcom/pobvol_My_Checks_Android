@@ -12,7 +12,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -105,9 +104,9 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
@@ -126,7 +125,9 @@ import com.pobvol.mychecks.data.local.TextBlockEntity
 import com.pobvol.mychecks.ui.AnswerInput
 import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.ui.components.QrCodeScannerDialog
+import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
+import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 import com.pobvol.mychecks.util.DateUtil
 import com.pobvol.mychecks.util.FormulaUtil
 import com.pobvol.mychecks.util.LocationError
@@ -154,6 +155,10 @@ internal fun appPrimaryButtonColors(): ButtonColors = ButtonDefaults.buttonColor
 )
 
 @Composable
+internal fun checklistEditableFieldTextStyle(): TextStyle =
+    MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold)
+
+@Composable
 internal fun checklistEditableFieldColors(): TextFieldColors {
     val isLight = MaterialTheme.colorScheme.surface.luminance() >= 0.5f
     val focusedBorder = if (isLight) EditableFieldText else Color.White
@@ -174,9 +179,9 @@ internal fun checklistEditableFieldColors(): TextFieldColors {
         focusedPlaceholderColor = EditableFieldSecondaryText,
         unfocusedPlaceholderColor = EditableFieldSecondaryText,
         disabledPlaceholderColor = EditableFieldSecondaryText,
-        focusedTrailingIconColor = EditableFieldIconContent,
-        unfocusedTrailingIconColor = EditableFieldIconContent,
-        disabledTrailingIconColor = EditableFieldIconContent,
+        focusedTrailingIconColor = EditableFieldText,
+        unfocusedTrailingIconColor = EditableFieldSecondaryText,
+        disabledTrailingIconColor = EditableFieldSecondaryText,
         focusedLeadingIconColor = EditableFieldText,
         unfocusedLeadingIconColor = EditableFieldSecondaryText,
         disabledLeadingIconColor = EditableFieldSecondaryText,
@@ -504,20 +509,13 @@ fun FillChecklistScreen(
     val titleWithStatus = "${checklist.title} ($localizedStatus)"
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val cardBorder = if (isDark) {
-        BorderStroke(1.dp, Color.White.copy(alpha = 0.35f))
+        BorderStroke(1.dp, DarkCardBorderGold)
     } else {
         BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
     }
     val cardElevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
 
     Box(modifier = modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(id = R.drawable.clouds),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize(),
-        )
-
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         containerColor = Color.Transparent,
@@ -609,7 +607,7 @@ fun FillChecklistScreen(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             // Header item: Title and subtitle in scroll area
-            item {
+            item(key = "header_title", contentType = "header_card") {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(16.dp),
@@ -676,6 +674,7 @@ fun FillChecklistScreen(
                                 value = inspectorName,
                                 onValueChange = { inspectorName = it },
                                 singleLine = true,
+                                textStyle = checklistEditableFieldTextStyle(),
                                 colors = checklistEditableFieldColors(),
                                 shape = EditableFieldShape,
                                 modifier = Modifier.fillMaxWidth(),
@@ -689,6 +688,7 @@ fun FillChecklistScreen(
                                 onValueChange = { inspectionLocation = it },
                                 placeholder = { Text(stringResource(R.string.pdf_default_location_label)) },
                                 singleLine = true,
+                                textStyle = checklistEditableFieldTextStyle(),
                                 colors = checklistEditableFieldColors(),
                                 shape = EditableFieldShape,
                                 modifier = Modifier.fillMaxWidth(),
@@ -723,6 +723,8 @@ fun FillChecklistScreen(
 
                             DatePickerDialog(
                                 onDismissRequest = { showDatePicker = false },
+                                modifier = Modifier.darkGoldDialogBorder(RoundedCornerShape(28.dp)),
+                                shape = RoundedCornerShape(28.dp),
                                 confirmButton = {
                                     TextButton(
                                         onClick = {
@@ -767,6 +769,7 @@ fun FillChecklistScreen(
                                     )
                                 },
                                 singleLine = true,
+                                textStyle = checklistEditableFieldTextStyle(),
                                 colors = checklistEditableFieldColors(),
                                 shape = EditableFieldShape,
                                 modifier = Modifier
@@ -826,6 +829,7 @@ fun FillChecklistScreen(
                                 },
                                 minLines = 3,
                                 maxLines = 4,
+                                textStyle = checklistEditableFieldTextStyle(),
                                 colors = checklistEditableFieldColors(),
                                 shape = EditableFieldShape,
                                 modifier = Modifier.fillMaxWidth(),
@@ -881,6 +885,7 @@ fun FillChecklistScreen(
                 items(
                     items = uiState.questionsForSelectedChecklist,
                     key = { it.id },
+                    contentType = { it.type.lowercase() },
                 ) { question ->
                     if (question.type.lowercase() == "header") {
                         val headerBannerContainerColor = if (isDark) {
@@ -1101,11 +1106,11 @@ fun AnswerQuestionItem(
     val context = LocalContext.current
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val cardBorder = if (isDark) {
-        BorderStroke(1.dp, Color.White.copy(alpha = 0.35f))
+        BorderStroke(1.dp, DarkCardBorderGold)
     } else {
         BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
     }
-    val questionTitleColor = if (isDark) Color(0xFFCBB6FF) else Color(0xFF5E35B1)
+    val questionTitleColor = if (isDark) Color.White else Color(0xFF5E35B1)
 
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -1300,6 +1305,7 @@ fun AnswerQuestionItem(
                         supportingText = errorMessage?.let { { Text(it) } },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                         singleLine = true,
+                        textStyle = checklistEditableFieldTextStyle(),
                         colors = checklistEditableFieldColors(),
                         shape = EditableFieldShape,
                         modifier = Modifier.fillMaxWidth(),
@@ -1340,6 +1346,8 @@ fun AnswerQuestionItem(
 
                         DatePickerDialog(
                             onDismissRequest = { showDatePicker = false },
+                            modifier = Modifier.darkGoldDialogBorder(RoundedCornerShape(28.dp)),
+                            shape = RoundedCornerShape(28.dp),
                             confirmButton = {
                                 TextButton(
                                     onClick = {
@@ -1391,6 +1399,7 @@ fun AnswerQuestionItem(
                                     isMultiline = false,
                                 )
                             },
+                            textStyle = checklistEditableFieldTextStyle(),
                             colors = checklistEditableFieldColors(),
                             shape = EditableFieldShape,
                             modifier = Modifier.fillMaxWidth(),
@@ -1437,6 +1446,8 @@ fun AnswerQuestionItem(
 
                         DatePickerDialog(
                             onDismissRequest = { showDatePicker = false },
+                            modifier = Modifier.darkGoldDialogBorder(RoundedCornerShape(28.dp)),
+                            shape = RoundedCornerShape(28.dp),
                             confirmButton = {
                                 TextButton(
                                     onClick = {
@@ -1497,6 +1508,8 @@ fun AnswerQuestionItem(
 
                         TimePickerDialog(
                             onDismissRequest = { showTimePicker = false },
+                            modifier = Modifier.darkGoldDialogBorder(RoundedCornerShape(28.dp)),
+                            shape = RoundedCornerShape(28.dp),
                             title = { TimePickerDialogDefaults.Title(displayMode = displayMode) },
                             modeToggleButton = {
                                 TimePickerDialogDefaults.DisplayModeToggle(
@@ -1568,6 +1581,7 @@ fun AnswerQuestionItem(
                                         isMultiline = false,
                                     )
                                 },
+                                textStyle = checklistEditableFieldTextStyle(),
                                 colors = checklistEditableFieldColors(),
                                 shape = EditableFieldShape,
                                 modifier = Modifier.fillMaxWidth(),
@@ -1605,6 +1619,7 @@ fun AnswerQuestionItem(
                             singleLine = false,
                             minLines = 3,
                             maxLines = 6,
+                            textStyle = checklistEditableFieldTextStyle(),
                             colors = checklistEditableFieldColors(),
                             shape = EditableFieldShape,
                             modifier = Modifier.fillMaxWidth(),
@@ -1647,6 +1662,7 @@ fun AnswerQuestionItem(
                                     )
                                 }
                             } else null,
+                            textStyle = checklistEditableFieldTextStyle(),
                             colors = checklistEditableFieldColors(),
                             shape = EditableFieldShape,
                             modifier = Modifier.fillMaxWidth(),
@@ -1771,6 +1787,7 @@ fun AnswerQuestionItem(
                                     )
                                 }
                             } else null,
+                            textStyle = checklistEditableFieldTextStyle(),
                             colors = checklistEditableFieldColors(),
                             shape = EditableFieldShape,
                             modifier = Modifier.fillMaxWidth(),
@@ -1904,6 +1921,7 @@ fun AnswerQuestionItem(
                         singleLine = false,
                         minLines = 3,
                         maxLines = 8,
+                        textStyle = checklistEditableFieldTextStyle(),
                         colors = checklistEditableFieldColors(),
                         shape = EditableFieldShape,
                         modifier = Modifier.fillMaxWidth(),
@@ -2100,6 +2118,7 @@ private fun AnswerExtrasSection(
                     },
                 )
             },
+            textStyle = checklistEditableFieldTextStyle(),
             colors = checklistEditableFieldColors(),
             shape = EditableFieldShape,
             modifier = Modifier.fillMaxWidth(),

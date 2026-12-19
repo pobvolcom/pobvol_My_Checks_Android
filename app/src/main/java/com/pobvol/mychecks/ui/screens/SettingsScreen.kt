@@ -6,17 +6,20 @@ package com.pobvol.mychecks.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.Help
@@ -41,15 +44,15 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pobvol.mychecks.R
@@ -57,6 +60,7 @@ import com.pobvol.mychecks.data.local.CategoryEntity
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.ui.components.LanguageSelector
+import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -86,20 +90,13 @@ fun SettingsScreen(
 
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val cardBorder = if (isDark) {
-        BorderStroke(1.dp, Color.White.copy(alpha = 0.35f))
+        BorderStroke(1.dp, DarkCardBorderGold)
     } else {
         BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
     }
     val cardElevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
 
     Box(modifier = modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(id = R.drawable.clouds),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier.fillMaxSize(),
-        )
-
         Scaffold(
             topBar = {
                 CenterAlignedTopAppBar(
@@ -135,10 +132,13 @@ fun SettingsScreen(
             containerColor = Color.Transparent,
             modifier = Modifier.fillMaxSize(),
         ) { innerPadding ->
+            var newCatText by rememberSaveable { mutableStateOf("") }
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(innerPadding),
+                    .padding(innerPadding)
+                    .consumeWindowInsets(innerPadding)
+                    .imePadding(),
                 contentPadding = PaddingValues(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
@@ -246,6 +246,7 @@ fun SettingsScreen(
                             },
                             placeholder = { Text(stringResource(R.string.enter_user_name)) },
                             singleLine = true,
+                            textStyle = checklistEditableFieldTextStyle(),
                             colors = checklistEditableFieldColors(),
                             shape = EditableFieldShape,
                             modifier = Modifier.fillMaxWidth(),
@@ -307,7 +308,13 @@ fun SettingsScreen(
                         CardSectionTitle(
                             text = stringResource(R.string.manage_categories),
                         )
-                        var newCatText by remember { mutableStateOf("") }
+                        val submitNewCategory = {
+                            val trimmed = newCatText.trim()
+                            if (trimmed.isNotEmpty()) {
+                                onAddCategory(trimmed)
+                                newCatText = ""
+                            }
+                        }
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -318,17 +325,15 @@ fun SettingsScreen(
                                 onValueChange = { newCatText = it },
                                 placeholder = { Text(stringResource(R.string.new_category)) },
                                 singleLine = true,
+                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                                keyboardActions = KeyboardActions(onDone = { submitNewCategory() }),
+                                textStyle = checklistEditableFieldTextStyle(),
                                 colors = checklistEditableFieldColors(),
                                 shape = EditableFieldShape,
                                 modifier = Modifier.weight(1f),
                             )
                             Button(
-                                onClick = {
-                                    if (newCatText.isNotBlank()) {
-                                        onAddCategory(newCatText.trim())
-                                        newCatText = ""
-                                    }
-                                },
+                                onClick = submitNewCategory,
                                 colors = appPrimaryButtonColors(),
                                 shape = RoundedCornerShape(12.dp),
                             ) {
@@ -347,7 +352,7 @@ fun SettingsScreen(
                                 ) {
                                     Text(
                                         text = cat.title.ifBlank { cat.category },
-                                        style = MaterialTheme.typography.bodyMedium,
+                                        style = MaterialTheme.typography.bodyLarge,
                                         color = MaterialTheme.colorScheme.onSurface,
                                     )
                                     EditableFieldActionIconButton(
@@ -372,7 +377,7 @@ internal fun CardSectionTitle(
     modifier: Modifier = Modifier,
 ) {
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
-    val titleColor = if (isDark) Color(0xFFCBB6FF) else Color(0xFF5E35B1)
+    val titleColor = if (isDark) Color.White else Color(0xFF5E35B1)
     Text(
         text = text,
         style = MaterialTheme.typography.titleLarge.copy(

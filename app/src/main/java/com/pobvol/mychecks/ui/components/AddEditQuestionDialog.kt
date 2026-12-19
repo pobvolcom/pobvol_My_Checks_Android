@@ -43,8 +43,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.ChecklistQuestionEntity
+import com.pobvol.mychecks.ui.screens.EditableFieldHeaderLabel
+import com.pobvol.mychecks.ui.screens.EditableFieldShape
+import com.pobvol.mychecks.ui.screens.checklistEditableFieldColors
+import com.pobvol.mychecks.ui.screens.checklistEditableFieldTextStyle
 import com.pobvol.mychecks.ui.screens.getAnswerTypeLabel
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
+import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 import com.pobvol.mychecks.util.FormulaConfig
 import com.pobvol.mychecks.util.FormulaOperation
 import com.pobvol.mychecks.util.FormulaTimeFormat
@@ -128,7 +133,7 @@ fun AddEditQuestionDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        modifier = modifier,
+        modifier = modifier.darkGoldDialogBorder(RoundedCornerShape(20.dp)),
         shape = RoundedCornerShape(20.dp),
         icon = {
             Icon(
@@ -152,92 +157,117 @@ fun AddEditQuestionDialog(
                     .padding(vertical = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                OutlinedTextField(
-                    value = title,
-                    onValueChange = {
-                        title = it
-                        if (it.isNotBlank()) titleError = false
-                        titleDuplicate = false
-                    },
-                    label = { Text(stringResource(R.string.question_title_required)) },
-                    isError = titleError || titleDuplicate,
-                    supportingText = when {
-                        titleError -> {
-                            {
-                                Text(
-                                    stringResource(R.string.title_cannot_be_empty),
-                                    color = MaterialTheme.colorScheme.error
-                                )
-                            }
-                        }
-
-                        titleDuplicate -> {
-                            {
-                                Text(
-                                    stringResource(R.string.question_title_exists),
-                                    color = MaterialTheme.colorScheme.error
-                                )
-                            }
-                        }
-
-                        else -> null
-                    },
-                    singleLine = true,
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-
-                OutlinedTextField(
-                    value = description,
-                    onValueChange = { description = it },
-                    label = { Text(stringResource(R.string.description_optional)) },
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier.fillMaxWidth(),
-                    maxLines = 3,
-                )
-
-                OutlinedTextField(
-                    value = sortnoText,
-                    onValueChange = { input ->
-                        if (input.length <= 5) sortnoText = input.filter { char -> char.isDigit() }
-                    },
-                    label = { Text(stringResource(R.string.sort_order_optional)) },
-                    placeholder = { Text(stringResource(R.string.sort_order_placeholder)) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                )
-
-                ExposedDropdownMenuBox(
-                    expanded = typeExpanded,
-                    onExpandedChange = { typeExpanded = !typeExpanded },
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    OutlinedTextField(
-                        value = getAnswerTypeLabel(type),
-                        onValueChange = {},
-                        readOnly = true,
-                        label = { Text(stringResource(R.string.answer_type)) },
-                        trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = typeExpanded) },
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier
-                            .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, true)
-                            .fillMaxWidth(),
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    EditableFieldHeaderLabel(
+                        text = stringResource(R.string.question_title_required),
                     )
+                    OutlinedTextField(
+                        value = title,
+                        onValueChange = {
+                            title = it
+                            if (it.isNotBlank()) titleError = false
+                            titleDuplicate = false
+                        },
+                        isError = titleError || titleDuplicate,
+                        supportingText = when {
+                            titleError -> {
+                                {
+                                    Text(
+                                        stringResource(R.string.title_cannot_be_empty),
+                                        color = MaterialTheme.colorScheme.error
+                                    )
+                                }
+                            }
 
-                    ExposedDropdownMenu(
+                            titleDuplicate -> {
+                                {
+                                    Text(
+                                        stringResource(R.string.question_title_exists),
+                                        color = MaterialTheme.colorScheme.error
+                                    )
+                                }
+                            }
+
+                            else -> null
+                        },
+                        singleLine = true,
+                        textStyle = checklistEditableFieldTextStyle(),
+                        colors = checklistEditableFieldColors(),
+                        shape = EditableFieldShape,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    EditableFieldHeaderLabel(
+                        text = stringResource(R.string.description_optional),
+                    )
+                    OutlinedTextField(
+                        value = description,
+                        onValueChange = { description = it },
+                        textStyle = checklistEditableFieldTextStyle(),
+                        colors = checklistEditableFieldColors(),
+                        shape = EditableFieldShape,
+                        modifier = Modifier.fillMaxWidth(),
+                        maxLines = 3,
+                    )
+                }
+
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    EditableFieldHeaderLabel(
+                        text = stringResource(R.string.sort_order_optional),
+                    )
+                    OutlinedTextField(
+                        value = sortnoText,
+                        onValueChange = { input ->
+                            if (input.length <= 5) sortnoText =
+                                input.filter { char -> char.isDigit() }
+                        },
+                        placeholder = { Text(stringResource(R.string.sort_order_placeholder)) },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        textStyle = checklistEditableFieldTextStyle(),
+                        colors = checklistEditableFieldColors(),
+                        shape = EditableFieldShape,
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true,
+                    )
+                }
+
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    EditableFieldHeaderLabel(
+                        text = stringResource(R.string.answer_type),
+                    )
+                    ExposedDropdownMenuBox(
                         expanded = typeExpanded,
-                        onDismissRequest = { typeExpanded = false },
+                        onExpandedChange = { typeExpanded = !typeExpanded },
+                        modifier = Modifier.fillMaxWidth(),
                     ) {
-                        answerTypes.forEach { answerType ->
-                            DropdownMenuItem(
-                                text = { Text(getAnswerTypeLabel(answerType)) },
-                                onClick = {
-                                    type = answerType
-                                    typeExpanded = false
-                                },
-                            )
+                        OutlinedTextField(
+                            value = getAnswerTypeLabel(type),
+                            onValueChange = {},
+                            readOnly = true,
+                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = typeExpanded) },
+                            textStyle = checklistEditableFieldTextStyle(),
+                            colors = checklistEditableFieldColors(),
+                            shape = EditableFieldShape,
+                            modifier = Modifier
+                                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, true)
+                                .fillMaxWidth(),
+                        )
+
+                        ExposedDropdownMenu(
+                            expanded = typeExpanded,
+                            onDismissRequest = { typeExpanded = false },
+                        ) {
+                            answerTypes.forEach { answerType ->
+                                DropdownMenuItem(
+                                    text = { Text(getAnswerTypeLabel(answerType)) },
+                                    onClick = {
+                                        type = answerType
+                                        typeExpanded = false
+                                    },
+                                )
+                            }
                         }
                     }
                 }
@@ -246,64 +276,90 @@ fun AddEditQuestionDialog(
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.Bottom,
                     ) {
-                        OutlinedTextField(
-                            value = minValueText,
-                            onValueChange = {
-                                minValueText =
-                                    it.filter { c -> c.isDigit() || c == '-' || c == '.' || c == ',' }
-                                defaultNumberError = false
-                            },
-                            label = { Text("Min Value (Optional)") },
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.weight(1f),
-                            singleLine = true,
+                        Column(modifier = Modifier.weight(1f)) {
+                            EditableFieldHeaderLabel(text = "Min Value (Optional)")
+                            OutlinedTextField(
+                                value = minValueText,
+                                onValueChange = {
+                                    minValueText =
+                                        it.filter { c -> c.isDigit() || c == '-' || c == '.' || c == ',' }
+                                    defaultNumberError = false
+                                },
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                textStyle = checklistEditableFieldTextStyle(),
+                                colors = checklistEditableFieldColors(),
+                                shape = EditableFieldShape,
+                                modifier = Modifier.fillMaxWidth(),
+                                singleLine = true,
+                            )
+                        }
+                        Column(modifier = Modifier.weight(1f)) {
+                            EditableFieldHeaderLabel(text = "Max Value (Optional)")
+                            OutlinedTextField(
+                                value = maxValueText,
+                                onValueChange = {
+                                    maxValueText =
+                                        it.filter { c -> c.isDigit() || c == '-' || c == '.' || c == ',' }
+                                    defaultNumberError = false
+                                },
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                textStyle = checklistEditableFieldTextStyle(),
+                                colors = checklistEditableFieldColors(),
+                                shape = EditableFieldShape,
+                                modifier = Modifier.fillMaxWidth(),
+                                singleLine = true,
+                            )
+                        }
+                    }
+
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        EditableFieldHeaderLabel(
+                            text = stringResource(R.string.default_value_optional),
                         )
                         OutlinedTextField(
-                            value = maxValueText,
+                            value = defaultNumberText,
                             onValueChange = {
-                                maxValueText =
+                                defaultNumberText =
                                     it.filter { c -> c.isDigit() || c == '-' || c == '.' || c == ',' }
                                 defaultNumberError = false
                             },
-                            label = { Text("Max Value (Optional)") },
+                            isError = defaultNumberError,
+                            supportingText = if (defaultNumberError) {
+                                {
+                                    Text(
+                                        stringResource(R.string.default_value_invalid),
+                                        color = MaterialTheme.colorScheme.error,
+                                    )
+                                }
+                            } else null,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.weight(1f),
+                            textStyle = checklistEditableFieldTextStyle(),
+                            colors = checklistEditableFieldColors(),
+                            shape = EditableFieldShape,
+                            modifier = Modifier.fillMaxWidth(),
                             singleLine = true,
                         )
                     }
-
-                    OutlinedTextField(
-                        value = defaultNumberText,
-                        onValueChange = {
-                            defaultNumberText =
-                                it.filter { c -> c.isDigit() || c == '-' || c == '.' || c == ',' }
-                            defaultNumberError = false
-                        },
-                        label = { Text(stringResource(R.string.default_value_optional)) },
-                        isError = defaultNumberError,
-                        supportingText = if (defaultNumberError) {
-                            { Text(stringResource(R.string.default_value_invalid)) }
-                        } else null,
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.fillMaxWidth(),
-                        singleLine = true,
-                    )
                 }
 
                 if (type == "combobox" || type == "multiselect") {
-                    OutlinedTextField(
-                        value = options,
-                        onValueChange = { options = it },
-                        label = { Text(stringResource(R.string.options_comma_separated)) },
-                        placeholder = { Text(stringResource(R.string.options_placeholder)) },
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.fillMaxWidth(),
-                        maxLines = 3,
-                    )
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        EditableFieldHeaderLabel(
+                            text = stringResource(R.string.options_comma_separated),
+                        )
+                        OutlinedTextField(
+                            value = options,
+                            onValueChange = { options = it },
+                            placeholder = { Text(stringResource(R.string.options_placeholder)) },
+                            textStyle = checklistEditableFieldTextStyle(),
+                            colors = checklistEditableFieldColors(),
+                            shape = EditableFieldShape,
+                            modifier = Modifier.fillMaxWidth(),
+                            maxLines = 3,
+                        )
+                    }
                 }
 
                 if (type == "formula") {
@@ -334,45 +390,54 @@ fun AddEditQuestionDialog(
                     val currentOpLabel = opOptions.find { it.first == formulaOperation }?.second
                         ?: stringResource(R.string.formula_op_sub)
 
-                    ExposedDropdownMenuBox(
-                        expanded = opExpanded,
-                        onExpandedChange = { opExpanded = !opExpanded },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        OutlinedTextField(
-                            value = currentOpLabel,
-                            onValueChange = {},
-                            readOnly = true,
-                            label = { Text(stringResource(R.string.formula_operation_label)) },
-                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = opExpanded) },
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier
-                                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, true)
-                                .fillMaxWidth(),
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        EditableFieldHeaderLabel(
+                            text = stringResource(R.string.formula_operation_label),
                         )
-                        ExposedDropdownMenu(
+                        ExposedDropdownMenuBox(
                             expanded = opExpanded,
-                            onDismissRequest = { opExpanded = false },
+                            onExpandedChange = { opExpanded = !opExpanded },
+                            modifier = Modifier.fillMaxWidth(),
                         ) {
-                            opOptions.forEach { (op, label) ->
-                                DropdownMenuItem(
-                                    text = {
-                                        Text(
-                                            text = label,
-                                            fontWeight = if (op == formulaOperation) FontWeight.Bold else FontWeight.Normal,
-                                        )
-                                    },
-                                    onClick = {
-                                        val switchingKind =
-                                            op.isTimeOperation != formulaOperation.isTimeOperation
-                                        formulaOperation = op
-                                        if (switchingKind) {
-                                            formulaFieldAId = ""
-                                            formulaFieldBId = ""
-                                        }
-                                        opExpanded = false
-                                    },
-                                )
+                            OutlinedTextField(
+                                value = currentOpLabel,
+                                onValueChange = {},
+                                readOnly = true,
+                                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = opExpanded) },
+                                textStyle = checklistEditableFieldTextStyle(),
+                                colors = checklistEditableFieldColors(),
+                                shape = EditableFieldShape,
+                                modifier = Modifier
+                                    .menuAnchor(
+                                        ExposedDropdownMenuAnchorType.PrimaryNotEditable,
+                                        true
+                                    )
+                                    .fillMaxWidth(),
+                            )
+                            ExposedDropdownMenu(
+                                expanded = opExpanded,
+                                onDismissRequest = { opExpanded = false },
+                            ) {
+                                opOptions.forEach { (op, label) ->
+                                    DropdownMenuItem(
+                                        text = {
+                                            Text(
+                                                text = label,
+                                                fontWeight = if (op == formulaOperation) FontWeight.Bold else FontWeight.Normal,
+                                            )
+                                        },
+                                        onClick = {
+                                            val switchingKind =
+                                                op.isTimeOperation != formulaOperation.isTimeOperation
+                                            formulaOperation = op
+                                            if (switchingKind) {
+                                                formulaFieldAId = ""
+                                                formulaFieldBId = ""
+                                            }
+                                            opExpanded = false
+                                        },
+                                    )
+                                }
                             }
                         }
                     }
@@ -387,42 +452,52 @@ fun AddEditQuestionDialog(
                         // Field A dropdown
                         var fieldAExpanded by remember { mutableStateOf(false) }
                         val selectedA = compatibleQuestions.find { it.id == formulaFieldAId }
-                        ExposedDropdownMenuBox(
-                            expanded = fieldAExpanded,
-                            onExpandedChange = { fieldAExpanded = !fieldAExpanded },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            OutlinedTextField(
-                                value = selectedA?.let { "#${it.sortno} ${it.title}" } ?: "",
-                                onValueChange = {},
-                                readOnly = true,
-                                label = { Text(stringResource(R.string.formula_field_a)) },
-                                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = fieldAExpanded) },
-                                shape = RoundedCornerShape(12.dp),
-                                modifier = Modifier
-                                    .menuAnchor(
-                                        ExposedDropdownMenuAnchorType.PrimaryNotEditable,
-                                        true
-                                    )
-                                    .fillMaxWidth(),
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            EditableFieldHeaderLabel(
+                                text = stringResource(R.string.formula_field_a),
                             )
-                            ExposedDropdownMenu(
+                            ExposedDropdownMenuBox(
                                 expanded = fieldAExpanded,
-                                onDismissRequest = { fieldAExpanded = false },
+                                onExpandedChange = { fieldAExpanded = !fieldAExpanded },
+                                modifier = Modifier.fillMaxWidth(),
                             ) {
-                                compatibleQuestions.forEach { q ->
-                                    DropdownMenuItem(
-                                        text = {
-                                            Text(
-                                                text = "#${q.sortno} ${q.title}",
-                                                fontWeight = if (q.id == formulaFieldAId) FontWeight.Bold else FontWeight.Normal,
-                                            )
-                                        },
-                                        onClick = {
-                                            formulaFieldAId = q.id
-                                            fieldAExpanded = false
-                                        },
-                                    )
+                                OutlinedTextField(
+                                    value = selectedA?.let { "#${it.sortno} ${it.title}" } ?: "",
+                                    onValueChange = {},
+                                    readOnly = true,
+                                    trailingIcon = {
+                                        ExposedDropdownMenuDefaults.TrailingIcon(
+                                            expanded = fieldAExpanded
+                                        )
+                                    },
+                                    textStyle = checklistEditableFieldTextStyle(),
+                                    colors = checklistEditableFieldColors(),
+                                    shape = EditableFieldShape,
+                                    modifier = Modifier
+                                        .menuAnchor(
+                                            ExposedDropdownMenuAnchorType.PrimaryNotEditable,
+                                            true
+                                        )
+                                        .fillMaxWidth(),
+                                )
+                                ExposedDropdownMenu(
+                                    expanded = fieldAExpanded,
+                                    onDismissRequest = { fieldAExpanded = false },
+                                ) {
+                                    compatibleQuestions.forEach { q ->
+                                        DropdownMenuItem(
+                                            text = {
+                                                Text(
+                                                    text = "#${q.sortno} ${q.title}",
+                                                    fontWeight = if (q.id == formulaFieldAId) FontWeight.Bold else FontWeight.Normal,
+                                                )
+                                            },
+                                            onClick = {
+                                                formulaFieldAId = q.id
+                                                fieldAExpanded = false
+                                            },
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -430,42 +505,52 @@ fun AddEditQuestionDialog(
                         // Field B dropdown
                         var fieldBExpanded by remember { mutableStateOf(false) }
                         val selectedB = compatibleQuestions.find { it.id == formulaFieldBId }
-                        ExposedDropdownMenuBox(
-                            expanded = fieldBExpanded,
-                            onExpandedChange = { fieldBExpanded = !fieldBExpanded },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            OutlinedTextField(
-                                value = selectedB?.let { "#${it.sortno} ${it.title}" } ?: "",
-                                onValueChange = {},
-                                readOnly = true,
-                                label = { Text(stringResource(R.string.formula_field_b)) },
-                                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = fieldBExpanded) },
-                                shape = RoundedCornerShape(12.dp),
-                                modifier = Modifier
-                                    .menuAnchor(
-                                        ExposedDropdownMenuAnchorType.PrimaryNotEditable,
-                                        true
-                                    )
-                                    .fillMaxWidth(),
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            EditableFieldHeaderLabel(
+                                text = stringResource(R.string.formula_field_b),
                             )
-                            ExposedDropdownMenu(
+                            ExposedDropdownMenuBox(
                                 expanded = fieldBExpanded,
-                                onDismissRequest = { fieldBExpanded = false },
+                                onExpandedChange = { fieldBExpanded = !fieldBExpanded },
+                                modifier = Modifier.fillMaxWidth(),
                             ) {
-                                compatibleQuestions.forEach { q ->
-                                    DropdownMenuItem(
-                                        text = {
-                                            Text(
-                                                text = "#${q.sortno} ${q.title}",
-                                                fontWeight = if (q.id == formulaFieldBId) FontWeight.Bold else FontWeight.Normal,
-                                            )
-                                        },
-                                        onClick = {
-                                            formulaFieldBId = q.id
-                                            fieldBExpanded = false
-                                        },
-                                    )
+                                OutlinedTextField(
+                                    value = selectedB?.let { "#${it.sortno} ${it.title}" } ?: "",
+                                    onValueChange = {},
+                                    readOnly = true,
+                                    trailingIcon = {
+                                        ExposedDropdownMenuDefaults.TrailingIcon(
+                                            expanded = fieldBExpanded
+                                        )
+                                    },
+                                    textStyle = checklistEditableFieldTextStyle(),
+                                    colors = checklistEditableFieldColors(),
+                                    shape = EditableFieldShape,
+                                    modifier = Modifier
+                                        .menuAnchor(
+                                            ExposedDropdownMenuAnchorType.PrimaryNotEditable,
+                                            true
+                                        )
+                                        .fillMaxWidth(),
+                                )
+                                ExposedDropdownMenu(
+                                    expanded = fieldBExpanded,
+                                    onDismissRequest = { fieldBExpanded = false },
+                                ) {
+                                    compatibleQuestions.forEach { q ->
+                                        DropdownMenuItem(
+                                            text = {
+                                                Text(
+                                                    text = "#${q.sortno} ${q.title}",
+                                                    fontWeight = if (q.id == formulaFieldBId) FontWeight.Bold else FontWeight.Normal,
+                                                )
+                                            },
+                                            onClick = {
+                                                formulaFieldBId = q.id
+                                                fieldBExpanded = false
+                                            },
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -484,54 +569,70 @@ fun AddEditQuestionDialog(
                             timeFormatOptions.find { it.first == formulaTimeFormat }?.second
                                 ?: stringResource(R.string.formula_time_both)
 
-                        ExposedDropdownMenuBox(
-                            expanded = timeFormatExpanded,
-                            onExpandedChange = { timeFormatExpanded = !timeFormatExpanded },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            OutlinedTextField(
-                                value = currentTimeFormatLabel,
-                                onValueChange = {},
-                                readOnly = true,
-                                label = { Text(stringResource(R.string.formula_time_format_label)) },
-                                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = timeFormatExpanded) },
-                                shape = RoundedCornerShape(12.dp),
-                                modifier = Modifier
-                                    .menuAnchor(
-                                        ExposedDropdownMenuAnchorType.PrimaryNotEditable,
-                                        true
-                                    )
-                                    .fillMaxWidth(),
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            EditableFieldHeaderLabel(
+                                text = stringResource(R.string.formula_time_format_label),
                             )
-                            ExposedDropdownMenu(
+                            ExposedDropdownMenuBox(
                                 expanded = timeFormatExpanded,
-                                onDismissRequest = { timeFormatExpanded = false },
+                                onExpandedChange = { timeFormatExpanded = !timeFormatExpanded },
+                                modifier = Modifier.fillMaxWidth(),
                             ) {
-                                timeFormatOptions.forEach { (fmt, label) ->
-                                    DropdownMenuItem(
-                                        text = {
-                                            Text(
-                                                text = label,
-                                                fontWeight = if (fmt == formulaTimeFormat) FontWeight.Bold else FontWeight.Normal,
-                                            )
-                                        },
-                                        onClick = {
-                                            formulaTimeFormat = fmt
-                                            timeFormatExpanded = false
-                                        },
-                                    )
+                                OutlinedTextField(
+                                    value = currentTimeFormatLabel,
+                                    onValueChange = {},
+                                    readOnly = true,
+                                    trailingIcon = {
+                                        ExposedDropdownMenuDefaults.TrailingIcon(
+                                            expanded = timeFormatExpanded
+                                        )
+                                    },
+                                    textStyle = checklistEditableFieldTextStyle(),
+                                    colors = checklistEditableFieldColors(),
+                                    shape = EditableFieldShape,
+                                    modifier = Modifier
+                                        .menuAnchor(
+                                            ExposedDropdownMenuAnchorType.PrimaryNotEditable,
+                                            true
+                                        )
+                                        .fillMaxWidth(),
+                                )
+                                ExposedDropdownMenu(
+                                    expanded = timeFormatExpanded,
+                                    onDismissRequest = { timeFormatExpanded = false },
+                                ) {
+                                    timeFormatOptions.forEach { (fmt, label) ->
+                                        DropdownMenuItem(
+                                            text = {
+                                                Text(
+                                                    text = label,
+                                                    fontWeight = if (fmt == formulaTimeFormat) FontWeight.Bold else FontWeight.Normal,
+                                                )
+                                            },
+                                            onClick = {
+                                                formulaTimeFormat = fmt
+                                                timeFormatExpanded = false
+                                            },
+                                        )
+                                    }
                                 }
                             }
                         }
                     } else {
-                        OutlinedTextField(
-                            value = formulaUnit,
-                            onValueChange = { if (it.length <= 20) formulaUnit = it },
-                            label = { Text(stringResource(R.string.formula_unit_optional)) },
-                            singleLine = true,
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.fillMaxWidth(),
-                        )
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            EditableFieldHeaderLabel(
+                                text = stringResource(R.string.formula_unit_optional),
+                            )
+                            OutlinedTextField(
+                                value = formulaUnit,
+                                onValueChange = { if (it.length <= 20) formulaUnit = it },
+                                singleLine = true,
+                                textStyle = checklistEditableFieldTextStyle(),
+                                colors = checklistEditableFieldColors(),
+                                shape = EditableFieldShape,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
 
                         var decimalsExpanded by remember { mutableStateOf(false) }
                         val decimalOptions = listOf(
@@ -544,42 +645,52 @@ fun AddEditQuestionDialog(
                             decimalOptions.find { it.first == formulaDecimals }?.second
                                 ?: stringResource(R.string.formula_decimals_auto)
 
-                        ExposedDropdownMenuBox(
-                            expanded = decimalsExpanded,
-                            onExpandedChange = { decimalsExpanded = !decimalsExpanded },
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            OutlinedTextField(
-                                value = currentDecimalsLabel,
-                                onValueChange = {},
-                                readOnly = true,
-                                label = { Text(stringResource(R.string.formula_decimals_label)) },
-                                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = decimalsExpanded) },
-                                shape = RoundedCornerShape(12.dp),
-                                modifier = Modifier
-                                    .menuAnchor(
-                                        ExposedDropdownMenuAnchorType.PrimaryNotEditable,
-                                        true
-                                    )
-                                    .fillMaxWidth(),
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            EditableFieldHeaderLabel(
+                                text = stringResource(R.string.formula_decimals_label),
                             )
-                            ExposedDropdownMenu(
+                            ExposedDropdownMenuBox(
                                 expanded = decimalsExpanded,
-                                onDismissRequest = { decimalsExpanded = false },
+                                onExpandedChange = { decimalsExpanded = !decimalsExpanded },
+                                modifier = Modifier.fillMaxWidth(),
                             ) {
-                                decimalOptions.forEach { (dec, label) ->
-                                    DropdownMenuItem(
-                                        text = {
-                                            Text(
-                                                text = label,
-                                                fontWeight = if (dec == formulaDecimals) FontWeight.Bold else FontWeight.Normal,
-                                            )
-                                        },
-                                        onClick = {
-                                            formulaDecimals = dec
-                                            decimalsExpanded = false
-                                        },
-                                    )
+                                OutlinedTextField(
+                                    value = currentDecimalsLabel,
+                                    onValueChange = {},
+                                    readOnly = true,
+                                    trailingIcon = {
+                                        ExposedDropdownMenuDefaults.TrailingIcon(
+                                            expanded = decimalsExpanded
+                                        )
+                                    },
+                                    textStyle = checklistEditableFieldTextStyle(),
+                                    colors = checklistEditableFieldColors(),
+                                    shape = EditableFieldShape,
+                                    modifier = Modifier
+                                        .menuAnchor(
+                                            ExposedDropdownMenuAnchorType.PrimaryNotEditable,
+                                            true
+                                        )
+                                        .fillMaxWidth(),
+                                )
+                                ExposedDropdownMenu(
+                                    expanded = decimalsExpanded,
+                                    onDismissRequest = { decimalsExpanded = false },
+                                ) {
+                                    decimalOptions.forEach { (dec, label) ->
+                                        DropdownMenuItem(
+                                            text = {
+                                                Text(
+                                                    text = label,
+                                                    fontWeight = if (dec == formulaDecimals) FontWeight.Bold else FontWeight.Normal,
+                                                )
+                                            },
+                                            onClick = {
+                                                formulaDecimals = dec
+                                                decimalsExpanded = false
+                                            },
+                                        )
+                                    }
                                 }
                             }
                         }
@@ -639,44 +750,55 @@ fun AddEditQuestionDialog(
                     }?.second
                         ?: stringResource(R.string.display_in_overview_no)
 
-                    ExposedDropdownMenuBox(
-                        expanded = overviewDropdownExpanded,
-                        onExpandedChange = { overviewDropdownExpanded = !overviewDropdownExpanded },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        OutlinedTextField(
-                            value = currentDisplayLabel,
-                            onValueChange = {},
-                            readOnly = true,
-                            label = { Text(stringResource(R.string.display_in_overview_label)) },
-                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = overviewDropdownExpanded) },
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier
-                                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, true)
-                                .fillMaxWidth(),
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        EditableFieldHeaderLabel(
+                            text = stringResource(R.string.display_in_overview_label),
                         )
-
-                        ExposedDropdownMenu(
+                        ExposedDropdownMenuBox(
                             expanded = overviewDropdownExpanded,
-                            onDismissRequest = { overviewDropdownExpanded = false },
+                            onExpandedChange = {
+                                overviewDropdownExpanded = !overviewDropdownExpanded
+                            },
+                            modifier = Modifier.fillMaxWidth(),
                         ) {
-                            overviewOptions.forEach { (code, label) ->
-                                DropdownMenuItem(
-                                    text = {
-                                        Text(
-                                            text = label,
-                                            fontWeight = if (code.equals(
-                                                    displayInOverview,
-                                                    ignoreCase = true
-                                                )
-                                            ) FontWeight.Bold else FontWeight.Normal
-                                        )
-                                    },
-                                    onClick = {
-                                        displayInOverview = code
-                                        overviewDropdownExpanded = false
-                                    },
-                                )
+                            OutlinedTextField(
+                                value = currentDisplayLabel,
+                                onValueChange = {},
+                                readOnly = true,
+                                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = overviewDropdownExpanded) },
+                                textStyle = checklistEditableFieldTextStyle(),
+                                colors = checklistEditableFieldColors(),
+                                shape = EditableFieldShape,
+                                modifier = Modifier
+                                    .menuAnchor(
+                                        ExposedDropdownMenuAnchorType.PrimaryNotEditable,
+                                        true
+                                    )
+                                    .fillMaxWidth(),
+                            )
+
+                            ExposedDropdownMenu(
+                                expanded = overviewDropdownExpanded,
+                                onDismissRequest = { overviewDropdownExpanded = false },
+                            ) {
+                                overviewOptions.forEach { (code, label) ->
+                                    DropdownMenuItem(
+                                        text = {
+                                            Text(
+                                                text = label,
+                                                fontWeight = if (code.equals(
+                                                        displayInOverview,
+                                                        ignoreCase = true
+                                                    )
+                                                ) FontWeight.Bold else FontWeight.Normal
+                                            )
+                                        },
+                                        onClick = {
+                                            displayInOverview = code
+                                            overviewDropdownExpanded = false
+                                        },
+                                    )
+                                }
                             }
                         }
                     }
@@ -691,44 +813,53 @@ fun AddEditQuestionDialog(
                         it.first.equals(sortInOverview, ignoreCase = true)
                     }?.second ?: stringResource(R.string.sort_in_overview_none)
 
-                    ExposedDropdownMenuBox(
-                        expanded = sortDropdownExpanded,
-                        onExpandedChange = { sortDropdownExpanded = !sortDropdownExpanded },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        OutlinedTextField(
-                            value = currentSortLabel,
-                            onValueChange = {},
-                            readOnly = true,
-                            label = { Text(stringResource(R.string.sort_in_overview_label)) },
-                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = sortDropdownExpanded) },
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier
-                                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, true)
-                                .fillMaxWidth(),
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        EditableFieldHeaderLabel(
+                            text = stringResource(R.string.sort_in_overview_label),
                         )
-
-                        ExposedDropdownMenu(
+                        ExposedDropdownMenuBox(
                             expanded = sortDropdownExpanded,
-                            onDismissRequest = { sortDropdownExpanded = false },
+                            onExpandedChange = { sortDropdownExpanded = !sortDropdownExpanded },
+                            modifier = Modifier.fillMaxWidth(),
                         ) {
-                            sortOptions.forEach { (code, label) ->
-                                DropdownMenuItem(
-                                    text = {
-                                        Text(
-                                            text = label,
-                                            fontWeight = if (code.equals(
-                                                    sortInOverview,
-                                                    ignoreCase = true
-                                                )
-                                            ) FontWeight.Bold else FontWeight.Normal
-                                        )
-                                    },
-                                    onClick = {
-                                        sortInOverview = code
-                                        sortDropdownExpanded = false
-                                    },
-                                )
+                            OutlinedTextField(
+                                value = currentSortLabel,
+                                onValueChange = {},
+                                readOnly = true,
+                                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = sortDropdownExpanded) },
+                                textStyle = checklistEditableFieldTextStyle(),
+                                colors = checklistEditableFieldColors(),
+                                shape = EditableFieldShape,
+                                modifier = Modifier
+                                    .menuAnchor(
+                                        ExposedDropdownMenuAnchorType.PrimaryNotEditable,
+                                        true
+                                    )
+                                    .fillMaxWidth(),
+                            )
+
+                            ExposedDropdownMenu(
+                                expanded = sortDropdownExpanded,
+                                onDismissRequest = { sortDropdownExpanded = false },
+                            ) {
+                                sortOptions.forEach { (code, label) ->
+                                    DropdownMenuItem(
+                                        text = {
+                                            Text(
+                                                text = label,
+                                                fontWeight = if (code.equals(
+                                                        sortInOverview,
+                                                        ignoreCase = true
+                                                    )
+                                                ) FontWeight.Bold else FontWeight.Normal
+                                            )
+                                        },
+                                        onClick = {
+                                            sortInOverview = code
+                                            sortDropdownExpanded = false
+                                        },
+                                    )
+                                }
                             }
                         }
                     }
