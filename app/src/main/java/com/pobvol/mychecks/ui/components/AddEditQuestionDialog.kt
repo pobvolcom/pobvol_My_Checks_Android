@@ -22,7 +22,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -43,6 +42,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.ChecklistQuestionEntity
+import com.pobvol.mychecks.ui.screens.EditableFieldDropdownTrailingIcon
 import com.pobvol.mychecks.ui.screens.EditableFieldHeaderLabel
 import com.pobvol.mychecks.ui.screens.EditableFieldShape
 import com.pobvol.mychecks.ui.screens.checklistEditableFieldColors
@@ -246,7 +246,8 @@ fun AddEditQuestionDialog(
                             value = getAnswerTypeLabel(type),
                             onValueChange = {},
                             readOnly = true,
-                            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = typeExpanded) },
+                            singleLine = true,
+                            trailingIcon = { EditableFieldDropdownTrailingIcon(expanded = typeExpanded) },
                             textStyle = checklistEditableFieldTextStyle(),
                             colors = checklistEditableFieldColors(),
                             shape = EditableFieldShape,
@@ -403,7 +404,8 @@ fun AddEditQuestionDialog(
                                 value = currentOpLabel,
                                 onValueChange = {},
                                 readOnly = true,
-                                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = opExpanded) },
+                                singleLine = true,
+                                trailingIcon = { EditableFieldDropdownTrailingIcon(expanded = opExpanded) },
                                 textStyle = checklistEditableFieldTextStyle(),
                                 colors = checklistEditableFieldColors(),
                                 shape = EditableFieldShape,
@@ -465,8 +467,9 @@ fun AddEditQuestionDialog(
                                     value = selectedA?.let { "#${it.sortno} ${it.title}" } ?: "",
                                     onValueChange = {},
                                     readOnly = true,
+                                    singleLine = true,
                                     trailingIcon = {
-                                        ExposedDropdownMenuDefaults.TrailingIcon(
+                                        EditableFieldDropdownTrailingIcon(
                                             expanded = fieldAExpanded
                                         )
                                     },
@@ -518,8 +521,9 @@ fun AddEditQuestionDialog(
                                     value = selectedB?.let { "#${it.sortno} ${it.title}" } ?: "",
                                     onValueChange = {},
                                     readOnly = true,
+                                    singleLine = true,
                                     trailingIcon = {
-                                        ExposedDropdownMenuDefaults.TrailingIcon(
+                                        EditableFieldDropdownTrailingIcon(
                                             expanded = fieldBExpanded
                                         )
                                     },
@@ -582,8 +586,9 @@ fun AddEditQuestionDialog(
                                     value = currentTimeFormatLabel,
                                     onValueChange = {},
                                     readOnly = true,
+                                    singleLine = true,
                                     trailingIcon = {
-                                        ExposedDropdownMenuDefaults.TrailingIcon(
+                                        EditableFieldDropdownTrailingIcon(
                                             expanded = timeFormatExpanded
                                         )
                                     },
@@ -658,8 +663,9 @@ fun AddEditQuestionDialog(
                                     value = currentDecimalsLabel,
                                     onValueChange = {},
                                     readOnly = true,
+                                    singleLine = true,
                                     trailingIcon = {
-                                        ExposedDropdownMenuDefaults.TrailingIcon(
+                                        EditableFieldDropdownTrailingIcon(
                                             expanded = decimalsExpanded
                                         )
                                     },
@@ -765,7 +771,8 @@ fun AddEditQuestionDialog(
                                 value = currentDisplayLabel,
                                 onValueChange = {},
                                 readOnly = true,
-                                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = overviewDropdownExpanded) },
+                                singleLine = true,
+                                trailingIcon = { EditableFieldDropdownTrailingIcon(expanded = overviewDropdownExpanded) },
                                 textStyle = checklistEditableFieldTextStyle(),
                                 colors = checklistEditableFieldColors(),
                                 shape = EditableFieldShape,
@@ -826,7 +833,8 @@ fun AddEditQuestionDialog(
                                 value = currentSortLabel,
                                 onValueChange = {},
                                 readOnly = true,
-                                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = sortDropdownExpanded) },
+                                singleLine = true,
+                                trailingIcon = { EditableFieldDropdownTrailingIcon(expanded = sortDropdownExpanded) },
                                 textStyle = checklistEditableFieldTextStyle(),
                                 colors = checklistEditableFieldColors(),
                                 shape = EditableFieldShape,

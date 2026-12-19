@@ -13,6 +13,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,6 +29,9 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -41,6 +45,7 @@ import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.Cancel
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.Map
 import androidx.compose.material.icons.rounded.MyLocation
 import androidx.compose.material.icons.rounded.PictureAsPdf
@@ -56,7 +61,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
@@ -70,7 +74,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
@@ -98,6 +101,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
@@ -276,6 +280,142 @@ internal fun EditableFieldTrailingIconButton(
                 contentDescription = contentDescription,
                 tint = EditableFieldIconContent,
             )
+        }
+    }
+}
+
+@Composable
+internal fun EditableFieldDropdownTrailingIcon(
+    expanded: Boolean,
+) {
+    Box(
+        modifier = Modifier
+            .padding(top = 1.dp, bottom = 1.dp, end = 1.dp)
+            .size(width = 52.dp, height = 54.dp)
+            .clip(RoundedCornerShape(topEnd = 3.dp, bottomEnd = 3.dp))
+            .background(EditableFieldIconBackground),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = Icons.Rounded.KeyboardArrowDown,
+            contentDescription = null,
+            tint = EditableFieldIconContent,
+            modifier = Modifier
+                .size(28.dp)
+                .rotate(if (expanded) 180f else 0f),
+        )
+    }
+}
+
+@Composable
+internal fun EditableFieldCheckbox(
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val isLight = MaterialTheme.colorScheme.surface.luminance() >= 0.5f
+    val borderColor = if (isLight) {
+        if (checked) EditableFieldText else EditableFieldBorder
+    } else {
+        Color.White
+    }
+    Box(
+        modifier = modifier
+            .size(48.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .toggleable(
+                value = checked,
+                role = Role.Checkbox,
+                onValueChange = onCheckedChange,
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(
+            modifier = Modifier
+                .size(22.dp)
+                .clip(EditableFieldShape)
+                .background(EditableFieldBackground)
+                .border(
+                    width = 1.5.dp,
+                    color = borderColor,
+                    shape = EditableFieldShape,
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (checked) {
+                Icon(
+                    imageVector = Icons.Rounded.Check,
+                    contentDescription = null,
+                    tint = EditableFieldText,
+                    modifier = Modifier.size(18.dp),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+internal fun EditableFieldRadioButton(
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val isLight = MaterialTheme.colorScheme.surface.luminance() >= 0.5f
+    Box(
+        modifier = modifier
+            .size(48.dp)
+            .clip(CircleShape)
+            .selectable(
+                selected = selected,
+                role = Role.RadioButton,
+                onClick = onClick,
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (isLight) {
+            val borderColor = if (selected) EditableFieldText else EditableFieldBorder
+            Box(
+                modifier = Modifier
+                    .size(22.dp)
+                    .clip(CircleShape)
+                    .background(EditableFieldBackground)
+                    .border(
+                        width = if (selected) 2.dp else 1.5.dp,
+                        color = borderColor,
+                        shape = CircleShape,
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (selected) {
+                    Box(
+                        modifier = Modifier
+                            .size(10.dp)
+                            .clip(CircleShape)
+                            .background(EditableFieldText),
+                    )
+                }
+            }
+        } else {
+            val ringColor = if (selected) EditableFieldBackground else Color.White
+            Box(
+                modifier = Modifier
+                    .size(22.dp)
+                    .border(
+                        width = 2.dp,
+                        color = ringColor,
+                        shape = CircleShape,
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (selected) {
+                    Box(
+                        modifier = Modifier
+                            .size(11.dp)
+                            .clip(CircleShape)
+                            .background(EditableFieldBackground),
+                    )
+                }
+            }
         }
     }
 }
@@ -1188,7 +1328,7 @@ fun AnswerQuestionItem(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Checkbox(
+                        EditableFieldCheckbox(
                             checked = isChecked,
                             onCheckedChange = { checked ->
                                 onAnswerChanged(if (checked) "true" else "false")
@@ -1206,7 +1346,7 @@ fun AnswerQuestionItem(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
-                                RadioButton(
+                                EditableFieldRadioButton(
                                     selected = currentAnswer.equals(option, ignoreCase = true),
                                     onClick = { onAnswerChanged(option) },
                                 )
@@ -1230,7 +1370,7 @@ fun AnswerQuestionItem(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                             ) {
-                                Checkbox(
+                                EditableFieldCheckbox(
                                     checked = isSelected,
                                     onCheckedChange = { checked ->
                                         val newSet = if (checked) {

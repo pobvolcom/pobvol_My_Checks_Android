@@ -58,6 +58,7 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
@@ -68,6 +69,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -85,6 +87,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.CategoryEntity
@@ -162,8 +165,8 @@ fun SubmissionsOverviewScreen(
     onExportSqlClick: (ChecklistSubmissionEntity) -> Unit = {},
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
-    val checklistMap = remember(uiState.checklists) {
-        uiState.checklists.associateBy { it.id }
+    val checklistMap = remember(uiState.allChecklists, uiState.checklists) {
+        (uiState.allChecklists.ifEmpty { uiState.checklists }).associateBy { it.id }
     }
 
     val context = LocalContext.current
@@ -334,125 +337,6 @@ fun SubmissionsOverviewScreen(
                     )
                 }
 
-                if (uiState.selectedChecklistForSubmissions != null || uiState.selectedSubmissionMonth != null) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .horizontalScroll(rememberScrollState())
-                            .padding(horizontal = 16.dp, vertical = 2.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        if (uiState.selectedChecklistForSubmissions != null) {
-                            AssistChip(
-                                onClick = onClearChecklistFilter,
-                                label = {
-                                    Text(
-                                        stringResource(
-                                            R.string.filter_prefix,
-                                            uiState.selectedChecklistForSubmissions.title,
-                                        )
-                                    )
-                                },
-                                trailingIcon = {
-                                    Icon(
-                                        imageVector = Icons.Rounded.Close,
-                                        contentDescription = stringResource(R.string.clear_checklist_filter),
-                                        modifier = Modifier.size(16.dp),
-                                    )
-                                },
-                                colors = assistChipColors,
-                                border = AssistChipDefaults.assistChipBorder(
-                                    enabled = true,
-                                    borderColor = chipUnselectedBorderColor,
-                                ),
-                                shape = RoundedCornerShape(12.dp),
-                            )
-                        }
-                        if (uiState.selectedSubmissionMonth != null) {
-                            val formattedMonth = remember(
-                                uiState.selectedSubmissionMonth,
-                                uiState.userSettings.preferredLanguage,
-                            ) {
-                                formatYearMonthForDisplay(
-                                    uiState.selectedSubmissionMonth,
-                                    uiState.userSettings.preferredLanguage,
-                                )
-                            }
-                            AssistChip(
-                                onClick = onClearMonthFilter,
-                                label = {
-                                    Text(
-                                        stringResource(
-                                            R.string.filter_prefix,
-                                            formattedMonth,
-                                        )
-                                    )
-                                },
-                                trailingIcon = {
-                                    Icon(
-                                        imageVector = Icons.Rounded.Close,
-                                        contentDescription = stringResource(R.string.clear_checklist_filter),
-                                        modifier = Modifier.size(16.dp),
-                                    )
-                                },
-                                colors = assistChipColors,
-                                border = AssistChipDefaults.assistChipBorder(
-                                    enabled = true,
-                                    borderColor = chipUnselectedBorderColor,
-                                ),
-                                shape = RoundedCornerShape(12.dp),
-                            )
-                        }
-                    }
-                }
-
-                val statuses = listOf("All", "SIGNED", "COMPLETED", "IN_PROGRESS")
-
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp, vertical = 4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    statuses.forEach { status ->
-                        val isSelected = if (status == "All") {
-                            uiState.selectedSubmissionStatus == null || uiState.selectedSubmissionStatus.equals(
-                                "All",
-                                ignoreCase = true
-                            )
-                        } else {
-                            uiState.selectedSubmissionStatus.equals(status, ignoreCase = true)
-                        }
-
-                        val labelText = when (status) {
-                            "All" -> stringResource(R.string.status_all)
-                            "SIGNED" -> stringResource(R.string.status_signed)
-                            "COMPLETED" -> stringResource(R.string.status_completed)
-                            "IN_PROGRESS" -> stringResource(R.string.status_in_progress)
-                            "PENDING" -> stringResource(R.string.status_pending)
-                            else -> status
-                        }
-
-                        FilterChip(
-                            selected = isSelected,
-                            onClick = {
-                                onStatusFilterChange(if (status == "All") null else status)
-                            },
-                            label = { Text(labelText) },
-                            colors = chipColors,
-                            border = FilterChipDefaults.filterChipBorder(
-                                enabled = true,
-                                selected = isSelected,
-                                borderColor = chipUnselectedBorderColor,
-                                selectedBorderColor = Color.White.copy(alpha = 0.6f),
-                            ),
-                            shape = RoundedCornerShape(12.dp),
-                        )
-                    }
-                }
-
                 val activeSort = uiState.activeSubmissionSort
                 val activeSortQuestion = remember(activeSort.questionId, uiState.allQuestions) {
                     activeSort.questionId?.let { qId ->
@@ -463,88 +347,222 @@ fun SubmissionsOverviewScreen(
                     activeSortQuestion?.title ?: stringResource(R.string.sort_by_date)
                 val isAscSort = activeSort.direction == SubmissionSortDirection.ASC
 
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp, vertical = 2.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    val isQuestionSortSelected = activeSort.questionId != null
-                    FilterChip(
-                        selected = isQuestionSortSelected,
-                        onClick = { isSortDialogVisible = true },
-                        leadingIcon = {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.Sort,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp),
-                            )
-                        },
-                        label = {
-                            Text(
-                                text = stringResource(R.string.sort_prefix, activeSortLabel),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        },
-                        colors = chipColors,
-                        border = FilterChipDefaults.filterChipBorder(
-                            enabled = true,
-                            selected = isQuestionSortSelected,
-                            borderColor = chipUnselectedBorderColor,
-                            selectedBorderColor = Color.White.copy(alpha = 0.6f),
-                        ),
-                        shape = RoundedCornerShape(12.dp),
-                    )
+                CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 8.dp, bottom = 4.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        if (uiState.selectedChecklistForSubmissions != null || uiState.selectedSubmissionMonth != null) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .horizontalScroll(rememberScrollState())
+                                    .padding(horizontal = 16.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                if (uiState.selectedChecklistForSubmissions != null) {
+                                    AssistChip(
+                                        onClick = onClearChecklistFilter,
+                                        label = {
+                                            Text(
+                                                stringResource(
+                                                    R.string.filter_prefix,
+                                                    uiState.selectedChecklistForSubmissions.title,
+                                                )
+                                            )
+                                        },
+                                        trailingIcon = {
+                                            Icon(
+                                                imageVector = Icons.Rounded.Close,
+                                                contentDescription = stringResource(R.string.clear_checklist_filter),
+                                                modifier = Modifier.size(16.dp),
+                                            )
+                                        },
+                                        colors = assistChipColors,
+                                        border = AssistChipDefaults.assistChipBorder(
+                                            enabled = true,
+                                            borderColor = chipUnselectedBorderColor,
+                                        ),
+                                        shape = RoundedCornerShape(12.dp),
+                                    )
+                                }
+                                if (uiState.selectedSubmissionMonth != null) {
+                                    val formattedMonth = remember(
+                                        uiState.selectedSubmissionMonth,
+                                        uiState.userSettings.preferredLanguage,
+                                    ) {
+                                        formatYearMonthForDisplay(
+                                            uiState.selectedSubmissionMonth,
+                                            uiState.userSettings.preferredLanguage,
+                                        )
+                                    }
+                                    AssistChip(
+                                        onClick = onClearMonthFilter,
+                                        label = {
+                                            Text(
+                                                stringResource(
+                                                    R.string.filter_prefix,
+                                                    formattedMonth,
+                                                )
+                                            )
+                                        },
+                                        trailingIcon = {
+                                            Icon(
+                                                imageVector = Icons.Rounded.Close,
+                                                contentDescription = stringResource(R.string.clear_checklist_filter),
+                                                modifier = Modifier.size(16.dp),
+                                            )
+                                        },
+                                        colors = assistChipColors,
+                                        border = AssistChipDefaults.assistChipBorder(
+                                            enabled = true,
+                                            borderColor = chipUnselectedBorderColor,
+                                        ),
+                                        shape = RoundedCornerShape(12.dp),
+                                    )
+                                }
+                            }
+                        }
 
-                    FilterChip(
-                        selected = true,
-                        onClick = onToggleSortDirection,
-                        leadingIcon = {
-                            Icon(
-                                imageVector = if (isAscSort) Icons.Rounded.ArrowUpward else Icons.Rounded.ArrowDownward,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp),
-                            )
-                        },
-                        label = {
-                            Text(
-                                text = stringResource(
-                                    if (isAscSort) R.string.sort_direction_asc_short
-                                    else R.string.sort_direction_desc_short
-                                )
-                            )
-                        },
-                        colors = chipColors,
-                        border = FilterChipDefaults.filterChipBorder(
-                            enabled = true,
-                            selected = true,
-                            borderColor = chipUnselectedBorderColor,
-                            selectedBorderColor = Color.White.copy(alpha = 0.6f),
-                        ),
-                        shape = RoundedCornerShape(12.dp),
-                    )
+                        val statuses = listOf("All", "SIGNED", "COMPLETED", "IN_PROGRESS")
 
-                    if (uiState.isSubmissionSortOverridden) {
-                        AssistChip(
-                            onClick = onResetSortToDefault,
-                            leadingIcon = {
-                                Icon(
-                                    imageVector = Icons.Rounded.Refresh,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(16.dp),
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .horizontalScroll(rememberScrollState())
+                                .padding(horizontal = 16.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            statuses.forEach { status ->
+                                val isSelected = if (status == "All") {
+                                    uiState.selectedSubmissionStatus == null || uiState.selectedSubmissionStatus.equals(
+                                        "All",
+                                        ignoreCase = true
+                                    )
+                                } else {
+                                    uiState.selectedSubmissionStatus.equals(
+                                        status,
+                                        ignoreCase = true
+                                    )
+                                }
+
+                                val labelText = when (status) {
+                                    "All" -> stringResource(R.string.status_all)
+                                    "SIGNED" -> stringResource(R.string.status_signed)
+                                    "COMPLETED" -> stringResource(R.string.status_completed)
+                                    "IN_PROGRESS" -> stringResource(R.string.status_in_progress)
+                                    "PENDING" -> stringResource(R.string.status_pending)
+                                    else -> status
+                                }
+
+                                FilterChip(
+                                    selected = isSelected,
+                                    onClick = {
+                                        onStatusFilterChange(if (status == "All") null else status)
+                                    },
+                                    label = { Text(labelText) },
+                                    colors = chipColors,
+                                    border = FilterChipDefaults.filterChipBorder(
+                                        enabled = true,
+                                        selected = isSelected,
+                                        borderColor = chipUnselectedBorderColor,
+                                        selectedBorderColor = Color.White.copy(alpha = 0.6f),
+                                    ),
+                                    shape = RoundedCornerShape(12.dp),
                                 )
-                            },
-                            label = { Text(stringResource(R.string.sort_reset_default)) },
-                            colors = assistChipColors,
-                            border = AssistChipDefaults.assistChipBorder(
-                                enabled = true,
-                                borderColor = chipUnselectedBorderColor,
-                            ),
-                            shape = RoundedCornerShape(12.dp),
-                        )
+                            }
+                        }
+
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .horizontalScroll(rememberScrollState())
+                                .padding(horizontal = 16.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            val isQuestionSortSelected = activeSort.questionId != null
+                            FilterChip(
+                                selected = isQuestionSortSelected,
+                                onClick = { isSortDialogVisible = true },
+                                leadingIcon = {
+                                    Icon(
+                                        imageVector = Icons.AutoMirrored.Rounded.Sort,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(18.dp),
+                                    )
+                                },
+                                label = {
+                                    Text(
+                                        text = stringResource(
+                                            R.string.sort_prefix,
+                                            activeSortLabel
+                                        ),
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                },
+                                colors = chipColors,
+                                border = FilterChipDefaults.filterChipBorder(
+                                    enabled = true,
+                                    selected = isQuestionSortSelected,
+                                    borderColor = chipUnselectedBorderColor,
+                                    selectedBorderColor = Color.White.copy(alpha = 0.6f),
+                                ),
+                                shape = RoundedCornerShape(12.dp),
+                            )
+
+                            FilterChip(
+                                selected = true,
+                                onClick = onToggleSortDirection,
+                                leadingIcon = {
+                                    Icon(
+                                        imageVector = if (isAscSort) Icons.Rounded.ArrowUpward else Icons.Rounded.ArrowDownward,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(18.dp),
+                                    )
+                                },
+                                label = {
+                                    Text(
+                                        text = stringResource(
+                                            if (isAscSort) R.string.sort_direction_asc_short
+                                            else R.string.sort_direction_desc_short
+                                        )
+                                    )
+                                },
+                                colors = chipColors,
+                                border = FilterChipDefaults.filterChipBorder(
+                                    enabled = true,
+                                    selected = true,
+                                    borderColor = chipUnselectedBorderColor,
+                                    selectedBorderColor = Color.White.copy(alpha = 0.6f),
+                                ),
+                                shape = RoundedCornerShape(12.dp),
+                            )
+
+                            if (uiState.isSubmissionSortOverridden) {
+                                AssistChip(
+                                    onClick = onResetSortToDefault,
+                                    leadingIcon = {
+                                        Icon(
+                                            imageVector = Icons.Rounded.Refresh,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(16.dp),
+                                        )
+                                    },
+                                    label = { Text(stringResource(R.string.sort_reset_default)) },
+                                    colors = assistChipColors,
+                                    border = AssistChipDefaults.assistChipBorder(
+                                        enabled = true,
+                                        borderColor = chipUnselectedBorderColor,
+                                    ),
+                                    shape = RoundedCornerShape(12.dp),
+                                )
+                            }
+                        }
                     }
                 }
 
@@ -633,7 +651,7 @@ fun SubmissionsOverviewScreen(
                             modifier = Modifier.fillMaxSize(),
                             contentPadding = PaddingValues(
                                 start = 16.dp,
-                                top = 12.dp,
+                                top = 8.dp,
                                 end = 16.dp,
                                 bottom = if (uiState.selectedChecklistForSubmissions != null) 88.dp else 16.dp,
                             ),
@@ -767,6 +785,7 @@ fun SubmissionsOverviewScreen(
                 val groupedQuestions = remember(
                     uiState.selectedChecklistForSubmissions,
                     uiState.allQuestions,
+                    uiState.allChecklists,
                     uiState.checklists,
                     uiState.languageSubmissions,
                 ) {
@@ -782,7 +801,10 @@ fun SubmissionsOverviewScreen(
                     } else {
                         val checklistIdsWithSubmissions =
                             uiState.languageSubmissions.map { it.checklistid }.toSet()
-                        uiState.checklists
+                        val sortCandidateChecklists =
+                            (uiState.allChecklists.filter { it.id in checklistIdsWithSubmissions } + uiState.checklists)
+                                .distinctBy { it.id }
+                        sortCandidateChecklists
                             .sortedWith(
                                 compareByDescending<ChecklistEntity> { it.id in checklistIdsWithSubmissions }
                                     .thenBy { it.title.lowercase(Locale.getDefault()) }

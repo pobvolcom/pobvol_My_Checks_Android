@@ -126,11 +126,17 @@ object LocationUtil {
             timeoutRunnable?.let { mainHandler.removeCallbacks(it) }
             networkFallbackRunnable?.let { mainHandler.removeCallbacks(it) }
             cancellationSignals.forEach { signal ->
-                runCatching { signal.cancel() }
+                try {
+                    signal.cancel()
+                } catch (_: Exception) {
+                }
             }
             cancellationSignals.clear()
             activeListeners.forEach { listener ->
-                runCatching { lm.removeUpdates(listener) }
+                try {
+                    lm.removeUpdates(listener)
+                } catch (_: Exception) {
+                }
             }
             activeListeners.clear()
         }
@@ -190,10 +196,11 @@ object LocationUtil {
             providers.forEach { provider ->
                 val signal = CancellationSignal()
                 cancellationSignals.add(signal)
-                runCatching {
+                try {
                     lm.getCurrentLocation(provider, signal, mainExecutor) { location ->
                         handleProviderLocation(provider, location)
                     }
+                } catch (_: Exception) {
                 }
             }
         } else {
@@ -202,7 +209,7 @@ object LocationUtil {
                     handleProviderLocation(provider, location)
                 }
                 activeListeners.add(listener)
-                runCatching {
+                try {
                     lm.requestLocationUpdates(
                         provider,
                         500L,
@@ -210,6 +217,7 @@ object LocationUtil {
                         listener,
                         Looper.getMainLooper(),
                     )
+                } catch (_: Exception) {
                 }
             }
         }

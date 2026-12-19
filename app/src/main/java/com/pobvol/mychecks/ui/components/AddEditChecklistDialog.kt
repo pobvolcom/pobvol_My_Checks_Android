@@ -4,6 +4,7 @@
 
 package com.pobvol.mychecks.ui.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,7 +23,6 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -34,13 +34,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupProperties
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.CategoryEntity
 import com.pobvol.mychecks.data.local.ChecklistEntity
+import com.pobvol.mychecks.ui.screens.EditableFieldDropdownTrailingIcon
 import com.pobvol.mychecks.ui.screens.EditableFieldHeaderLabel
 import com.pobvol.mychecks.ui.screens.EditableFieldShape
 import com.pobvol.mychecks.ui.screens.checklistEditableFieldColors
@@ -146,27 +146,30 @@ fun AddEditChecklistDialog(
                 if (checklistToEdit == null && availableChecklists.isNotEmpty()) {
                     Spacer(modifier = Modifier.height(16.dp))
 
-                    Text(
+                    EditableFieldHeaderLabel(
                         text = stringResource(R.string.copy_from_template),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
 
-                    Spacer(modifier = Modifier.height(6.dp))
-
-                    Box {
-                        OutlinedButton(
-                            onClick = { templateDropdownExpanded = true },
-                            shape = RoundedCornerShape(12.dp),
-                            modifier = Modifier.fillMaxWidth()
-                        ) {
-                            Text(
-                                text = selectedTemplateChecklist?.title
-                                    ?: stringResource(R.string.template_none),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
-                        }
+                    Box(modifier = Modifier.fillMaxWidth()) {
+                        OutlinedTextField(
+                            value = selectedTemplateChecklist?.title
+                                ?: stringResource(R.string.template_none),
+                            onValueChange = {},
+                            readOnly = true,
+                            enabled = false,
+                            singleLine = true,
+                            trailingIcon = {
+                                EditableFieldDropdownTrailingIcon(
+                                    expanded = templateDropdownExpanded
+                                )
+                            },
+                            textStyle = checklistEditableFieldTextStyle(),
+                            colors = checklistEditableFieldColors(),
+                            shape = EditableFieldShape,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { templateDropdownExpanded = !templateDropdownExpanded },
+                        )
 
                         DropdownMenu(
                             expanded = templateDropdownExpanded,

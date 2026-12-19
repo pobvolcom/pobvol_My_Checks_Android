@@ -330,7 +330,8 @@ class MainActivity : AppCompatActivity() {
                         )
                     } else if (selectedSubmissionToEdit != null) {
                         val checklist =
-                            uiState.checklists.find { it.id == selectedSubmissionToEdit.checklistid }
+                            uiState.allChecklists.find { it.id == selectedSubmissionToEdit.checklistid }
+                                ?: uiState.checklists.find { it.id == selectedSubmissionToEdit.checklistid }
                         SubmissionDetailScreen(
                             submission = selectedSubmissionToEdit,
                             checklist = checklist,
