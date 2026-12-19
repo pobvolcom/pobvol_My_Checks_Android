@@ -10,6 +10,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Update
+import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -118,7 +119,7 @@ interface ChecklistDAO {
     @Query("SELECT * FROM checklists WHERE id = :id")
     suspend fun getChecklistById(id: String): ChecklistEntity?
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun insertChecklist(checklist: ChecklistEntity): Long
 
     @Update
@@ -144,10 +145,10 @@ interface ChecklistQuestionDAO {
     @Query("SELECT * FROM checklist_questions WHERE checklistid = :checklistid ORDER BY sortno ASC, id ASC")
     suspend fun getQuestionsListByChecklistId(checklistid: String): List<ChecklistQuestionEntity>
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun insertChecklistQuestion(question: ChecklistQuestionEntity): Long
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun insertChecklistQuestions(questions: List<ChecklistQuestionEntity>)
 
     @Update
@@ -173,7 +174,7 @@ interface ChecklistSubmissionDAO {
     @Query("SELECT * FROM checklist_submissions WHERE checklistid = :checklistid")
     suspend fun getChecklistSubmissionsByChecklistId(checklistid: String): ChecklistSubmissionEntity?
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Upsert
     suspend fun insertChecklistSubmission(submission: ChecklistSubmissionEntity): Long
 
     @Update

@@ -1128,7 +1128,17 @@ class MainViewModel(
                     }
                 q.copy(sortno = index + 1, sortInOverview = clearedSort)
             }
-            questionRepository.insertChecklistQuestions(updatedQuestions)
+            if (currentEdit == null) {
+                val newQuestionToInsert = updatedQuestions.first { it.id == targetQuestionId }
+                val existingQuestionsToUpdate =
+                    updatedQuestions.filter { it.id != targetQuestionId }
+                questionRepository.insertChecklistQuestion(newQuestionToInsert)
+                if (existingQuestionsToUpdate.isNotEmpty()) {
+                    questionRepository.updateChecklistQuestions(existingQuestionsToUpdate)
+                }
+            } else {
+                questionRepository.updateChecklistQuestions(updatedQuestions)
+            }
 
             withContext(Dispatchers.Main) {
                 _isAddEditQuestionDialogVisible.value = false
