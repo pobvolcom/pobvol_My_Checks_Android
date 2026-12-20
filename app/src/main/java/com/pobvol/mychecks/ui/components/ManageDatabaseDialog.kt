@@ -37,6 +37,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.pobvol.mychecks.R
+import com.pobvol.mychecks.ui.theme.appDeleteButtonColors
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorderStroke
 
@@ -136,10 +137,7 @@ fun ManageDatabaseDialog(
                         onResetDbClick()
                     },
                     shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.error,
-                        contentColor = MaterialTheme.colorScheme.onError
-                    )
+                    colors = appDeleteButtonColors()
                 ) {
                     Text(stringResource(android.R.string.ok))
                 }
@@ -174,10 +172,7 @@ fun ManageDatabaseDialog(
                         onClearCacheClick()
                     },
                     shape = RoundedCornerShape(12.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.error,
-                        contentColor = MaterialTheme.colorScheme.onError
-                    )
+                    colors = appDeleteButtonColors()
                 ) {
                     Text(stringResource(android.R.string.ok))
                 }

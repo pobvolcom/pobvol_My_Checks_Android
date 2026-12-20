@@ -28,15 +28,14 @@ import androidx.compose.material.icons.automirrored.rounded.Help
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -112,7 +111,7 @@ fun PdfSettingsScreen(
     Box(modifier = modifier.fillMaxSize()) {
         Scaffold(
             topBar = {
-                CenterAlignedTopAppBar(
+                TopAppBar(
                     title = {
                         Text(
                             text = stringResource(R.string.pdf_report_designer),
@@ -178,16 +177,13 @@ fun PdfSettingsScreen(
                                 EditableFieldHeaderLabel(
                                     text = stringResource(R.string.pdf_header_title_label),
                                 )
-                                OutlinedTextField(
+                                EditableOutlinedTextField(
                                     value = headerTitleText,
                                     onValueChange = { newText ->
                                         headerTitleText = newText
                                         onPdfHeaderTitleChanged(newText)
                                     },
                                     singleLine = true,
-                                    textStyle = checklistEditableFieldTextStyle(),
-                                    colors = checklistEditableFieldColors(),
-                                    shape = EditableFieldShape,
                                     modifier = Modifier.fillMaxWidth(),
                                 )
                             }
@@ -198,16 +194,13 @@ fun PdfSettingsScreen(
                                 EditableFieldHeaderLabel(
                                     text = stringResource(R.string.pdf_default_location_label),
                                 )
-                                OutlinedTextField(
+                                EditableOutlinedTextField(
                                     value = defaultLocationText,
                                     onValueChange = { newText ->
                                         defaultLocationText = newText
                                         onPdfDefaultLocationChanged(newText)
                                     },
                                     singleLine = true,
-                                    textStyle = checklistEditableFieldTextStyle(),
-                                    colors = checklistEditableFieldColors(),
-                                    shape = EditableFieldShape,
                                     modifier = Modifier.fillMaxWidth(),
                                 )
                             }
@@ -328,7 +321,7 @@ fun PdfSettingsScreen(
                             EditableFieldHeaderLabel(
                                 text = stringResource(R.string.pdf_picture_size_s_label),
                             )
-                            OutlinedTextField(
+                            EditableOutlinedTextField(
                                 value = smallText,
                                 onValueChange = { newVal ->
                                     smallText = newVal
@@ -337,9 +330,6 @@ fun PdfSettingsScreen(
                                 },
                                 singleLine = true,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                textStyle = checklistEditableFieldTextStyle(),
-                                colors = checklistEditableFieldColors(),
-                                shape = EditableFieldShape,
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
@@ -347,7 +337,7 @@ fun PdfSettingsScreen(
                             EditableFieldHeaderLabel(
                                 text = stringResource(R.string.pdf_picture_size_m_label),
                             )
-                            OutlinedTextField(
+                            EditableOutlinedTextField(
                                 value = mediumText,
                                 onValueChange = { newVal ->
                                     mediumText = newVal
@@ -356,9 +346,6 @@ fun PdfSettingsScreen(
                                 },
                                 singleLine = true,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                textStyle = checklistEditableFieldTextStyle(),
-                                colors = checklistEditableFieldColors(),
-                                shape = EditableFieldShape,
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
@@ -366,7 +353,7 @@ fun PdfSettingsScreen(
                             EditableFieldHeaderLabel(
                                 text = stringResource(R.string.pdf_picture_size_l_label),
                             )
-                            OutlinedTextField(
+                            EditableOutlinedTextField(
                                 value = largeText,
                                 onValueChange = { newVal ->
                                     largeText = newVal
@@ -375,9 +362,6 @@ fun PdfSettingsScreen(
                                 },
                                 singleLine = true,
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                textStyle = checklistEditableFieldTextStyle(),
-                                colors = checklistEditableFieldColors(),
-                                shape = EditableFieldShape,
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
@@ -413,16 +397,13 @@ fun PdfSettingsScreen(
                             EditableFieldHeaderLabel(
                                 text = stringResource(R.string.pdf_footer_text_label),
                             )
-                            OutlinedTextField(
+                            EditableOutlinedTextField(
                                 value = footerText,
                                 onValueChange = { newText ->
                                     footerText = newText
                                     onPdfFooterTextChanged(newText)
                                 },
                                 singleLine = true,
-                                textStyle = checklistEditableFieldTextStyle(),
-                                colors = checklistEditableFieldColors(),
-                                shape = EditableFieldShape,
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }

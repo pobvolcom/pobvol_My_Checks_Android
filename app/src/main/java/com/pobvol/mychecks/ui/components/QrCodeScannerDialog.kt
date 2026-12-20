@@ -42,10 +42,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -74,9 +72,8 @@ import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.common.InputImage
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.ui.screens.EditableFieldHeaderLabel
-import com.pobvol.mychecks.ui.screens.EditableFieldShape
-import com.pobvol.mychecks.ui.screens.checklistEditableFieldColors
-import com.pobvol.mychecks.ui.screens.checklistEditableFieldTextStyle
+import com.pobvol.mychecks.ui.screens.EditableFieldTrailingIconButton
+import com.pobvol.mychecks.ui.screens.EditableOutlinedTextField
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 import com.pobvol.mychecks.util.UrlUtil
 import java.util.concurrent.Executors
@@ -456,30 +453,25 @@ fun QrCodeScannerDialog(
                     EditableFieldHeaderLabel(
                         text = stringResource(R.string.manual_qr_input),
                     )
-                    OutlinedTextField(
+                    EditableOutlinedTextField(
                         value = manualQrText,
                         onValueChange = { manualQrText = it },
                         placeholder = { Text(stringResource(R.string.enter_simulate_qr)) },
                         singleLine = true,
                         trailingIcon = if (manualUrl != null) {
                             {
-                                IconButton(onClick = {
-                                    UrlUtil.openInBrowser(
-                                        context,
-                                        manualUrl
-                                    )
-                                }) {
-                                    Icon(
-                                        imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
-                                        contentDescription = stringResource(R.string.open_in_browser),
-                                        tint = Color(0xFF1C1B1F),
-                                    )
-                                }
+                                EditableFieldTrailingIconButton(
+                                    imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                                    contentDescription = stringResource(R.string.open_in_browser),
+                                    onClick = {
+                                        UrlUtil.openInBrowser(
+                                            context,
+                                            manualUrl
+                                        )
+                                    },
+                                )
                             }
                         } else null,
-                        textStyle = checklistEditableFieldTextStyle(),
-                        colors = checklistEditableFieldColors(),
-                        shape = EditableFieldShape,
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }

@@ -38,7 +38,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -46,11 +45,11 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -78,6 +77,7 @@ import com.pobvol.mychecks.ui.components.CopyChecklistDialog
 import com.pobvol.mychecks.ui.components.DeleteChecklistConfirmationDialog
 import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
+import com.pobvol.mychecks.ui.theme.SelectionBlue
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -170,7 +170,7 @@ fun ChecklistListScreen(
             modifier = Modifier.fillMaxSize(),
             containerColor = Color.Transparent,
             topBar = {
-                CenterAlignedTopAppBar(
+                TopAppBar(
                     title = {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
@@ -250,7 +250,7 @@ fun ChecklistListScreen(
                     enter = fadeIn(),
                     exit = fadeOut()
                 ) {
-                    OutlinedTextField(
+                    EditableOutlinedTextField(
                         value = uiState.checklistSearchQuery,
                         onValueChange = onSearchQueryChange,
                         placeholder = { Text(stringResource(R.string.search_checklists_placeholder)) },
@@ -261,21 +261,16 @@ fun ChecklistListScreen(
                                 tint = Color(0xFF1C1B1F),
                             )
                         },
-                        trailingIcon = {
-                            if (uiState.checklistSearchQuery.isNotEmpty()) {
-                                IconButton(onClick = { onSearchQueryChange("") }) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.Clear,
-                                        contentDescription = stringResource(R.string.clear_search),
-                                        tint = Color(0xFF1C1B1F),
-                                    )
-                                }
+                        trailingIcon = if (uiState.checklistSearchQuery.isNotEmpty()) {
+                            {
+                                EditableFieldTrailingIconButton(
+                                    imageVector = Icons.Rounded.Clear,
+                                    contentDescription = stringResource(R.string.clear_search),
+                                    onClick = { onSearchQueryChange("") },
+                                )
                             }
-                        },
+                        } else null,
                         singleLine = true,
-                        textStyle = checklistEditableFieldTextStyle(),
-                        colors = checklistEditableFieldColors(),
-                        shape = EditableFieldShape,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp, vertical = 8.dp)
@@ -311,7 +306,7 @@ fun ChecklistListScreen(
                             colors = FilterChipDefaults.filterChipColors(
                                 containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
                                 labelColor = MaterialTheme.colorScheme.onSurface,
-                                selectedContainerColor = Color(0xFF3B63B2),
+                                selectedContainerColor = SelectionBlue,
                                 selectedLabelColor = Color.White,
                                 selectedLeadingIconColor = Color.White,
                             ),
@@ -325,7 +320,7 @@ fun ChecklistListScreen(
                                 },
                                 selectedBorderColor = Color.White.copy(alpha = 0.6f),
                             ),
-                            shape = RoundedCornerShape(12.dp),
+                            shape = RoundedCornerShape(14.dp),
                         )
                     }
 
@@ -359,7 +354,7 @@ fun ChecklistListScreen(
                             EditableFieldHeaderLabel(
                                 text = stringResource(R.string.category_name),
                             )
-                            OutlinedTextField(
+                            EditableOutlinedTextField(
                                 value = newCategoryName,
                                 onValueChange = {
                                     newCategoryName = it
@@ -367,9 +362,6 @@ fun ChecklistListScreen(
                                 },
                                 isError = isError,
                                 singleLine = true,
-                                textStyle = checklistEditableFieldTextStyle(),
-                                colors = checklistEditableFieldColors(),
-                                shape = EditableFieldShape,
                                 modifier = Modifier.fillMaxWidth(),
                             )
                             if (isError) {

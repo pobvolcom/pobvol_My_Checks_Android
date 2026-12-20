@@ -26,7 +26,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -53,9 +52,7 @@ import androidx.compose.ui.window.Dialog
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.repository.UserSettings
 import com.pobvol.mychecks.ui.screens.EditableFieldHeaderLabel
-import com.pobvol.mychecks.ui.screens.EditableFieldShape
-import com.pobvol.mychecks.ui.screens.checklistEditableFieldColors
-import com.pobvol.mychecks.ui.screens.checklistEditableFieldTextStyle
+import com.pobvol.mychecks.ui.screens.EditableOutlinedTextField
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorderStroke
 import com.pobvol.mychecks.util.PdfExporter
 import kotlinx.coroutines.Dispatchers
@@ -170,16 +167,13 @@ fun PdfSettingsDialog(
                         EditableFieldHeaderLabel(
                             text = stringResource(R.string.pdf_header_title_label),
                         )
-                        OutlinedTextField(
+                        EditableOutlinedTextField(
                             value = headerTitleText,
                             onValueChange = { newText ->
                                 headerTitleText = newText
                                 onPdfHeaderTitleChanged(newText)
                             },
                             singleLine = true,
-                            textStyle = checklistEditableFieldTextStyle(),
-                            colors = checklistEditableFieldColors(),
-                            shape = EditableFieldShape,
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
@@ -273,7 +267,7 @@ fun PdfSettingsDialog(
                         EditableFieldHeaderLabel(
                             text = stringResource(R.string.pdf_picture_size_s_label),
                         )
-                        OutlinedTextField(
+                        EditableOutlinedTextField(
                             value = smallText,
                             onValueChange = { newVal ->
                                 smallText = newVal
@@ -281,9 +275,6 @@ fun PdfSettingsDialog(
                             },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                            textStyle = checklistEditableFieldTextStyle(),
-                            colors = checklistEditableFieldColors(),
-                            shape = EditableFieldShape,
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
@@ -291,7 +282,7 @@ fun PdfSettingsDialog(
                         EditableFieldHeaderLabel(
                             text = stringResource(R.string.pdf_picture_size_m_label),
                         )
-                        OutlinedTextField(
+                        EditableOutlinedTextField(
                             value = mediumText,
                             onValueChange = { newVal ->
                                 mediumText = newVal
@@ -299,9 +290,6 @@ fun PdfSettingsDialog(
                             },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                            textStyle = checklistEditableFieldTextStyle(),
-                            colors = checklistEditableFieldColors(),
-                            shape = EditableFieldShape,
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
@@ -309,7 +297,7 @@ fun PdfSettingsDialog(
                         EditableFieldHeaderLabel(
                             text = stringResource(R.string.pdf_picture_size_l_label),
                         )
-                        OutlinedTextField(
+                        EditableOutlinedTextField(
                             value = largeText,
                             onValueChange = { newVal ->
                                 largeText = newVal
@@ -317,9 +305,6 @@ fun PdfSettingsDialog(
                             },
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                            textStyle = checklistEditableFieldTextStyle(),
-                            colors = checklistEditableFieldColors(),
-                            shape = EditableFieldShape,
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
@@ -344,16 +329,13 @@ fun PdfSettingsDialog(
                         EditableFieldHeaderLabel(
                             text = stringResource(R.string.pdf_footer_text_label),
                         )
-                        OutlinedTextField(
+                        EditableOutlinedTextField(
                             value = footerText,
                             onValueChange = { newText ->
                                 footerText = newText
                                 onPdfFooterTextChanged(newText)
                             },
                             singleLine = true,
-                            textStyle = checklistEditableFieldTextStyle(),
-                            colors = checklistEditableFieldColors(),
-                            shape = EditableFieldShape,
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }

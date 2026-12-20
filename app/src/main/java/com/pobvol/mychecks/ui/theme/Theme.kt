@@ -9,7 +9,11 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonColors
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SelectableChipColors
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
@@ -96,3 +100,24 @@ fun darkGoldDialogBorderStroke(): BorderStroke? {
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     return if (isDark) BorderStroke(1.dp, DarkCardBorderGold) else null
 }
+
+@Composable
+fun appFilterChipColors(
+    containerColor: Color = Color.Unspecified,
+    labelColor: Color = Color.Unspecified,
+    iconColor: Color = Color.Unspecified,
+): SelectableChipColors = FilterChipDefaults.filterChipColors(
+    containerColor = containerColor,
+    labelColor = labelColor,
+    iconColor = iconColor,
+    selectedContainerColor = SelectionBlue,
+    selectedLabelColor = Color.White,
+    selectedLeadingIconColor = Color.White,
+    selectedTrailingIconColor = Color.White,
+)
+
+@Composable
+fun appDeleteButtonColors(): ButtonColors = ButtonDefaults.buttonColors(
+    containerColor = DeleteRed,
+    contentColor = Color.White,
+)

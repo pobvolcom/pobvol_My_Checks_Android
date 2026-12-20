@@ -15,3 +15,5 @@ val PurpleGrey40 = Color(0xFF625b71)
 val Pink40 = Color(0xFF7D5260)
 
 val DarkCardBorderGold = Color(0xFFD4AF37)
+val SelectionBlue = Color(0xFF3B63B2)
+val DeleteRed = Color(0xFF8C1D18)

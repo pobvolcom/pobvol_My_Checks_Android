@@ -18,8 +18,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -45,6 +48,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import androidx.core.graphics.createBitmap
 import com.pobvol.mychecks.R
+import com.pobvol.mychecks.ui.screens.appPrimaryButtonColors
+import com.pobvol.mychecks.ui.theme.appDeleteButtonColors
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 import java.io.File
 import java.io.FileOutputStream
@@ -185,8 +190,14 @@ fun SignatureCaptureDialog(
                         e.printStackTrace()
                     }
                 },
+                colors = appPrimaryButtonColors(),
                 shape = RoundedCornerShape(12.dp),
             ) {
+                Icon(
+                    imageVector = Icons.Rounded.Save,
+                    contentDescription = null,
+                    modifier = Modifier.padding(end = 4.dp),
+                )
                 Text(stringResource(R.string.save))
             }
         },
@@ -196,8 +207,9 @@ fun SignatureCaptureDialog(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                TextButton(
+                Button(
                     onClick = { paths.clear(); currentPath = null },
+                    colors = appDeleteButtonColors(),
                     shape = RoundedCornerShape(12.dp),
                 ) {
                     Text(stringResource(R.string.clear))

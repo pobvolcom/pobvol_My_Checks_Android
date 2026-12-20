@@ -27,17 +27,16 @@ import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -61,6 +60,7 @@ import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.ui.components.LanguageSelector
 import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
+import com.pobvol.mychecks.ui.theme.appFilterChipColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -99,7 +99,7 @@ fun SettingsScreen(
     Box(modifier = modifier.fillMaxSize()) {
         Scaffold(
             topBar = {
-                CenterAlignedTopAppBar(
+                TopAppBar(
                     title = {
                         Text(
                             text = stringResource(R.string.general_settings),
@@ -177,6 +177,7 @@ fun SettingsScreen(
                                     selected = selected,
                                     onClick = { onThemeModeSelected(mode) },
                                     label = { Text(label) },
+                                    colors = appFilterChipColors(),
                                 )
                             }
                         }
@@ -238,7 +239,7 @@ fun SettingsScreen(
                                 uiState.userSettings.userName
                             )
                         }
-                        OutlinedTextField(
+                        EditableOutlinedTextField(
                             value = nameText,
                             onValueChange = { newText ->
                                 nameText = newText
@@ -246,9 +247,6 @@ fun SettingsScreen(
                             },
                             placeholder = { Text(stringResource(R.string.enter_user_name)) },
                             singleLine = true,
-                            textStyle = checklistEditableFieldTextStyle(),
-                            colors = checklistEditableFieldColors(),
-                            shape = EditableFieldShape,
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
@@ -320,16 +318,13 @@ fun SettingsScreen(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            OutlinedTextField(
+                            EditableOutlinedTextField(
                                 value = newCatText,
                                 onValueChange = { newCatText = it },
                                 placeholder = { Text(stringResource(R.string.new_category)) },
                                 singleLine = true,
                                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                                 keyboardActions = KeyboardActions(onDone = { submitNewCategory() }),
-                                textStyle = checklistEditableFieldTextStyle(),
-                                colors = checklistEditableFieldColors(),
-                                shape = EditableFieldShape,
                                 modifier = Modifier.weight(1f),
                             )
                             Button(

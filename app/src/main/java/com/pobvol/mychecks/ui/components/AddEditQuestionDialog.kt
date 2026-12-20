@@ -15,6 +15,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Help
+import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenuItem
@@ -24,7 +25,6 @@ import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -44,9 +44,8 @@ import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.ChecklistQuestionEntity
 import com.pobvol.mychecks.ui.screens.EditableFieldDropdownTrailingIcon
 import com.pobvol.mychecks.ui.screens.EditableFieldHeaderLabel
-import com.pobvol.mychecks.ui.screens.EditableFieldShape
-import com.pobvol.mychecks.ui.screens.checklistEditableFieldColors
-import com.pobvol.mychecks.ui.screens.checklistEditableFieldTextStyle
+import com.pobvol.mychecks.ui.screens.EditableOutlinedTextField
+import com.pobvol.mychecks.ui.screens.appPrimaryButtonColors
 import com.pobvol.mychecks.ui.screens.getAnswerTypeLabel
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
@@ -161,7 +160,7 @@ fun AddEditQuestionDialog(
                     EditableFieldHeaderLabel(
                         text = stringResource(R.string.question_title_required),
                     )
-                    OutlinedTextField(
+                    EditableOutlinedTextField(
                         value = title,
                         onValueChange = {
                             title = it
@@ -191,9 +190,6 @@ fun AddEditQuestionDialog(
                             else -> null
                         },
                         singleLine = true,
-                        textStyle = checklistEditableFieldTextStyle(),
-                        colors = checklistEditableFieldColors(),
-                        shape = EditableFieldShape,
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
@@ -202,12 +198,9 @@ fun AddEditQuestionDialog(
                     EditableFieldHeaderLabel(
                         text = stringResource(R.string.description_optional),
                     )
-                    OutlinedTextField(
+                    EditableOutlinedTextField(
                         value = description,
                         onValueChange = { description = it },
-                        textStyle = checklistEditableFieldTextStyle(),
-                        colors = checklistEditableFieldColors(),
-                        shape = EditableFieldShape,
                         modifier = Modifier.fillMaxWidth(),
                         maxLines = 3,
                     )
@@ -217,7 +210,7 @@ fun AddEditQuestionDialog(
                     EditableFieldHeaderLabel(
                         text = stringResource(R.string.sort_order_optional),
                     )
-                    OutlinedTextField(
+                    EditableOutlinedTextField(
                         value = sortnoText,
                         onValueChange = { input ->
                             if (input.length <= 5) sortnoText =
@@ -225,9 +218,6 @@ fun AddEditQuestionDialog(
                         },
                         placeholder = { Text(stringResource(R.string.sort_order_placeholder)) },
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        textStyle = checklistEditableFieldTextStyle(),
-                        colors = checklistEditableFieldColors(),
-                        shape = EditableFieldShape,
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = true,
                     )
@@ -242,15 +232,12 @@ fun AddEditQuestionDialog(
                         onExpandedChange = { typeExpanded = !typeExpanded },
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        OutlinedTextField(
+                        EditableOutlinedTextField(
                             value = getAnswerTypeLabel(type),
                             onValueChange = {},
                             readOnly = true,
                             singleLine = true,
                             trailingIcon = { EditableFieldDropdownTrailingIcon(expanded = typeExpanded) },
-                            textStyle = checklistEditableFieldTextStyle(),
-                            colors = checklistEditableFieldColors(),
-                            shape = EditableFieldShape,
                             modifier = Modifier
                                 .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, true)
                                 .fillMaxWidth(),
@@ -281,7 +268,7 @@ fun AddEditQuestionDialog(
                     ) {
                         Column(modifier = Modifier.weight(1f)) {
                             EditableFieldHeaderLabel(text = "Min Value (Optional)")
-                            OutlinedTextField(
+                            EditableOutlinedTextField(
                                 value = minValueText,
                                 onValueChange = {
                                     minValueText =
@@ -289,16 +276,13 @@ fun AddEditQuestionDialog(
                                     defaultNumberError = false
                                 },
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                textStyle = checklistEditableFieldTextStyle(),
-                                colors = checklistEditableFieldColors(),
-                                shape = EditableFieldShape,
                                 modifier = Modifier.fillMaxWidth(),
                                 singleLine = true,
                             )
                         }
                         Column(modifier = Modifier.weight(1f)) {
                             EditableFieldHeaderLabel(text = "Max Value (Optional)")
-                            OutlinedTextField(
+                            EditableOutlinedTextField(
                                 value = maxValueText,
                                 onValueChange = {
                                     maxValueText =
@@ -306,9 +290,6 @@ fun AddEditQuestionDialog(
                                     defaultNumberError = false
                                 },
                                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                                textStyle = checklistEditableFieldTextStyle(),
-                                colors = checklistEditableFieldColors(),
-                                shape = EditableFieldShape,
                                 modifier = Modifier.fillMaxWidth(),
                                 singleLine = true,
                             )
@@ -319,7 +300,7 @@ fun AddEditQuestionDialog(
                         EditableFieldHeaderLabel(
                             text = stringResource(R.string.default_value_optional),
                         )
-                        OutlinedTextField(
+                        EditableOutlinedTextField(
                             value = defaultNumberText,
                             onValueChange = {
                                 defaultNumberText =
@@ -336,9 +317,6 @@ fun AddEditQuestionDialog(
                                 }
                             } else null,
                             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                            textStyle = checklistEditableFieldTextStyle(),
-                            colors = checklistEditableFieldColors(),
-                            shape = EditableFieldShape,
                             modifier = Modifier.fillMaxWidth(),
                             singleLine = true,
                         )
@@ -350,13 +328,10 @@ fun AddEditQuestionDialog(
                         EditableFieldHeaderLabel(
                             text = stringResource(R.string.options_comma_separated),
                         )
-                        OutlinedTextField(
+                        EditableOutlinedTextField(
                             value = options,
                             onValueChange = { options = it },
                             placeholder = { Text(stringResource(R.string.options_placeholder)) },
-                            textStyle = checklistEditableFieldTextStyle(),
-                            colors = checklistEditableFieldColors(),
-                            shape = EditableFieldShape,
                             modifier = Modifier.fillMaxWidth(),
                             maxLines = 3,
                         )
@@ -400,15 +375,12 @@ fun AddEditQuestionDialog(
                             onExpandedChange = { opExpanded = !opExpanded },
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            OutlinedTextField(
+                            EditableOutlinedTextField(
                                 value = currentOpLabel,
                                 onValueChange = {},
                                 readOnly = true,
                                 singleLine = true,
                                 trailingIcon = { EditableFieldDropdownTrailingIcon(expanded = opExpanded) },
-                                textStyle = checklistEditableFieldTextStyle(),
-                                colors = checklistEditableFieldColors(),
-                                shape = EditableFieldShape,
                                 modifier = Modifier
                                     .menuAnchor(
                                         ExposedDropdownMenuAnchorType.PrimaryNotEditable,
@@ -463,7 +435,7 @@ fun AddEditQuestionDialog(
                                 onExpandedChange = { fieldAExpanded = !fieldAExpanded },
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
-                                OutlinedTextField(
+                                EditableOutlinedTextField(
                                     value = selectedA?.let { "#${it.sortno} ${it.title}" } ?: "",
                                     onValueChange = {},
                                     readOnly = true,
@@ -473,9 +445,6 @@ fun AddEditQuestionDialog(
                                             expanded = fieldAExpanded
                                         )
                                     },
-                                    textStyle = checklistEditableFieldTextStyle(),
-                                    colors = checklistEditableFieldColors(),
-                                    shape = EditableFieldShape,
                                     modifier = Modifier
                                         .menuAnchor(
                                             ExposedDropdownMenuAnchorType.PrimaryNotEditable,
@@ -517,7 +486,7 @@ fun AddEditQuestionDialog(
                                 onExpandedChange = { fieldBExpanded = !fieldBExpanded },
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
-                                OutlinedTextField(
+                                EditableOutlinedTextField(
                                     value = selectedB?.let { "#${it.sortno} ${it.title}" } ?: "",
                                     onValueChange = {},
                                     readOnly = true,
@@ -527,9 +496,6 @@ fun AddEditQuestionDialog(
                                             expanded = fieldBExpanded
                                         )
                                     },
-                                    textStyle = checklistEditableFieldTextStyle(),
-                                    colors = checklistEditableFieldColors(),
-                                    shape = EditableFieldShape,
                                     modifier = Modifier
                                         .menuAnchor(
                                             ExposedDropdownMenuAnchorType.PrimaryNotEditable,
@@ -582,7 +548,7 @@ fun AddEditQuestionDialog(
                                 onExpandedChange = { timeFormatExpanded = !timeFormatExpanded },
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
-                                OutlinedTextField(
+                                EditableOutlinedTextField(
                                     value = currentTimeFormatLabel,
                                     onValueChange = {},
                                     readOnly = true,
@@ -592,9 +558,6 @@ fun AddEditQuestionDialog(
                                             expanded = timeFormatExpanded
                                         )
                                     },
-                                    textStyle = checklistEditableFieldTextStyle(),
-                                    colors = checklistEditableFieldColors(),
-                                    shape = EditableFieldShape,
                                     modifier = Modifier
                                         .menuAnchor(
                                             ExposedDropdownMenuAnchorType.PrimaryNotEditable,
@@ -628,13 +591,10 @@ fun AddEditQuestionDialog(
                             EditableFieldHeaderLabel(
                                 text = stringResource(R.string.formula_unit_optional),
                             )
-                            OutlinedTextField(
+                            EditableOutlinedTextField(
                                 value = formulaUnit,
                                 onValueChange = { if (it.length <= 20) formulaUnit = it },
                                 singleLine = true,
-                                textStyle = checklistEditableFieldTextStyle(),
-                                colors = checklistEditableFieldColors(),
-                                shape = EditableFieldShape,
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
@@ -659,7 +619,7 @@ fun AddEditQuestionDialog(
                                 onExpandedChange = { decimalsExpanded = !decimalsExpanded },
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
-                                OutlinedTextField(
+                                EditableOutlinedTextField(
                                     value = currentDecimalsLabel,
                                     onValueChange = {},
                                     readOnly = true,
@@ -669,9 +629,6 @@ fun AddEditQuestionDialog(
                                             expanded = decimalsExpanded
                                         )
                                     },
-                                    textStyle = checklistEditableFieldTextStyle(),
-                                    colors = checklistEditableFieldColors(),
-                                    shape = EditableFieldShape,
                                     modifier = Modifier
                                         .menuAnchor(
                                             ExposedDropdownMenuAnchorType.PrimaryNotEditable,
@@ -767,15 +724,12 @@ fun AddEditQuestionDialog(
                             },
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            OutlinedTextField(
+                            EditableOutlinedTextField(
                                 value = currentDisplayLabel,
                                 onValueChange = {},
                                 readOnly = true,
                                 singleLine = true,
                                 trailingIcon = { EditableFieldDropdownTrailingIcon(expanded = overviewDropdownExpanded) },
-                                textStyle = checklistEditableFieldTextStyle(),
-                                colors = checklistEditableFieldColors(),
-                                shape = EditableFieldShape,
                                 modifier = Modifier
                                     .menuAnchor(
                                         ExposedDropdownMenuAnchorType.PrimaryNotEditable,
@@ -829,15 +783,12 @@ fun AddEditQuestionDialog(
                             onExpandedChange = { sortDropdownExpanded = !sortDropdownExpanded },
                             modifier = Modifier.fillMaxWidth(),
                         ) {
-                            OutlinedTextField(
+                            EditableOutlinedTextField(
                                 value = currentSortLabel,
                                 onValueChange = {},
                                 readOnly = true,
                                 singleLine = true,
                                 trailingIcon = { EditableFieldDropdownTrailingIcon(expanded = sortDropdownExpanded) },
-                                textStyle = checklistEditableFieldTextStyle(),
-                                colors = checklistEditableFieldColors(),
-                                shape = EditableFieldShape,
                                 modifier = Modifier
                                     .menuAnchor(
                                         ExposedDropdownMenuAnchorType.PrimaryNotEditable,
@@ -959,8 +910,14 @@ fun AddEditQuestionDialog(
                         )
                     }
                 },
+                colors = appPrimaryButtonColors(),
                 shape = RoundedCornerShape(12.dp),
             ) {
+                Icon(
+                    imageVector = Icons.Rounded.Save,
+                    contentDescription = null,
+                    modifier = Modifier.padding(end = 4.dp),
+                )
                 Text(stringResource(R.string.save))
             }
         },

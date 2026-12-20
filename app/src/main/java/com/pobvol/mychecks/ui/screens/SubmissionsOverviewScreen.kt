@@ -6,6 +6,7 @@ package com.pobvol.mychecks.ui.screens
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -47,10 +48,8 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
@@ -60,13 +59,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -78,6 +78,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
@@ -98,6 +99,9 @@ import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
+import com.pobvol.mychecks.ui.theme.SelectionBlue
+import com.pobvol.mychecks.ui.theme.appDeleteButtonColors
+import com.pobvol.mychecks.ui.theme.appFilterChipColors
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 import com.pobvol.mychecks.util.DateUtil
 import com.pobvol.mychecks.util.SubmissionSortDirection
@@ -212,7 +216,7 @@ fun SubmissionsOverviewScreen(
         containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
         labelColor = MaterialTheme.colorScheme.onSurface,
         iconColor = MaterialTheme.colorScheme.onSurface,
-        selectedContainerColor = Color(0xFF3B63B2),
+        selectedContainerColor = SelectionBlue,
         selectedLabelColor = Color.White,
         selectedLeadingIconColor = Color.White,
     )
@@ -243,14 +247,12 @@ fun SubmissionsOverviewScreen(
                 }
             },
             topBar = {
-                CenterAlignedTopAppBar(
+                TopAppBar(
                     title = {
-                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text(
-                                text = stringResource(R.string.submissions),
-                                fontWeight = FontWeight.Bold,
-                            )
-                        }
+                        Text(
+                            text = stringResource(R.string.submissions),
+                            fontWeight = FontWeight.Bold,
+                        )
                     },
                     navigationIcon = {
                         IconButton(onClick = onBackClick) {
@@ -305,7 +307,7 @@ fun SubmissionsOverviewScreen(
                     .padding(innerPadding),
             ) {
                 if (isSearchActive || uiState.submissionSearchQuery.isNotEmpty()) {
-                    OutlinedTextField(
+                    EditableOutlinedTextField(
                         value = uiState.submissionSearchQuery,
                         onValueChange = onSearchQueryChange,
                         placeholder = { Text(stringResource(R.string.search_submissions)) },
@@ -316,21 +318,16 @@ fun SubmissionsOverviewScreen(
                                 tint = Color(0xFF1C1B1F),
                             )
                         },
-                        trailingIcon = {
-                            if (uiState.submissionSearchQuery.isNotEmpty()) {
-                                IconButton(onClick = { onSearchQueryChange("") }) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.Close,
-                                        contentDescription = stringResource(R.string.clear_search),
-                                        tint = Color(0xFF1C1B1F),
-                                    )
-                                }
+                        trailingIcon = if (uiState.submissionSearchQuery.isNotEmpty()) {
+                            {
+                                EditableFieldTrailingIconButton(
+                                    imageVector = Icons.Rounded.Close,
+                                    contentDescription = stringResource(R.string.clear_search),
+                                    onClick = { onSearchQueryChange("") },
+                                )
                             }
-                        },
+                        } else null,
                         singleLine = true,
-                        textStyle = checklistEditableFieldTextStyle(),
-                        colors = checklistEditableFieldColors(),
-                        shape = EditableFieldShape,
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -471,7 +468,7 @@ fun SubmissionsOverviewScreen(
                                         borderColor = chipUnselectedBorderColor,
                                         selectedBorderColor = Color.White.copy(alpha = 0.6f),
                                     ),
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = RoundedCornerShape(14.dp),
                                 )
                             }
                         }
@@ -512,7 +509,7 @@ fun SubmissionsOverviewScreen(
                                     borderColor = chipUnselectedBorderColor,
                                     selectedBorderColor = Color.White.copy(alpha = 0.6f),
                                 ),
-                                shape = RoundedCornerShape(12.dp),
+                                shape = RoundedCornerShape(14.dp),
                             )
 
                             FilterChip(
@@ -1106,17 +1103,19 @@ fun DeleteSubmissionConfirmationDialog(
             )
         },
         confirmButton = {
-            TextButton(
+            Button(
                 onClick = onConfirmDelete,
-                colors = ButtonDefaults.textButtonColors(
-                    contentColor = MaterialTheme.colorScheme.error,
-                ),
+                colors = appDeleteButtonColors(),
+                shape = RoundedCornerShape(12.dp),
             ) {
                 Text(stringResource(R.string.delete))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(
+                onClick = onDismiss,
+                shape = RoundedCornerShape(12.dp),
+            ) {
                 Text(stringResource(R.string.cancel))
             }
         },
@@ -1165,6 +1164,7 @@ private fun SubmissionSortDialog(
                             )
                         },
                         label = { Text(stringResource(R.string.sort_direction_asc_short)) },
+                        colors = appFilterChipColors(),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.weight(1f),
                     )
@@ -1179,6 +1179,7 @@ private fun SubmissionSortDialog(
                             )
                         },
                         label = { Text(stringResource(R.string.sort_direction_desc_short)) },
+                        colors = appFilterChipColors(),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.weight(1f),
                     )
@@ -1272,13 +1273,23 @@ private fun SortOptionRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .background(if (selected) SelectionBlue else Color.Transparent)
             .clickable(onClick = onClick)
-            .padding(vertical = 6.dp),
+            .padding(horizontal = 4.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         RadioButton(
             selected = selected,
             onClick = onClick,
+            colors = if (selected) {
+                RadioButtonDefaults.colors(
+                    selectedColor = Color.White,
+                    unselectedColor = Color.White,
+                )
+            } else {
+                RadioButtonDefaults.colors()
+            },
         )
         Spacer(modifier = Modifier.width(8.dp))
         Column(modifier = Modifier.weight(1f)) {
@@ -1286,6 +1297,7 @@ private fun SortOptionRow(
                 text = title,
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                color = if (selected) Color.White else Color.Unspecified,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -1293,7 +1305,11 @@ private fun SortOptionRow(
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (selected) {
+                        Color.White.copy(alpha = 0.85f)
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )

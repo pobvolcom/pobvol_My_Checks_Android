@@ -12,10 +12,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -30,9 +32,8 @@ import androidx.compose.ui.unit.dp
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.ChecklistEntity
 import com.pobvol.mychecks.ui.screens.EditableFieldHeaderLabel
-import com.pobvol.mychecks.ui.screens.EditableFieldShape
-import com.pobvol.mychecks.ui.screens.checklistEditableFieldColors
-import com.pobvol.mychecks.ui.screens.checklistEditableFieldTextStyle
+import com.pobvol.mychecks.ui.screens.EditableOutlinedTextField
+import com.pobvol.mychecks.ui.screens.appPrimaryButtonColors
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 
 @Composable
@@ -74,7 +75,7 @@ fun CopyChecklistDialog(
                 EditableFieldHeaderLabel(
                     text = stringResource(R.string.title_required),
                 )
-                OutlinedTextField(
+                EditableOutlinedTextField(
                     value = newTitle,
                     onValueChange = {
                         newTitle = it
@@ -90,9 +91,6 @@ fun CopyChecklistDialog(
                         }
                     } else null,
                     singleLine = true,
-                    textStyle = checklistEditableFieldTextStyle(),
-                    colors = checklistEditableFieldColors(),
-                    shape = EditableFieldShape,
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -106,8 +104,14 @@ fun CopyChecklistDialog(
                         onCopy(newTitle)
                     }
                 },
+                colors = appPrimaryButtonColors(),
                 shape = RoundedCornerShape(12.dp),
             ) {
+                Icon(
+                    imageVector = Icons.Rounded.ContentCopy,
+                    contentDescription = null,
+                    modifier = Modifier.padding(end = 4.dp),
+                )
                 Text(stringResource(R.string.duplicate))
             }
         },

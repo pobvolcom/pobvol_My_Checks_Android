@@ -17,13 +17,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -42,10 +44,10 @@ import com.pobvol.mychecks.data.local.CategoryEntity
 import com.pobvol.mychecks.data.local.ChecklistEntity
 import com.pobvol.mychecks.ui.screens.EditableFieldDropdownTrailingIcon
 import com.pobvol.mychecks.ui.screens.EditableFieldHeaderLabel
-import com.pobvol.mychecks.ui.screens.EditableFieldShape
-import com.pobvol.mychecks.ui.screens.checklistEditableFieldColors
-import com.pobvol.mychecks.ui.screens.checklistEditableFieldTextStyle
+import com.pobvol.mychecks.ui.screens.EditableOutlinedTextField
+import com.pobvol.mychecks.ui.screens.appPrimaryButtonColors
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
+import com.pobvol.mychecks.ui.theme.appFilterChipColors
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 
 @Composable
@@ -107,7 +109,7 @@ fun AddEditChecklistDialog(
                 EditableFieldHeaderLabel(
                     text = stringResource(R.string.title_required)
                 )
-                OutlinedTextField(
+                EditableOutlinedTextField(
                     value = title,
                     onValueChange = {
                         title = it
@@ -137,9 +139,6 @@ fun AddEditChecklistDialog(
                         else -> null
                     },
                     singleLine = true,
-                    textStyle = checklistEditableFieldTextStyle(),
-                    colors = checklistEditableFieldColors(),
-                    shape = EditableFieldShape,
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -151,7 +150,7 @@ fun AddEditChecklistDialog(
                     )
 
                     Box(modifier = Modifier.fillMaxWidth()) {
-                        OutlinedTextField(
+                        EditableOutlinedTextField(
                             value = selectedTemplateChecklist?.title
                                 ?: stringResource(R.string.template_none),
                             onValueChange = {},
@@ -163,9 +162,6 @@ fun AddEditChecklistDialog(
                                     expanded = templateDropdownExpanded
                                 )
                             },
-                            textStyle = checklistEditableFieldTextStyle(),
-                            colors = checklistEditableFieldColors(),
-                            shape = EditableFieldShape,
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .clickable { templateDropdownExpanded = !templateDropdownExpanded },
@@ -216,7 +212,8 @@ fun AddEditChecklistDialog(
                         FilterChip(
                             selected = category.equals(cat, ignoreCase = true),
                             onClick = { category = cat },
-                            label = { Text(cat, style = MaterialTheme.typography.labelSmall) }
+                            label = { Text(cat, style = MaterialTheme.typography.labelMedium) },
+                            colors = appFilterChipColors(),
                         )
                     }
                 }
@@ -226,14 +223,11 @@ fun AddEditChecklistDialog(
                 EditableFieldHeaderLabel(
                     text = stringResource(R.string.description_label)
                 )
-                OutlinedTextField(
+                EditableOutlinedTextField(
                     value = description,
                     onValueChange = { description = it },
                     minLines = 3,
                     maxLines = 5,
-                    textStyle = checklistEditableFieldTextStyle(),
-                    colors = checklistEditableFieldColors(),
-                    shape = EditableFieldShape,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -261,8 +255,16 @@ fun AddEditChecklistDialog(
                         )
                     }
                 },
+                colors = appPrimaryButtonColors(),
                 shape = RoundedCornerShape(12.dp)
             ) {
+                if (checklistToEdit != null) {
+                    Icon(
+                        imageVector = Icons.Rounded.Save,
+                        contentDescription = null,
+                        modifier = Modifier.padding(end = 4.dp),
+                    )
+                }
                 Text(if (checklistToEdit == null) stringResource(R.string.add) else stringResource(R.string.save))
             }
         },

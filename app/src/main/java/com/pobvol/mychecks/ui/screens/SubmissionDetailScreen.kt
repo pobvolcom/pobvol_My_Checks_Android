@@ -29,19 +29,18 @@ import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
@@ -59,7 +58,6 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pobvol.mychecks.R
@@ -262,15 +260,14 @@ fun SubmissionDetailScreen(
         modifier = Modifier.fillMaxSize(),
         containerColor = Color.Transparent,
         topBar = {
-            CenterAlignedTopAppBar(
+            TopAppBar(
                 title = {
                     Text(
-                        //text = titleWithStatus,
-                        text = "",
-                        style = MaterialTheme.typography.titleMedium,
+                        text = stringResource(R.string.submission_detail_title),
+                        //style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                        maxLines = 2,
+                        //overflow = TextOverflow.Ellipsis,
                     )
                 },
                 navigationIcon = {
@@ -373,16 +370,16 @@ fun SubmissionDetailScreen(
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         CardSectionTitle(
-                            text = stringResource(R.string.submission_detail_title),
+                            text = titleWithStatus,
                         )
-                        Text(
+                        /*Text(
                             text = titleWithStatus,
                             style = MaterialTheme.typography.bodyLarge,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             fontWeight = FontWeight.Medium,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
-                        )
+                        )*/
                     }
                 }
             }
@@ -410,27 +407,21 @@ fun SubmissionDetailScreen(
 
                         Column(modifier = Modifier.fillMaxWidth()) {
                             EditableFieldHeaderLabel(stringResource(R.string.inspector_user_name))
-                            OutlinedTextField(
+                            EditableOutlinedTextField(
                                 value = inspectorName,
                                 onValueChange = { inspectorName = it },
                                 singleLine = true,
-                                textStyle = checklistEditableFieldTextStyle(),
-                                colors = checklistEditableFieldColors(),
-                                shape = EditableFieldShape,
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
 
                         Column(modifier = Modifier.fillMaxWidth()) {
                             EditableFieldHeaderLabel(stringResource(R.string.inspection_location))
-                            OutlinedTextField(
+                            EditableOutlinedTextField(
                                 value = inspectionLocation,
                                 onValueChange = { inspectionLocation = it },
                                 placeholder = { Text(stringResource(R.string.pdf_default_location_label)) },
                                 singleLine = true,
-                                textStyle = checklistEditableFieldTextStyle(),
-                                colors = checklistEditableFieldColors(),
-                                shape = EditableFieldShape,
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }
@@ -496,7 +487,7 @@ fun SubmissionDetailScreen(
 
                         Column(modifier = Modifier.fillMaxWidth()) {
                             EditableFieldHeaderLabel(stringResource(R.string.check_date))
-                            OutlinedTextField(
+                            EditableOutlinedTextField(
                                 value = checkDate,
                                 onValueChange = { },
                                 readOnly = true,
@@ -505,13 +496,9 @@ fun SubmissionDetailScreen(
                                         imageVector = Icons.Rounded.CalendarToday,
                                         contentDescription = stringResource(R.string.check_date),
                                         onClick = { showDatePicker = true },
-                                        isMultiline = false,
                                     )
                                 },
                                 singleLine = true,
-                                textStyle = checklistEditableFieldTextStyle(),
-                                colors = checklistEditableFieldColors(),
-                                shape = EditableFieldShape,
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .focusProperties { canFocus = false }
@@ -556,7 +543,7 @@ fun SubmissionDetailScreen(
 
                         Column(modifier = Modifier.fillMaxWidth()) {
                             EditableFieldHeaderLabel(stringResource(R.string.notes))
-                            OutlinedTextField(
+                            EditableOutlinedTextField(
                                 value = notes,
                                 onValueChange = { notes = it },
                                 trailingIcon = {
@@ -570,9 +557,6 @@ fun SubmissionDetailScreen(
                                 },
                                 minLines = 2,
                                 maxLines = 4,
-                                textStyle = checklistEditableFieldTextStyle(),
-                                colors = checklistEditableFieldColors(),
-                                shape = EditableFieldShape,
                                 modifier = Modifier.fillMaxWidth(),
                             )
                         }

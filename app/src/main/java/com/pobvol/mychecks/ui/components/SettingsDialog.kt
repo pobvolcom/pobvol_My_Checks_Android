@@ -27,7 +27,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -50,10 +49,9 @@ import com.pobvol.mychecks.data.local.CategoryEntity
 import com.pobvol.mychecks.data.local.LanguageEntity
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.data.repository.UserSettings
-import com.pobvol.mychecks.ui.screens.EditableFieldShape
-import com.pobvol.mychecks.ui.screens.checklistEditableFieldColors
-import com.pobvol.mychecks.ui.screens.checklistEditableFieldTextStyle
+import com.pobvol.mychecks.ui.screens.EditableOutlinedTextField
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
+import com.pobvol.mychecks.ui.theme.appFilterChipColors
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorderStroke
 
 @Composable
@@ -122,6 +120,7 @@ fun SettingsDialog(
                                 selected = selected,
                                 onClick = { onThemeModeSelected(mode) },
                                 label = { Text(label) },
+                                colors = appFilterChipColors(),
                             )
                         }
                     }
@@ -151,7 +150,7 @@ fun SettingsDialog(
                         color = MaterialTheme.colorScheme.onSurface,
                     )
                     var nameText by remember(userSettings.userName) { mutableStateOf(userSettings.userName) }
-                    OutlinedTextField(
+                    EditableOutlinedTextField(
                         value = nameText,
                         onValueChange = { newText ->
                             nameText = newText
@@ -159,9 +158,6 @@ fun SettingsDialog(
                         },
                         placeholder = { Text(stringResource(R.string.enter_user_name)) },
                         singleLine = true,
-                        textStyle = checklistEditableFieldTextStyle(),
-                        colors = checklistEditableFieldColors(),
-                        shape = EditableFieldShape,
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
@@ -216,14 +212,11 @@ fun SettingsDialog(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        OutlinedTextField(
+                        EditableOutlinedTextField(
                             value = newCatText,
                             onValueChange = { newCatText = it },
                             placeholder = { Text(stringResource(R.string.new_category)) },
                             singleLine = true,
-                            textStyle = checklistEditableFieldTextStyle(),
-                            colors = checklistEditableFieldColors(),
-                            shape = EditableFieldShape,
                             modifier = Modifier.weight(1f),
                         )
                         Button(

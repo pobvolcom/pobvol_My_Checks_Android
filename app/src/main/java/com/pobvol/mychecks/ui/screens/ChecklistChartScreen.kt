@@ -33,7 +33,6 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
@@ -44,6 +43,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -70,6 +70,7 @@ import com.pobvol.mychecks.data.local.ChecklistSubmissionEntity
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
+import com.pobvol.mychecks.ui.theme.appFilterChipColors
 import com.pobvol.mychecks.util.ChartPdfExportData
 import com.pobvol.mychecks.util.ChartPdfExporter
 import com.pobvol.mychecks.util.DateUtil
@@ -293,14 +294,16 @@ fun ChecklistChartScreen(
         BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
     }
     val cardElevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-    val filterChipColors = FilterChipDefaults.filterChipColors(
+    val filterChipColors = appFilterChipColors(
         containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
         labelColor = MaterialTheme.colorScheme.onSurface,
         iconColor = MaterialTheme.colorScheme.onSurface,
-        selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
-        selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer,
-        selectedLeadingIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
     )
+    val chipUnselectedBorderColor = if (isDarkTheme) {
+        Color.White.copy(alpha = 0.45f)
+    } else {
+        MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
+    }
 
     val totalSubmissions = uiState.allSubmissions.filter { it.checklistid == checklist.id }
         .sortedWith(compareBy({ parseSubmissionDate(it.date, preferredLang) }, { it.timestamp }))
@@ -441,7 +444,7 @@ fun ChecklistChartScreen(
         containerColor = Color.Transparent,
         snackbarHost = { com.pobvol.mychecks.ui.components.CustomSnackbarHost(hostState = snackbarHostState) },
         topBar = {
-            CenterAlignedTopAppBar(
+            TopAppBar(
                 title = { Text(checklist.title, maxLines = 1, fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
@@ -556,11 +559,18 @@ fun ChecklistChartScreen(
                             ChartTimeMode.ONE_MONTH -> stringResource(R.string.chart_filter_1m)
                             ChartTimeMode.SIX_MONTHS -> stringResource(R.string.chart_filter_6m)
                         }
+                        val isModeSelected = chartTimeMode == mode
                         FilterChip(
-                            selected = chartTimeMode == mode,
+                            selected = isModeSelected,
                             onClick = { chartTimeMode = mode },
                             label = { Text(label) },
                             colors = filterChipColors,
+                            border = FilterChipDefaults.filterChipBorder(
+                                enabled = true,
+                                selected = isModeSelected,
+                                borderColor = chipUnselectedBorderColor,
+                                selectedBorderColor = Color.White.copy(alpha = 0.6f),
+                            ),
                             shape = RoundedCornerShape(12.dp),
                         )
                     }
@@ -620,6 +630,7 @@ fun ChecklistChartScreen(
                                                 overflow = TextOverflow.Ellipsis,
                                             )
                                         },
+                                        colors = appFilterChipColors(),
                                         shape = RoundedCornerShape(12.dp),
                                     )
                                 }
