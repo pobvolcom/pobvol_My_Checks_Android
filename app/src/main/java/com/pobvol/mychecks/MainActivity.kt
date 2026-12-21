@@ -55,9 +55,11 @@ import com.pobvol.mychecks.data.repository.TextBlockRepositoryImpl
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.components.CloudsBackground
 import com.pobvol.mychecks.ui.components.CloudsBackgroundCache
+import com.pobvol.mychecks.ui.components.ExportFolderConfirmDialog
 import com.pobvol.mychecks.ui.screens.ChecklistChartScreen
 import com.pobvol.mychecks.ui.screens.ChecklistListScreen
 import com.pobvol.mychecks.ui.screens.ChecklistQuestionsScreen
+import com.pobvol.mychecks.ui.screens.DisplaySettingsScreen
 import com.pobvol.mychecks.ui.screens.FillChecklistScreen
 import com.pobvol.mychecks.ui.screens.HelpScreen
 import com.pobvol.mychecks.ui.screens.LicenseScreen
@@ -70,6 +72,7 @@ import com.pobvol.mychecks.ui.screens.SubmissionsOverviewScreen
 import com.pobvol.mychecks.ui.screens.TextBlocksScreen
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
 import com.pobvol.mychecks.ui.viewmodels.MainViewModel
+import com.pobvol.mychecks.util.AppStorageManager
 import com.pobvol.mychecks.util.SqlExporter
 import com.pobvol.mychecks.util.TtsHelper
 import kotlinx.coroutines.Dispatchers
@@ -90,7 +93,12 @@ class MainActivity : AppCompatActivity() {
         val prefs = getSharedPreferences("my_checks_prefs", MODE_PRIVATE)
         val savedLang = prefs.getString("saved_language", null)
         if (!savedLang.isNullOrBlank()) {
-            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(savedLang))
+            val targetLocales = LocaleListCompat.forLanguageTags(savedLang)
+            if (!AppCompatDelegate.getApplicationLocales().toLanguageTags()
+                    .equals(targetLocales.toLanguageTags(), ignoreCase = true)
+            ) {
+                AppCompatDelegate.setApplicationLocales(targetLocales)
+            }
         }
 
         super.onCreate(savedInstanceState)
@@ -163,25 +171,36 @@ class MainActivity : AppCompatActivity() {
                 }
             }
 
-            LaunchedEffect(uiState.userSettings.preferredLanguage) {
-                val lang = uiState.userSettings.preferredLanguage
-                if (lang.isBlank()) return@LaunchedEffect
-                val prefs = getSharedPreferences("my_checks_prefs", MODE_PRIVATE)
-                if (prefs.getString("saved_language", null) != lang) {
-                    prefs.edit { putString("saved_language", lang) }
-                }
-                val locale = Locale.forLanguageTag(lang)
-                if (Locale.getDefault().language != locale.language) {
+            LaunchedEffect(settingsRepository) {
+                settingsRepository.userSettings.collect { settings ->
+                    val lang = settings.preferredLanguage
+                    if (lang.isBlank()) return@collect
+                    val prefs = getSharedPreferences("my_checks_prefs", MODE_PRIVATE)
+                    if (prefs.getString("saved_language", null) != lang) {
+                        prefs.edit { putString("saved_language", lang) }
+                    }
+                    val locale = Locale.forLanguageTag(lang)
                     Locale.setDefault(locale)
-                    val config = Configuration(resources.configuration)
-                    config.setLocale(locale)
-                    @Suppress("DEPRECATION")
-                    resources.updateConfiguration(config, resources.displayMetrics)
-                    @Suppress("DEPRECATION")
-                    applicationContext.resources.updateConfiguration(
-                        config,
-                        applicationContext.resources.displayMetrics
-                    )
+
+                    val currentResourcesLang = resources.configuration.locales[0]?.language
+                    if (!currentResourcesLang.equals(locale.language, ignoreCase = true)) {
+                        val config = Configuration(resources.configuration)
+                        config.setLocale(locale)
+                        @Suppress("DEPRECATION")
+                        resources.updateConfiguration(config, resources.displayMetrics)
+                        @Suppress("DEPRECATION")
+                        applicationContext.resources.updateConfiguration(
+                            config,
+                            applicationContext.resources.displayMetrics
+                        )
+                    }
+
+                    val targetLocales = LocaleListCompat.forLanguageTags(lang)
+                    if (!AppCompatDelegate.getApplicationLocales().toLanguageTags()
+                            .equals(targetLocales.toLanguageTags(), ignoreCase = true)
+                    ) {
+                        AppCompatDelegate.setApplicationLocales(targetLocales)
+                    }
                 }
             }
 
@@ -192,7 +211,10 @@ class MainActivity : AppCompatActivity() {
             }
 
             LocalizedContent(languageCode = uiState.userSettings.preferredLanguage) {
-                MyChecksTheme(darkTheme = darkTheme) {
+                MyChecksTheme(
+                    darkTheme = darkTheme,
+                    userSettings = uiState.userSettings,
+                ) {
                 val importDbLauncher =
                     rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
                         if (uri != null) {
@@ -219,12 +241,86 @@ class MainActivity : AppCompatActivity() {
                         }
                     }
 
+                    var showExportFolderDialog by rememberSaveable { mutableStateOf(false) }
+                    var exportFolderDismissedThisSession by rememberSaveable { mutableStateOf(false) }
+
+                    val exportFolderLauncher =
+                        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { treeUri ->
+                            if (treeUri != null) {
+                                lifecycleScope.launch(Dispatchers.IO) {
+                                    val confirmed =
+                                        AppStorageManager.persistAndPrepareConfirmedFolder(
+                                            this@MainActivity,
+                                            treeUri,
+                                        )
+                                    withContext(Dispatchers.Main) {
+                                        if (confirmed) {
+                                            viewModel.updateExportFolderUri(treeUri.toString())
+                                            showExportFolderDialog = false
+                                            exportFolderDismissedThisSession = false
+                                            Toast.makeText(
+                                                this@MainActivity,
+                                                R.string.export_folder_confirmed_msg,
+                                                Toast.LENGTH_LONG,
+                                            ).show()
+                                        } else {
+                                            Toast.makeText(
+                                                this@MainActivity,
+                                                R.string.export_folder_confirm_failed_msg,
+                                                Toast.LENGTH_LONG,
+                                            ).show()
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                    val launchExportFolderPicker: () -> Unit = {
+                        lifecycleScope.launch(Dispatchers.IO) {
+                            AppStorageManager.ensureDefaultDownloadFolderExists(this@MainActivity)
+                            val initialUri = AppStorageManager.buildDefaultInitialPickerUri()
+                            withContext(Dispatchers.Main) {
+                                try {
+                                    exportFolderLauncher.launch(initialUri)
+                                } catch (_: Exception) {
+                                    exportFolderLauncher.launch(null)
+                                }
+                            }
+                        }
+                    }
+
+                    LaunchedEffect(
+                        isSplashVisible,
+                        uiState.userSettings.isLicenseAccepted,
+                        uiState.userSettings.exportFolderUri,
+                    ) {
+                        if (!isSplashVisible && uiState.userSettings.isLicenseAccepted) {
+                            val isConfirmed = withContext(Dispatchers.IO) {
+                                AppStorageManager.ensureDefaultDownloadFolderExists(this@MainActivity)
+                                val valid = AppStorageManager.hasValidConfirmedFolder(
+                                    this@MainActivity,
+                                    uiState.userSettings.exportFolderUri,
+                                )
+                                if (valid) {
+                                    AppStorageManager.ensureAllSubfoldersExist(this@MainActivity)
+                                }
+                                valid
+                            }
+                            if (isConfirmed) {
+                                showExportFolderDialog = false
+                            } else if (!exportFolderDismissedThisSession) {
+                                showExportFolderDialog = true
+                            }
+                        }
+                    }
+
                     val usesCloudsBackground = !isSplashVisible &&
                             uiState.userSettings.isLicenseAccepted &&
                             !uiState.isLicenseScreenVisible &&
                             !uiState.isHelpVisible &&
                             (uiState.selectedChecklistForChart != null ||
                                     uiState.isPdfSettingsVisible ||
+                                    uiState.isDisplaySettingsVisible ||
                                     uiState.isSettingsDialogVisible ||
                                     uiState.isTextBlocksVisible ||
                                     uiState.selectedSubmissionToEdit != null ||
@@ -296,6 +392,22 @@ class MainActivity : AppCompatActivity() {
                             onSignatureCaptured = viewModel::updateSignaturePath,
                             modifier = Modifier.fillMaxSize(),
                         )
+                    } else if (uiState.isDisplaySettingsVisible) {
+                        DisplaySettingsScreen(
+                            userSettings = uiState.userSettings,
+                            onBackClick = viewModel::closeDisplaySettings,
+                            onThemeModeSelected = viewModel::updateThemeMode,
+                            onChecklistCardColorSelected = viewModel::updateChecklistCardColor,
+                            onLogCardColorSelected = viewModel::updateLogCardColor,
+                            onOtherCardColorSelected = viewModel::updateOtherCardColor,
+                            onActiveButtonColorSelected = viewModel::updateActiveButtonColor,
+                            onInactiveButtonColorSelected = viewModel::updateInactiveButtonColor,
+                            onTextSizeScaleSelected = viewModel::updateTextSizeScale,
+                            onTitlesBoldChanged = viewModel::updateTitlesBold,
+                            onTextsBoldChanged = viewModel::updateTextsBold,
+                            onResetDisplaySettings = viewModel::resetDisplaySettings,
+                            modifier = Modifier.fillMaxSize(),
+                        )
                     } else if (uiState.isSettingsDialogVisible) {
                         SettingsScreen(
                             uiState = uiState,
@@ -306,6 +418,24 @@ class MainActivity : AppCompatActivity() {
                             onUserNameChanged = viewModel::updateUserName,
                             onAudioFeedbackChanged = viewModel::updateAudioFeedback,
                             onOpenPdfSettingsClick = viewModel::openPdfSettings,
+                            onOpenDisplaySettingsClick = viewModel::openDisplaySettings,
+                            onChooseExportFolderClick = {
+                                val alreadyConfirmed = AppStorageManager.hasValidConfirmedFolder(
+                                    this@MainActivity,
+                                    uiState.userSettings.exportFolderUri,
+                                )
+                                if (alreadyConfirmed) {
+                                    launchExportFolderPicker()
+                                } else {
+                                    showExportFolderDialog = true
+                                }
+                            },
+                            onExportSettingsClick = {
+                                viewModel.exportAllSettings(this@MainActivity)
+                            },
+                            onImportSettingsClick = {
+                                viewModel.importAllSettings(this@MainActivity)
+                            },
                             onAddCategory = viewModel::addCategory,
                             onDeleteCategory = viewModel::deleteCategory,
                             onUserMessageShown = viewModel::userMessageShown,
@@ -511,6 +641,7 @@ class MainActivity : AppCompatActivity() {
                             onOpenTextBlocksClick = viewModel::openTextBlocksScreen,
                             onOpenLicenseClick = viewModel::openLicenseScreen,
                             onOpenSettingsClick = viewModel::openSettingsDialog,
+                            onOpenDisplaySettingsClick = viewModel::openDisplaySettings,
                             onOpenHelpClick = viewModel::openHelpScreen,
                             onDismissSettingsDialog = viewModel::dismissSettingsDialog,
                             onSignatureCaptured = viewModel::updateSignaturePath,
@@ -609,6 +740,22 @@ class MainActivity : AppCompatActivity() {
                         )
                     }
                 }
+
+                        if (showExportFolderDialog &&
+                            !isSplashVisible &&
+                            uiState.userSettings.isLicenseAccepted &&
+                            !uiState.isLicenseScreenVisible
+                        ) {
+                            ExportFolderConfirmDialog(
+                                onConfirmFolderClick = {
+                                    launchExportFolderPicker()
+                                },
+                                onDismissLaterClick = {
+                                    showExportFolderDialog = false
+                                    exportFolderDismissedThisSession = true
+                                },
+                            )
+                        }
                     }
                 }
             }

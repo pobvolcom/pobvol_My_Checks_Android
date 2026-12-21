@@ -43,6 +43,21 @@ data class UserSettings(
     val signaturePath: String = "",
     val pdfDefaultLocation: String = "",
     val pdfNotesBold: Boolean = false,
+    // Display & Theme customization (0L = theme default)
+    val lightChecklistCardColor: Long = 0L,
+    val lightLogCardColor: Long = 0L,
+    val lightOtherCardColor: Long = 0L,
+    val lightActiveButtonColor: Long = 0L,
+    val lightInactiveButtonColor: Long = 0L,
+    val darkChecklistCardColor: Long = 0L,
+    val darkLogCardColor: Long = 0L,
+    val darkOtherCardColor: Long = 0L,
+    val darkActiveButtonColor: Long = 0L,
+    val darkInactiveButtonColor: Long = 0L,
+    val textSizeScale: Float = 1.15f,
+    val titlesBold: Boolean = true,
+    val textsBold: Boolean = false,
+    val exportFolderUri: String = "",
 )
 
 interface SettingsRepository {
@@ -77,4 +92,15 @@ interface SettingsRepository {
     suspend fun updatePdfPictureSizeMedium(size: Int)
     suspend fun updatePdfPictureSizeLarge(size: Int)
     suspend fun updateSignaturePath(path: String)
+    suspend fun updateChecklistCardColor(isDark: Boolean, colorArgb: Long)
+    suspend fun updateLogCardColor(isDark: Boolean, colorArgb: Long)
+    suspend fun updateOtherCardColor(isDark: Boolean, colorArgb: Long)
+    suspend fun updateActiveButtonColor(isDark: Boolean, colorArgb: Long)
+    suspend fun updateInactiveButtonColor(isDark: Boolean, colorArgb: Long)
+    suspend fun updateTextSizeScale(scale: Float)
+    suspend fun updateTitlesBold(bold: Boolean)
+    suspend fun updateTextsBold(bold: Boolean)
+    suspend fun resetDisplaySettings()
+    suspend fun updateExportFolderUri(uri: String)
+    suspend fun importSettings(settings: UserSettings)
 }

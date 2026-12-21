@@ -25,14 +25,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pobvol.mychecks.data.local.LanguageEntity
+import com.pobvol.mychecks.ui.theme.LocalAppAppearance
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
-import com.pobvol.mychecks.ui.theme.SelectionBlue
 
 @Composable
 fun LanguageSelector(
@@ -65,17 +64,18 @@ fun LanguageSelector(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
+            val appearance = LocalAppAppearance.current
             effectiveLanguages.forEach { lang ->
                 val isSelected = lang.language == selectedLanguage
                 val backgroundColor = if (isSelected) {
-                    SelectionBlue
+                    appearance.activeButtonColor
                 } else {
-                    MaterialTheme.colorScheme.surface
+                    appearance.inactiveButtonColor
                 }
                 val contentColor = if (isSelected) {
-                    Color.White
+                    appearance.activeButtonContentColor
                 } else {
-                    MaterialTheme.colorScheme.onSurface
+                    appearance.inactiveButtonContentColor
                 }
 
                 Row(

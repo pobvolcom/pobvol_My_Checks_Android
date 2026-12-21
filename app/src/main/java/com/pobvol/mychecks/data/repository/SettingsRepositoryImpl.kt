@@ -9,7 +9,9 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.floatPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
@@ -54,6 +56,20 @@ class SettingsRepositoryImpl(
         val SIGNATURE_PATH = stringPreferencesKey("signature_path")
         val PDF_DEFAULT_LOCATION = stringPreferencesKey("pdf_default_location")
         val PDF_NOTES_BOLD = booleanPreferencesKey("pdf_notes_bold")
+        val LIGHT_CHECKLIST_CARD_COLOR = longPreferencesKey("light_checklist_card_color")
+        val LIGHT_LOG_CARD_COLOR = longPreferencesKey("light_log_card_color")
+        val LIGHT_OTHER_CARD_COLOR = longPreferencesKey("light_other_card_color")
+        val LIGHT_ACTIVE_BUTTON_COLOR = longPreferencesKey("light_active_button_color")
+        val LIGHT_INACTIVE_BUTTON_COLOR = longPreferencesKey("light_inactive_button_color")
+        val DARK_CHECKLIST_CARD_COLOR = longPreferencesKey("dark_checklist_card_color")
+        val DARK_LOG_CARD_COLOR = longPreferencesKey("dark_log_card_color")
+        val DARK_OTHER_CARD_COLOR = longPreferencesKey("dark_other_card_color")
+        val DARK_ACTIVE_BUTTON_COLOR = longPreferencesKey("dark_active_button_color")
+        val DARK_INACTIVE_BUTTON_COLOR = longPreferencesKey("dark_inactive_button_color")
+        val TEXT_SIZE_SCALE = floatPreferencesKey("text_size_scale")
+        val TITLES_BOLD = booleanPreferencesKey("titles_bold")
+        val TEXTS_BOLD = booleanPreferencesKey("texts_bold")
+        val EXPORT_FOLDER_URI = stringPreferencesKey("export_folder_uri")
     }
 
     override val userSettings: Flow<UserSettings> = context.dataStore.data
@@ -108,6 +124,7 @@ class SettingsRepositoryImpl(
             val pdfTemplateVersion = preferences[PreferencesKeys.PDF_TEMPLATE_VERSION] ?: "V1"
             val audioFeedback = preferences[PreferencesKeys.AUDIO_FEEDBACK] ?: false
             val isLicenseAccepted = preferences[PreferencesKeys.IS_LICENSE_ACCEPTED] ?: false
+            val pictureSize = preferences[PreferencesKeys.PICTURE_SIZE] ?: "medium"
             val pdfPictureSize = preferences[PreferencesKeys.PDF_PICTURE_SIZE] ?: "medium"
             val pdfPictureSizeSmall = preferences[PreferencesKeys.PDF_PICTURE_SIZE_SMALL] ?: 75
             val pdfPictureSizeMedium = preferences[PreferencesKeys.PDF_PICTURE_SIZE_MEDIUM] ?: 150
@@ -115,6 +132,27 @@ class SettingsRepositoryImpl(
             val signaturePath = preferences[PreferencesKeys.SIGNATURE_PATH] ?: ""
             val pdfDefaultLocation = preferences[PreferencesKeys.PDF_DEFAULT_LOCATION] ?: ""
             val pdfNotesBold = preferences[PreferencesKeys.PDF_NOTES_BOLD] ?: false
+            val lightChecklistCardColor =
+                preferences[PreferencesKeys.LIGHT_CHECKLIST_CARD_COLOR] ?: 0L
+            val lightLogCardColor = preferences[PreferencesKeys.LIGHT_LOG_CARD_COLOR] ?: 0L
+            val lightOtherCardColor = preferences[PreferencesKeys.LIGHT_OTHER_CARD_COLOR] ?: 0L
+            val lightActiveButtonColor =
+                preferences[PreferencesKeys.LIGHT_ACTIVE_BUTTON_COLOR] ?: 0L
+            val lightInactiveButtonColor =
+                preferences[PreferencesKeys.LIGHT_INACTIVE_BUTTON_COLOR] ?: 0L
+            val darkChecklistCardColor =
+                preferences[PreferencesKeys.DARK_CHECKLIST_CARD_COLOR] ?: 0L
+            val darkLogCardColor = preferences[PreferencesKeys.DARK_LOG_CARD_COLOR] ?: 0L
+            val darkOtherCardColor = preferences[PreferencesKeys.DARK_OTHER_CARD_COLOR] ?: 0L
+            val darkActiveButtonColor = preferences[PreferencesKeys.DARK_ACTIVE_BUTTON_COLOR] ?: 0L
+            val darkInactiveButtonColor =
+                preferences[PreferencesKeys.DARK_INACTIVE_BUTTON_COLOR] ?: 0L
+            val textSizeScale = preferences[PreferencesKeys.TEXT_SIZE_SCALE] ?: 1.15f
+            val titlesBold = preferences[PreferencesKeys.TITLES_BOLD] ?: true
+            val textsBold = preferences[PreferencesKeys.TEXTS_BOLD] ?: false
+            val savedExportUri = prefs?.getString("saved_export_folder_uri", null)
+            val exportFolderUri =
+                preferences[PreferencesKeys.EXPORT_FOLDER_URI] ?: savedExportUri ?: ""
 
             UserSettings(
                 themeMode = themeMode,
@@ -139,6 +177,7 @@ class SettingsRepositoryImpl(
                 pdfTemplateVersion = pdfTemplateVersion,
                 audioFeedback = audioFeedback,
                 isLicenseAccepted = isLicenseAccepted,
+                pictureSize = pictureSize,
                 pdfPictureSize = pdfPictureSize,
                 pdfPictureSizeSmall = pdfPictureSizeSmall,
                 pdfPictureSizeMedium = pdfPictureSizeMedium,
@@ -146,6 +185,20 @@ class SettingsRepositoryImpl(
                 signaturePath = signaturePath,
                 pdfDefaultLocation = pdfDefaultLocation,
                 pdfNotesBold = pdfNotesBold,
+                lightChecklistCardColor = lightChecklistCardColor,
+                lightLogCardColor = lightLogCardColor,
+                lightOtherCardColor = lightOtherCardColor,
+                lightActiveButtonColor = lightActiveButtonColor,
+                lightInactiveButtonColor = lightInactiveButtonColor,
+                darkChecklistCardColor = darkChecklistCardColor,
+                darkLogCardColor = darkLogCardColor,
+                darkOtherCardColor = darkOtherCardColor,
+                darkActiveButtonColor = darkActiveButtonColor,
+                darkInactiveButtonColor = darkInactiveButtonColor,
+                textSizeScale = textSizeScale,
+                titlesBold = titlesBold,
+                textsBold = textsBold,
+                exportFolderUri = exportFolderUri,
             )
         }
 
@@ -341,6 +394,159 @@ class SettingsRepositoryImpl(
     override suspend fun updatePictureSize(size: String) {
         context.dataStore.edit { preferences ->
             preferences[PreferencesKeys.PICTURE_SIZE] = size
+        }
+    }
+
+    override suspend fun updateChecklistCardColor(isDark: Boolean, colorArgb: Long) {
+        context.dataStore.edit { preferences ->
+            val key =
+                if (isDark) PreferencesKeys.DARK_CHECKLIST_CARD_COLOR else PreferencesKeys.LIGHT_CHECKLIST_CARD_COLOR
+            preferences[key] = colorArgb
+        }
+    }
+
+    override suspend fun updateLogCardColor(isDark: Boolean, colorArgb: Long) {
+        context.dataStore.edit { preferences ->
+            val key =
+                if (isDark) PreferencesKeys.DARK_LOG_CARD_COLOR else PreferencesKeys.LIGHT_LOG_CARD_COLOR
+            preferences[key] = colorArgb
+        }
+    }
+
+    override suspend fun updateOtherCardColor(isDark: Boolean, colorArgb: Long) {
+        context.dataStore.edit { preferences ->
+            val key =
+                if (isDark) PreferencesKeys.DARK_OTHER_CARD_COLOR else PreferencesKeys.LIGHT_OTHER_CARD_COLOR
+            preferences[key] = colorArgb
+        }
+    }
+
+    override suspend fun updateActiveButtonColor(isDark: Boolean, colorArgb: Long) {
+        context.dataStore.edit { preferences ->
+            val key =
+                if (isDark) PreferencesKeys.DARK_ACTIVE_BUTTON_COLOR else PreferencesKeys.LIGHT_ACTIVE_BUTTON_COLOR
+            preferences[key] = colorArgb
+        }
+    }
+
+    override suspend fun updateInactiveButtonColor(isDark: Boolean, colorArgb: Long) {
+        context.dataStore.edit { preferences ->
+            val key =
+                if (isDark) PreferencesKeys.DARK_INACTIVE_BUTTON_COLOR else PreferencesKeys.LIGHT_INACTIVE_BUTTON_COLOR
+            preferences[key] = colorArgb
+        }
+    }
+
+    override suspend fun updateTextSizeScale(scale: Float) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.TEXT_SIZE_SCALE] = scale
+        }
+    }
+
+    override suspend fun updateTitlesBold(bold: Boolean) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.TITLES_BOLD] = bold
+        }
+    }
+
+    override suspend fun updateTextsBold(bold: Boolean) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.TEXTS_BOLD] = bold
+        }
+    }
+
+    override suspend fun resetDisplaySettings() {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.LIGHT_CHECKLIST_CARD_COLOR] = 0L
+            preferences[PreferencesKeys.LIGHT_LOG_CARD_COLOR] = 0L
+            preferences[PreferencesKeys.LIGHT_OTHER_CARD_COLOR] = 0L
+            preferences[PreferencesKeys.LIGHT_ACTIVE_BUTTON_COLOR] = 0L
+            preferences[PreferencesKeys.LIGHT_INACTIVE_BUTTON_COLOR] = 0L
+            preferences[PreferencesKeys.DARK_CHECKLIST_CARD_COLOR] = 0L
+            preferences[PreferencesKeys.DARK_LOG_CARD_COLOR] = 0L
+            preferences[PreferencesKeys.DARK_OTHER_CARD_COLOR] = 0L
+            preferences[PreferencesKeys.DARK_ACTIVE_BUTTON_COLOR] = 0L
+            preferences[PreferencesKeys.DARK_INACTIVE_BUTTON_COLOR] = 0L
+            preferences[PreferencesKeys.TEXT_SIZE_SCALE] = 1.15f
+            preferences[PreferencesKeys.TITLES_BOLD] = true
+            preferences[PreferencesKeys.TEXTS_BOLD] = false
+        }
+    }
+
+    override suspend fun updateExportFolderUri(uri: String) {
+        try {
+            context.getSharedPreferences("my_checks_prefs", Context.MODE_PRIVATE)
+                .edit()
+                .putString("saved_export_folder_uri", uri)
+                .apply()
+        } catch (_: Exception) {
+        }
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.EXPORT_FOLDER_URI] = uri
+        }
+    }
+
+    override suspend fun importSettings(settings: UserSettings) {
+        try {
+            context.getSharedPreferences("my_checks_prefs", Context.MODE_PRIVATE)
+                .edit()
+                .putString("saved_theme_mode", settings.themeMode.name)
+                .putString("saved_language", settings.preferredLanguage)
+                .apply()
+        } catch (_: Exception) {
+        }
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.THEME_MODE] = settings.themeMode.name
+            preferences[PreferencesKeys.PREFERRED_LANGUAGE] = settings.preferredLanguage
+            preferences[PreferencesKeys.USER_NAME] = settings.userName
+            preferences[PreferencesKeys.AUDIO_FEEDBACK] = settings.audioFeedback
+            preferences[PreferencesKeys.PDF_HEADER_TITLE] = settings.pdfHeaderTitle
+            preferences[PreferencesKeys.PDF_INCLUDE_CHECKLIST_TITLE] =
+                settings.pdfIncludeChecklistTitle
+            preferences[PreferencesKeys.PDF_INCLUDE_CHECKLIST_DESCRIPTION] =
+                settings.pdfIncludeChecklistDescription
+            preferences[PreferencesKeys.PDF_INCLUDE_DATE] = settings.pdfIncludeDate
+            preferences[PreferencesKeys.PDF_INCLUDE_INSPECTOR] = settings.pdfIncludeInspector
+            preferences[PreferencesKeys.PDF_INCLUDE_STATUS] = settings.pdfIncludeStatus
+            preferences[PreferencesKeys.PDF_INCLUDE_NOTES] = settings.pdfIncludeNotes
+            preferences[PreferencesKeys.INCLUDE_TIMESTAMP] = settings.includeTimestamp
+            preferences[PreferencesKeys.PDF_INCLUDE_PAGE_NUMBER] = settings.pdfIncludePageNumber
+            preferences[PreferencesKeys.INCLUDE_UNANSWERED_QUESTIONS] =
+                settings.includeUnansweredQuestions
+            preferences[PreferencesKeys.PDF_INCLUDE_QUESTION_TITLE] =
+                settings.pdfIncludeQuestionTitle
+            preferences[PreferencesKeys.PDF_INCLUDE_QUESTION_DESCRIPTION] =
+                settings.pdfIncludeQuestionDescription
+            preferences[PreferencesKeys.PDF_INCLUDE_ANSWER_VALUE] = settings.pdfIncludeAnswerValue
+            preferences[PreferencesKeys.INCLUDE_ANSWER_NOTES] = settings.pdfIncludeAnswerNotes
+            preferences[PreferencesKeys.PDF_INCLUDE_ANSWER_PICTURE] =
+                settings.pdfIncludeAnswerPicture
+            preferences[PreferencesKeys.PDF_FOOTER_TEXT] = settings.pdfFooterText
+            preferences[PreferencesKeys.PDF_TEMPLATE_VERSION] = settings.pdfTemplateVersion
+            preferences[PreferencesKeys.PICTURE_SIZE] = settings.pictureSize
+            preferences[PreferencesKeys.PDF_PICTURE_SIZE] = settings.pdfPictureSize
+            preferences[PreferencesKeys.PDF_PICTURE_SIZE_SMALL] = settings.pdfPictureSizeSmall
+            preferences[PreferencesKeys.PDF_PICTURE_SIZE_MEDIUM] = settings.pdfPictureSizeMedium
+            preferences[PreferencesKeys.PDF_PICTURE_SIZE_LARGE] = settings.pdfPictureSizeLarge
+            preferences[PreferencesKeys.SIGNATURE_PATH] = settings.signaturePath
+            preferences[PreferencesKeys.PDF_DEFAULT_LOCATION] = settings.pdfDefaultLocation
+            preferences[PreferencesKeys.PDF_NOTES_BOLD] = settings.pdfNotesBold
+            preferences[PreferencesKeys.LIGHT_CHECKLIST_CARD_COLOR] =
+                settings.lightChecklistCardColor
+            preferences[PreferencesKeys.LIGHT_LOG_CARD_COLOR] = settings.lightLogCardColor
+            preferences[PreferencesKeys.LIGHT_OTHER_CARD_COLOR] = settings.lightOtherCardColor
+            preferences[PreferencesKeys.LIGHT_ACTIVE_BUTTON_COLOR] = settings.lightActiveButtonColor
+            preferences[PreferencesKeys.LIGHT_INACTIVE_BUTTON_COLOR] =
+                settings.lightInactiveButtonColor
+            preferences[PreferencesKeys.DARK_CHECKLIST_CARD_COLOR] = settings.darkChecklistCardColor
+            preferences[PreferencesKeys.DARK_LOG_CARD_COLOR] = settings.darkLogCardColor
+            preferences[PreferencesKeys.DARK_OTHER_CARD_COLOR] = settings.darkOtherCardColor
+            preferences[PreferencesKeys.DARK_ACTIVE_BUTTON_COLOR] = settings.darkActiveButtonColor
+            preferences[PreferencesKeys.DARK_INACTIVE_BUTTON_COLOR] =
+                settings.darkInactiveButtonColor
+            preferences[PreferencesKeys.TEXT_SIZE_SCALE] = settings.textSizeScale
+            preferences[PreferencesKeys.TITLES_BOLD] = settings.titlesBold
+            preferences[PreferencesKeys.TEXTS_BOLD] = settings.textsBold
         }
     }
 }

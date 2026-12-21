@@ -47,7 +47,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -86,7 +85,9 @@ import com.pobvol.mychecks.data.local.ChecklistSubmissionEntity
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.ui.components.ManageDatabaseDialog
+import com.pobvol.mychecks.ui.theme.AppInactiveButton
 import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
+import com.pobvol.mychecks.ui.theme.LocalAppAppearance
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
 import com.pobvol.mychecks.ui.theme.appDeleteButtonColors
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
@@ -113,6 +114,7 @@ fun StartScreen(
     modifier: Modifier = Modifier,
     onOpenSubmissionsWithStatusClick: (String?) -> Unit = { onOpenSubmissionsClick() },
     onOpenSubmissionsForMonthClick: (String) -> Unit = { onOpenSubmissionsClick() },
+    onOpenDisplaySettingsClick: () -> Unit = {},
     onOpenPdfSettingsClick: () -> Unit = {},
     onDismissPdfSettingsDialog: () -> Unit = {},
     onOpenTextBlocksClick: () -> Unit = {},
@@ -190,10 +192,7 @@ fun StartScreen(
                 }
             },
             dismissButton = {
-                TextButton(
-                    onClick = { showImportWarningDialog = false },
-                    shape = RoundedCornerShape(12.dp)
-                ) {
+                AppInactiveButton(onClick = { showImportWarningDialog = false }) {
                     Text(stringResource(R.string.cancel))
                 }
             },
@@ -247,6 +246,13 @@ fun StartScreen(
                             onClick = {
                                 menuExpanded = false
                                 onOpenSettingsClick()
+                            }
+                        )
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.display_settings_title)) },
+                            onClick = {
+                                menuExpanded = false
+                                onOpenDisplaySettingsClick()
                             }
                         )
                         DropdownMenuItem(
@@ -334,7 +340,7 @@ fun StartScreen(
         snackbarHost = { com.pobvol.mychecks.ui.components.CustomSnackbarHost(hostState = snackbarHostState) },
     ) { innerPadding ->
         val textBannerContainerColor = if (isLightTheme) {
-            Color.White.copy(alpha = 0.95f)
+            Color.White
         } else {
             Color(0xFF1E325C).copy(alpha = 0.90f)
         }
@@ -344,7 +350,6 @@ fun StartScreen(
             Color(0xFF8FB3F0).copy(alpha = 0.55f)
         }
         val textBannerContentColor = if (isLightTheme) Color.Black else Color.White
-        val lightCardContainerColor = Color.White.copy(alpha = 0.96f)
         val lightCardBorder = BorderStroke(1.dp, Color(0xFFCBD5E1))
 
         Column(
@@ -357,6 +362,7 @@ fun StartScreen(
         ) {
             Spacer(modifier = Modifier.height(0.1.dp))
 
+            val appearance = LocalAppAppearance.current
             Surface(
                 shape = RoundedCornerShape(12.dp),
                 color = textBannerContainerColor,
@@ -365,7 +371,7 @@ fun StartScreen(
             ) {
                 Text(
                     text = stringResource(R.string.start_description),
-                    fontWeight = FontWeight.Medium,
+                    fontWeight = appearance.textFontWeight,
                     style = MaterialTheme.typography.bodyMedium,
                     color = textBannerContentColor,
                     textAlign = TextAlign.Center,
@@ -380,16 +386,8 @@ fun StartScreen(
                 imageResId = R.drawable.checklist,
                 badgeCount = uiState.checklists.size,
                 badgeLabel = stringResource(R.string.records),
-                containerColor = if (isLightTheme) {
-                    lightCardContainerColor
-                } else {
-                    MaterialTheme.colorScheme.surfaceContainerHigh
-                },
-                contentColor = if (isLightTheme) {
-                    Color.Black
-                } else {
-                    Color.White
-                },
+                containerColor = appearance.checklistCardColor,
+                contentColor = appearance.checklistCardContentColor,
                 border = if (isLightTheme) {
                     lightCardBorder
                 } else {
@@ -500,7 +498,7 @@ fun StartOptionBox(
             // Picture on the Left
             Surface(
                 shape = RoundedCornerShape(16.dp),
-                color = Color.White.copy(alpha = 0.95f),
+                color = Color.White,
                 shadowElevation = 2.dp,
             ) {
                 Box(
@@ -517,6 +515,7 @@ fun StartOptionBox(
             }
 
             // Text on the Right
+            val appearance = LocalAppAppearance.current
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -524,7 +523,7 @@ fun StartOptionBox(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = appearance.titleFontWeight,
                     color = contentColor,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -533,6 +532,7 @@ fun StartOptionBox(
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = appearance.textFontWeight,
                     color = contentColor,
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
@@ -629,18 +629,11 @@ fun LogsByStatusCard(
         ),
     )
 
+    val appearance = LocalAppAppearance.current
     val maxCount = items.maxOfOrNull { it.count }?.coerceAtLeast(1) ?: 1
     val maxBarHeight = 96.dp
-    val containerColor = if (isDark) {
-        MaterialTheme.colorScheme.secondaryContainer
-    } else {
-        Color.White.copy(alpha = 0.96f)
-    }
-    val contentColor = if (isDark) {
-        MaterialTheme.colorScheme.onSecondaryContainer
-    } else {
-        Color.Black
-    }
+    val containerColor = appearance.logCardColor
+    val contentColor = appearance.logCardContentColor
 
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -671,7 +664,7 @@ fun LogsByStatusCard(
             ) {
                 Surface(
                     shape = RoundedCornerShape(16.dp),
-                    color = Color.White.copy(alpha = 0.95f),
+                    color = Color.White,
                     shadowElevation = 2.dp,
                 ) {
                     Image(
@@ -693,7 +686,7 @@ fun LogsByStatusCard(
                         Text(
                             text = stringResource(R.string.logs_by_status),
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = appearance.titleFontWeight,
                             color = contentColor,
                             modifier = Modifier.weight(1f),
                         )
@@ -707,6 +700,7 @@ fun LogsByStatusCard(
                     Text(
                         text = stringResource(R.string.submissions_subtitle),
                         style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = appearance.textFontWeight,
                         color = contentColor,
                         maxLines = 3,
                         overflow = TextOverflow.Ellipsis,
@@ -880,19 +874,12 @@ fun LogsByMonthCard(
     val monthlyItems = remember(submissions, preferredLang) {
         buildMonthlySubmissionItems(submissions, preferredLang)
     }
+    val appearance = LocalAppAppearance.current
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val maxCount = monthlyItems.maxOfOrNull { it.count }?.coerceAtLeast(1) ?: 1
     val maxBarHeight = 96.dp
-    val containerColor = if (isDark) {
-        MaterialTheme.colorScheme.secondaryContainer
-    } else {
-        Color.White.copy(alpha = 0.96f)
-    }
-    val contentColor = if (isDark) {
-        MaterialTheme.colorScheme.onSecondaryContainer
-    } else {
-        Color.Black
-    }
+    val containerColor = appearance.logCardColor
+    val contentColor = appearance.logCardContentColor
     val barColor = MaterialTheme.colorScheme.primary
 
     val scrollState = rememberScrollState()
@@ -938,7 +925,7 @@ fun LogsByMonthCard(
             ) {
                 Surface(
                     shape = RoundedCornerShape(16.dp),
-                    color = Color.White.copy(alpha = 0.95f),
+                    color = Color.White,
                     shadowElevation = 2.dp,
                 ) {
                     Image(
@@ -960,7 +947,7 @@ fun LogsByMonthCard(
                         Text(
                             text = stringResource(R.string.logs_by_month),
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
+                            fontWeight = appearance.titleFontWeight,
                             color = contentColor,
                             modifier = Modifier.weight(1f),
                         )

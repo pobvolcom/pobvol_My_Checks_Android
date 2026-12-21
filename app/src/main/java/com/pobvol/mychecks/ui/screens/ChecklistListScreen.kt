@@ -48,7 +48,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -75,9 +74,10 @@ import com.pobvol.mychecks.ui.components.AddEditChecklistDialog
 import com.pobvol.mychecks.ui.components.ChecklistItem
 import com.pobvol.mychecks.ui.components.CopyChecklistDialog
 import com.pobvol.mychecks.ui.components.DeleteChecklistConfirmationDialog
+import com.pobvol.mychecks.ui.theme.AppInactiveButton
 import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
-import com.pobvol.mychecks.ui.theme.SelectionBlue
+import com.pobvol.mychecks.ui.theme.appFilterChipColors
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -303,13 +303,7 @@ fun ChecklistListScreen(
                                 }
                             },
                             label = { Text(category) },
-                            colors = FilterChipDefaults.filterChipColors(
-                                containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
-                                labelColor = MaterialTheme.colorScheme.onSurface,
-                                selectedContainerColor = SelectionBlue,
-                                selectedLabelColor = Color.White,
-                                selectedLeadingIconColor = Color.White,
-                            ),
+                            colors = appFilterChipColors(),
                             border = FilterChipDefaults.filterChipBorder(
                                 enabled = true,
                                 selected = isSelected,
@@ -385,10 +379,7 @@ fun ChecklistListScreen(
                         }
                     },
                     dismissButton = {
-                        TextButton(
-                            onClick = { isAddCategoryDialogVisible = false },
-                            shape = RoundedCornerShape(12.dp),
-                        ) {
+                        AppInactiveButton(onClick = { isAddCategoryDialogVisible = false }) {
                             Text(stringResource(R.string.cancel))
                         }
                     },

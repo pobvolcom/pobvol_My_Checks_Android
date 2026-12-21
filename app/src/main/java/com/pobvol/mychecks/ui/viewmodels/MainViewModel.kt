@@ -105,6 +105,7 @@ class MainViewModel(
     private val _submissionSortOverride = MutableStateFlow<SubmissionSortSpec?>(null)
 
     private val _isSettingsDialogVisible = MutableStateFlow(false)
+    private val _isDisplaySettingsVisible = MutableStateFlow(false)
     private val _isPdfSettingsVisible = MutableStateFlow(false)
     private val _isSubmissionsOverviewVisible = MutableStateFlow(false)
     private val _isChecklistListVisible = MutableStateFlow(false)
@@ -187,6 +188,7 @@ class MainViewModel(
         _deepLinkPrefilledDate,
         _selectedSubmissionMonth,
         _submissionSortOverride,
+        _isDisplaySettingsVisible,
     ) { flows ->
         @Suppress("UNCHECKED_CAST")
         val checklists = flows[0] as List<ChecklistEntity>
@@ -257,6 +259,7 @@ class MainViewModel(
         val deepLinkPrefilledDate = flows[46] as String
         val selectedMonth = flows[47] as String?
         val submissionSortOverride = flows[48] as SubmissionSortSpec?
+        val isDisplaySettingsVisible = flows[49] as Boolean
 
         val targetLangCode = normalizeLanguage(userSettings.preferredLanguage)
         val effectiveChecklists =
@@ -474,6 +477,7 @@ class MainViewModel(
             isLicenseScreenVisible = isLicenseScreenVisible,
             isManageDatabaseDialogVisible = isManageDbVisible,
             isSettingsDialogVisible = isSettingsDialogVisible,
+            isDisplaySettingsVisible = isDisplaySettingsVisible,
             isPdfSettingsVisible = isPdfSettingsVisible,
             deepLinkPrefilledAnswers = deepLinkPrefilledAnswers,
             deepLinkPrefilledInspector = deepLinkPrefilledInspector,
@@ -594,6 +598,7 @@ class MainViewModel(
     fun closeSubmissionsOverview() {
         _isSubmissionsOverviewVisible.value = false
         _selectedChecklistForSubmissions.value = null
+        _selectedSubmissionStatus.value = null
         _selectedSubmissionMonth.value = null
         _submissionSortOverride.value = null
     }
@@ -774,6 +779,125 @@ class MainViewModel(
 
     fun dismissSettingsDialog() {
         _isSettingsDialogVisible.value = false
+    }
+
+    fun openDisplaySettings() {
+        _isDisplaySettingsVisible.value = true
+    }
+
+    fun closeDisplaySettings() {
+        _isDisplaySettingsVisible.value = false
+    }
+
+    fun updateChecklistCardColor(isDark: Boolean, colorArgb: Long) {
+        viewModelScope.launch { settingsRepository.updateChecklistCardColor(isDark, colorArgb) }
+    }
+
+    fun updateLogCardColor(isDark: Boolean, colorArgb: Long) {
+        viewModelScope.launch { settingsRepository.updateLogCardColor(isDark, colorArgb) }
+    }
+
+    fun updateOtherCardColor(isDark: Boolean, colorArgb: Long) {
+        viewModelScope.launch { settingsRepository.updateOtherCardColor(isDark, colorArgb) }
+    }
+
+    fun updateActiveButtonColor(isDark: Boolean, colorArgb: Long) {
+        viewModelScope.launch { settingsRepository.updateActiveButtonColor(isDark, colorArgb) }
+    }
+
+    fun updateInactiveButtonColor(isDark: Boolean, colorArgb: Long) {
+        viewModelScope.launch { settingsRepository.updateInactiveButtonColor(isDark, colorArgb) }
+    }
+
+    fun updateTextSizeScale(scale: Float) {
+        viewModelScope.launch { settingsRepository.updateTextSizeScale(scale) }
+    }
+
+    fun updateTitlesBold(bold: Boolean) {
+        viewModelScope.launch { settingsRepository.updateTitlesBold(bold) }
+    }
+
+    fun updateTextsBold(bold: Boolean) {
+        viewModelScope.launch { settingsRepository.updateTextsBold(bold) }
+    }
+
+    fun resetDisplaySettings() {
+        viewModelScope.launch { settingsRepository.resetDisplaySettings() }
+    }
+
+    fun updateExportFolderUri(uri: String) {
+        viewModelScope.launch { settingsRepository.updateExportFolderUri(uri) }
+    }
+
+    fun exportAllSettings(c: Context) {
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val currentSettings = settingsRepository.userSettings.first()
+                val result =
+                    com.pobvol.mychecks.util.SettingsExporter.exportSettings(c, currentSettings)
+                _userMessage.value = if (result.success) {
+                    c.getString(
+                        com.pobvol.mychecks.R.string.msg_settings_exported,
+                        result.displayPath
+                    )
+                } else {
+                    c.getString(com.pobvol.mychecks.R.string.msg_settings_export_failed)
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+                _userMessage.value =
+                    c.getString(com.pobvol.mychecks.R.string.msg_settings_export_failed)
+            }
+        }
+    }
+
+    fun importAllSettings(c: Context) {
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val currentSettings = settingsRepository.userSettings.first()
+                val result =
+                    com.pobvol.mychecks.util.SettingsExporter.importSettings(c, currentSettings)
+                when (result.status) {
+                    com.pobvol.mychecks.util.SettingsExporter.ImportStatus.SUCCESS -> {
+                        val imported = result.settings
+                        if (imported != null) {
+                            settingsRepository.importSettings(imported)
+                            _userMessage.value = c.getString(
+                                com.pobvol.mychecks.R.string.msg_settings_imported,
+                                result.displayPath,
+                            )
+                        } else {
+                            _userMessage.value = c.getString(
+                                com.pobvol.mychecks.R.string.msg_settings_import_failed,
+                            )
+                        }
+                    }
+
+                    com.pobvol.mychecks.util.SettingsExporter.ImportStatus.NOT_FOUND -> {
+                        _userMessage.value = c.getString(
+                            com.pobvol.mychecks.R.string.msg_settings_file_not_found,
+                            result.displayPath,
+                        )
+                    }
+
+                    com.pobvol.mychecks.util.SettingsExporter.ImportStatus.INVALID_FORMAT -> {
+                        _userMessage.value = c.getString(
+                            com.pobvol.mychecks.R.string.msg_settings_import_invalid,
+                        )
+                    }
+
+                    com.pobvol.mychecks.util.SettingsExporter.ImportStatus.ERROR -> {
+                        _userMessage.value = c.getString(
+                            com.pobvol.mychecks.R.string.msg_settings_import_failed,
+                        )
+                    }
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+                _userMessage.value =
+                    c.getString(com.pobvol.mychecks.R.string.msg_settings_import_failed)
+            }
+        }
     }
 
     fun openPdfSettings() {
@@ -1699,6 +1823,15 @@ class MainViewModel(
     fun clearAppCache(c: Context) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
+                com.pobvol.mychecks.util.AppStorageManager.clearSubfolderFiles(
+                    c,
+                    com.pobvol.mychecks.util.AppStorageManager.SUBFOLDER_PDF,
+                )
+                com.pobvol.mychecks.util.AppStorageManager.clearSubfolderFiles(
+                    c,
+                    com.pobvol.mychecks.util.AppStorageManager.SUBFOLDER_SQL,
+                )
+
                 val downloadDir = SqlExporter.getPdfRootDir(c)
                 if (downloadDir.exists() && downloadDir.isDirectory) {
                     val pdfDir = SqlExporter.getPdfDir(c)

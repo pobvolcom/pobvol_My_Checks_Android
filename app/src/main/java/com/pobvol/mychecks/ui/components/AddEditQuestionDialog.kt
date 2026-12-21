@@ -27,7 +27,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -47,6 +46,7 @@ import com.pobvol.mychecks.ui.screens.EditableFieldHeaderLabel
 import com.pobvol.mychecks.ui.screens.EditableOutlinedTextField
 import com.pobvol.mychecks.ui.screens.appPrimaryButtonColors
 import com.pobvol.mychecks.ui.screens.getAnswerTypeLabel
+import com.pobvol.mychecks.ui.theme.AppInactiveButton
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 import com.pobvol.mychecks.util.FormulaConfig
@@ -922,10 +922,7 @@ fun AddEditQuestionDialog(
             }
         },
         dismissButton = {
-            TextButton(
-                onClick = onDismiss,
-                shape = RoundedCornerShape(12.dp),
-            ) {
+            AppInactiveButton(onClick = onDismiss) {
                 Text(stringResource(R.string.cancel))
             }
         },

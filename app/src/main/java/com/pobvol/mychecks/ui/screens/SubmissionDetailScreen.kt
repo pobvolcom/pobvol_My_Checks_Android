@@ -39,7 +39,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDatePickerState
@@ -67,6 +66,7 @@ import com.pobvol.mychecks.data.local.ChecklistQuestionEntity
 import com.pobvol.mychecks.data.local.ChecklistSubmissionEntity
 import com.pobvol.mychecks.ui.AnswerInput
 import com.pobvol.mychecks.ui.ChecklistUiState
+import com.pobvol.mychecks.ui.theme.AppInactiveButton
 import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
@@ -457,7 +457,7 @@ fun SubmissionDetailScreen(
                                 modifier = Modifier.darkGoldDialogBorder(RoundedCornerShape(28.dp)),
                                 shape = RoundedCornerShape(28.dp),
                                 confirmButton = {
-                                    TextButton(
+                                    Button(
                                         onClick = {
                                             datePickerState.selectedDateMillis?.let { millis ->
                                                 val calendar =
@@ -470,13 +470,15 @@ fun SubmissionDetailScreen(
                                                 checkDate = formattedDate
                                             }
                                             showDatePicker = false
-                                        }
+                                        },
+                                        colors = appPrimaryButtonColors(),
+                                        shape = RoundedCornerShape(12.dp),
                                     ) {
                                         Text(stringResource(R.string.add))
                                     }
                                 },
                                 dismissButton = {
-                                    TextButton(onClick = { showDatePicker = false }) {
+                                    AppInactiveButton(onClick = { showDatePicker = false }) {
                                         Text(stringResource(R.string.cancel))
                                     }
                                 }

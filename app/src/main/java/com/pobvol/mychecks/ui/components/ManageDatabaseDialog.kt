@@ -18,13 +18,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,6 +35,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.pobvol.mychecks.R
+import com.pobvol.mychecks.ui.theme.AppInactiveButton
+import com.pobvol.mychecks.ui.theme.appActiveButtonColors
 import com.pobvol.mychecks.ui.theme.appDeleteButtonColors
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorderStroke
@@ -68,16 +68,14 @@ fun ManageDatabaseDialog(
                         showImportWarning = false
                         onImportDbClick()
                     },
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(12.dp),
+                    colors = appDeleteButtonColors(),
                 ) {
                     Text(stringResource(android.R.string.ok))
                 }
             },
             dismissButton = {
-                TextButton(
-                    onClick = { showImportWarning = false },
-                    shape = RoundedCornerShape(12.dp)
-                ) {
+                AppInactiveButton(onClick = { showImportWarning = false }) {
                     Text(stringResource(R.string.cancel))
                 }
             },
@@ -102,16 +100,14 @@ fun ManageDatabaseDialog(
                         showDemoWarning = false
                         onLoadDemoClick()
                     },
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(12.dp),
+                    colors = appDeleteButtonColors(),
                 ) {
                     Text(stringResource(android.R.string.ok))
                 }
             },
             dismissButton = {
-                TextButton(
-                    onClick = { showDemoWarning = false },
-                    shape = RoundedCornerShape(12.dp)
-                ) {
+                AppInactiveButton(onClick = { showDemoWarning = false }) {
                     Text(stringResource(R.string.cancel))
                 }
             },
@@ -143,10 +139,7 @@ fun ManageDatabaseDialog(
                 }
             },
             dismissButton = {
-                TextButton(
-                    onClick = { showResetWarning = false },
-                    shape = RoundedCornerShape(12.dp)
-                ) {
+                AppInactiveButton(onClick = { showResetWarning = false }) {
                     Text(stringResource(R.string.cancel))
                 }
             },
@@ -178,10 +171,7 @@ fun ManageDatabaseDialog(
                 }
             },
             dismissButton = {
-                TextButton(
-                    onClick = { showCacheWarning = false },
-                    shape = RoundedCornerShape(12.dp)
-                ) {
+                AppInactiveButton(onClick = { showCacheWarning = false }) {
                     Text(stringResource(R.string.cancel))
                 }
             },
@@ -239,6 +229,7 @@ fun ManageDatabaseDialog(
                         onDismissRequest()
                         onExportDbClick()
                     },
+                    colors = appActiveButtonColors(),
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
@@ -250,12 +241,9 @@ fun ManageDatabaseDialog(
                     onClick = {
                         showImportWarning = true
                     },
+                    colors = appDeleteButtonColors(),
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.errorContainer,
-                        contentColor = MaterialTheme.colorScheme.onErrorContainer
-                    )
                 ) {
                     Text(stringResource(R.string.menu_import_db))
                 }
@@ -265,12 +253,9 @@ fun ManageDatabaseDialog(
                     onClick = {
                         showDemoWarning = true
                     },
+                    colors = appDeleteButtonColors(),
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.errorContainer,
-                        contentColor = MaterialTheme.colorScheme.onErrorContainer
-                    )
                 ) {
                     Text(stringResource(R.string.load_demo_data))
                 }
@@ -280,12 +265,9 @@ fun ManageDatabaseDialog(
                     onClick = {
                         showResetWarning = true
                     },
+                    colors = appDeleteButtonColors(),
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.errorContainer,
-                        contentColor = MaterialTheme.colorScheme.onErrorContainer
-                    )
                 ) {
                     Text(stringResource(R.string.menu_reset_database))
                 }
@@ -295,12 +277,9 @@ fun ManageDatabaseDialog(
                     onClick = {
                         showCacheWarning = true
                     },
+                    colors = appDeleteButtonColors(),
                     shape = RoundedCornerShape(12.dp),
                     modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = MaterialTheme.colorScheme.errorContainer,
-                        contentColor = MaterialTheme.colorScheme.onErrorContainer
-                    )
                 ) {
                     Text(stringResource(R.string.menu_clear_cache))
                 }
@@ -311,7 +290,7 @@ fun ManageDatabaseDialog(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.End,
                 ) {
-                    TextButton(onClick = onDismissRequest) {
+                    AppInactiveButton(onClick = onDismissRequest) {
                         Text(stringResource(R.string.close))
                     }
                 }

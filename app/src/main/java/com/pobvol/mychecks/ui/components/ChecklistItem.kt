@@ -33,7 +33,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -41,6 +40,7 @@ import androidx.compose.ui.unit.sp
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.ChecklistEntity
 import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
+import com.pobvol.mychecks.ui.theme.LocalAppAppearance
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -58,13 +58,18 @@ fun ChecklistItem(
     onCopyClick: (ChecklistEntity) -> Unit = {},
     onChartClick: (ChecklistEntity) -> Unit = {},
 ) {
+    val appearance = LocalAppAppearance.current
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val cardBorder = if (isDark) {
         BorderStroke(1.dp, DarkCardBorderGold)
     } else {
         BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
     }
-    val titleColor = if (isDark) Color.White else Color(0xFF5E35B1)
+    val titleColor = if (!isDark && appearance.checklistCardColor == Color.White) {
+        Color(0xFF5E35B1)
+    } else {
+        appearance.checklistCardContentColor
+    }
     val iconTint = MaterialTheme.colorScheme.primary
 
     Card(
@@ -73,8 +78,8 @@ fun ChecklistItem(
             .clickable { onSelectChecklist(checklist) },
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-            contentColor = MaterialTheme.colorScheme.onSurface,
+            containerColor = appearance.checklistCardColor,
+            contentColor = appearance.checklistCardContentColor,
         ),
         border = cardBorder,
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
@@ -92,10 +97,10 @@ fun ChecklistItem(
                 Text(
                     text = checklist.title,
                     style = MaterialTheme.typography.titleLarge.copy(
-                        fontSize = 20.sp,
-                        lineHeight = 26.sp,
+                        fontSize = 20.sp * appearance.textSizeScale,
+                        lineHeight = 26.sp * appearance.textSizeScale,
                     ),
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = appearance.titleFontWeight,
                     color = titleColor,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -129,7 +134,8 @@ fun ChecklistItem(
                 Text(
                     text = checklist.description,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = appearance.textFontWeight,
+                    color = appearance.checklistCardContentColor,
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(top = 4.dp),

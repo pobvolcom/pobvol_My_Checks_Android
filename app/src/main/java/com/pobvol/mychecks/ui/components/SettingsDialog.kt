@@ -29,7 +29,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -50,6 +49,7 @@ import com.pobvol.mychecks.data.local.LanguageEntity
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.data.repository.UserSettings
 import com.pobvol.mychecks.ui.screens.EditableOutlinedTextField
+import com.pobvol.mychecks.ui.theme.AppInactiveButton
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
 import com.pobvol.mychecks.ui.theme.appFilterChipColors
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorderStroke
@@ -322,7 +322,7 @@ fun SettingsDialog(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.End,
                 ) {
-                    TextButton(onClick = onDismissRequest) {
+                    AppInactiveButton(onClick = onDismissRequest) {
                         Text(stringResource(R.string.close))
                     }
                 }

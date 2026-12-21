@@ -65,7 +65,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -97,9 +96,10 @@ import com.pobvol.mychecks.data.local.ChecklistQuestionEntity
 import com.pobvol.mychecks.data.local.ChecklistSubmissionEntity
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.ChecklistUiState
+import com.pobvol.mychecks.ui.theme.AppInactiveButton
 import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
+import com.pobvol.mychecks.ui.theme.LocalAppAppearance
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
-import com.pobvol.mychecks.ui.theme.SelectionBlue
 import com.pobvol.mychecks.ui.theme.appDeleteButtonColors
 import com.pobvol.mychecks.ui.theme.appFilterChipColors
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
@@ -212,19 +212,13 @@ fun SubmissionsOverviewScreen(
     } else {
         MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
     }
-    val chipColors = FilterChipDefaults.filterChipColors(
-        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
-        labelColor = MaterialTheme.colorScheme.onSurface,
-        iconColor = MaterialTheme.colorScheme.onSurface,
-        selectedContainerColor = SelectionBlue,
-        selectedLabelColor = Color.White,
-        selectedLeadingIconColor = Color.White,
-    )
+    val appearance = LocalAppAppearance.current
+    val chipColors = appFilterChipColors()
     val assistChipColors = AssistChipDefaults.assistChipColors(
-        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
-        labelColor = MaterialTheme.colorScheme.onSurface,
-        leadingIconContentColor = MaterialTheme.colorScheme.onSurface,
-        trailingIconContentColor = MaterialTheme.colorScheme.onSurface,
+        containerColor = appearance.inactiveButtonColor,
+        labelColor = appearance.inactiveButtonContentColor,
+        leadingIconContentColor = appearance.inactiveButtonContentColor,
+        trailingIconContentColor = appearance.inactiveButtonContentColor,
     )
 
     Box(modifier = modifier.fillMaxSize()) {
@@ -848,11 +842,14 @@ fun SubmissionItem(
     onSignPdfClick: () -> Unit = {},
     onExportSqlClick: () -> Unit = {},
 ) {
+    val appearance = LocalAppAppearance.current
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    val cardContainerColor = appearance.logCardColor
+    val cardContentColor = appearance.logCardContentColor
     val cardBorder = if (isDark) {
         BorderStroke(1.dp, DarkCardBorderGold)
     } else {
-        BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
+        BorderStroke(1.dp, Color(0xFFCBD5E1))
     }
     Card(
         modifier = modifier
@@ -860,8 +857,8 @@ fun SubmissionItem(
             .clickable { onEditClick() },
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.secondaryContainer,
-            contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
+            containerColor = cardContainerColor,
+            contentColor = cardContentColor,
         ),
         border = cardBorder,
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
@@ -892,27 +889,27 @@ fun SubmissionItem(
                         Icon(
                             imageVector = Icons.Rounded.Schedule,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f),
+                            tint = cardContentColor.copy(alpha = 0.7f),
                             modifier = Modifier.size(18.dp),
                         )
                         Text(
                             text = DateUtil.formatDateByLanguage(submission.date, preferredLang),
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            fontWeight = appearance.titleFontWeight,
+                            color = cardContentColor,
                             maxLines = 1,
                         )
                         Text(
                             text = "/",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.5f),
+                            color = cardContentColor.copy(alpha = 0.5f),
                         )
                         Text(
                             text = checklistTitle,
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            color = cardContentColor,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f),
@@ -937,7 +934,7 @@ fun SubmissionItem(
                             Icon(
                                 imageVector = Icons.Rounded.Schedule,
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.7f),
+                                tint = cardContentColor.copy(alpha = 0.7f),
                                 modifier = Modifier.size(16.dp),
                             )
                             Text(
@@ -947,7 +944,7 @@ fun SubmissionItem(
                                 ),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSecondaryContainer,
+                                color = cardContentColor,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
@@ -967,7 +964,7 @@ fun SubmissionItem(
                         text = checklistTitle,
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        color = cardContentColor,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier
@@ -981,7 +978,7 @@ fun SubmissionItem(
                     Text(
                         text = submission.notes,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        color = cardContentColor,
                         fontWeight = FontWeight.Normal,
                         maxLines = 3,
                         overflow = TextOverflow.Ellipsis,
@@ -1029,7 +1026,7 @@ fun SubmissionItem(
                         Icon(
                             imageVector = Icons.Rounded.Edit,
                             contentDescription = stringResource(R.string.edit_submission),
-                            tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                            tint = cardContentColor,
                             modifier = Modifier.size(28.dp)
                         )
                     }
@@ -1061,7 +1058,7 @@ fun SubmissionItem(
                             Icon(
                                 imageVector = Icons.Rounded.PictureAsPdf,
                                 contentDescription = stringResource(R.string.pdf_report),
-                                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                tint = cardContentColor,
                                 modifier = Modifier.size(28.dp)
                             )
                         }
@@ -1112,10 +1109,7 @@ fun DeleteSubmissionConfirmationDialog(
             }
         },
         dismissButton = {
-            TextButton(
-                onClick = onDismiss,
-                shape = RoundedCornerShape(12.dp),
-            ) {
+            AppInactiveButton(onClick = onDismiss) {
                 Text(stringResource(R.string.cancel))
             }
         },
@@ -1255,7 +1249,7 @@ private fun SubmissionSortDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            AppInactiveButton(onClick = onDismiss) {
                 Text(stringResource(R.string.cancel))
             }
         },
@@ -1270,11 +1264,12 @@ private fun SortOptionRow(
     selected: Boolean,
     onClick: () -> Unit,
 ) {
+    val appearance = LocalAppAppearance.current
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(8.dp))
-            .background(if (selected) SelectionBlue else Color.Transparent)
+            .background(if (selected) appearance.activeButtonColor else Color.Transparent)
             .clickable(onClick = onClick)
             .padding(horizontal = 4.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -1284,8 +1279,8 @@ private fun SortOptionRow(
             onClick = onClick,
             colors = if (selected) {
                 RadioButtonDefaults.colors(
-                    selectedColor = Color.White,
-                    unselectedColor = Color.White,
+                    selectedColor = appearance.activeButtonContentColor,
+                    unselectedColor = appearance.activeButtonContentColor,
                 )
             } else {
                 RadioButtonDefaults.colors()
@@ -1296,8 +1291,8 @@ private fun SortOptionRow(
             Text(
                 text = title,
                 style = MaterialTheme.typography.bodyMedium,
-                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                color = if (selected) Color.White else Color.Unspecified,
+                fontWeight = if (selected) FontWeight.SemiBold else appearance.textFontWeight,
+                color = if (selected) appearance.activeButtonContentColor else Color.Unspecified,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
@@ -1306,7 +1301,7 @@ private fun SortOptionRow(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
                     color = if (selected) {
-                        Color.White.copy(alpha = 0.85f)
+                        appearance.activeButtonContentColor.copy(alpha = 0.85f)
                     } else {
                         MaterialTheme.colorScheme.onSurfaceVariant
                     },

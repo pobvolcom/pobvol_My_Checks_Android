@@ -19,6 +19,7 @@ import android.graphics.RectF
 import android.graphics.Typeface
 import android.graphics.pdf.PdfDocument
 import android.graphics.pdf.PdfRenderer
+import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.os.ParcelFileDescriptor
@@ -49,6 +50,18 @@ object PdfExporter {
     fun getPictureFile(context: Context, imagePath: String?): File? {
         if (imagePath.isNullOrBlank()) return null
 
+        // 0. Check confirmed SAF export folder first
+        AppStorageManager.materializeToCacheFile(
+            context,
+            AppStorageManager.SUBFOLDER_PICTURES,
+            imagePath,
+        )?.let { return it }
+        AppStorageManager.materializeToCacheFile(
+            context,
+            AppStorageManager.SUBFOLDER_SQL,
+            imagePath,
+        )?.let { return it }
+
         // 1. Check primary pictures directory: /download/pobvolMyChecks/pictures
         val picturesDir = SqlExporter.getPicturesDir(context)
         val primaryFile = File(picturesDir, imagePath)
@@ -78,6 +91,18 @@ object PdfExporter {
 
     fun getDocumentFile(context: Context, documentPath: String?): File? {
         if (documentPath.isNullOrBlank()) return null
+
+        // 0. Check confirmed SAF export folder first
+        AppStorageManager.materializeToCacheFile(
+            context,
+            AppStorageManager.SUBFOLDER_DOCUMENTS,
+            documentPath,
+        )?.let { return it }
+        AppStorageManager.materializeToCacheFile(
+            context,
+            AppStorageManager.SUBFOLDER_SQL,
+            documentPath,
+        )?.let { return it }
 
         // 1. Check primary documents directory: /download/pobvolMyChecks/documents
         val documentsDir = SqlExporter.getDocumentsDir(context)
@@ -1450,6 +1475,12 @@ object PdfExporter {
 
     fun getSubmissionPdfFile(context: Context, submissionId: String): File? {
         val fileName = "Submission_${submissionId}_Report.pdf"
+        AppStorageManager.materializeToCacheFile(
+            context,
+            AppStorageManager.SUBFOLDER_PDF,
+            fileName,
+        )?.let { return it }
+
         val dir = SqlExporter.getPdfDir(context)
         val file = File(dir, fileName)
         if (file.exists() && file.length() > 0) {
@@ -1586,6 +1617,7 @@ object PdfExporter {
             settings
         )
         val fileName = "Submission_${submission.id}_Report.pdf"
+        val duplicatePrefix = "Submission_${submission.id}_Report ("
         val subFolderPath = "pobvolMyChecks/pdf"
 
         try {
@@ -1593,52 +1625,104 @@ object PdfExporter {
             pdfDocument.writeTo(baos)
             val pdfBytes = baos.toByteArray()
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                val resolver = context.contentResolver
-                val relativePath = "${Environment.DIRECTORY_DOWNLOADS}/$subFolderPath"
+            // 1. Prefer confirmed SAF folder (full overwrite-in-place & duplicate cleanup)
+            val safUri = AppStorageManager.writeFile(
+                context = context,
+                subFolder = AppStorageManager.SUBFOLDER_PDF,
+                fileName = fileName,
+                mimeType = "application/pdf",
+                bytes = pdfBytes,
+                cleanDuplicatePredicate = { name ->
+                    name.startsWith(duplicatePrefix, ignoreCase = true) &&
+                            name.endsWith(".pdf", ignoreCase = true)
+                },
+            )
 
-                val projection = arrayOf(MediaStore.MediaColumns._ID)
-                val selection = "${MediaStore.MediaColumns.DISPLAY_NAME} = ?"
-                val selectionArgs = arrayOf(fileName)
+            if (safUri == null) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                    val resolver = context.contentResolver
+                    val relativePath = "${Environment.DIRECTORY_DOWNLOADS}/$subFolderPath"
 
-                resolver.query(
-                    MediaStore.Downloads.EXTERNAL_CONTENT_URI,
-                    projection,
-                    selection,
-                    selectionArgs,
-                    null
-                )?.use { queryCursor ->
-                    while (queryCursor.moveToNext()) {
-                        val idColumn =
-                            queryCursor.getColumnIndexOrThrow(MediaStore.MediaColumns._ID)
-                        val id = queryCursor.getLong(idColumn)
-                        val existingUri = ContentUris.withAppendedId(
-                            MediaStore.Downloads.EXTERNAL_CONTENT_URI,
-                            id
-                        )
-                        try {
-                            resolver.delete(existingUri, null, null)
-                        } catch (_: Exception) {
+                    val projection = arrayOf(
+                        MediaStore.MediaColumns._ID,
+                        MediaStore.MediaColumns.DISPLAY_NAME,
+                    )
+                    val selection =
+                        "(${MediaStore.MediaColumns.DISPLAY_NAME} = ? OR ${MediaStore.MediaColumns.DISPLAY_NAME} LIKE ?) AND ${MediaStore.MediaColumns.RELATIVE_PATH} LIKE ?"
+                    val selectionArgs = arrayOf(fileName, "$duplicatePrefix%.pdf", "$relativePath%")
+
+                    var existingExactUri: Uri? = null
+                    resolver.query(
+                        MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+                        projection,
+                        selection,
+                        selectionArgs,
+                        null
+                    )?.use { queryCursor ->
+                        val idCol = queryCursor.getColumnIndexOrThrow(MediaStore.MediaColumns._ID)
+                        val nameCol =
+                            queryCursor.getColumnIndexOrThrow(MediaStore.MediaColumns.DISPLAY_NAME)
+                        while (queryCursor.moveToNext()) {
+                            val id = queryCursor.getLong(idCol)
+                            val name = queryCursor.getString(nameCol)
+                            val rowUri = ContentUris.withAppendedId(
+                                MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+                                id
+                            )
+                            if (name.equals(
+                                    fileName,
+                                    ignoreCase = true
+                                ) && existingExactUri == null
+                            ) {
+                                existingExactUri = rowUri
+                            } else {
+                                try {
+                                    resolver.delete(rowUri, null, null)
+                                } catch (_: Exception) {
+                                }
+                            }
                         }
                     }
-                }
 
-                val contentValues = ContentValues().apply {
-                    put(MediaStore.MediaColumns.DISPLAY_NAME, fileName)
-                    put(MediaStore.MediaColumns.MIME_TYPE, "application/pdf")
-                    put(MediaStore.MediaColumns.RELATIVE_PATH, relativePath)
-                }
-                val uri = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, contentValues)
-                if (uri != null) {
-                    resolver.openOutputStream(uri)?.use { fos ->
-                        fos.write(pdfBytes)
+                    val overwrittenInPlace = existingExactUri?.let { uri ->
+                        try {
+                            resolver.openOutputStream(uri, "wt")?.use { fos ->
+                                fos.write(pdfBytes)
+                                fos.flush()
+                                true
+                            } ?: false
+                        } catch (_: Exception) {
+                            try {
+                                resolver.delete(uri, null, null)
+                            } catch (_: Exception) {
+                            }
+                            false
+                        }
+                    } ?: false
+
+                    if (!overwrittenInPlace) {
+                        val contentValues = ContentValues().apply {
+                            put(MediaStore.MediaColumns.DISPLAY_NAME, fileName)
+                            put(MediaStore.MediaColumns.MIME_TYPE, "application/pdf")
+                            put(MediaStore.MediaColumns.RELATIVE_PATH, relativePath)
+                        }
+                        val uri =
+                            resolver.insert(
+                                MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+                                contentValues
+                            )
+                        if (uri != null) {
+                            resolver.openOutputStream(uri)?.use { fos ->
+                                fos.write(pdfBytes)
+                            }
+                        }
                     }
+                } else {
+                    val dir = SqlExporter.getPdfDir(context)
+                    if (!dir.exists()) dir.mkdirs()
+                    val file = File(dir, fileName)
+                    file.writeBytes(pdfBytes)
                 }
-            } else {
-                val dir = SqlExporter.getPdfDir(context)
-                if (!dir.exists()) dir.mkdirs()
-                val file = File(dir, fileName)
-                file.writeBytes(pdfBytes)
             }
         } catch (e: Exception) {
             e.printStackTrace()
@@ -1651,7 +1735,14 @@ object PdfExporter {
         fileName: String,
         pdfBytes: ByteArray,
     ): Boolean {
-        return try {
+        val safUri = AppStorageManager.writeFile(
+            context = context,
+            subFolder = AppStorageManager.SUBFOLDER_PDF,
+            fileName = fileName,
+            mimeType = "application/pdf",
+            bytes = pdfBytes,
+        )
+        return safUri != null || try {
             val dir = SqlExporter.getPdfDir(context)
             if (!dir.exists()) dir.mkdirs()
             val file = File(dir, fileName)
@@ -1709,12 +1800,25 @@ object PdfExporter {
         submissionIds: Collection<String>,
     ): Set<String> {
         val found = mutableSetOf<String>()
+        val safFileNames =
+            AppStorageManager.listFileNamesInSubfolder(context, AppStorageManager.SUBFOLDER_PDF)
+        if (safFileNames != null) {
+            submissionIds.forEach { id ->
+                if ("Submission_${id}_Report.pdf" in safFileNames) {
+                    found.add(id)
+                }
+            }
+        }
+
         val dir = SqlExporter.getPdfDir(context)
-        if (!dir.exists() || !dir.isDirectory) return found
-        submissionIds.forEach { id ->
-            val file = File(dir, "Submission_${id}_Report.pdf")
-            if (file.exists() && file.length() > 0) {
-                found.add(id)
+        if (dir.exists() && dir.isDirectory) {
+            submissionIds.forEach { id ->
+                if (id !in found) {
+                    val file = File(dir, "Submission_${id}_Report.pdf")
+                    if (file.exists() && file.length() > 0) {
+                        found.add(id)
+                    }
+                }
             }
         }
         return found

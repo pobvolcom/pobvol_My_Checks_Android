@@ -45,7 +45,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -74,6 +73,7 @@ import com.pobvol.mychecks.R
 import com.pobvol.mychecks.ui.screens.EditableFieldHeaderLabel
 import com.pobvol.mychecks.ui.screens.EditableFieldTrailingIconButton
 import com.pobvol.mychecks.ui.screens.EditableOutlinedTextField
+import com.pobvol.mychecks.ui.theme.AppInactiveButton
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 import com.pobvol.mychecks.util.UrlUtil
 import java.util.concurrent.Executors
@@ -521,10 +521,7 @@ fun QrCodeScannerDialog(
             }
         },
         dismissButton = {
-            TextButton(
-                onClick = onDismiss,
-                shape = RoundedCornerShape(12.dp),
-            ) {
+            AppInactiveButton(onClick = onDismiss) {
                 Text(stringResource(R.string.cancel))
             }
         },

@@ -294,11 +294,7 @@ fun ChecklistChartScreen(
         BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
     }
     val cardElevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-    val filterChipColors = appFilterChipColors(
-        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
-        labelColor = MaterialTheme.colorScheme.onSurface,
-        iconColor = MaterialTheme.colorScheme.onSurface,
-    )
+    val filterChipColors = appFilterChipColors()
     val chipUnselectedBorderColor = if (isDarkTheme) {
         Color.White.copy(alpha = 0.45f)
     } else {

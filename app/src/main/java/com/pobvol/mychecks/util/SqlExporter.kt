@@ -107,6 +107,21 @@ object SqlExporter {
         fileBytes: ByteArray,
         subFolder: String = "pobvolMyChecks/sql"
     ) {
+        val baseName = fileName.removeSuffix(".sql").removeSuffix(".sha256")
+        val safSubFolder =
+            subFolder.substringAfterLast('/').ifBlank { AppStorageManager.SUBFOLDER_SQL }
+        val safUri = AppStorageManager.writeFile(
+            context = context,
+            subFolder = safSubFolder,
+            fileName = fileName,
+            mimeType = "application/octet-stream",
+            bytes = fileBytes,
+            cleanDuplicatePredicate = { name ->
+                name.startsWith(baseName) && (name.endsWith(".txt") || name.contains("("))
+            },
+        )
+        if (safUri != null) return
+
         val dir = File(
             Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
             subFolder
@@ -121,7 +136,6 @@ object SqlExporter {
             }
         }
 
-        val baseName = fileName.removeSuffix(".sql").removeSuffix(".sha256")
         dir.listFiles()?.forEach { f ->
             if (f.name.startsWith(baseName) && (f.name.endsWith(".txt") || f.name.contains("("))) {
                 try {
@@ -186,8 +200,11 @@ object SqlExporter {
             writeSqlFileToStorage(context, fileName, sqlBytes, "pobvolMyChecks/sql")
             createSha256ChecksumFile(context, fileName, sqlBytes)
 
-            val sqlDir = getSqlDir(context)
-            val file = File(sqlDir, fileName)
+            val file = AppStorageManager.materializeToCacheFile(
+                context,
+                AppStorageManager.SUBFOLDER_SQL,
+                fileName,
+            ) ?: File(getSqlDir(context), fileName)
             val authority = "${context.packageName}.fileprovider"
             fileUri = FileProvider.getUriForFile(context, authority, file)
 
@@ -343,6 +360,24 @@ object SqlExporter {
                 context.contentResolver.openInputStream(sourceUri)?.use { it.readBytes() }
                     ?: return null
 
+            val safPicUri = AppStorageManager.writeFile(
+                context = context,
+                subFolder = AppStorageManager.SUBFOLDER_PICTURES,
+                fileName = fileName,
+                mimeType = "image/jpeg",
+                bytes = picBytes,
+            )
+            val safSqlUri = AppStorageManager.writeFile(
+                context = context,
+                subFolder = AppStorageManager.SUBFOLDER_SQL,
+                fileName = fileName,
+                mimeType = "image/jpeg",
+                bytes = picBytes,
+            )
+            if (safPicUri != null || safSqlUri != null) {
+                return fileName
+            }
+
             // 1. Save primary copy in /download/pobvolMyChecks/pictures
             val picturesDir = getPicturesDir(context)
             val primaryFile = File(picturesDir, fileName)
@@ -372,6 +407,24 @@ object SqlExporter {
                 context.contentResolver.openInputStream(sourceUri)?.use { it.readBytes() }
                     ?: return null
             if (docBytes.isEmpty()) return null
+
+            val safDocUri = AppStorageManager.writeFile(
+                context = context,
+                subFolder = AppStorageManager.SUBFOLDER_DOCUMENTS,
+                fileName = fileName,
+                mimeType = "application/pdf",
+                bytes = docBytes,
+            )
+            val safSqlUri = AppStorageManager.writeFile(
+                context = context,
+                subFolder = AppStorageManager.SUBFOLDER_SQL,
+                fileName = fileName,
+                mimeType = "application/pdf",
+                bytes = docBytes,
+            )
+            if (safDocUri != null || safSqlUri != null) {
+                return fileName
+            }
 
             // 1. Save primary copy in /download/pobvolMyChecks/documents
             val documentsDir = getDocumentsDir(context)
@@ -409,8 +462,17 @@ object SqlExporter {
                 SimpleDateFormat("yyyy-MM-dd-HHmmss", Locale.getDefault()).format(Date())
             val fileName = "$timeStamp-mychecks-dbbackup.sqlite3"
             val dbBytes = dbFile.readBytes()
-            val backupDir = getDbBackupDir(context)
 
+            val safBackupUri = AppStorageManager.writeFile(
+                context = context,
+                subFolder = AppStorageManager.SUBFOLDER_DB_BACKUP,
+                fileName = fileName,
+                mimeType = "application/octet-stream",
+                bytes = dbBytes,
+            )
+            if (safBackupUri != null) return true
+
+            val backupDir = getDbBackupDir(context)
             val targetFile = File(backupDir, fileName)
             targetFile.writeBytes(dbBytes)
             return true
@@ -424,6 +486,8 @@ object SqlExporter {
         try {
             val dbFile = context.getDatabasePath("mychecksdb.sqlite3")
             val backupFiles = mutableListOf<File>()
+
+            AppStorageManager.findLatestBackupToCache(context)?.let { backupFiles.add(it) }
 
             val dbBackupDir = getDbBackupDir(context)
             if (dbBackupDir.exists()) {

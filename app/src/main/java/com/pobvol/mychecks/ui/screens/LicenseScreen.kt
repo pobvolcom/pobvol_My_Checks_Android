@@ -19,7 +19,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Gavel
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -34,14 +33,14 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.ui.ChecklistUiState
-import com.pobvol.mychecks.ui.theme.SelectionBlue
+import com.pobvol.mychecks.ui.theme.appActiveButtonColors
+import com.pobvol.mychecks.ui.theme.appInactiveButtonColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -107,10 +106,7 @@ fun LicenseScreen(
                     if (isSelected) {
                         Button(
                             onClick = { onLanguageSelected(code) },
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = SelectionBlue,
-                                contentColor = Color.White,
-                            ),
+                            colors = appActiveButtonColors(),
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.weight(1f),
                             contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp)
@@ -126,6 +122,7 @@ fun LicenseScreen(
                     } else {
                         OutlinedButton(
                             onClick = { onLanguageSelected(code) },
+                            colors = appInactiveButtonColors(),
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.weight(1f),
                             contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp)

@@ -28,7 +28,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -53,6 +52,7 @@ import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.repository.UserSettings
 import com.pobvol.mychecks.ui.screens.EditableFieldHeaderLabel
 import com.pobvol.mychecks.ui.screens.EditableOutlinedTextField
+import com.pobvol.mychecks.ui.theme.AppInactiveButton
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorderStroke
 import com.pobvol.mychecks.util.PdfExporter
 import kotlinx.coroutines.Dispatchers
@@ -440,7 +440,7 @@ fun PdfSettingsDialog(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.End,
                 ) {
-                    TextButton(onClick = onDismissRequest) {
+                    AppInactiveButton(onClick = onDismissRequest) {
                         Text(stringResource(R.string.close))
                     }
                 }

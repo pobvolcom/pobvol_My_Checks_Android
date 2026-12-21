@@ -267,7 +267,7 @@ fun QuestionItem(
                 Text(
                     text = titleDisplay,
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = com.pobvol.mychecks.ui.theme.LocalAppAppearance.current.titleFontWeight,
                     modifier = Modifier.weight(1f),
                 )
             }

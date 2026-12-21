@@ -25,7 +25,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -49,6 +48,7 @@ import androidx.compose.ui.unit.toSize
 import androidx.core.graphics.createBitmap
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.ui.screens.appPrimaryButtonColors
+import com.pobvol.mychecks.ui.theme.AppInactiveButton
 import com.pobvol.mychecks.ui.theme.appDeleteButtonColors
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 import java.io.File
@@ -214,10 +214,7 @@ fun SignatureCaptureDialog(
                 ) {
                     Text(stringResource(R.string.clear))
                 }
-                TextButton(
-                    onClick = onDismiss,
-                    shape = RoundedCornerShape(12.dp),
-                ) {
+                AppInactiveButton(onClick = onDismiss) {
                     Text(stringResource(R.string.cancel))
                 }
             }

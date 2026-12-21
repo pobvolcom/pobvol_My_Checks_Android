@@ -64,7 +64,6 @@ import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonColors
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -125,7 +124,6 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -143,6 +141,7 @@ import com.pobvol.mychecks.data.local.TextBlockEntity
 import com.pobvol.mychecks.ui.AnswerInput
 import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.ui.components.QrCodeScannerDialog
+import com.pobvol.mychecks.ui.theme.AppInactiveButton
 import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
 import com.pobvol.mychecks.ui.theme.SelectionBlue
@@ -169,10 +168,8 @@ private val EditableFieldIconContent = Color.White
 internal val EditableFieldShape = RoundedCornerShape(4.dp)
 
 @Composable
-internal fun appPrimaryButtonColors(): ButtonColors = ButtonDefaults.buttonColors(
-    containerColor = EditableFieldIconBackground,
-    contentColor = EditableFieldIconContent,
-)
+internal fun appPrimaryButtonColors(): ButtonColors =
+    com.pobvol.mychecks.ui.theme.appActiveButtonColors()
 
 @Composable
 internal fun checklistEditableFieldTextStyle(): TextStyle =
@@ -958,7 +955,7 @@ fun FillChecklistScreen(
                                 modifier = Modifier.darkGoldDialogBorder(RoundedCornerShape(28.dp)),
                                 shape = RoundedCornerShape(28.dp),
                                 confirmButton = {
-                                    TextButton(
+                                    Button(
                                         onClick = {
                                             datePickerState.selectedDateMillis?.let { millis ->
                                                 val calendar =
@@ -971,13 +968,15 @@ fun FillChecklistScreen(
                                                 checkDate = formattedDate
                                             }
                                             showDatePicker = false
-                                        }
+                                        },
+                                        colors = appPrimaryButtonColors(),
+                                        shape = RoundedCornerShape(12.dp),
                                     ) {
                                         Text(stringResource(R.string.add))
                                     }
                                 },
                                 dismissButton = {
-                                    TextButton(onClick = { showDatePicker = false }) {
+                                    AppInactiveButton(onClick = { showDatePicker = false }) {
                                         Text(stringResource(R.string.cancel))
                                     }
                                 }
@@ -1571,7 +1570,7 @@ fun AnswerQuestionItem(
                             modifier = Modifier.darkGoldDialogBorder(RoundedCornerShape(28.dp)),
                             shape = RoundedCornerShape(28.dp),
                             confirmButton = {
-                                TextButton(
+                                Button(
                                     onClick = {
                                         val selectedMillis =
                                             datePickerState.selectedDateMillis ?: initialDateMillis
@@ -1589,13 +1588,15 @@ fun AnswerQuestionItem(
                                         )
                                         onAnswerChanged(isoDate)
                                         showDatePicker = false
-                                    }
+                                    },
+                                    colors = appPrimaryButtonColors(),
+                                    shape = RoundedCornerShape(12.dp),
                                 ) {
                                     Text(stringResource(android.R.string.ok))
                                 }
                             },
                             dismissButton = {
-                                TextButton(onClick = { showDatePicker = false }) {
+                                AppInactiveButton(onClick = { showDatePicker = false }) {
                                     Text(stringResource(R.string.cancel))
                                 }
                             },
@@ -1668,7 +1669,7 @@ fun AnswerQuestionItem(
                             modifier = Modifier.darkGoldDialogBorder(RoundedCornerShape(28.dp)),
                             shape = RoundedCornerShape(28.dp),
                             confirmButton = {
-                                TextButton(
+                                Button(
                                     onClick = {
                                         val selectedMillis =
                                             datePickerState.selectedDateMillis ?: initialDateMillis
@@ -1682,13 +1683,15 @@ fun AnswerQuestionItem(
                                         pendingDay = utcCal.get(Calendar.DAY_OF_MONTH)
                                         showDatePicker = false
                                         showTimePicker = true
-                                    }
+                                    },
+                                    colors = appPrimaryButtonColors(),
+                                    shape = RoundedCornerShape(12.dp),
                                 ) {
                                     Text(stringResource(android.R.string.ok))
                                 }
                             },
                             dismissButton = {
-                                TextButton(onClick = { showDatePicker = false }) {
+                                AppInactiveButton(onClick = { showDatePicker = false }) {
                                     Text(stringResource(R.string.cancel))
                                 }
                             },
@@ -1744,7 +1747,7 @@ fun AnswerQuestionItem(
                                 )
                             },
                             confirmButton = {
-                                TextButton(
+                                Button(
                                     onClick = {
                                         val isoDateTime = String.format(
                                             Locale.US,
@@ -1757,13 +1760,15 @@ fun AnswerQuestionItem(
                                         )
                                         onAnswerChanged(isoDateTime)
                                         showTimePicker = false
-                                    }
+                                    },
+                                    colors = appPrimaryButtonColors(),
+                                    shape = RoundedCornerShape(12.dp),
                                 ) {
                                     Text(stringResource(android.R.string.ok))
                                 }
                             },
                             dismissButton = {
-                                TextButton(onClick = { showTimePicker = false }) {
+                                AppInactiveButton(onClick = { showTimePicker = false }) {
                                     Text(stringResource(R.string.cancel))
                                 }
                             },
