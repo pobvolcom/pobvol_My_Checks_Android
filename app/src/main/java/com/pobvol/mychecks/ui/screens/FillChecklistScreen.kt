@@ -286,7 +286,7 @@ internal fun EditableOutlinedTextField(
             readOnly = readOnly,
             textStyle = mergedTextStyle,
             cursorBrush = SolidColor(if (isError) colors.errorCursorColor else colors.cursorColor),
-            visualTransformation = VisualTransformation.None,
+            visualTransformation = androidx.compose.ui.text.input.VisualTransformation.None,
             keyboardOptions = keyboardOptions,
             keyboardActions = keyboardActions,
             interactionSource = resolvedInteractionSource,
@@ -299,7 +299,7 @@ internal fun EditableOutlinedTextField(
                 ) {
                     OutlinedTextFieldDefaults.DecorationBox(
                         value = value,
-                        visualTransformation = VisualTransformation.None,
+                        visualTransformation = androidx.compose.ui.text.input.VisualTransformation.None,
                         innerTextField = innerTextField,
                         placeholder = placeholder,
                         leadingIcon = leadingIcon,
