@@ -224,6 +224,9 @@
     <string name="picture_optional">Image (Optionnel)</string>
     <string name="add_notes_or_picture">Remarques / Image / PDF</string>
     <string name="hide_notes_or_picture">Masquer remarques et pièces jointes</string>
+    <string name="answer_notes_action">Remarques de réponse</string>
+    <string name="take_picture_action">Prendre une photo</string>
+    <string name="upload_picture_action">Téléverser une image</string>
     <string name="pdf_document_optional">Document PDF (Optionnel)</string>
     <string name="upload_pdf_document">Téléverser un PDF</string>
     <string name="open_pdf_document">Ouvrir le PDF</string>
@@ -281,6 +284,9 @@
     <string name="delete_text_block_confirmation">"Voulez-vous vraiment supprimer ce bloc de texte ?"</string>
     <string name="no_text_blocks_recorded">Aucun bloc de texte enregistré.</string>
     <string name="menu_text_blocks">Mes blocs de texte</string>
+    <string name="search_text_blocks_placeholder">Rechercher un bloc de texte…</string>
+    <string name="search_other_checklist_placeholder">Rechercher une entrée…</string>
+    <string name="no_matching_entries">Aucune entrée correspondante trouvée.</string>
     <string name="license_agreement">Contrat de licence</string>
     <string name="menu_license">Contrat de licence</string>
     <string name="accept_license">Accepter &amp; Approuver</string>

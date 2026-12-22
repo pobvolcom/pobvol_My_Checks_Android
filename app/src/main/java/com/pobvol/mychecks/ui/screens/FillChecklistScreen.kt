@@ -27,11 +27,13 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
@@ -44,22 +46,24 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.HelpCenter
 import androidx.compose.material.icons.automirrored.rounded.Note
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
-import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.AddPhotoAlternate
 import androidx.compose.material.icons.rounded.Calculate
 import androidx.compose.material.icons.rounded.CalendarToday
 import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.Cancel
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.EditNote
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.Map
 import androidx.compose.material.icons.rounded.MyLocation
 import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material.icons.rounded.QrCodeScanner
-import androidx.compose.material.icons.rounded.Remove
 import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material.icons.rounded.Schedule
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Upload
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
@@ -70,8 +74,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -81,21 +83,25 @@ import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextFieldColors
 import androidx.compose.material3.TimeInput
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.TimePickerDialog
 import androidx.compose.material3.TimePickerDialogDefaults
 import androidx.compose.material3.TimePickerDisplayMode
+import androidx.compose.material3.TooltipAnchorPosition
+import androidx.compose.material3.TooltipBox
+import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberTimePickerState
+import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -130,7 +136,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.PopupProperties
+import androidx.compose.ui.window.Dialog
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
@@ -148,6 +154,7 @@ import com.pobvol.mychecks.ui.theme.MyChecksTheme
 import com.pobvol.mychecks.ui.theme.SelectionBlue
 import com.pobvol.mychecks.ui.theme.appFilterChipColors
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
+import com.pobvol.mychecks.ui.theme.darkGoldDialogBorderStroke
 import com.pobvol.mychecks.util.DateUtil
 import com.pobvol.mychecks.util.FormulaUtil
 import com.pobvol.mychecks.util.LocationError
@@ -169,6 +176,7 @@ private val EditableFieldBorder = Color(0xFF666666)
 private val EditableFieldIconBackground = SelectionBlue
 private val EditableFieldIconContent = Color.White
 internal val EditableFieldShape = RoundedCornerShape(4.dp)
+internal const val MAX_TEXT_INPUT_LENGTH = 500
 
 @Composable
 internal fun appPrimaryButtonColors(): ButtonColors =
@@ -524,55 +532,30 @@ internal fun TextBlockPickerTrailingIcon(
     textBlocks: List<TextBlockEntity>,
     onTextBlockSelected: (String) -> Unit,
 ) {
-    var menuExpanded by remember { mutableStateOf(false) }
+    var dialogOpen by remember { mutableStateOf(false) }
 
-    Box {
-        EditableFieldTrailingIconButton(
-            imageVector = Icons.AutoMirrored.Rounded.Note,
-            contentDescription = stringResource(R.string.text_blocks),
-            onClick = { menuExpanded = true },
-        )
-        if (menuExpanded) {
-            DropdownMenu(
-                expanded = true,
-                onDismissRequest = { menuExpanded = false },
-                properties = PopupProperties(focusable = false),
-            ) {
-                if (textBlocks.isEmpty()) {
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.no_text_blocks_recorded)) },
-                        onClick = { menuExpanded = false },
-                    )
-                } else {
-                    textBlocks.forEachIndexed { index, block ->
-                        if (index > 0) {
-                            HorizontalDivider(
-                                modifier = Modifier.padding(
-                                    horizontal = 8.dp,
-                                    vertical = 4.dp,
-                                ),
-                                color = MaterialTheme.colorScheme.outlineVariant,
-                            )
-                        }
-                        DropdownMenuItem(
-                            text = {
-                                Text(
-                                    text = block.text,
-                                    maxLines = 3,
-                                    overflow = TextOverflow.Ellipsis,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                )
-                            },
-                            onClick = {
-                                menuExpanded = false
-                                onTextBlockSelected(block.text)
-                            },
-                            modifier = Modifier.padding(vertical = 4.dp),
-                        )
-                    }
-                }
-            }
+    EditableFieldTrailingIconButton(
+        imageVector = Icons.AutoMirrored.Rounded.Note,
+        contentDescription = stringResource(R.string.text_blocks),
+        onClick = { dialogOpen = true },
+    )
+
+    if (dialogOpen) {
+        val items = remember(textBlocks) {
+            textBlocks.mapIndexed { index, block -> "${block.id}_$index" to block.text }
         }
+        SearchableSelectionDialog(
+            title = stringResource(R.string.text_blocks),
+            searchPlaceholder = stringResource(R.string.search_text_blocks_placeholder),
+            emptyListText = stringResource(R.string.no_text_blocks_recorded),
+            items = items,
+            maxItemLines = 3,
+            onDismiss = { dialogOpen = false },
+            onItemSelected = { selectedText ->
+                dialogOpen = false
+                onTextBlockSelected(selectedText)
+            },
+        )
     }
 }
 
@@ -581,51 +564,174 @@ internal fun OtherChecklistPickerTrailingIcon(
     protocolSummaries: List<ProtocolSummaryItem>,
     onProtocolSelected: (String) -> Unit,
 ) {
-    var menuExpanded by remember { mutableStateOf(false) }
+    var dialogOpen by remember { mutableStateOf(false) }
 
-    Box {
-        EditableFieldTrailingIconButton(
-            imageVector = Icons.Rounded.Checklist,
-            contentDescription = stringResource(R.string.other_checklist_pick_protocol),
-            onClick = { menuExpanded = true },
+    EditableFieldTrailingIconButton(
+        imageVector = Icons.Rounded.Checklist,
+        contentDescription = stringResource(R.string.other_checklist_pick_protocol),
+        onClick = { dialogOpen = true },
+    )
+
+    if (dialogOpen) {
+        val items = remember(protocolSummaries) {
+            protocolSummaries.mapIndexed { index, item ->
+                "${item.submissionId}_$index" to item.summaryText
+            }
+        }
+        SearchableSelectionDialog(
+            title = stringResource(R.string.other_checklist_pick_protocol),
+            searchPlaceholder = stringResource(R.string.search_other_checklist_placeholder),
+            emptyListText = stringResource(R.string.other_checklist_no_protocols),
+            items = items,
+            maxItemLines = 2,
+            onDismiss = { dialogOpen = false },
+            onItemSelected = { selectedSummary ->
+                dialogOpen = false
+                onProtocolSelected(selectedSummary)
+            },
         )
-        if (menuExpanded) {
-            DropdownMenu(
-                expanded = true,
-                onDismissRequest = { menuExpanded = false },
-                properties = PopupProperties(focusable = false),
+    }
+}
+
+@Composable
+private fun SearchableSelectionDialog(
+    title: String,
+    searchPlaceholder: String,
+    emptyListText: String,
+    items: List<Pair<String, String>>,
+    maxItemLines: Int,
+    onDismiss: () -> Unit,
+    onItemSelected: (String) -> Unit,
+) {
+    var filterQuery by remember { mutableStateOf("") }
+    val filteredItems = remember(items, filterQuery) {
+        val terms = filterQuery.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+        if (terms.isEmpty()) {
+            items
+        } else {
+            items.filter { (_, text) ->
+                terms.all { term -> text.contains(term, ignoreCase = true) }
+            }
+        }
+    }
+
+    Dialog(onDismissRequest = onDismiss) {
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(24.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            ),
+            border = darkGoldDialogBorderStroke(),
+            elevation = CardDefaults.cardElevation(defaultElevation = 6.dp),
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                if (protocolSummaries.isEmpty()) {
-                    DropdownMenuItem(
-                        text = { Text(stringResource(R.string.other_checklist_no_protocols)) },
-                        onClick = { menuExpanded = false },
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.weight(1f),
                     )
-                } else {
-                    protocolSummaries.forEachIndexed { index, item ->
-                        if (index > 0) {
-                            HorizontalDivider(
-                                modifier = Modifier.padding(
-                                    horizontal = 8.dp,
-                                    vertical = 4.dp,
-                                ),
-                                color = MaterialTheme.colorScheme.outlineVariant,
-                            )
-                        }
-                        DropdownMenuItem(
-                            text = {
-                                Text(
-                                    text = item.summaryText,
-                                    maxLines = 2,
-                                    overflow = TextOverflow.Ellipsis,
-                                    style = MaterialTheme.typography.bodyMedium,
-                                )
-                            },
-                            onClick = {
-                                menuExpanded = false
-                                onProtocolSelected(item.summaryText)
-                            },
-                            modifier = Modifier.padding(vertical = 4.dp),
+                    IconButton(onClick = onDismiss) {
+                        Icon(
+                            imageVector = Icons.Rounded.Close,
+                            contentDescription = stringResource(R.string.cancel),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
+                    }
+                }
+
+                if (items.isNotEmpty()) {
+                    EditableOutlinedTextField(
+                        value = filterQuery,
+                        onValueChange = { filterQuery = it },
+                        placeholder = { Text(searchPlaceholder) },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Rounded.Search,
+                                contentDescription = stringResource(R.string.search),
+                                tint = EditableFieldSecondaryText,
+                            )
+                        },
+                        trailingIcon = if (filterQuery.isNotEmpty()) {
+                            {
+                                IconButton(onClick = { filterQuery = "" }) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Close,
+                                        contentDescription = stringResource(R.string.clear_search),
+                                        tint = EditableFieldSecondaryText,
+                                    )
+                                }
+                            }
+                        } else null,
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+
+                when {
+                    items.isEmpty() -> {
+                        Text(
+                            text = emptyListText,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(vertical = 8.dp),
+                        )
+                    }
+
+                    filteredItems.isEmpty() -> {
+                        Text(
+                            text = stringResource(R.string.no_matching_entries),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(vertical = 8.dp),
+                        )
+                    }
+
+                    else -> {
+                        LazyColumn(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .heightIn(max = 360.dp),
+                        ) {
+                            itemsIndexed(
+                                items = filteredItems,
+                                key = { _, (key, _) -> key },
+                            ) { index, (_, text) ->
+                                if (index > 0) {
+                                    HorizontalDivider(
+                                        color = MaterialTheme.colorScheme.outlineVariant,
+                                    )
+                                }
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clip(RoundedCornerShape(8.dp))
+                                        .clickable { onItemSelected(text) }
+                                        .padding(horizontal = 8.dp, vertical = 12.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    Text(
+                                        text = text,
+                                        maxLines = maxItemLines,
+                                        overflow = TextOverflow.Ellipsis,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -1146,13 +1252,19 @@ fun FillChecklistScreen(
                             EditableFieldHeaderLabel(stringResource(R.string.notes_optional))
                             EditableOutlinedTextField(
                                 value = notes,
-                                onValueChange = { notes = it },
+                                onValueChange = {
+                                    if (it.length <= MAX_TEXT_INPUT_LENGTH || it.length < notes.length) {
+                                        notes = it
+                                    }
+                                },
+                                supportingText = { Text("${notes.length} / $MAX_TEXT_INPUT_LENGTH") },
                                 trailingIcon = {
                                     TextBlockPickerTrailingIcon(
                                         textBlocks = uiState.textBlocks,
                                         onTextBlockSelected = { blockText ->
-                                            notes =
+                                            val updatedNotes =
                                                 if (notes.isBlank()) blockText else "$notes\n$blockText"
+                                            notes = updatedNotes.take(MAX_TEXT_INPUT_LENGTH)
                                         },
                                     )
                                 },
@@ -1424,6 +1536,85 @@ fun AnswerQuestionItem(
         BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
     }
     val questionTitleColor = if (isDark) Color.White else Color(0xFF5E35B1)
+    var isNotesExpanded by rememberSaveable(question.id) { mutableStateOf(false) }
+    val showNotesField = currentNotes.isNotBlank() || isNotesExpanded
+    val hasPicture = !currentImageUri.isNullOrBlank()
+    val hasDocument = !currentDocumentUri.isNullOrBlank()
+    val showsInlineCharCounter = when (question.type.lowercase()) {
+        "checkbox", "number", "date", "date_time", "datetime",
+        "combobox", "multiselect", "nfc", "qr-code", "qrcode",
+        "gps", "formula" -> false
+
+        else -> true
+    }
+
+    var tempCameraUri by rememberSaveable(question.id) { mutableStateOf<String?>(null) }
+
+    val cameraLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { success ->
+            if (success && !tempCameraUri.isNullOrBlank()) {
+                onImageChanged(tempCameraUri)
+            }
+        }
+
+    val galleryLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+            if (uri != null) {
+                onImageChanged(uri.toString())
+            }
+        }
+
+    val pdfPickerLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri != null) {
+                onDocumentChanged(uri.toString())
+            }
+        }
+
+    val cameraPermissionLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
+            if (isGranted) {
+                val photoFile =
+                    File(context.cacheDir, "camera_pic_${System.currentTimeMillis()}.jpg")
+                val uri = FileProvider.getUriForFile(
+                    context,
+                    "${context.packageName}.fileprovider",
+                    photoFile
+                )
+                tempCameraUri = uri.toString()
+                cameraLauncher.launch(uri)
+            }
+        }
+
+    fun launchCamera() {
+        if (ContextCompat.checkSelfPermission(
+                context,
+                Manifest.permission.CAMERA
+            ) == PackageManager.PERMISSION_GRANTED
+        ) {
+            val photoFile = File(
+                context.cacheDir,
+                "camera_pic_${System.currentTimeMillis()}.jpg"
+            )
+            val uri = FileProvider.getUriForFile(
+                context,
+                "${context.packageName}.fileprovider",
+                photoFile
+            )
+            tempCameraUri = uri.toString()
+            cameraLauncher.launch(uri)
+        } else {
+            cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+        }
+    }
+
+    val onToggleNotes = {
+        if (currentNotes.isBlank()) {
+            isNotesExpanded = !isNotesExpanded
+        }
+    }
+    val onUploadPicture = { galleryLauncher.launch("image/*") }
+    val onUploadPdf = { pdfPickerLauncher.launch(arrayOf("application/pdf")) }
 
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -1924,7 +2115,11 @@ fun AnswerQuestionItem(
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         EditableOutlinedTextField(
                             value = currentAnswer,
-                            onValueChange = { if (it.length <= 1000) onAnswerChanged(it) },
+                            onValueChange = {
+                                if (it.length <= MAX_TEXT_INPUT_LENGTH || it.length < currentAnswer.length) {
+                                    onAnswerChanged(it)
+                                }
+                            },
                             placeholder = { Text(stringResource(R.string.scan_or_enter_nfc)) },
                             singleLine = false,
                             minLines = 3,
@@ -1949,7 +2144,11 @@ fun AnswerQuestionItem(
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         EditableOutlinedTextField(
                             value = currentAnswer,
-                            onValueChange = { if (it.length <= 1000) onAnswerChanged(it) },
+                            onValueChange = {
+                                if (it.length <= MAX_TEXT_INPUT_LENGTH || it.length < currentAnswer.length) {
+                                    onAnswerChanged(it)
+                                }
+                            },
                             placeholder = { Text(stringResource(R.string.scan_or_enter_qr)) },
                             singleLine = false,
                             minLines = 3,
@@ -2006,7 +2205,7 @@ fun AnswerQuestionItem(
                         QrCodeScannerDialog(
                             onDismiss = { isQrScannerOpen = false },
                             onQrCodeScanned = { qrResult ->
-                                onAnswerChanged(qrResult.take(1000))
+                                onAnswerChanged(qrResult.take(MAX_TEXT_INPUT_LENGTH))
                                 isQrScannerOpen = false
                             },
                         )
@@ -2065,7 +2264,7 @@ fun AnswerQuestionItem(
                         EditableOutlinedTextField(
                             value = currentAnswer,
                             onValueChange = {
-                                if (it.length <= 1000) {
+                                if (it.length <= MAX_TEXT_INPUT_LENGTH || it.length < currentAnswer.length) {
                                     gpsError = null
                                     onAnswerChanged(it)
                                 }
@@ -2204,14 +2403,17 @@ fun AnswerQuestionItem(
                 OverviewSummaryUtil.OTHER_CHECKLIST_TYPE -> {
                     EditableOutlinedTextField(
                         value = currentAnswer,
-                        onValueChange = { if (it.length <= 1000) onAnswerChanged(it) },
+                        onValueChange = {
+                            if (it.length <= MAX_TEXT_INPUT_LENGTH || it.length < currentAnswer.length) {
+                                onAnswerChanged(it)
+                            }
+                        },
                         placeholder = { Text(stringResource(R.string.other_checklist_pick_protocol)) },
-                        supportingText = { Text("${currentAnswer.length} / 1000") },
                         trailingIcon = {
                             OtherChecklistPickerTrailingIcon(
                                 protocolSummaries = otherChecklistSummaries,
                                 onProtocolSelected = { selectedSummary ->
-                                    onAnswerChanged(selectedSummary.take(1000))
+                                    onAnswerChanged(selectedSummary.take(MAX_TEXT_INPUT_LENGTH))
                                 },
                             )
                         },
@@ -2220,21 +2422,46 @@ fun AnswerQuestionItem(
                         maxLines = 5,
                         modifier = Modifier.fillMaxWidth(),
                     )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = "${currentAnswer.length} / $MAX_TEXT_INPUT_LENGTH",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(start = 16.dp),
+                        )
+                        AnswerExtrasActionIconsRow(
+                            isNotesActive = showNotesField,
+                            hasPicture = hasPicture,
+                            hasDocument = hasDocument,
+                            onToggleNotes = onToggleNotes,
+                            onTakePicture = { launchCamera() },
+                            onUploadPicture = onUploadPicture,
+                            onUploadPdf = onUploadPdf,
+                        )
+                    }
                 }
 
                 else -> { // text
                     EditableOutlinedTextField(
                         value = currentAnswer,
-                        onValueChange = { if (it.length <= 1000) onAnswerChanged(it) },
+                        onValueChange = {
+                            if (it.length <= MAX_TEXT_INPUT_LENGTH || it.length < currentAnswer.length) {
+                                onAnswerChanged(it)
+                            }
+                        },
                         placeholder = { Text(stringResource(R.string.enter_response)) },
-                        supportingText = { Text("${currentAnswer.length} / 1000") },
                         trailingIcon = {
                             TextBlockPickerTrailingIcon(
                                 textBlocks = textBlocks,
                                 onTextBlockSelected = { blockText ->
                                     val updatedAnswer =
                                         if (currentAnswer.isBlank()) blockText else "$currentAnswer\n$blockText"
-                                    onAnswerChanged(updatedAnswer.take(1000))
+                                    onAnswerChanged(updatedAnswer.take(MAX_TEXT_INPUT_LENGTH))
                                 },
                             )
                         },
@@ -2243,6 +2470,28 @@ fun AnswerQuestionItem(
                         maxLines = 8,
                         modifier = Modifier.fillMaxWidth(),
                     )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            text = "${currentAnswer.length} / $MAX_TEXT_INPUT_LENGTH",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(start = 16.dp),
+                        )
+                        AnswerExtrasActionIconsRow(
+                            isNotesActive = showNotesField,
+                            hasPicture = hasPicture,
+                            hasDocument = hasDocument,
+                            onToggleNotes = onToggleNotes,
+                            onTakePicture = { launchCamera() },
+                            onUploadPicture = onUploadPicture,
+                            onUploadPdf = onUploadPdf,
+                        )
+                    }
 
                     val textUrlToOpen =
                         remember(currentAnswer) { UrlUtil.extractUrl(currentAnswer) }
@@ -2265,50 +2514,277 @@ fun AnswerQuestionItem(
                 }
             }
 
-            val hasExtras = currentNotes.isNotBlank() ||
-                    !currentImageUri.isNullOrBlank() ||
-                    !currentDocumentUri.isNullOrBlank()
-            var isExtrasExpanded by rememberSaveable(question.id) { mutableStateOf(false) }
-            val showExtras = hasExtras || isExtrasExpanded
-
-            if (!showExtras) {
+            if (!showsInlineCharCounter) {
                 Spacer(modifier = Modifier.height(4.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.End,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    TextButton(
-                        onClick = { isExtrasExpanded = true },
-                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+                    AnswerExtrasActionIconsRow(
+                        isNotesActive = showNotesField,
+                        hasPicture = hasPicture,
+                        hasDocument = hasDocument,
+                        onToggleNotes = onToggleNotes,
+                        onTakePicture = { launchCamera() },
+                        onUploadPicture = onUploadPicture,
+                        onUploadPdf = onUploadPdf,
+                    )
+                }
+            }
+
+            AnimatedVisibility(visible = showNotesField) {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    EditableFieldHeaderLabel(stringResource(R.string.answer_notes_optional))
+                    EditableOutlinedTextField(
+                        value = currentNotes,
+                        onValueChange = {
+                            if (it.length <= MAX_TEXT_INPUT_LENGTH || it.length < currentNotes.length) {
+                                onNotesChanged(it)
+                            }
+                        },
+                        supportingText = { Text("${currentNotes.length} / $MAX_TEXT_INPUT_LENGTH") },
+                        singleLine = false,
+                        minLines = 2,
+                        maxLines = 6,
+                        trailingIcon = {
+                            TextBlockPickerTrailingIcon(
+                                textBlocks = textBlocks,
+                                onTextBlockSelected = { blockText ->
+                                    val updatedNotes =
+                                        if (currentNotes.isBlank()) blockText else "$currentNotes\n$blockText"
+                                    onNotesChanged(updatedNotes.take(MAX_TEXT_INPUT_LENGTH))
+                                },
+                            )
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                }
+            }
+
+            AnimatedVisibility(visible = hasPicture) {
+                AnswerPictureAttachmentSection(
+                    imageUri = currentImageUri.orEmpty(),
+                    currentPictureSize = currentPictureSize,
+                    onPictureSizeChanged = onPictureSizeChanged,
+                    onTakePicture = { launchCamera() },
+                    onUploadPicture = onUploadPicture,
+                    onRemovePicture = { onImageChanged(null) },
+                )
+            }
+
+            AnimatedVisibility(visible = hasDocument) {
+                AnswerPdfAttachmentSection(
+                    documentUri = currentDocumentUri.orEmpty(),
+                    onUploadPdf = onUploadPdf,
+                    onRemoveDocument = { onDocumentChanged(null) },
+                )
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AnswerExtrasActionIconsRow(
+    isNotesActive: Boolean,
+    hasPicture: Boolean,
+    hasDocument: Boolean,
+    onToggleNotes: () -> Unit,
+    onTakePicture: () -> Unit,
+    onUploadPicture: () -> Unit,
+    onUploadPdf: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val defaultTint = MaterialTheme.colorScheme.onSurface
+    val activeTint = MaterialTheme.colorScheme.primary
+    val pdfActiveTint = Color(0xFFD32F2F)
+    val activeContainerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
+
+    CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 44.dp) {
+        Row(
+            modifier = modifier,
+            horizontalArrangement = Arrangement.spacedBy(2.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            AnswerExtraActionIconButton(
+                imageVector = Icons.Rounded.EditNote,
+                tooltipText = stringResource(R.string.answer_notes_action),
+                tint = if (isNotesActive) activeTint else defaultTint,
+                containerColor = if (isNotesActive) activeContainerColor else Color.Transparent,
+                onClick = onToggleNotes,
+            )
+            AnswerExtraActionIconButton(
+                imageVector = Icons.Rounded.CameraAlt,
+                tooltipText = stringResource(R.string.take_picture_action),
+                tint = if (hasPicture) activeTint else defaultTint,
+                containerColor = Color.Transparent,
+                onClick = onTakePicture,
+            )
+            AnswerExtraActionIconButton(
+                imageVector = Icons.Rounded.AddPhotoAlternate,
+                tooltipText = stringResource(R.string.upload_picture_action),
+                tint = if (hasPicture) activeTint else defaultTint,
+                containerColor = Color.Transparent,
+                onClick = onUploadPicture,
+            )
+            AnswerExtraActionIconButton(
+                imageVector = Icons.Rounded.PictureAsPdf,
+                tooltipText = stringResource(R.string.upload_pdf_document),
+                tint = if (hasDocument) pdfActiveTint else defaultTint,
+                containerColor = Color.Transparent,
+                onClick = onUploadPdf,
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AnswerExtraActionIconButton(
+    imageVector: ImageVector,
+    tooltipText: String,
+    tint: Color,
+    containerColor: Color,
+    onClick: () -> Unit,
+) {
+    TooltipBox(
+        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
+            TooltipAnchorPosition.Above,
+        ),
+        tooltip = {
+            PlainTooltip {
+                Text(tooltipText)
+            }
+        },
+        state = rememberTooltipState(),
+    ) {
+        IconButton(
+            onClick = onClick,
+            modifier = Modifier
+                .size(44.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .background(containerColor),
+        ) {
+            Icon(
+                imageVector = imageVector,
+                contentDescription = tooltipText,
+                tint = tint,
+                modifier = Modifier.size(28.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun AnswerPictureAttachmentSection(
+    imageUri: String,
+    currentPictureSize: String,
+    onPictureSizeChanged: (String) -> Unit,
+    onTakePicture: () -> Unit,
+    onUploadPicture: () -> Unit,
+    onRemovePicture: () -> Unit,
+) {
+    val context = LocalContext.current
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = stringResource(R.string.picture_optional),
+                style = MaterialTheme.typography.bodyMedium,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
+
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                val imageModel: Any = remember(imageUri) {
+                    if (imageUri.startsWith("content://") || imageUri.startsWith("file://")) {
+                        imageUri
+                    } else {
+                        PdfExporter.getPictureFile(context, imageUri) ?: imageUri
+                    }
+                }
+
+                AsyncImage(
+                    model = imageModel,
+                    contentDescription = null,
+                    modifier = Modifier
+                        .size(80.dp)
+                        .clip(RoundedCornerShape(8.dp)),
+                    contentScale = ContentScale.Crop,
+                )
+
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Text(
+                        text = "PDF Size:",
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Add,
-                            contentDescription = stringResource(R.string.add_notes_or_picture),
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
-                        Text(
-                            text = stringResource(R.string.add_notes_or_picture),
-                            style = MaterialTheme.typography.labelMedium,
-                        )
+                        val sizes = listOf("small" to "S", "medium" to "M", "large" to "L")
+                        sizes.forEach { (sizeCode, sizeLabel) ->
+                            val isSelected =
+                                currentPictureSize.equals(sizeCode, ignoreCase = true)
+                            FilterChip(
+                                selected = isSelected,
+                                onClick = { onPictureSizeChanged(sizeCode) },
+                                label = {
+                                    Text(
+                                        sizeLabel,
+                                        style = MaterialTheme.typography.labelSmall
+                                    )
+                                },
+                                colors = appFilterChipColors(),
+                            )
+                        }
                     }
                 }
             }
 
-            AnimatedVisibility(visible = showExtras) {
-                AnswerExtrasSection(
-                    currentNotes = currentNotes,
-                    onNotesChanged = onNotesChanged,
-                    currentImageUri = currentImageUri,
-                    onImageChanged = onImageChanged,
-                    currentDocumentUri = currentDocumentUri,
-                    onDocumentChanged = onDocumentChanged,
-                    textBlocks = textBlocks,
-                    currentPictureSize = currentPictureSize,
-                    onPictureSizeChanged = onPictureSizeChanged,
-                    canCollapse = !hasExtras,
-                    onCollapse = { isExtrasExpanded = false },
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                EditableFieldActionIconButton(
+                    imageVector = Icons.Rounded.CameraAlt,
+                    contentDescription = stringResource(R.string.take_picture_action),
+                    onClick = onTakePicture,
+                )
+
+                EditableFieldActionIconButton(
+                    imageVector = Icons.Rounded.AddPhotoAlternate,
+                    contentDescription = stringResource(R.string.upload_picture_action),
+                    onClick = onUploadPicture,
+                )
+
+                EditableFieldActionIconButton(
+                    imageVector = Icons.Rounded.Delete,
+                    contentDescription = stringResource(R.string.remove),
+                    onClick = onRemovePicture,
                 )
             }
         }
@@ -2316,372 +2792,107 @@ fun AnswerQuestionItem(
 }
 
 @Composable
-private fun AnswerExtrasSection(
-    currentNotes: String,
-    onNotesChanged: (String) -> Unit,
-    currentImageUri: String?,
-    onImageChanged: (String?) -> Unit,
-    currentDocumentUri: String?,
-    onDocumentChanged: (String?) -> Unit,
-    textBlocks: List<TextBlockEntity>,
-    currentPictureSize: String,
-    onPictureSizeChanged: (String) -> Unit,
-    canCollapse: Boolean,
-    onCollapse: () -> Unit,
+private fun AnswerPdfAttachmentSection(
+    documentUri: String,
+    onUploadPdf: () -> Unit,
+    onRemoveDocument: () -> Unit,
 ) {
     val context = LocalContext.current
-    var tempCameraUri by rememberSaveable { mutableStateOf<String?>(null) }
-
-    val cameraLauncher =
-        rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { success ->
-            if (success && !tempCameraUri.isNullOrBlank()) {
-                onImageChanged(tempCameraUri)
+    val attachedFallback = stringResource(R.string.pdf_document_attached)
+    val documentDisplayName = remember(documentUri, attachedFallback) {
+        if (documentUri.startsWith("content://")) {
+            var queriedName: String? = null
+            try {
+                context.contentResolver.query(
+                    documentUri.toUri(),
+                    arrayOf(OpenableColumns.DISPLAY_NAME),
+                    null,
+                    null,
+                    null,
+                )?.use { cursor ->
+                    if (cursor.moveToFirst()) {
+                        val nameIdx = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
+                        if (nameIdx >= 0) {
+                            queriedName = cursor.getString(nameIdx)
+                        }
+                    }
+                }
+            } catch (_: Exception) {
             }
-        }
-
-    val galleryLauncher =
-        rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
-            if (uri != null) {
-                onImageChanged(uri.toString())
-            }
-        }
-
-    val pdfPickerLauncher =
-        rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            if (uri != null) {
-                onDocumentChanged(uri.toString())
-            }
-        }
-
-    val permissionLauncher =
-        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
-            if (isGranted) {
-                val photoFile =
-                    File(context.cacheDir, "camera_pic_${System.currentTimeMillis()}.jpg")
-                val uri = FileProvider.getUriForFile(
-                    context,
-                    "${context.packageName}.fileprovider",
-                    photoFile
-                )
-                tempCameraUri = uri.toString()
-                cameraLauncher.launch(uri)
-            }
-        }
-
-    fun launchCamera() {
-        if (ContextCompat.checkSelfPermission(
-                context,
-                Manifest.permission.CAMERA
-            ) == PackageManager.PERMISSION_GRANTED
-        ) {
-            val photoFile = File(
-                context.cacheDir,
-                "camera_pic_${System.currentTimeMillis()}.jpg"
-            )
-            val uri = FileProvider.getUriForFile(
-                context,
-                "${context.packageName}.fileprovider",
-                photoFile
-            )
-            tempCameraUri = uri.toString()
-            cameraLauncher.launch(uri)
+            queriedName?.takeIf { it.isNotBlank() } ?: attachedFallback
         } else {
-            permissionLauncher.launch(Manifest.permission.CAMERA)
+            File(documentUri).name.ifBlank { attachedFallback }
         }
     }
 
-    Column(modifier = Modifier.fillMaxWidth()) {
-        Spacer(modifier = Modifier.height(12.dp))
-
-        if (canCollapse) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                TextButton(
-                    onClick = onCollapse,
-                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
-                ) {
-                    Icon(
-                        imageVector = Icons.Rounded.Remove,
-                        contentDescription = stringResource(R.string.hide_notes_or_picture),
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(
-                        text = stringResource(R.string.add_notes_or_picture),
-                        style = MaterialTheme.typography.labelMedium,
-                    )
-                }
-            }
-        }
-
-        EditableFieldHeaderLabel(stringResource(R.string.answer_notes_optional))
-        EditableOutlinedTextField(
-            value = currentNotes,
-            onValueChange = { if (it.length <= 1000) onNotesChanged(it) },
-            supportingText = { Text("${currentNotes.length} / 1000") },
-            singleLine = false,
-            minLines = 2,
-            maxLines = 6,
-            trailingIcon = {
-                TextBlockPickerTrailingIcon(
-                    textBlocks = textBlocks,
-                    onTextBlockSelected = { blockText ->
-                        val updatedNotes =
-                            if (currentNotes.isBlank()) blockText else "$currentNotes\n$blockText"
-                        onNotesChanged(updatedNotes.take(1000))
-                    },
-                )
-            },
-            modifier = Modifier.fillMaxWidth(),
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.pdf_document_optional),
+            style = MaterialTheme.typography.bodyMedium,
+            fontWeight = FontWeight.SemiBold,
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
-
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (!currentImageUri.isNullOrBlank()) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = stringResource(R.string.picture_optional),
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                }
-
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        val imageModel: Any = remember(currentImageUri) {
-                            if (currentImageUri.startsWith("content://") || currentImageUri.startsWith(
-                                    "file://"
-                                )
-                            ) {
-                                currentImageUri
-                            } else {
-                                PdfExporter.getPictureFile(context, currentImageUri)
-                                    ?: currentImageUri
-                            }
-                        }
-
-                        AsyncImage(
-                            model = imageModel,
-                            contentDescription = null,
-                            modifier = Modifier
-                                .size(80.dp)
-                                .clip(RoundedCornerShape(8.dp)),
-                            contentScale = ContentScale.Crop,
-                        )
-
-                        Column(
-                            verticalArrangement = Arrangement.spacedBy(4.dp),
-                        ) {
-                            Text(
-                                text = "PDF Size:",
-                                style = MaterialTheme.typography.bodySmall,
-                                fontWeight = FontWeight.SemiBold,
-                            )
-                            Row(
-                                horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                val sizes =
-                                    listOf("small" to "S", "medium" to "M", "large" to "L")
-                                sizes.forEach { (sizeCode, sizeLabel) ->
-                                    val isSelected =
-                                        currentPictureSize.equals(sizeCode, ignoreCase = true)
-                                    FilterChip(
-                                        selected = isSelected,
-                                        onClick = { onPictureSizeChanged(sizeCode) },
-                                        label = {
-                                            Text(
-                                                sizeLabel,
-                                                style = MaterialTheme.typography.labelSmall
-                                            )
-                                        },
-                                        colors = appFilterChipColors(),
-                                    )
-                                }
-                            }
-                        }
-                    }
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        EditableFieldActionIconButton(
-                            imageVector = Icons.Rounded.CameraAlt,
-                            contentDescription = stringResource(R.string.camera),
-                            onClick = { launchCamera() },
-                        )
-
-                        EditableFieldActionIconButton(
-                            imageVector = Icons.Rounded.Upload,
-                            contentDescription = stringResource(R.string.upload),
-                            onClick = { galleryLauncher.launch("image/*") },
-                        )
-
-                        EditableFieldActionIconButton(
-                            imageVector = Icons.Rounded.Delete,
-                            contentDescription = stringResource(R.string.remove),
-                            onClick = { onImageChanged(null) },
-                        )
-                    }
-                }
-            } else {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.picture_optional),
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-
-                    EditableFieldActionIconButton(
-                        imageVector = Icons.Rounded.CameraAlt,
-                        contentDescription = stringResource(R.string.camera),
-                        onClick = { launchCamera() },
-                    )
-
-                    EditableFieldActionIconButton(
-                        imageVector = Icons.Rounded.Upload,
-                        contentDescription = stringResource(R.string.upload),
-                        onClick = { galleryLauncher.launch("image/*") },
-                    )
-                }
+        Surface(
+            shape = RoundedCornerShape(8.dp),
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+            modifier = Modifier
+                .fillMaxWidth()
+                .clickable {
+                    PdfExporter.openPdfDocument(context, documentUri)
+                },
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.PictureAsPdf,
+                    contentDescription = null,
+                    tint = Color(0xFFD32F2F),
+                    modifier = Modifier.size(22.dp),
+                )
+                Text(
+                    text = documentDisplayName,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
             }
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            EditableFieldActionIconButton(
+                imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+                contentDescription = stringResource(R.string.open_pdf_document),
+                onClick = { PdfExporter.openPdfDocument(context, documentUri) },
+            )
 
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (!currentDocumentUri.isNullOrBlank()) {
-                val attachedFallback = stringResource(R.string.pdf_document_attached)
-                val documentDisplayName = remember(currentDocumentUri, attachedFallback) {
-                    if (currentDocumentUri.startsWith("content://")) {
-                        var queriedName: String? = null
-                        try {
-                            context.contentResolver.query(
-                                currentDocumentUri.toUri(),
-                                arrayOf(OpenableColumns.DISPLAY_NAME),
-                                null,
-                                null,
-                                null,
-                            )?.use { cursor ->
-                                if (cursor.moveToFirst()) {
-                                    val nameIdx =
-                                        cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-                                    if (nameIdx >= 0) {
-                                        queriedName = cursor.getString(nameIdx)
-                                    }
-                                }
-                            }
-                        } catch (_: Exception) {
-                        }
-                        queriedName?.takeIf { it.isNotBlank() } ?: attachedFallback
-                    } else {
-                        File(currentDocumentUri).name.ifBlank { attachedFallback }
-                    }
-                }
+            EditableFieldActionIconButton(
+                imageVector = Icons.Rounded.Upload,
+                contentDescription = stringResource(R.string.upload_pdf_document),
+                onClick = onUploadPdf,
+            )
 
-                Text(
-                    text = stringResource(R.string.pdf_document_optional),
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.SemiBold,
-                )
-
-                Surface(
-                    shape = RoundedCornerShape(8.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable {
-                            PdfExporter.openPdfDocument(context, currentDocumentUri)
-                        },
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 12.dp, vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.PictureAsPdf,
-                            contentDescription = null,
-                            tint = Color(0xFFD32F2F),
-                            modifier = Modifier.size(22.dp),
-                        )
-                        Text(
-                            text = documentDisplayName,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                }
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    EditableFieldActionIconButton(
-                        imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
-                        contentDescription = stringResource(R.string.open_pdf_document),
-                        onClick = { PdfExporter.openPdfDocument(context, currentDocumentUri) },
-                    )
-
-                    EditableFieldActionIconButton(
-                        imageVector = Icons.Rounded.Upload,
-                        contentDescription = stringResource(R.string.upload_pdf_document),
-                        onClick = { pdfPickerLauncher.launch(arrayOf("application/pdf")) },
-                    )
-
-                    EditableFieldActionIconButton(
-                        imageVector = Icons.Rounded.Delete,
-                        contentDescription = stringResource(R.string.remove_pdf_document),
-                        onClick = { onDocumentChanged(null) },
-                    )
-                }
-            } else {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.pdf_document_optional),
-                        style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-
-                    EditableFieldActionIconButton(
-                        imageVector = Icons.Rounded.Upload,
-                        contentDescription = stringResource(R.string.upload_pdf_document),
-                        onClick = { pdfPickerLauncher.launch(arrayOf("application/pdf")) },
-                    )
-                }
-            }
+            EditableFieldActionIconButton(
+                imageVector = Icons.Rounded.Delete,
+                contentDescription = stringResource(R.string.remove_pdf_document),
+                onClick = onRemoveDocument,
+            )
         }
     }
 }

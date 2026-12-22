@@ -4,10 +4,27 @@ All notable changes to **pobvol My Checks** are documented in this file.
 
 ## [Unreleased]
 
-- Added new **Other checklist** (`other_checklist`) checkpoint answer type so users can reuse overview summary strings from logs of another checklist (e.g., customers, machines, sites) with a single tap—respecting the source checklist's configured sort order and replacing the field value directly.
+## [26.2212.3] - 2026-12-23
+
+### Added
+- Direct action icons (**Answer Notes**, **Take Picture**, **Upload Picture**, **Upload PDF**) with Material 3 tooltips on the `x / 500` row for every checkpoint when filling or editing logs, showing only active/attached extras underneath.
+- Searchable selection dialog with a live multi-word text filter at the top when picking **Text Blocks** or **Other checklist** entries.
+- Character counter (`x / 500`) on the general protocol **Notes** field when creating or editing logs.
+- Social preview banner (`help/images/social-preview.png`) at the top of all four user help files (`EN`, `DE`, `ES`, `FR`), rendered both on GitHub and offline inside the app.
+
+### Changed
+- Reduced the maximum text input limit for text responses, answer notes, and general protocol notes from 1,000 to **500 characters** (existing entries longer than 500 characters can still be shortened and exported cleanly).
+- Updated the SQLite database schema diagram (`help/images/sqlite-db-schema-pobvol-my-checks.jpg`) to Room schema v14 (all 10 tables and cascading foreign keys).
+
+## [26.2212.2] - 2026-12-22
+
+### Added
+- New **Other checklist** (`other_checklist`) checkpoint answer type so users can reuse overview summary strings from logs of another checklist (e.g., customers, machines, sites) with a single tap—respecting the source checklist's configured sort order and replacing the field value directly.
+- GitHub issue templates, community health files (`CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, PR template), social preview banner, and `CHANGELOG.md`.
+
+### Changed
 - Renamed `gpl-3.0.txt` to `LICENSE` so GitHub detects GPL-3.0 automatically.
 - Updated multilingual READMEs (`EN`, `DE`, `ES`, `FR`) with corrected APK filename (`pobvol-my-checks.apk`), fixed Obtainium setup instructions, complete localized screenshots, minimum requirements, and build-from-source instructions.
-- Added GitHub issue templates, community health files (`CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, PR template), social preview banner, and `CHANGELOG.md`.
 
 ## [26.2212.1] - 2026-12-22
 

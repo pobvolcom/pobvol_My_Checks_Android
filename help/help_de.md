@@ -310,7 +310,7 @@ Es öffnet sich das Formular "Checkliste ausfüllen".
   "Abgeschlossen" geändert.
 
 - **Antwortnotizen & Textbausteine**: Zu jedem Checkpunkt / jeder Frage können Sie zusätzlich
-  optionale **Antwortnotizen** (bis zu 1.000 Zeichen) hinterlegen, die auf Wunsch mit im PDF
+  optionale **Antwortnotizen** (bis zu 500 Zeichen) hinterlegen, die auf Wunsch mit im PDF
   ausgegeben werden. Für ein übersichtlicheres Formular sind Antwortnotizen, Bild- und
   PDF-Dokumentfunktionen standardmäßig eingeklappt, solange weder eine Notiz noch ein Bild oder ein
   PDF-Dokument erfasst wurde – klicken Sie unterhalb des Antwortfeldes auf **

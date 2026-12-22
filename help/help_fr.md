@@ -289,7 +289,7 @@ pour ouvrir ses journaux. Démarrez la saisie d'une inspection en appuyant sur l
   de l'enregistrement.
 
 - **Remarques de réponse & blocs de texte** : Pour chaque point de contrôle / question, vous pouvez
-  ajouter des **Remarques de réponse** facultatives (jusqu'à 1 000 caractères), imprimées dans le
+  ajouter des **Remarques de réponse** facultatives (jusqu'à 500 caractères), imprimées dans le
   PDF si l'option est activée. Pour un formulaire plus clair et plus compact, les remarques de
   réponse et les commandes photo et PDF sont repliées par défaut tant qu'aucun élément n'a été
   ajouté : appuyez sur **`+ Remarques / Image / PDF`** sous le champ de réponse pour les afficher

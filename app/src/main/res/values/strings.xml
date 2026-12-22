@@ -224,6 +224,9 @@
     <string name="picture_optional">Picture (Optional)</string>
     <string name="add_notes_or_picture">Notes / Picture / PDF</string>
     <string name="hide_notes_or_picture">Hide notes &amp; attachments</string>
+    <string name="answer_notes_action">Answer Notes</string>
+    <string name="take_picture_action">Take Picture</string>
+    <string name="upload_picture_action">Upload Picture</string>
     <string name="pdf_document_optional">PDF Document (Optional)</string>
     <string name="upload_pdf_document">Upload PDF</string>
     <string name="open_pdf_document">Open PDF</string>
@@ -281,6 +284,9 @@
     <string name="delete_text_block_confirmation">Are you sure you want to delete this text block?</string>
     <string name="no_text_blocks_recorded">No text blocks recorded yet.</string>
     <string name="menu_text_blocks">My Text Blocks</string>
+    <string name="search_text_blocks_placeholder">Search text blocks…</string>
+    <string name="search_other_checklist_placeholder">Search entries…</string>
+    <string name="no_matching_entries">No matching entries found.</string>
     <string name="license_agreement">License Agreement</string>
     <string name="menu_license">License Agreement</string>
     <string name="accept_license">Accept &amp; Agree</string>

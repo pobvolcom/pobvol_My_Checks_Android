@@ -286,7 +286,7 @@ derecha. Se abrirá el formulario "Rellenar lista".
   todas respondidas, al guardar cambiará automáticamente a "Completado".
 
 - **Notas de respuesta y bloques de texto**: En cada punto de control / pregunta puede añadir
-  además **Notas de respuesta** opcionales (hasta 1.000 caracteres), que se imprimen en el PDF si
+  además **Notas de respuesta** opcionales (hasta 500 caracteres), que se imprimen en el PDF si
   está activado. Para mantener el formulario más limpio y compacto, las notas de respuesta y los
   controles de foto y documento PDF permanecen contraídos por defecto mientras no se haya añadido
   ninguno de ellos; pulse **`+ Notas / Foto / PDF`** debajo del campo de respuesta para mostrarlos

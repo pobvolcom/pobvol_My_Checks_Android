@@ -590,13 +590,19 @@ fun SubmissionDetailScreen(
                             EditableFieldHeaderLabel(stringResource(R.string.notes))
                             EditableOutlinedTextField(
                                 value = notes,
-                                onValueChange = { notes = it },
+                                onValueChange = {
+                                    if (it.length <= MAX_TEXT_INPUT_LENGTH || it.length < notes.length) {
+                                        notes = it
+                                    }
+                                },
+                                supportingText = { Text("${notes.length} / $MAX_TEXT_INPUT_LENGTH") },
                                 trailingIcon = {
                                     TextBlockPickerTrailingIcon(
                                         textBlocks = uiState.textBlocks,
                                         onTextBlockSelected = { blockText ->
-                                            notes =
+                                            val updatedNotes =
                                                 if (notes.isBlank()) blockText else "$notes\n$blockText"
+                                            notes = updatedNotes.take(MAX_TEXT_INPUT_LENGTH)
                                         },
                                     )
                                 },

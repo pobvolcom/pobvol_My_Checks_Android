@@ -276,7 +276,7 @@ corner. The "Fill Out Checklist" form opens.
   automatically changes the status to "Completed".
 
 - **Answer Notes & Text Blocks**: For every checkpoint/question, you can also enter optional
-  **Answer Notes** (up to 1,000 characters), which can be printed in the PDF if enabled. To keep
+  **Answer Notes** (up to 500 characters), which can be printed in the PDF if enabled. To keep
   the form clean and compact, answer notes, picture, and PDF document controls are collapsed by
   default as long as none of them has been added — tap **`+ Notes / Picture / PDF`** below the
   answer field to expand them (and tap **`−`** to collapse them again while all are empty). As soon

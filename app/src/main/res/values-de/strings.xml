@@ -224,6 +224,9 @@
     <string name="picture_optional">Bild (Optional)</string>
     <string name="add_notes_or_picture">Notiz / Bild / PDF</string>
     <string name="hide_notes_or_picture">Zusatzbereich ausblenden</string>
+    <string name="answer_notes_action">Antwortnotizen</string>
+    <string name="take_picture_action">Bild aufnehmen</string>
+    <string name="upload_picture_action">Bild hochladen</string>
     <string name="pdf_document_optional">PDF-Dokument (Optional)</string>
     <string name="upload_pdf_document">PDF hochladen</string>
     <string name="open_pdf_document">PDF öffnen</string>
@@ -281,6 +284,9 @@
     <string name="delete_text_block_confirmation">Möchten Sie diesen Textbaustein wirklich löschen?</string>
     <string name="no_text_blocks_recorded">Noch keine Textbausteine erfasst.</string>
     <string name="menu_text_blocks">Meine Textbausteine</string>
+    <string name="search_text_blocks_placeholder">Textbaustein suchen…</string>
+    <string name="search_other_checklist_placeholder">Antworttext suchen…</string>
+    <string name="no_matching_entries">Keine passenden Einträge gefunden.</string>
     <string name="license_agreement">ENDBENUTZER - LIZENZVEREINBARUNG (EULA)</string>
     <string name="menu_license">Lizenzvereinbarung</string>
     <string name="accept_license">Akzeptieren &amp; Zustimmen</string>
