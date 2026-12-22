@@ -50,6 +50,7 @@ import androidx.compose.material.icons.rounded.CalendarToday
 import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.Cancel
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.Checklist
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.Map
@@ -151,7 +152,9 @@ import com.pobvol.mychecks.util.DateUtil
 import com.pobvol.mychecks.util.FormulaUtil
 import com.pobvol.mychecks.util.LocationError
 import com.pobvol.mychecks.util.LocationUtil
+import com.pobvol.mychecks.util.OverviewSummaryUtil
 import com.pobvol.mychecks.util.PdfExporter
+import com.pobvol.mychecks.util.ProtocolSummaryItem
 import com.pobvol.mychecks.util.UrlUtil
 import java.io.File
 import java.text.SimpleDateFormat
@@ -573,6 +576,63 @@ internal fun TextBlockPickerTrailingIcon(
     }
 }
 
+@Composable
+internal fun OtherChecklistPickerTrailingIcon(
+    protocolSummaries: List<ProtocolSummaryItem>,
+    onProtocolSelected: (String) -> Unit,
+) {
+    var menuExpanded by remember { mutableStateOf(false) }
+
+    Box {
+        EditableFieldTrailingIconButton(
+            imageVector = Icons.Rounded.Checklist,
+            contentDescription = stringResource(R.string.other_checklist_pick_protocol),
+            onClick = { menuExpanded = true },
+        )
+        if (menuExpanded) {
+            DropdownMenu(
+                expanded = true,
+                onDismissRequest = { menuExpanded = false },
+                properties = PopupProperties(focusable = false),
+            ) {
+                if (protocolSummaries.isEmpty()) {
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.other_checklist_no_protocols)) },
+                        onClick = { menuExpanded = false },
+                    )
+                } else {
+                    protocolSummaries.forEachIndexed { index, item ->
+                        if (index > 0) {
+                            HorizontalDivider(
+                                modifier = Modifier.padding(
+                                    horizontal = 8.dp,
+                                    vertical = 4.dp,
+                                ),
+                                color = MaterialTheme.colorScheme.outlineVariant,
+                            )
+                        }
+                        DropdownMenuItem(
+                            text = {
+                                Text(
+                                    text = item.summaryText,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                    style = MaterialTheme.typography.bodyMedium,
+                                )
+                            },
+                            onClick = {
+                                menuExpanded = false
+                                onProtocolSelected(item.summaryText)
+                            },
+                            modifier = Modifier.padding(vertical = 4.dp),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FillChecklistScreen(
@@ -708,6 +768,31 @@ fun FillChecklistScreen(
     }
     var validationError by remember { mutableStateOf<String?>(null) }
     var activeNfcQuestionId by remember { mutableStateOf<String?>(null) }
+
+    val otherChecklistSummariesBySourceId = remember(
+        uiState.questionsForSelectedChecklist,
+        uiState.allQuestions,
+        uiState.allSubmissions,
+        uiState.answers,
+        uiState.userSettings.preferredLanguage,
+    ) {
+        uiState.questionsForSelectedChecklist
+            .asSequence()
+            .filter {
+                it.type.equals(OverviewSummaryUtil.OTHER_CHECKLIST_TYPE, ignoreCase = true)
+            }
+            .mapNotNull { it.options?.trim()?.takeIf { id -> id.isNotEmpty() } }
+            .distinct()
+            .associateWith { sourceChecklistId ->
+                OverviewSummaryUtil.buildSelectableProtocolSummaries(
+                    sourceChecklistId = sourceChecklistId,
+                    allQuestions = uiState.allQuestions,
+                    allSubmissions = uiState.allSubmissions,
+                    allAnswers = uiState.answers,
+                    preferredLang = uiState.userSettings.preferredLanguage,
+                )
+            }
+    }
 
     BackHandler(onBack = onBackClick)
 
@@ -1213,6 +1298,16 @@ fun FillChecklistScreen(
                             }
                         }
 
+                        val otherSummariesForQ = if (question.type.equals(
+                                OverviewSummaryUtil.OTHER_CHECKLIST_TYPE,
+                                ignoreCase = true
+                            )
+                        ) {
+                            otherChecklistSummariesBySourceId[question.options?.trim()].orEmpty()
+                        } else {
+                            emptyList()
+                        }
+
                         AnswerQuestionItem(
                             question = question,
                             currentAnswer = answersMap[question.id]?.value ?: "",
@@ -1228,6 +1323,7 @@ fun FillChecklistScreen(
                             isActiveNfcTarget = (activeNfcQuestionId == question.id),
                             onActivateNfcScan = onActivateNfcScanForQ,
                             textBlocks = uiState.textBlocks,
+                            otherChecklistSummaries = otherSummariesForQ,
                             currentPictureSize = answersMap[question.id]?.pictureSize ?: "medium",
                             onPictureSizeChanged = onPictureSizeChangedForQ,
                             preferredLang = uiState.userSettings.preferredLanguage,
@@ -1315,6 +1411,7 @@ fun AnswerQuestionItem(
     isActiveNfcTarget: Boolean = false,
     onActivateNfcScan: () -> Unit = {},
     textBlocks: List<TextBlockEntity> = emptyList(),
+    otherChecklistSummaries: List<ProtocolSummaryItem> = emptyList(),
     currentPictureSize: String = "medium",
     onPictureSizeChanged: (String) -> Unit = {},
     preferredLang: String = "en",
@@ -2102,6 +2199,27 @@ fun AnswerQuestionItem(
                             modifier = Modifier.fillMaxWidth(),
                         )
                     }
+                }
+
+                OverviewSummaryUtil.OTHER_CHECKLIST_TYPE -> {
+                    EditableOutlinedTextField(
+                        value = currentAnswer,
+                        onValueChange = { if (it.length <= 1000) onAnswerChanged(it) },
+                        placeholder = { Text(stringResource(R.string.other_checklist_pick_protocol)) },
+                        supportingText = { Text("${currentAnswer.length} / 1000") },
+                        trailingIcon = {
+                            OtherChecklistPickerTrailingIcon(
+                                protocolSummaries = otherChecklistSummaries,
+                                onProtocolSelected = { selectedSummary ->
+                                    onAnswerChanged(selectedSummary.take(1000))
+                                },
+                            )
+                        },
+                        singleLine = false,
+                        minLines = 2,
+                        maxLines = 5,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
                 }
 
                 else -> { // text

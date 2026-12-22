@@ -28,16 +28,17 @@ La aplicación fue desarrollada con Google Android Studio y Gemini.
 * 📋 **[Puntos de control / Preguntas](#puntos-de-control--preguntas)**
     * Tipos de entrada flexibles: Texto libre, Número, Fecha, Fecha y hora, Casilla de verificación,
       Lista de selección (Combobox), Selección múltiple, etiquetas NFC, códigos QR, coordenadas
-      GPS y Cálculos.
+      GPS, Cálculos y Otra lista (registros reutilizables).
     * Configurar campos obligatorios u opcionales
     * Definir un orden personalizado con reindexación automática
   * Opciones para «Mostrar en el resumen del protocolo», «Ordenar resumen del protocolo por esta
     pregunta» y «Mostrar en gráficos»
 
 * 🔍 **[Realizar inspección](#realizar-inspección)**
-    * Registrar datos de inspección, notas del cliente y del dispositivo, marcas de tiempo en un
-      toque («Ahora»), posiciones GPS, cálculos automáticos, escaneos NFC/QR, documentación
-      fotográfica y documentos PDF opcionales (p. ej., recibos) directamente in situ.
+    * Registrar datos de inspección, notas del cliente y del dispositivo, datos maestros
+      reutilizables de otras listas, marcas de tiempo en un toque («Ahora»), posiciones GPS,
+      cálculos automáticos, escaneos NFC/QR, documentación fotográfica y documentos PDF opcionales
+      (p. ej., recibos) directamente in situ.
 
 * 🔍 **[Mis registros](#mis-registros)**
   * Filtrar, buscar y ordenar de forma flexible los registros de inspección por fecha o por
@@ -166,8 +167,7 @@ En esta pantalla gestiona los puntos de control y preguntas de una lista de cont
 
 Se admiten los siguientes tipos de respuesta: Encabezado de sección, Texto, Número, Fecha, Fecha y
 hora, Casilla de verificación, Cuadro combinado (lista de selección simple), Selección múltiple,
-NFC,
-Código QR, Coordenadas GPS y Cálculo.
+NFC, Código QR, Coordenadas GPS, Cálculo y Otra lista.
 
 - **Encabezado de sección**: Sirve como título para estructurar visualmente listas largas en
   secciones temáticas (no requiere entrada al rellenar).
@@ -219,6 +219,17 @@ Código QR, Coordenadas GPS y Cálculo.
   minutos o días). Un cálculo también puede basarse en otros cálculos (p. ej., velocidad media
   `Distancia ÷ Tiempo de viaje`). Con **Mostrar en gráficos** decide si el resultado se
   preselecciona en los gráficos estadísticos.
+
+- **Otra lista**: Vincula una **lista de origen** (por ejemplo, una lista dedicada a datos maestros
+  como *Clientes*, *Equipos*, *Ubicaciones* o *Instrumentos de medición*) para poder seleccionar
+  cualquiera de sus registros como respuesta de texto sin volver a escribirlo. Las opciones muestran
+  exactamente la misma cadena de resumen que aparece en el resumen de protocolos de la lista de
+  origen (todos los campos marcados con **Mostrar en el resumen del protocolo**). El orden sigue
+  automáticamente la ordenación configurada en la lista de origen (por defecto: fecha descendente o
+  la pregunta configurada en **Ordenar resumen del protocolo por esta pregunta**). Como el texto
+  seleccionado se guarda directamente en la respuesta, los protocolos permanecen inalterables aunque
+  los datos maestros cambien más adelante, y funcionan automáticamente en el resumen, la búsqueda,
+  el PDF y la exportación SQL.
 
 **Agregar punto de control/pregunta**: Pulse el botón **`+`** en la esquina inferior derecha. Se
 abrirá el diálogo "Agregar pregunta". Introduzca un nombre en el campo Título y seleccione un tipo
@@ -299,6 +310,13 @@ derecha. Se abrirá el formulario "Rellenar lista".
   rellenar una lista como al editar posteriormente un registro guardado, en cuanto se introducen
   los valores de referencia. El resultado se guarda con el registro y queda disponible en el
   resumen, en los informes PDF y en los gráficos estadísticos.
+
+- **Otra lista (Datos maestros reutilizables)**: En preguntas de tipo *Otra lista*, pulse el icono
+  de lista a la derecha del campo de entrada (de forma similar a los bloques de texto) para abrir un
+  menú desplegable con las cadenas de resumen de todos los registros guardados en la lista de origen
+  vinculada (p. ej., todos los clientes). Al tocar una entrada, el texto del campo se sustituye por
+  dicha cadena de resumen — ahorrando escritura repetitiva en inspecciones UVV o periódicas y
+  permitiendo ajustar el texto manualmente si lo necesita.
 
 - **Etiquetas NFC**: Para preguntas NFC, pulse el botón NFC y acerque una etiqueta NFC a la parte
   trasera del dispositivo para escanearla. Asegúrese de que NFC esté activado en su dispositivo.

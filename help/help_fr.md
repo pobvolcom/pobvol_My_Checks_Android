@@ -28,17 +28,18 @@ L'application a été développée avec Google Android Studio ainsi que Gemini.
 
 * 📋 **[Points de contrôle / Questions](#points-de-contrôle--questions)**
     * Types de saisie flexibles : Texte libre, Nombre, Date, Date et heure, Case à cocher, Liste de
-      sélection (Combobox), Sélection multiple, balises NFC, codes QR, coordonnées GPS et Calculs.
+      sélection (Combobox), Sélection multiple, balises NFC, codes QR, coordonnées GPS, Calculs et
+      Autre liste (protocoles réutilisables).
     * Configurer des champs obligatoires ou facultatifs
     * Définir un ordre de tri personnalisé avec réindexation automatique
   * Options pour « Afficher dans l'aperçu des protocoles », « Trier l'aperçu des protocoles par
     cette question » et « Afficher dans les graphiques »
 
 * 🔍 **[Effectuer une inspection](#effectuer-une-inspection)**
-    * Saisir directement sur place les données d'inspection, les remarques client et appareil,
-      l'horodatage en un geste (« Maintenant »), les positions GPS, les calculs automatiques, les
-      scans NFC/QR, la documentation photo ainsi que des documents PDF facultatifs (p. ex.
-      justificatifs).
+    * Saisir directement sur place les données d'inspection, les remarques client et appareil, les
+      données de référence réutilisables issues d'autres listes, l'horodatage en un geste
+      (« Maintenant »), les positions GPS, les calculs automatiques, les scans NFC/QR, la
+      documentation photo ainsi que des documents PDF facultatifs (p. ex. justificatifs).
 
 * 🔍 **[Mes journaux](#mes-journaux)**
   * Filtrer, rechercher et trier librement les journaux d'inspection par date ou par n'importe
@@ -171,7 +172,7 @@ Sur cet écran, vous gérez les points de contrôle et les questions d'une liste
 
 Les types de réponse suivants sont pris en charge : En-tête de section, Texte, Nombre, Date, Date et
 heure, Case à cocher, Boîte combinée (liste de sélection simple), Sélection multiple, NFC, Code QR,
-Coordonnées GPS et Calcul.
+Coordonnées GPS, Calcul et Autre liste.
 
 - **En-tête de section** : Sert de titre pour structurer visuellement les longues listes de contrôle
   en sections thématiques (aucune saisie requise lors du remplissage).
@@ -221,6 +222,17 @@ Coordonnées GPS et Calcul.
   décimales, minutes ou jours). Un calcul peut également référencer d'autres calculs (p. ex. vitesse
   moyenne `Distance ÷ Durée`). L'option **Afficher dans les graphiques** détermine si le résultat
   est présélectionné dans les graphiques statistiques.
+
+- **Autre liste** : Relie une **liste source** (par exemple une liste dédiée aux données de
+  référence telles que *Clients*, *Machines*, *Sites* ou *Appareils de mesure*) afin de pouvoir
+  sélectionner l'un de ses protocoles enregistrés comme réponse texte sans tout ressaisir. Les
+  entrées proposées reprennent exactement la chaîne de résumé affichée dans l'aperçu des protocoles
+  de la liste source (tous les champs configurés avec **Afficher dans l'aperçu des protocoles**).
+  L'ordre respecte automatiquement le tri configuré dans la liste source (par défaut : date
+  décroissante, ou la question définie via **Trier l'aperçu des protocoles par cette question**). Le
+  texte choisi étant enregistré directement dans la réponse, les rapports d'inspection restent
+  fiables et historiquement intacts même si les données de référence sont modifiées ultérieurement,
+  et fonctionnent immédiatement dans l'aperçu, la recherche, les rapports PDF et les exports SQL.
 
 **Ajouter un point de contrôle/question** : Appuyez sur le bouton **`+`** en bas à droite pour
 ouvrir « Ajouter une question ». Saisissez un titre et choisissez un type de réponse. Selon le type,
@@ -301,6 +313,13 @@ pour ouvrir ses journaux. Démarrez la saisie d'une inspection en appuyant sur l
   remplissage d'une liste ainsi que lors de la modification ultérieure d'un journal enregistré, dès
   que les valeurs sources sont renseignées. Le résultat calculé est enregistré avec le journal et
   disponible dans l'aperçu des journaux, dans les rapports PDF et dans les graphiques statistiques.
+
+- **Autre liste (Données de référence réutilisables)** : Pour les questions de type *Autre liste*,
+  appuyez sur l'icône de liste à droite du champ de saisie (comme pour les blocs de texte) afin
+  d'ouvrir un menu déroulant contenant les chaînes de résumé de tous les protocoles enregistrés dans
+  la liste source associée (p. ex. tous vos clients). Appuyer sur une entrée remplace directement le
+  texte du champ par cette chaîne de résumé — ce qui évite toute saisie répétitive lors des
+  contrôles UVV ou périodiques, tout en vous permettant de modifier le texte manuellement si besoin.
 
 - **Balises NFC** : Pour les questions NFC, appuyez sur le bouton NFC et approchez une balise NFC de
   l'arrière de votre appareil pour la lire. Assurez-vous que le NFC est activé sur votre appareil.

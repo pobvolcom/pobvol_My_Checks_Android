@@ -33,7 +33,7 @@
 
 * 📋 **Gestión de listas de verificación (*Mis listas de verificación*):**
     * Cree, edite, duplique y filtre plantillas de inspección personalizadas por categoría (p. ej., UVV, Salud, Personal).
-    * Tipos de entrada flexibles por punto de control: encabezado de sección, texto libre, valor numérico (con límites mín./máx. opcionales), fecha, fecha y hora, casilla de verificación, lista desplegable (combobox), selección múltiple, escaneo de etiquetas NFC y códigos QR, coordenadas GPS bajo demanda y campos de **fórmula** calculados.
+    * Tipos de entrada flexibles por punto de control: encabezado de sección, texto libre, valor numérico (con límites mín./máx. opcionales), fecha, fecha y hora, casilla de verificación, lista desplegable (combobox), selección múltiple, escaneo de etiquetas NFC y códigos QR, coordenadas GPS bajo demanda, campos de **fórmula** calculados y **otra lista** (selección de registros).
     * Configure campos obligatorios u opcionales, orden personalizado con reindexación secuencial automática, opciones de visualización en el resumen (*No*, *Sí (solo valor)*, *Sí (Título: Valor)*), ordenación en el resumen y visibilidad en gráficos.
 * 🔍 **Ejecución de inspecciones y registros (*Mis protocolos*):**
     * Filtre, ordene y busque protocolos por estado (*Todos*, *Firmado*, *Completado*, *En progreso*), plantilla, mes, cliente o respuestas destacadas.
@@ -46,6 +46,9 @@
     * Gráficos de evolución para protocolos y campos numéricos/fórmula con filtros de período (*Todos*, *1M*, *6M*), selección de series y **exportación de gráficos a PDF**.
 * 📝 **Bloques de texto (*Bloques de texto*):**
     * Cree, organice e inserte textos estándar reutilizables para defectos recurrentes o confirmaciones sin fallos de forma fluida y sin interrupciones de teclado.
+* 🔗 **Datos maestros reutilizables entre listas (*Otra lista*):**
+    * Registre datos maestros recurrentes —como **clientes, equipos, ubicaciones o instrumentos de medición**— una sola vez en una lista dedicada y seleccione con un solo toque el texto de resumen de cualquier registro como respuesta en otra lista (p. ej., asignar un cliente a una inspección UVV sin volver a escribirlo).
+    * Respeta el orden configurado en la lista de origen (fecha descendente por defecto o su pregunta de ordenación) y guarda el texto directamente en el protocolo para búsquedas y exportaciones PDF/SQL consistentes.
 * ⚙️ **Pantalla, colores y localización:**
     * Interfaz multilingüe (inglés, alemán, español, francés) y soporte de temas (Sistema, Claro, Oscuro).
     * Personalice colores de tarjetas y botones, escala de texto y negrita, con **exportación/importación de ajustes en JSON**.

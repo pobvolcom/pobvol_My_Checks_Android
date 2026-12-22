@@ -176,6 +176,14 @@
     <string name="formula_time_minutes">Minutos</string>
     <string name="formula_time_days">Días</string>
     <string name="formula_auto_calculated">Se calcula automáticamente…</string>
+    <string name="answer_type_other_checklist">Otra lista</string>
+    <string name="other_checklist_source_label">Lista de origen *</string>
+    <string name="other_checklist_select_source">Seleccionar lista…</string>
+    <string name="other_checklist_source_required">Por favor, seleccione una lista de origen</string>
+    <string name="other_checklist_no_other_checklists">No hay otras listas disponibles.</string>
+    <string name="other_checklist_pick_protocol">Seleccionar registro de la lista</string>
+    <string name="other_checklist_no_protocols">No hay registros con datos de resumen disponibles.</string>
+    <string name="other_checklist_deleted">Lista no encontrada</string>
     <string name="show_in_charts_label">Mostrar en gráficos</string>
     <string name="chart_select_series">Valores mostrados en gráficos</string>
     <string name="records">Records</string>

@@ -33,7 +33,7 @@
 
 * 📋 **Gestion des listes de contrôle (*Mes listes de contrôle*) :**
     * Créez, modifiez, dupliquez et filtrez des modèles d'inspection personnalisés par catégorie (par ex. UVV, Santé, Personnel).
-    * Types de saisie flexibles par point de contrôle : en-tête de section, texte libre, valeur numérique (avec limites min/max optionnelles), date, date et heure, case à cocher, liste déroulante (combobox), sélection multiple, lecture de tags NFC et de codes QR, coordonnées GPS à la demande et champs de **formule** calculés.
+    * Types de saisie flexibles par point de contrôle : en-tête de section, texte libre, valeur numérique (avec limites min/max optionnelles), date, date et heure, case à cocher, liste déroulante (combobox), sélection multiple, lecture de tags NFC et de codes QR, coordonnées GPS à la demande, champs de **formule** calculés et **autre liste** (sélection de protocoles).
     * Configurez des champs obligatoires ou facultatifs, un ordre de tri personnalisé avec réindexation séquentielle automatique, les options **« Afficher dans l'aperçu des protocoles »** (*Non*, *Oui (valeur seule)*, *Oui (Titre : Valeur)*), le tri dans l'aperçu et la visibilité dans les graphiques.
 * 🔍 **Exécution des inspections et journaux (*Mes protocoles*) :**
     * Filtrez, triez et recherchez les journaux d'inspection par statut (*Tous*, *Signé*, *Terminé*, *En cours*), modèle, mois, client ou réponses clés.
@@ -46,6 +46,9 @@
     * Graphiques d'évolution pour les protocoles et les champs numériques/formules avec filtres de période (*Tous*, *1M*, *6M*), sélection des séries et **exportation des graphiques en PDF**.
 * 📝 **Blocs de texte (*Blocs de texte*) :**
     * Créez, organisez et insérez des textes standard réutilisables pour les défauts récurrents ou les validations sans anomalie de manière fluide et sans interruption du clavier.
+* 🔗 **Données de référence réutilisables entre listes (*Autre liste*) :**
+    * Saisissez une seule fois vos données récurrentes — telles que **clients, équipements, sites ou appareils de mesure** — dans une liste dédiée, puis sélectionnez d'un simple geste la chaîne de résumé d'un protocole comme réponse dans une autre liste (par ex. associer un client à un contrôle UVV sans tout ressaisir).
+    * Respecte l'ordre de tri configuré dans la liste source (date décroissante par défaut ou question de tri configurée) et enregistre le texte directement dans le protocole pour des recherches et exports PDF/SQL fiables.
 * ⚙️ **Affichage, couleurs et localisation :**
     * Interface multilingue (français, anglais, allemand, espagnol) et prise en charge des thèmes (Système, Clair, Sombre).
     * Personnalisez les couleurs des cartes et boutons, la taille du texte et le gras, avec **exportation/importation des paramètres en JSON**.

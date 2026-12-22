@@ -4,9 +4,10 @@ All notable changes to **pobvol My Checks** are documented in this file.
 
 ## [Unreleased]
 
+- Added new **Other checklist** (`other_checklist`) checkpoint answer type so users can reuse overview summary strings from logs of another checklist (e.g., customers, machines, sites) with a single tap—respecting the source checklist's configured sort order and replacing the field value directly.
 - Renamed `gpl-3.0.txt` to `LICENSE` so GitHub detects GPL-3.0 automatically.
 - Updated multilingual READMEs (`EN`, `DE`, `ES`, `FR`) with corrected APK filename (`pobvol-my-checks.apk`), fixed Obtainium setup instructions, complete localized screenshots, minimum requirements, and build-from-source instructions.
-- Added GitHub issue templates and `CHANGELOG.md`.
+- Added GitHub issue templates, community health files (`CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, PR template), social preview banner, and `CHANGELOG.md`.
 
 ## [26.2212.1] - 2026-12-22
 

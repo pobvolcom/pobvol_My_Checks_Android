@@ -895,6 +895,7 @@ object PdfExporter {
                     "nfc",
                     "gps",
                     "formula",
+                    OverviewSummaryUtil.OTHER_CHECKLIST_TYPE,
                 ) && hasValue && answerValue.isNotBlank()
             ) {
                 val noNewLines = !answerValue.contains("\n") && !answerValue.contains("\r")

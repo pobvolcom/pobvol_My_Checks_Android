@@ -40,6 +40,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pobvol.mychecks.R
+import com.pobvol.mychecks.data.local.ChecklistEntity
 import com.pobvol.mychecks.data.local.ChecklistQuestionEntity
 import com.pobvol.mychecks.ui.screens.EditableFieldDropdownTrailingIcon
 import com.pobvol.mychecks.ui.screens.EditableFieldHeaderLabel
@@ -53,6 +54,7 @@ import com.pobvol.mychecks.util.FormulaConfig
 import com.pobvol.mychecks.util.FormulaOperation
 import com.pobvol.mychecks.util.FormulaTimeFormat
 import com.pobvol.mychecks.util.FormulaUtil
+import com.pobvol.mychecks.util.OverviewSummaryUtil
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -62,6 +64,8 @@ fun AddEditQuestionDialog(
     onSave: (title: String, description: String, type: String, options: String, required: Boolean, sortno: Int, minValue: Double?, maxValue: Double?, pos: String?, displayInOverview: String, showInCharts: Boolean, sortInOverview: String) -> Unit,
     modifier: Modifier = Modifier,
     existingQuestions: List<ChecklistQuestionEntity> = emptyList(),
+    availableChecklists: List<ChecklistEntity> = emptyList(),
+    currentChecklistId: String? = null,
 ) {
     val initialFormula = remember(questionToEdit?.id, questionToEdit?.options) {
         if (questionToEdit?.type.equals("formula", ignoreCase = true)) {
@@ -110,6 +114,21 @@ fun AddEditQuestionDialog(
     var formulaDecimals by remember { mutableStateOf(initialFormula.decimals) }
     var formulaTimeFormat by remember { mutableStateOf(initialFormula.timeFormat) }
 
+    var selectedOtherChecklistId by remember {
+        mutableStateOf(
+            if (questionToEdit?.type.equals(
+                    OverviewSummaryUtil.OTHER_CHECKLIST_TYPE,
+                    ignoreCase = true
+                )
+            ) {
+                questionToEdit?.options?.trim() ?: ""
+            } else {
+                ""
+            }
+        )
+    }
+    var otherChecklistError by remember { mutableStateOf(false) }
+
     var titleError by remember { mutableStateOf(false) }
     var titleDuplicate by remember { mutableStateOf(false) }
     var typeExpanded by remember { mutableStateOf(false) }
@@ -128,6 +147,7 @@ fun AddEditQuestionDialog(
             "qr-code",
             "gps",
             "formula",
+            OverviewSummaryUtil.OTHER_CHECKLIST_TYPE,
         )
 
     AlertDialog(
@@ -252,6 +272,7 @@ fun AddEditQuestionDialog(
                                     text = { Text(getAnswerTypeLabel(answerType)) },
                                     onClick = {
                                         type = answerType
+                                        otherChecklistError = false
                                         typeExpanded = false
                                     },
                                 )
@@ -335,6 +356,96 @@ fun AddEditQuestionDialog(
                             modifier = Modifier.fillMaxWidth(),
                             maxLines = 3,
                         )
+                    }
+                }
+
+                if (type.equals(OverviewSummaryUtil.OTHER_CHECKLIST_TYPE, ignoreCase = true)) {
+                    val selectableChecklists = remember(
+                        availableChecklists,
+                        currentChecklistId,
+                    ) {
+                        availableChecklists
+                            .filter { it.id != currentChecklistId }
+                            .sortedBy { it.title.lowercase() }
+                    }
+                    var sourceChecklistExpanded by remember { mutableStateOf(false) }
+                    val selectedChecklistTitle = selectableChecklists
+                        .find { it.id == selectedOtherChecklistId }
+                        ?.title
+                        ?: ""
+
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        EditableFieldHeaderLabel(
+                            text = stringResource(R.string.other_checklist_source_label),
+                        )
+                        if (selectableChecklists.isEmpty()) {
+                            Text(
+                                text = stringResource(R.string.other_checklist_no_other_checklists),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.error,
+                            )
+                        } else {
+                            ExposedDropdownMenuBox(
+                                expanded = sourceChecklistExpanded,
+                                onExpandedChange = {
+                                    sourceChecklistExpanded = !sourceChecklistExpanded
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) {
+                                EditableOutlinedTextField(
+                                    value = selectedChecklistTitle,
+                                    onValueChange = {},
+                                    readOnly = true,
+                                    singleLine = true,
+                                    placeholder = {
+                                        Text(stringResource(R.string.other_checklist_select_source))
+                                    },
+                                    isError = otherChecklistError,
+                                    supportingText = if (otherChecklistError) {
+                                        {
+                                            Text(
+                                                stringResource(R.string.other_checklist_source_required),
+                                                color = MaterialTheme.colorScheme.error,
+                                            )
+                                        }
+                                    } else null,
+                                    trailingIcon = {
+                                        EditableFieldDropdownTrailingIcon(expanded = sourceChecklistExpanded)
+                                    },
+                                    modifier = Modifier
+                                        .menuAnchor(
+                                            ExposedDropdownMenuAnchorType.PrimaryNotEditable,
+                                            true
+                                        )
+                                        .fillMaxWidth(),
+                                )
+
+                                ExposedDropdownMenu(
+                                    expanded = sourceChecklistExpanded,
+                                    onDismissRequest = { sourceChecklistExpanded = false },
+                                ) {
+                                    selectableChecklists.forEach { cl ->
+                                        DropdownMenuItem(
+                                            text = {
+                                                Text(
+                                                    text = cl.title,
+                                                    fontWeight = if (cl.id == selectedOtherChecklistId) {
+                                                        FontWeight.Bold
+                                                    } else {
+                                                        FontWeight.Normal
+                                                    },
+                                                )
+                                            },
+                                            onClick = {
+                                                selectedOtherChecklistId = cl.id
+                                                otherChecklistError = false
+                                                sourceChecklistExpanded = false
+                                            },
+                                        )
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
 
@@ -878,6 +989,14 @@ fun AddEditQuestionDialog(
                                 return@Button
                             }
                         }
+                        if (type.equals(
+                                OverviewSummaryUtil.OTHER_CHECKLIST_TYPE,
+                                ignoreCase = true
+                            ) && selectedOtherChecklistId.isBlank()
+                        ) {
+                            otherChecklistError = true
+                            return@Button
+                        }
                         val effectiveOptions = when (type.lowercase()) {
                             "formula" -> FormulaUtil.serialize(
                                 FormulaConfig(
@@ -892,6 +1011,7 @@ fun AddEditQuestionDialog(
 
                             "number" -> trimmedDefault
                             "combobox", "multiselect" -> options
+                            OverviewSummaryUtil.OTHER_CHECKLIST_TYPE -> selectedOtherChecklistId
                             else -> ""
                         }
                         onSave(

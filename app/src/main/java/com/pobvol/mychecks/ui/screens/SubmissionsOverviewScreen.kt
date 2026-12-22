@@ -105,6 +105,7 @@ import com.pobvol.mychecks.ui.theme.appDeleteButtonColors
 import com.pobvol.mychecks.ui.theme.appFilterChipColors
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 import com.pobvol.mychecks.util.DateUtil
+import com.pobvol.mychecks.util.OverviewSummaryUtil
 import com.pobvol.mychecks.util.SubmissionSortDirection
 import com.pobvol.mychecks.util.SubmissionSortSpec
 import kotlinx.coroutines.Dispatchers
@@ -622,20 +623,10 @@ fun SubmissionsOverviewScreen(
                             val grouped = uiState.allQuestions.groupBy { it.checklistid }
                             val sortQId = activeSort.questionId
                             grouped.mapValues { (_, questions) ->
-                                val baseOverview = questions.filter {
-                                    !it.displayInOverview.equals("NO", ignoreCase = true) &&
-                                            !it.displayInOverview.equals(
-                                                "false",
-                                                ignoreCase = true
-                                            ) &&
-                                            !it.displayInOverview.equals("0", ignoreCase = true)
-                                }
-                                val sortQ = sortQId?.let { id -> questions.find { it.id == id } }
-                                if (sortQ != null && baseOverview.none { it.id == sortQ.id }) {
-                                    listOf(sortQ) + baseOverview
-                                } else {
-                                    baseOverview
-                                }
+                                OverviewSummaryUtil.overviewQuestionsFor(
+                                    questions = questions,
+                                    activeSortQuestionId = sortQId,
+                                )
                             }
                         }
 
@@ -672,64 +663,12 @@ fun SubmissionsOverviewScreen(
                                 uiState.userSettings.preferredLanguage,
                                 activeSort.questionId
                             ) {
-                                val itemStrings = overviewQuestions.mapNotNull { q ->
-                                    val answer = subAnswers[q.id]
-                                    val rawValue = answer?.value
-                                    if (!rawValue.isNullOrBlank()) {
-                                        val formattedValue = when (q.type.lowercase()) {
-                                            "checkbox" -> if (rawValue.equals(
-                                                    "true",
-                                                    ignoreCase = true
-                                                ) || rawValue.equals(
-                                                    "yes",
-                                                    ignoreCase = true
-                                                ) || rawValue.equals("ja", ignoreCase = true)
-                                            ) "✓" else rawValue
-
-                                            "date" -> DateUtil.formatDateForDisplay(
-                                                rawValue,
-                                                uiState.userSettings.preferredLanguage
-                                            )
-
-                                            "date_time", "datetime" -> DateUtil.formatDateTimeForDisplay(
-                                                rawValue,
-                                                uiState.userSettings.preferredLanguage
-                                            )
-
-                                            "number" -> DateUtil.formatNumberForPdf(
-                                                rawValue,
-                                                uiState.userSettings.preferredLanguage
-                                            )
-
-                                            else -> rawValue
-                                        }
-                                        val forceTitleForActiveSort =
-                                            q.id == activeSort.questionId &&
-                                                    (q.displayInOverview.equals(
-                                                        "NO",
-                                                        ignoreCase = true
-                                                    ) ||
-                                                            q.displayInOverview.equals(
-                                                                "false",
-                                                                ignoreCase = true
-                                                            ) ||
-                                                            q.displayInOverview.equals(
-                                                                "0",
-                                                                ignoreCase = true
-                                                            ))
-                                        if (forceTitleForActiveSort ||
-                                            q.displayInOverview.equals(
-                                                "TITLE_VALUE",
-                                                ignoreCase = true
-                                            ) || q.displayInOverview.equals("1", ignoreCase = true)
-                                        ) {
-                                            "${q.title}: $formattedValue"
-                                        } else {
-                                            formattedValue
-                                        }
-                                    } else null
-                                }
-                                itemStrings.joinToString(" / ")
+                                OverviewSummaryUtil.buildOverviewSummary(
+                                    overviewQuestions = overviewQuestions,
+                                    answersByQuestionId = subAnswers,
+                                    preferredLang = uiState.userSettings.preferredLanguage,
+                                    activeSortQuestionId = activeSort.questionId,
+                                )
                             }
 
                             SubmissionItem(

@@ -33,7 +33,7 @@
 
 * 📋 **Checklist Management (*My Checklists*):**
     * Create, edit, duplicate, and filter checklists by category (e.g., UVV, Health, Personal).
-    * Flexible checkpoint / input types: section header, free text, numeric value (with optional min/max limits), date, date & time, checkbox, combobox, multi-select, NFC tag scanning, QR code scanning, on-demand GPS coordinates, and calculated **formula** fields.
+    * Flexible checkpoint / input types: section header, free text, numeric value (with optional min/max limits), date, date & time, checkbox, combobox, multi-select, NFC tag scanning, QR code scanning, on-demand GPS coordinates, calculated **formula** fields, and **other checklist** lookups.
     * Configure required or optional fields, custom sort orders with automatic sequential re-indexing, overview display options (*No*, *Yes (Value only)*, *Yes (Title: Value)*), overview sorting, and chart visibility.
 * 🔍 **Inspection Execution & Logs (*My Logs*):**
     * Filter, sort, and search inspection logs by status (*All*, *Signed*, *Completed*, *In progress*), checklist template, month, customer, or highlighted answers.
@@ -46,6 +46,9 @@
     * Trend charts for submissions and numeric/formula checkpoints with time-range filters (*All*, *1M*, *6M*), series selection, and **PDF chart export**.
 * 📝 **Text Blocks (*Text Blocks*):**
     * Create, organize, and insert reusable standard texts for recurring defects or pass confirmations without UI interruption.
+* 🔗 **Reusable Master Data Across Checklists (*Other Checklist*):**
+    * Capture recurring master data—such as **customers, machines, sites, or test equipment**—once in a dedicated checklist, then select any log's overview summary string with a single tap as an answer in another checklist (e.g., assigning a customer to a UVV inspection without retyping).
+    * Follows the source checklist's configured sort order (date descending by default, or its configured sort question) and stores the selected text directly in the log for audit-safe PDF/SQL exports and search.
 * ⚙️ **Display, Colors & Localization:**
     * Multi-language interface (English, German, Spanish, French) and theme support (System, Light, Dark).
     * Customize card & button colors, text scale, and bold typography, with **Settings JSON export/import**.

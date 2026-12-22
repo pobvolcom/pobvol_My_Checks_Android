@@ -73,6 +73,7 @@ import com.pobvol.mychecks.ui.theme.MyChecksTheme
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 import com.pobvol.mychecks.util.DateUtil
 import com.pobvol.mychecks.util.FormulaUtil
+import com.pobvol.mychecks.util.OverviewSummaryUtil
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -213,6 +214,31 @@ fun SubmissionDetailScreen(
 
     var activeNfcQuestionId by remember { mutableStateOf<String?>(null) }
     var isSubmitting by remember(submission.id) { mutableStateOf(false) }
+
+    val otherChecklistSummariesBySourceId = remember(
+        uiState.questionsForSelectedChecklist,
+        uiState.allQuestions,
+        uiState.allSubmissions,
+        uiState.answers,
+        uiState.userSettings.preferredLanguage,
+    ) {
+        uiState.questionsForSelectedChecklist
+            .asSequence()
+            .filter {
+                it.type.equals(OverviewSummaryUtil.OTHER_CHECKLIST_TYPE, ignoreCase = true)
+            }
+            .mapNotNull { it.options?.trim()?.takeIf { id -> id.isNotEmpty() } }
+            .distinct()
+            .associateWith { sourceChecklistId ->
+                OverviewSummaryUtil.buildSelectableProtocolSummaries(
+                    sourceChecklistId = sourceChecklistId,
+                    allQuestions = uiState.allQuestions,
+                    allSubmissions = uiState.allSubmissions,
+                    allAnswers = uiState.answers,
+                    preferredLang = uiState.userSettings.preferredLanguage,
+                )
+            }
+    }
 
     val handleSave: () -> Unit = {
         if (!isSubmitting) {
@@ -709,6 +735,16 @@ fun SubmissionDetailScreen(
                             }
                         }
 
+                        val otherSummariesForQ = if (question.type.equals(
+                                OverviewSummaryUtil.OTHER_CHECKLIST_TYPE,
+                                ignoreCase = true
+                            )
+                        ) {
+                            otherChecklistSummariesBySourceId[question.options?.trim()].orEmpty()
+                        } else {
+                            emptyList()
+                        }
+
                         AnswerQuestionItem(
                             question = question,
                             currentAnswer = answersMap[question.id]?.value ?: "",
@@ -724,6 +760,7 @@ fun SubmissionDetailScreen(
                             isActiveNfcTarget = (activeNfcQuestionId == question.id),
                             onActivateNfcScan = onActivateNfcScanForQ,
                             textBlocks = uiState.textBlocks,
+                            otherChecklistSummaries = otherSummariesForQ,
                             currentPictureSize = answersMap[question.id]?.pictureSize ?: "medium",
                             onPictureSizeChanged = onPictureSizeChangedForQ,
                             preferredLang = uiState.userSettings.preferredLanguage,

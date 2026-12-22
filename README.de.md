@@ -33,7 +33,7 @@
 
 * 📋 **Checklisten-Verwaltung (*Meine Checklisten*):**
     * Eigene Checklisten erstellen, bearbeiten, duplizieren und nach Kategorien (z. B. UVV, Gesundheit, Privat) filtern.
-    * Flexible Checkpunkt-/Eingabetypen: Überschrift, Freitext, Zahl (mit optionalen Min-/Max-Grenzen), Datum, Datum & Uhrzeit, Checkbox, Auswahlliste (Combobox), Mehrfachauswahl, NFC-Tags, QR-Codes, GPS-Koordinaten auf Abruf sowie berechnete **Formel**-Felder.
+    * Flexible Checkpunkt-/Eingabetypen: Überschrift, Freitext, Zahl (mit optionalen Min-/Max-Grenzen), Datum, Datum & Uhrzeit, Checkbox, Auswahlliste (Combobox), Mehrfachauswahl, NFC-Tags, QR-Codes, GPS-Koordinaten auf Abruf, berechnete **Formel**-Felder sowie **Andere Checkliste** (Protokoll-Auswahl).
     * Pflicht- oder optionale Felder konfigurieren, benutzerdefinierte Sortierreihenfolgen mit automatischer Re-Indexierung festlegen sowie Optionen für **„In Protokollübersicht anzeigen“** (*Nein*, *Ja (nur Wert)*, *Ja (Titel: Wert)*), Übersichtssortierung und Diagramm-Anzeige einstellen.
 * 🔍 **Prüfungsdurchführung & Protokolle (*Meine Protokolle*):**
     * Prüfprotokolle nach Status (*Alle*, *Unterschrieben*, *Abgeschlossen*, *In Bearbeitung*), Vorlage, Monat, Kunde oder hervorgehobenen Antwortfeldern filtern, sortieren und durchsuchen.
@@ -46,6 +46,9 @@
     * Verlaufsdiagramme für Protokolle sowie Zahlen- und Formelfelder mit Zeitraumfilter (*Alle*, *1M*, *6M*), Serienauswahl und **PDF-Diagramm-Export**.
 * 📝 **Textbausteine (*Textbausteine*):**
     * Wiederverwendbare Standardtexte für wiederkehrende Mängel oder Bestätigungen mängelfreier Prüfungen nahtlos ohne Tastaturunterbrechung erstellen, organisieren und einfügen.
+* 🔗 **Stammdaten checklistenübergreifend wiederverwenden (*Andere Checkliste*):**
+    * Erfassen Sie wiederkehrende Stammdaten – z. B. **Kunden, Maschinen, Standorte oder Prüfmittel** – nur einmal in einer eigenen Checkliste und übernehmen Sie den zusammengesetzten Übersichts-String eines Protokolls per Tipp als Antwort in einer anderen Checkliste (z. B. Kunden bei einer UVV-Prüfung zuordnen, ganz ohne erneutes Abtippen).
+    * Übernimmt automatisch die Sortierung der Quell-Checkliste (Standard: Datum absteigend oder das dort konfigurierte Sortierfeld) und speichert den Text revisionssicher direkt im Protokoll – sofort nutzbar in Übersicht, Suche sowie PDF- und SQL-Export.
 * ⚙️ **Darstellung, Farben & Lokalisierung:**
     * Mehrsprachige Benutzeroberfläche (Deutsch, Englisch, Spanisch, Französisch) und Design-Unterstützung (System, Hell, Dunkel).
     * Individuelle Karten- & Schaltflächenfarben, Textgröße und Fettdruck mit **Export/Import der Einstellungen als JSON**.

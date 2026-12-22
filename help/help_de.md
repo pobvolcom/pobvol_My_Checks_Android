@@ -27,16 +27,17 @@ Die App wurde mit Google Android Studio sowie Gemini entwickelt.
 
 * 📋 **[Checkpunkte / Fragen](#checkpunkte--fragen)**
   * Flexible Eingabetypen: Freitext, Zahl, Datum, Datum & Uhrzeit, Checkbox, Auswahlliste
-    (Combobox), Mehrfachauswahl, NFC-Tags, QR-Codes, GPS-Koordinaten sowie Berechnungen.
+    (Combobox), Mehrfachauswahl, NFC-Tags, QR-Codes, GPS-Koordinaten, Berechnungen sowie Andere
+    Checkliste (wiederverwendbare Protokolleinträge).
   * Pflicht- oder optionale Felder konfigurieren
   * benutzerdefinierte Sortierreihenfolgen mit automatischer Re-Indexierung festlegen
   * Optionen für „In Protokollübersicht anzeigen“, „In Protokollübersicht sortieren“ und „In
     Diagrammen anzeigen“
 
 * 🔍 **[Prüfung durchführen](#prüfung-durchführen)**
-  * Prüfdaten, Notizen zu Kunde und Gerät, Zeitstempel per Ein-Klick („Jetzt“), GPS-Positionen,
-    automatische Berechnungen, NFC-/QR-Scans, Fotodokumentationen sowie optionale PDF-Dokumente (z.
-    B. Belege) direkt vor Ort erfassen.
+  * Prüfdaten, Notizen zu Kunde und Gerät, wiederverwendbare Stammdaten aus anderen Checklisten,
+    Zeitstempel per Ein-Klick („Jetzt“), GPS-Positionen, automatische Berechnungen, NFC-/QR-Scans,
+    Fotodokumentationen sowie optionale PDF-Dokumente (z. B. Belege) direkt vor Ort erfassen.
 
 * 🔍 **[Meine Protokolle](#meine-protokolle)**
   * Prüfprotokolle filtern, durchsuchen und flexibel nach Datum oder beliebiger Frage/Antwort
@@ -177,7 +178,7 @@ Auf diesem Bildschirm verwalten Sie die Checkpunkte und Fragen einer Checkliste.
 
 Dazu werden folgende Antworttypen unterstützt: Abschnitt / Kontrollpunkt, Text, Zahl, Datum, Datum
 & Uhrzeit, Kontrollkästchen, einfache Auswahlliste, Mehrfachauswahlliste, NFC, QR-Code,
-GPS-Koordinaten und Berechnung.
+GPS-Koordinaten, Berechnung und Andere Checkliste.
 
 - **Abschnitt / Kontrollpunkt**: Dient als Überschrift zur optischen Gliederung längerer
   Checklisten in thematische Abschnitte (erfordert keine Eingabe beim Ausfüllen).
@@ -230,6 +231,17 @@ GPS-Koordinaten und Berechnung.
   Dezimalstunden, Minuten oder Tage). Berechnungen können auch auf andere Berechnungen zugreifen (z.
   B. Durchschnittsgeschwindigkeit `Strecke ÷ Fahrzeit`). Über **In Diagrammen anzeigen** legen
   Sie fest, ob das Ergebnis standardmäßig in den Statistik-Diagrammen erscheint.
+
+- **Andere Checkliste**: Verknüpft eine **Quell-Checkliste** (z. B. eine eigene Stammdaten-Checkliste
+  wie *Kunde*, *Maschinen*, *Standorte* oder *Prüfmittel*), sodass bereits erfasste Protokolle
+  direkt als Textantwort ausgewählt werden können – ganz ohne erneutes Abtippen. Zur Auswahl steht
+  exakt der zusammengesetzte Übersichts-String jedes Protokolls aus der Quell-Checkliste (alle
+  Fragen mit aktivierter Option **In Protokollübersicht anzeigen**). Die Reihenfolge im Auswahlmenü
+  richtet sich automatisch nach der Sortierung der Quell-Checkliste (Standard: Datum absteigend oder
+  die über **In Protokollübersicht sortieren** festgelegte Frage). Da der gewählte Text direkt als
+  Antwort gespeichert wird, bleiben abgeschlossene Prüfprotokolle auch bei späteren Änderungen an
+  den Stammdaten revisionssicher und funktionieren nahtlos in Protokollübersicht, Suche, PDF-Bericht
+  und SQL-Export.
 
 **Checkpunkt/Frage hinzufügen**: Klicken Sie einfach auf den **`+`** Button in der unteren rechten
 Ecke. Es öffnet sich der Dialog "Checkpunkt/Frage hinzufügen". Tragen Sie im Feld Titel einen Namen
@@ -324,6 +336,14 @@ Es öffnet sich das Formular "Checkliste ausfüllen".
   eines Protokolls automatisch live berechnet, sobald die zugrunde liegenden Werte eingetragen
   wurden. Das berechnete Ergebnis wird beim Speichern übernommen und steht in der
   Protokollübersicht, im PDF-Bericht sowie in den Statistik-Diagrammen zur Verfügung.
+
+- **Andere Checkliste (Stammdaten übernehmen)**: Bei Fragen vom Typ *Andere Checkliste* tippen Sie
+  auf das Checklisten-Symbol rechts im Eingabefeld (analog zu den Textbausteinen). Es öffnet sich
+  ein Auswahlmenü mit den 2-zeiligen Übersichts-Strings aller Protokolle der verknüpften
+  Quell-Checkliste (z. B. alle Einträge Ihrer Checkliste *Kunde*). Mit einem Tipp auf den
+  gewünschten Eintrag wird der Text direkt übernommen (und ersetzt eine eventuell vorherige Auswahl)
+  – das spart viel Tipparbeit bei wiederkehrenden Prüfungen (z. B. UVV), und bei Bedarf lässt sich
+  der übernommene Text im Feld noch manuell anpassen.
 
 - **NFC Tags**: Für NFC-Fragen Klicken Sie auf den NFC-Button und halten einen NFC-Tag an die
   Rückseite Ihres Geräts, damit dieser gescannt werden kann. Wenn alles geklappt hat, wurden die

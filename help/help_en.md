@@ -25,16 +25,17 @@ The app was developed with Google Android Studio and Gemini.
 
 * 📋 **[Checkpoints / Questions](#checkpoints--questions)**
     * Flexible input types: Free text, Number, Date, Date & Time, Checkbox, Selection list
-      (Combobox), Multi-select, NFC tags, QR codes, GPS coordinates, and Calculations.
+      (Combobox), Multi-select, NFC tags, QR codes, GPS coordinates, Calculations, and Other
+      checklist (reusable log entries).
     * Configure required or optional fields
     * Define custom sort orders with automatic re-indexing
   * Options for "Display in submission overview", "Sort submission overview by this question", and
     "Show in charts"
 
 * 🔍 **[Perform Inspection](#perform-inspection)**
-    * Record inspection data, customer and device notes, one-tap timestamps ("Now"), GPS positions,
-      automatic calculations, NFC/QR scans, photo documentation, and optional PDF documents (e.g.,
-      receipts) directly on site.
+    * Record inspection data, customer and device notes, reusable master-data entries from other
+      checklists, one-tap timestamps ("Now"), GPS positions, automatic calculations, NFC/QR scans,
+      photo documentation, and optional PDF documents (e.g., receipts) directly on site.
 
 * 🔍 **[My Logs](#my-logs)**
   * Filter, search, and flexibly sort inspection logs by date or by any question/answer
@@ -159,8 +160,8 @@ On this screen, you manage the checkpoints and questions of a checklist.
 <img src="./images/en/checkpoints-questions.png" alt="Checkpoints / Questions">
 
 The following response types are supported: Section Header / Checkpoint, Text, Number, Date, Date &
-Time, Checkbox, Combobox (single-select), Multi-select, NFC, QR Code, GPS Coordinates, and
-Calculation.
+Time, Checkbox, Combobox (single-select), Multi-select, NFC, QR Code, GPS Coordinates, Calculation,
+and Other checklist.
 
 - **Section Header / Checkpoint**: Serves as a heading to visually organize longer checklists into
   thematic sections (requires no input when filling out).
@@ -209,6 +210,16 @@ Calculation.
   `1.25 h (1 h 15 min)`, `1 h 15 min`, decimal hours, minutes, or days). Calculations can also
   reference other calculations (e.g., average speed `Distance ÷ Drive Time`). Use **Show in charts**
   to control whether the calculated value is selected by default on the charts screen.
+
+- **Other checklist**: Links a **source checklist** (for example, a dedicated *Customers*,
+  *Machines*, *Locations*, or *Test Equipment* master-data checklist) so you can pick any of its
+  recorded logs as a text answer without retyping. The selectable entries use the exact same
+  concatenated summary string shown in the source checklist's log overview (all fields configured
+  with **Display in submission overview**). The list automatically follows the source checklist's
+  configured sort order (default: date descending, or the question configured via **Sort submission
+  overview by this question**). Because the selected summary text is copied directly into the
+  answer, your inspection logs remain audit-safe even if the master-data entry is later changed or
+  deleted, and the value works seamlessly in log overviews, search, PDF reports, and SQL exports.
 
 **Add Checkpoint/Question**: Simply tap the **`+`** button in the lower right corner. The "Add
 Checkpoint/Question" dialog opens. Enter a name for your new checkpoint/question in the Title field
@@ -286,6 +297,13 @@ corner. The "Fill Out Checklist" form opens.
   out a checklist and when editing a saved log later, as soon as the referenced input values are
   entered. The calculated result is saved with the log and is available in the log overview, PDF
   reports, and statistical charts.
+
+- **Other checklist (Reusable Master Data)**: For *Other checklist* questions, tap the checklist
+  icon on the right side of the input field (similar to Text Blocks) to open a dropdown menu listing
+  the overview summary strings of all logs recorded in the linked source checklist (e.g., all
+  entries from your *Customers* checklist). Tapping an entry replaces the field text with that
+  summary string — saving repetitive typing during UVV or recurring inspections while still letting
+  you adjust the text manually if needed.
 
 - **NFC Tags**: For NFC questions, tap the NFC button and hold an NFC tag against the back of your
   device to scan it. Once scanned, the data is inserted into the answer field. Please ensure NFC is

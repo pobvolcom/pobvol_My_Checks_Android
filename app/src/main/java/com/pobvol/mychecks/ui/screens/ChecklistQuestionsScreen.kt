@@ -63,6 +63,7 @@ import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.ui.components.AddEditQuestionDialog
 import com.pobvol.mychecks.ui.components.DeleteQuestionConfirmationDialog
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
+import com.pobvol.mychecks.util.OverviewSummaryUtil
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -202,6 +203,7 @@ fun ChecklistQuestionsScreen(
                         QuestionItem(
                             question = question,
                             allQuestions = uiState.questionsForSelectedChecklist,
+                            allChecklists = uiState.allChecklists,
                             isFirst = index == 0,
                             isLast = index == uiState.questionsForSelectedChecklist.lastIndex,
                             onMoveUpClick = { onMoveQuestionUp(question) },
@@ -215,9 +217,27 @@ fun ChecklistQuestionsScreen(
         }
 
         if (uiState.isAddEditQuestionDialogVisible) {
+            val checklistLangPrefix = checklist.language.trim().take(2)
+            val referencedChecklistId = uiState.questionToEdit?.options?.trim()
+            val selectableChecklists = remember(
+                uiState.allChecklists,
+                checklist.id,
+                checklistLangPrefix,
+                referencedChecklistId,
+            ) {
+                uiState.allChecklists.filter { cl ->
+                    cl.id != checklist.id && (
+                            cl.language.trim().take(2)
+                                .equals(checklistLangPrefix, ignoreCase = true) ||
+                                    cl.id == referencedChecklistId
+                            )
+                }
+            }
             AddEditQuestionDialog(
                 questionToEdit = uiState.questionToEdit,
                 existingQuestions = uiState.questionsForSelectedChecklist,
+                availableChecklists = selectableChecklists,
+                currentChecklistId = checklist.id,
                 onDismiss = onDismissAddEditQuestionDialog,
                 onSave = onSaveQuestion,
             )
@@ -244,6 +264,7 @@ fun QuestionItem(
     onEditClick: () -> Unit,
     onDeleteClick: () -> Unit,
     modifier: Modifier = Modifier,
+    allChecklists: List<ChecklistEntity> = emptyList(),
 ) {
     Card(
         modifier = modifier.fillMaxWidth(),
@@ -373,6 +394,21 @@ fun QuestionItem(
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
                     text = "${stringResource(R.string.options)}: ${question.options}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            } else if (question.type.equals(
+                    OverviewSummaryUtil.OTHER_CHECKLIST_TYPE,
+                    ignoreCase = true
+                ) && !question.options.isNullOrBlank()
+            ) {
+                val sourceTitle = allChecklists
+                    .find { it.id == question.options.trim() }
+                    ?.title
+                    ?: stringResource(R.string.other_checklist_deleted)
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = "${stringResource(R.string.answer_type_other_checklist)}: $sourceTitle",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.primary,
                 )
@@ -515,6 +551,7 @@ fun getAnswerTypeLabel(type: String): String {
         "qr-code", "qrcode" -> stringResource(R.string.answer_type_qr_code)
         "gps" -> stringResource(R.string.answer_type_gps)
         "formula" -> stringResource(R.string.answer_type_formula)
+        OverviewSummaryUtil.OTHER_CHECKLIST_TYPE -> stringResource(R.string.answer_type_other_checklist)
         else -> type
     }
 }

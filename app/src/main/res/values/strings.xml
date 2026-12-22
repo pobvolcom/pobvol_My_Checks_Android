@@ -176,6 +176,14 @@
     <string name="formula_time_minutes">Minutes</string>
     <string name="formula_time_days">Days</string>
     <string name="formula_auto_calculated">Calculated automatically…</string>
+    <string name="answer_type_other_checklist">Other checklist</string>
+    <string name="other_checklist_source_label">Source checklist *</string>
+    <string name="other_checklist_select_source">Select checklist…</string>
+    <string name="other_checklist_source_required">Please select a source checklist</string>
+    <string name="other_checklist_no_other_checklists">No other checklists available.</string>
+    <string name="other_checklist_pick_protocol">Select log from checklist</string>
+    <string name="other_checklist_no_protocols">No logs with overview fields available.</string>
+    <string name="other_checklist_deleted">Checklist not found</string>
     <string name="show_in_charts_label">Show in charts</string>
     <string name="chart_select_series">Displayed values in charts</string>
     <string name="records">Records</string>
