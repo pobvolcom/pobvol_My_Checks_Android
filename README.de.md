@@ -1,4 +1,4 @@
-🌐 **Sprache:** [English](README.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md)  
+🌐 **README-Sprache:** [English](README.md) | [Deutsch](README.de.md) | [Español](README.es.md) | [Français](README.fr.md)  
 📖 **Benutzerhilfe:** [Deutsch](help/help_de.md) | [English](help/help_en.md) | [Español](help/help_es.md) | [Français](help/help_fr.md)  
 📋 **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 
