@@ -4,6 +4,10 @@
 
 ---
 
+<p align="center">
+  <img src=".github/social-preview.png" width="100%" alt="pobvol My Checks Banner">
+</p>
+
 # ✅ pobvol My Checks
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
