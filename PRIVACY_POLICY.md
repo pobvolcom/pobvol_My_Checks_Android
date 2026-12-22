@@ -1,6 +1,6 @@
 # Privacy Policy for pobvol My Checks
 
-**Effective Date:** December 17, 2026
+**Effective Date:** December 22, 2026
 
 I built the app **pobvol My Checks** as a Free/Open Source Android application. This Privacy Policy
 explains how the app handles your information.
@@ -14,10 +14,12 @@ explains how the app handles your information.
 - **Local Storage Only:** All checklists, questions, submissions, answers, optional user-triggered
   GPS coordinates, photos, text blocks, signatures, and user settings are stored exclusively on
   your device in a secure app-private database (`/data/data/com.pobvol.mychecks`) and local export
-  directories (`Download/pobvolMyChecks`).
+  directories (`Download/pobvolMyChecks` or a local folder you explicitly select via Android's
+  Storage Access Framework).
 - **No Cloud Data Transmission:** The app does not transmit your inspection data or location data to
-  external cloud servers or third parties. Data transfers (such as database backups, SQL exports, or
-  PDF report and chart generation) occur strictly locally on your device.
+  external cloud servers or third parties. Data transfers (such as database backups, SQL exports,
+  settings JSON export/import, or PDF report and chart generation) occur strictly locally on your
+  device.
 - **Device ID:** A random unique UUID is generated locally upon initial database creation. This ID
   remains on your device and is not transmitted to external servers.
 - **Deep Links:** Incoming deep links (`pobvolmychecks://fill?...` and `mychecks://fill?...`) are
@@ -53,8 +55,10 @@ The app requests certain device permissions solely to provide core functionality
 - **CAMERA:** Used strictly on-device for scanning QR codes/barcodes and taking photo attachments
   for inspection answers. Photos are stored locally.
 - **NFC:** Used strictly on-device for scanning NFC inspection tags.
-- **STORAGE / MEDIA:** Used for saving generated PDF inspection reports, chart PDFs, SQL backups,
-  and exports to your device's public `Download/pobvolMyChecks` folder.
+- **STORAGE / MEDIA & SAF FOLDER ACCESS:** Used for saving generated PDF inspection reports, chart
+  PDFs, photos, SQL backups, database copies, and settings JSON exports to your device's public
+  `Download/pobvolMyChecks` folder (or a folder you explicitly grant via Android's Storage Access
+  Framework).
 
 ## 4. Third-Party Services
 
