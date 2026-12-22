@@ -4,95 +4,97 @@
 
 package com.pobvol.mychecks.ui.components
 
-import android.content.Context
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.FilterQuality
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalInspectionMode
-import androidx.compose.ui.res.painterResource
-import com.pobvol.mychecks.R
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
+import com.pobvol.mychecks.ui.theme.LocalAppAppearance
+import kotlin.math.max
+
+private val LightSkyColorStops = arrayOf(
+    0.00f to Color(0xFF2B4478),
+    0.34f to Color(0xFF4267A4),
+    0.62f to Color(0xFF8AAAD4),
+    0.84f to Color(0xFFD5E1EE),
+    1.00f to Color(0xFFBDC8D6),
+)
+
+private val DarkSkyColorStops = arrayOf(
+    0.00f to Color(0xFF0A1224),
+    0.38f to Color(0xFF132342),
+    0.72f to Color(0xFF1E355E),
+    1.00f to Color(0xFF294470),
+)
 
 /**
- * Process-wide cache for the downsampled clouds sky background bitmap so it is
- * decoded once off the main thread (~3 MB instead of 12 MB RGBA) and reused
- * across all screens without repeated main-thread decoding or GPU re-uploads.
+ * Pure Compose GPU-rendered sky & soft cloud gradient background.
+ * Uses 0 MB of bitmap RAM, renders on the very first frame without I/O decoding,
+ * scales seamlessly to any aspect ratio/DPI, and adapts to Light and Dark themes.
  */
-object CloudsBackgroundCache {
-    @Volatile
-    private var cached: ImageBitmap? = null
-
-    fun getOrNull(): ImageBitmap? = cached
-
-    fun loadSync(context: Context): ImageBitmap? {
-        cached?.let { return it }
-        synchronized(this) {
-            cached?.let { return it }
-            val opts = BitmapFactory.Options().apply {
-                inSampleSize = 2
-                inPreferredConfig = Bitmap.Config.ARGB_8888
-            }
-            val bitmap = BitmapFactory.decodeResource(context.resources, R.drawable.clouds, opts)
-            val imageBitmap = bitmap?.asImageBitmap()
-            if (imageBitmap != null) {
-                cached = imageBitmap
-            }
-            return imageBitmap
-        }
-    }
-}
-
-private val CloudsFallbackColor = Color(0xFF28466E)
-
 @Composable
 fun CloudsBackground(modifier: Modifier = Modifier) {
-    if (LocalInspectionMode.current) {
-        Image(
-            painter = painterResource(id = R.drawable.clouds),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = modifier.fillMaxSize(),
-        )
-        return
-    }
+    val isDark = LocalAppAppearance.current.isDark
 
-    val context = LocalContext.current.applicationContext
-    val cachedBitmap by produceState(initialValue = CloudsBackgroundCache.getOrNull()) {
-        if (value == null) {
-            value = withContext(Dispatchers.IO) {
-                CloudsBackgroundCache.loadSync(context)
-            }
-        }
-    }
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .drawWithCache {
+                val skyBrush = Brush.verticalGradient(
+                    colorStops = if (isDark) DarkSkyColorStops else LightSkyColorStops,
+                )
+                val maxDim = max(size.width, size.height).coerceAtLeast(1f)
+                val cloudGlows = if (isDark) {
+                    listOf(
+                        Brush.radialGradient(
+                            colors = listOf(
+                                Color(0xFF6B8EC4).copy(alpha = 0.14f),
+                                Color.Transparent
+                            ),
+                            center = Offset(size.width * 0.76f, size.height * 0.64f),
+                            radius = maxDim * 0.55f,
+                        ),
+                        Brush.radialGradient(
+                            colors = listOf(
+                                Color(0xFF5378B2).copy(alpha = 0.12f),
+                                Color.Transparent
+                            ),
+                            center = Offset(size.width * 0.22f, size.height * 0.82f),
+                            radius = maxDim * 0.60f,
+                        ),
+                    )
+                } else {
+                    listOf(
+                        Brush.radialGradient(
+                            colors = listOf(Color.White.copy(alpha = 0.36f), Color.Transparent),
+                            center = Offset(size.width * 0.76f, size.height * 0.62f),
+                            radius = maxDim * 0.55f,
+                        ),
+                        Brush.radialGradient(
+                            colors = listOf(Color.White.copy(alpha = 0.32f), Color.Transparent),
+                            center = Offset(size.width * 0.20f, size.height * 0.78f),
+                            radius = maxDim * 0.65f,
+                        ),
+                        Brush.radialGradient(
+                            colors = listOf(
+                                Color(0xFFEAF0F7).copy(alpha = 0.28f),
+                                Color.Transparent
+                            ),
+                            center = Offset(size.width * 0.50f, size.height * 0.96f),
+                            radius = maxDim * 0.75f,
+                        ),
+                    )
+                }
 
-    val bitmap = cachedBitmap
-    if (bitmap != null) {
-        Image(
-            bitmap = bitmap,
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            filterQuality = FilterQuality.Low,
-            modifier = modifier.fillMaxSize(),
-        )
-    } else {
-        Box(
-            modifier = modifier
-                .fillMaxSize()
-                .background(CloudsFallbackColor),
-        )
-    }
+                onDrawBehind {
+                    drawRect(brush = skyBrush)
+                    cloudGlows.forEach { glow ->
+                        drawRect(brush = glow)
+                    }
+                }
+            },
+    )
 }

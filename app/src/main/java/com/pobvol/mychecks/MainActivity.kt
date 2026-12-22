@@ -54,7 +54,6 @@ import com.pobvol.mychecks.data.repository.SettingsRepositoryImpl
 import com.pobvol.mychecks.data.repository.TextBlockRepositoryImpl
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.components.CloudsBackground
-import com.pobvol.mychecks.ui.components.CloudsBackgroundCache
 import com.pobvol.mychecks.ui.components.ExportFolderConfirmDialog
 import com.pobvol.mychecks.ui.screens.ChecklistChartScreen
 import com.pobvol.mychecks.ui.screens.ChecklistListScreen
@@ -105,7 +104,6 @@ class MainActivity : AppCompatActivity() {
         enableEdgeToEdge()
 
         lifecycleScope.launch(Dispatchers.IO) {
-            CloudsBackgroundCache.loadSync(applicationContext)
             val helper = TtsHelper(applicationContext)
             withContext(Dispatchers.Main) {
                 ttsHelper = helper

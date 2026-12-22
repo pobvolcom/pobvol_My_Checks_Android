@@ -29,6 +29,7 @@ import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -211,6 +212,28 @@ fun SubmissionDetailScreen(
     }
 
     var activeNfcQuestionId by remember { mutableStateOf<String?>(null) }
+    var isSubmitting by remember(submission.id) { mutableStateOf(false) }
+
+    val handleSave: () -> Unit = {
+        if (!isSubmitting) {
+            isSubmitting = true
+            val currentLang = uiState.userSettings.preferredLanguage
+            val isoDate = DateUtil.toIsoDate(checkDate, currentLang)
+            val updatedSubmission = submission.copy(
+                inspector = inspectorName.ifBlank { null },
+                location = inspectionLocation.ifBlank { null },
+                date = isoDate.ifBlank {
+                    SimpleDateFormat(
+                        "yyyy-MM-dd",
+                        Locale.US
+                    ).format(Date())
+                },
+                status = status,
+                notes = notes.ifBlank { null },
+            )
+            onSaveSubmission(updatedSubmission, answersMap.toMap())
+        }
+    }
 
     BackHandler(onBack = onBackClick)
 
@@ -289,32 +312,26 @@ fun SubmissionDetailScreen(
                     */
 
                     Button(
-                        onClick = {
-                            val currentLang = uiState.userSettings.preferredLanguage
-                            val isoDate = DateUtil.toIsoDate(checkDate, currentLang)
-                            val updatedSubmission = submission.copy(
-                                inspector = inspectorName.ifBlank { null },
-                                location = inspectionLocation.ifBlank { null },
-                                date = isoDate.ifBlank {
-                                    SimpleDateFormat(
-                                        "yyyy-MM-dd",
-                                        Locale.US
-                                    ).format(Date())
-                                },
-                                status = status,
-                                notes = notes.ifBlank { null },
-                            )
-                            onSaveSubmission(updatedSubmission, answersMap.toMap())
-                        },
+                        onClick = handleSave,
+                        enabled = !isSubmitting,
                         colors = appPrimaryButtonColors(),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.padding(end = 8.dp),
                     ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Save,
-                            contentDescription = null,
-                            modifier = Modifier.padding(end = 4.dp),
-                        )
+                        if (isSubmitting) {
+                            CircularProgressIndicator(
+                                modifier = Modifier
+                                    .padding(end = 6.dp)
+                                    .size(16.dp),
+                                strokeWidth = 2.dp,
+                            )
+                        } else {
+                            Icon(
+                                imageVector = Icons.Rounded.Save,
+                                contentDescription = null,
+                                modifier = Modifier.padding(end = 4.dp),
+                            )
+                        }
                         Text(stringResource(R.string.save_changes))
                     }
 
@@ -758,24 +775,26 @@ fun SubmissionDetailScreen(
 
 
                             Button(
-                                onClick = {
-                                    val updatedSubmission = submission.copy(
-                                        inspector = inspectorName.ifBlank { null },
-                                        date = checkDate.ifBlank { SimpleDateFormat("dd.MM.yyyy", Locale.getDefault()).format(Date()) },
-                                        status = status,
-                                        notes = notes.ifBlank { null },
-                                    )
-                                    onSaveSubmission(updatedSubmission, answersMap.toMap())
-                                },
+                                onClick = handleSave,
+                                enabled = !isSubmitting,
                                 colors = appPrimaryButtonColors(),
                                 shape = RoundedCornerShape(12.dp),
                                 modifier = Modifier.weight(1f),
                             ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.Save,
-                                    contentDescription = null,
-                                    modifier = Modifier.padding(end = 4.dp),
-                                )
+                                if (isSubmitting) {
+                                    CircularProgressIndicator(
+                                        modifier = Modifier
+                                            .padding(end = 6.dp)
+                                            .size(16.dp),
+                                        strokeWidth = 2.dp,
+                                    )
+                                } else {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Save,
+                                        contentDescription = null,
+                                        modifier = Modifier.padding(end = 4.dp),
+                                    )
+                                }
                                 Text(stringResource(R.string.save_changes))
                             }
 

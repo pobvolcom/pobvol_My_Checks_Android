@@ -572,6 +572,25 @@ modify the text.
 
 - **Supported Languages**: German, English, Spanish, and French
 
+**Minimum Requirements:**
+
+- **Operating System**: Android 7.0 (Nougat, API level 24) or higher (targeted up to Android
+  API level 37)
+
+- **Devices**: Android smartphones, tablets, and Android desktop / ChromeOS devices
+
+- **Storage**: Approx. 20–30 MB for the app, plus additional free storage for local databases,
+  photos, PDF reports, and backups (depending on usage)
+
+- **Internet Connection**: Not required (100% offline-capable; the app does not request any
+  internet permission)
+
+- **Optional Hardware & Permissions**:
+    - **Camera**: Optional – only required for taking photos in reports and scanning QR codes
+    - **NFC**: Optional – only required for reading NFC tags
+    - **GPS / Location**: Optional – only required for recording GPS coordinates
+    - **Text-to-Speech (TTS)**: Optional – uses the system's installed Text-to-Speech engine
+
 [Top ↑](#-pobvol-my-checks---user-help)
 
 ---

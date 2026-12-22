@@ -74,6 +74,7 @@ import com.pobvol.mychecks.ui.components.AddEditChecklistDialog
 import com.pobvol.mychecks.ui.components.ChecklistItem
 import com.pobvol.mychecks.ui.components.CopyChecklistDialog
 import com.pobvol.mychecks.ui.components.DeleteChecklistConfirmationDialog
+import com.pobvol.mychecks.ui.theme.AppHeaderChipContentPadding
 import com.pobvol.mychecks.ui.theme.AppInactiveButton
 import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
@@ -281,7 +282,7 @@ fun ChecklistListScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp, vertical = 6.dp),
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -315,6 +316,7 @@ fun ChecklistListScreen(
                                 selectedBorderColor = Color.White.copy(alpha = 0.6f),
                             ),
                             shape = RoundedCornerShape(14.dp),
+                            contentPadding = AppHeaderChipContentPadding,
                         )
                     }
 

@@ -602,6 +602,29 @@ texte » et adapter son contenu.
 
 - **Langues prises en charge** : Allemand, anglais, espagnol et français
 
+**Configuration minimale requise :**
+
+- **Système d'exploitation** : Android 7.0 (Nougat, niveau d'API 24) ou supérieur (optimisé
+  jusqu'au niveau d'API 37 d'Android)
+
+- **Appareils** : Smartphones, tablettes et appareils Android de bureau / ChromeOS
+
+- **Espace de stockage** : Env. 20 à 30 Mo pour l'application, plus de l'espace libre
+  supplémentaire pour les bases de données locales, photos, rapports PDF et sauvegardes (selon
+  l'utilisation)
+
+- **Connexion Internet** : Non requise (100 % utilisable hors ligne ; l'application ne demande
+  aucune autorisation Internet)
+
+- **Matériel et autorisations optionnels** :
+    - **Appareil photo** : Optionnel – uniquement requis pour les photos dans les rapports et le
+      scanner de codes QR
+    - **NFC** : Optionnel – uniquement requis pour la lecture de tags NFC
+    - **GPS / Localisation** : Optionnel – uniquement requis pour l'enregistrement des coordonnées
+      GPS
+    - **Synthèse vocale (TTS)** : Optionnelle – utilise le moteur Text-to-Speech installé sur le
+      système
+
 [Haut ↑](#-pobvol-my-checks---aide-utilisateur)
 
 ---

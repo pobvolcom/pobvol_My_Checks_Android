@@ -96,6 +96,7 @@ import com.pobvol.mychecks.data.local.ChecklistQuestionEntity
 import com.pobvol.mychecks.data.local.ChecklistSubmissionEntity
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.ChecklistUiState
+import com.pobvol.mychecks.ui.theme.AppHeaderChipContentPadding
 import com.pobvol.mychecks.ui.theme.AppInactiveButton
 import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
 import com.pobvol.mychecks.ui.theme.LocalAppAppearance
@@ -342,8 +343,8 @@ fun SubmissionsOverviewScreen(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = 8.dp, bottom = 4.dp),
-                        verticalArrangement = Arrangement.spacedBy(6.dp),
+                            .padding(top = 12.dp, bottom = 10.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         if (uiState.selectedChecklistForSubmissions != null || uiState.selectedSubmissionMonth != null) {
                             Row(
@@ -378,6 +379,7 @@ fun SubmissionsOverviewScreen(
                                             borderColor = chipUnselectedBorderColor,
                                         ),
                                         shape = RoundedCornerShape(12.dp),
+                                        contentPadding = AppHeaderChipContentPadding,
                                     )
                                 }
                                 if (uiState.selectedSubmissionMonth != null) {
@@ -413,6 +415,7 @@ fun SubmissionsOverviewScreen(
                                             borderColor = chipUnselectedBorderColor,
                                         ),
                                         shape = RoundedCornerShape(12.dp),
+                                        contentPadding = AppHeaderChipContentPadding,
                                     )
                                 }
                             }
@@ -463,6 +466,7 @@ fun SubmissionsOverviewScreen(
                                         selectedBorderColor = Color.White.copy(alpha = 0.6f),
                                     ),
                                     shape = RoundedCornerShape(14.dp),
+                                    contentPadding = AppHeaderChipContentPadding,
                                 )
                             }
                         }
@@ -504,6 +508,7 @@ fun SubmissionsOverviewScreen(
                                     selectedBorderColor = Color.White.copy(alpha = 0.6f),
                                 ),
                                 shape = RoundedCornerShape(14.dp),
+                                contentPadding = AppHeaderChipContentPadding,
                             )
 
                             FilterChip(
@@ -532,6 +537,7 @@ fun SubmissionsOverviewScreen(
                                     selectedBorderColor = Color.White.copy(alpha = 0.6f),
                                 ),
                                 shape = RoundedCornerShape(12.dp),
+                                contentPadding = AppHeaderChipContentPadding,
                             )
 
                             if (uiState.isSubmissionSortOverridden) {
@@ -551,6 +557,7 @@ fun SubmissionsOverviewScreen(
                                         borderColor = chipUnselectedBorderColor,
                                     ),
                                     shape = RoundedCornerShape(12.dp),
+                                    contentPadding = AppHeaderChipContentPadding,
                                 )
                             }
                         }

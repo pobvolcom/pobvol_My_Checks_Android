@@ -8,6 +8,7 @@ import android.os.Build
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ButtonColors
@@ -273,6 +274,8 @@ fun darkGoldDialogBorderStroke(): BorderStroke? {
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     return if (isDark) BorderStroke(1.dp, DarkCardBorderGold) else null
 }
+
+val AppHeaderChipContentPadding = PaddingValues(horizontal = 10.dp, vertical = 5.dp)
 
 @Composable
 fun appFilterChipColors(

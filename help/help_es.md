@@ -597,6 +597,25 @@ de confirmación.
 
 - **Idiomas admitidos**: Alemán, inglés, español y francés
 
+**Requisitos mínimos:**
+
+- **Sistema operativo**: Android 7.0 (Nougat, nivel de API 24) o superior (optimizado hasta el
+  nivel de API 37 de Android)
+
+- **Dispositivos**: Smartphones, tabletas y dispositivos Android de escritorio / ChromeOS
+
+- **Almacenamiento**: Aprox. 20–30 MB para la aplicación, más espacio libre adicional para bases
+  de datos locales, fotos, informes PDF y copias de seguridad (según el uso)
+
+- **Conexión a Internet**: No requerida (100 % utilizable sin conexión; la aplicación no solicita
+  permiso de Internet)
+
+- **Hardware y permisos opcionales**:
+    - **Cámara**: Opcional – solo necesaria para fotos en protocolos y el escáner de códigos QR
+    - **NFC**: Opcional – solo necesario para leer etiquetas NFC
+    - **GPS / Ubicación**: Opcional – solo necesario para registrar coordenadas GPS
+    - **Síntesis de voz (TTS)**: Opcional – utiliza el motor Text-to-Speech instalado en el sistema
+
 [Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
 
 ---

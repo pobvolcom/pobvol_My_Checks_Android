@@ -69,6 +69,7 @@ import com.pobvol.mychecks.data.local.ChecklistEntity
 import com.pobvol.mychecks.data.local.ChecklistSubmissionEntity
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.ChecklistUiState
+import com.pobvol.mychecks.ui.theme.AppHeaderChipContentPadding
 import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
 import com.pobvol.mychecks.ui.theme.appFilterChipColors
 import com.pobvol.mychecks.util.ChartPdfExportData
@@ -568,6 +569,7 @@ fun ChecklistChartScreen(
                                 selectedBorderColor = Color.White.copy(alpha = 0.6f),
                             ),
                             shape = RoundedCornerShape(12.dp),
+                            contentPadding = AppHeaderChipContentPadding,
                         )
                     }
                 }

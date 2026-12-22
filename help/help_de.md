@@ -634,6 +634,25 @@ ein Fenster, in welchem Sie die Löschung bestätigen müssen.
 
 - **Unterstützte Sprachen**: Deutsch, Englisch, Spanisch und Französisch
 
+**Mindestanforderungen:**
+
+- **Betriebssystem**: Android 7.0 (Nougat, API-Level 24) oder neuer (optimiert bis Android
+  API-Level 37)
+
+- **Geräte**: Android Smartphones, Tablets und Android-Desktop-/ChromeOS-Geräte
+
+- **Speicherplatz**: ca. 20–30 MB für die App sowie zusätzlicher freier Speicherplatz für lokale
+  Datenbanken, Fotos, PDF-Protokolle und Datensicherungen (abhängig von der Nutzung)
+
+- **Internetverbindung**: Nicht erforderlich (100 % offline nutzbar; die App benötigt keine
+  Internet-Berechtigung)
+
+- **Optionale Hardware & Berechtigungen**:
+  - **Kamera**: Optional – nur erforderlich für Fotos in Protokollen und den QR-Code-Scanner
+  - **NFC**: Optional – nur erforderlich zum Auslesen von NFC-Tags
+  - **GPS / Standort**: Optional – nur erforderlich zum Erfassen von GPS-Koordinaten
+  - **Sprachausgabe (TTS)**: Optional – nutzt die im System installierte Text-to-Speech-Engine
+
 [Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
 
 ---

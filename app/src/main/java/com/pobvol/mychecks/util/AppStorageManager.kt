@@ -16,6 +16,7 @@ import androidx.core.content.edit
 import androidx.core.net.toUri
 import androidx.documentfile.provider.DocumentFile
 import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 
 object AppStorageManager {
 
@@ -38,6 +39,265 @@ object AppStorageManager {
         SUBFOLDER_DB_BACKUP,
     )
 
+    private val CHILD_PROJECTION = arrayOf(
+        DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+        DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+        DocumentsContract.Document.COLUMN_MIME_TYPE,
+        DocumentsContract.Document.COLUMN_SIZE,
+        DocumentsContract.Document.COLUMN_LAST_MODIFIED,
+    )
+
+    private data class SafDocEntry(
+        val documentId: String,
+        val uri: Uri,
+        val name: String,
+        val mimeType: String,
+        val size: Long,
+        val lastModified: Long,
+    ) {
+        val isDirectory: Boolean
+            get() = mimeType == DocumentsContract.Document.MIME_TYPE_DIR
+        val isFile: Boolean
+            get() = !isDirectory
+    }
+
+    @Volatile
+    private var cachedTreeUriStr: String? = null
+
+    private val subfolderDocIdCache = ConcurrentHashMap<String, String>()
+
+    private fun ensureCacheMatchesTree(treeUri: Uri) {
+        val uriStr = treeUri.toString()
+        if (cachedTreeUriStr != uriStr) {
+            synchronized(this) {
+                if (cachedTreeUriStr != uriStr) {
+                    subfolderDocIdCache.clear()
+                    cachedTreeUriStr = uriStr
+                }
+            }
+        }
+    }
+
+    private fun hasPersistedReadWriteGrant(context: Context, uri: Uri): Boolean {
+        return try {
+            context.contentResolver.persistedUriPermissions.any { perm ->
+                perm.uri == uri && perm.isReadPermission && perm.isWritePermission
+            }
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun getActiveTreeUri(context: Context): Uri? {
+        val uri = getSavedTreeUri(context) ?: return null
+        if (!hasPersistedReadWriteGrant(context, uri)) return null
+        ensureCacheMatchesTree(uri)
+        return uri
+    }
+
+    /**
+     * Fetches all direct children of [parentDocId] in a single `ContentResolver.query()` IPC call
+     * instead of `DocumentFile.listFiles()` which performs 3-4 IPC calls per child file.
+     * Returns `null` if the query fails (for example if the folder was deleted externally).
+     */
+    private fun queryChildren(
+        context: Context,
+        treeUri: Uri,
+        parentDocId: String,
+    ): List<SafDocEntry>? {
+        val childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(treeUri, parentDocId)
+        return try {
+            val result = ArrayList<SafDocEntry>()
+            context.contentResolver.query(
+                childrenUri,
+                CHILD_PROJECTION,
+                null,
+                null,
+                null,
+            )?.use { cursor ->
+                val idIdx = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_DOCUMENT_ID)
+                val nameIdx = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_DISPLAY_NAME)
+                val mimeIdx = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_MIME_TYPE)
+                val sizeIdx = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_SIZE)
+                val modIdx = cursor.getColumnIndex(DocumentsContract.Document.COLUMN_LAST_MODIFIED)
+
+                while (cursor.moveToNext()) {
+                    if (idIdx < 0 || nameIdx < 0) continue
+                    val docId = cursor.getString(idIdx) ?: continue
+                    val name = cursor.getString(nameIdx) ?: continue
+                    val mime = if (mimeIdx >= 0 && !cursor.isNull(mimeIdx)) {
+                        cursor.getString(mimeIdx) ?: ""
+                    } else {
+                        ""
+                    }
+                    val size = if (sizeIdx >= 0 && !cursor.isNull(sizeIdx)) {
+                        cursor.getLong(sizeIdx)
+                    } else {
+                        0L
+                    }
+                    val lastMod = if (modIdx >= 0 && !cursor.isNull(modIdx)) {
+                        cursor.getLong(modIdx)
+                    } else {
+                        0L
+                    }
+                    val docUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, docId)
+                    result.add(
+                        SafDocEntry(
+                            documentId = docId,
+                            uri = docUri,
+                            name = name,
+                            mimeType = mime,
+                            size = size,
+                            lastModified = lastMod,
+                        )
+                    )
+                }
+            } ?: return null
+            result
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    private fun getOrCreateSubfolderDocId(
+        context: Context,
+        treeUri: Uri,
+        subFolder: String,
+        forceRefresh: Boolean = false,
+    ): String? {
+        ensureCacheMatchesTree(treeUri)
+        val key = subFolder.lowercase()
+        if (!forceRefresh) {
+            subfolderDocIdCache[key]?.let { return it }
+        } else {
+            subfolderDocIdCache.remove(key)
+        }
+
+        val rootDocId = try {
+            DocumentsContract.getTreeDocumentId(treeUri)
+        } catch (_: Exception) {
+            return null
+        }
+
+        val rootChildren = queryChildren(context, treeUri, rootDocId) ?: return null
+        rootChildren.forEach { entry ->
+            if (entry.isDirectory) {
+                subfolderDocIdCache[entry.name.lowercase()] = entry.documentId
+            }
+        }
+
+        subfolderDocIdCache[key]?.let { return it }
+
+        val rootDocUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, rootDocId)
+        val createdUri = try {
+            DocumentsContract.createDocument(
+                context.contentResolver,
+                rootDocUri,
+                DocumentsContract.Document.MIME_TYPE_DIR,
+                subFolder,
+            )
+        } catch (_: Exception) {
+            null
+        } ?: return null
+
+        val createdDocId = try {
+            DocumentsContract.getDocumentId(createdUri)
+        } catch (_: Exception) {
+            return null
+        }
+        subfolderDocIdCache[key] = createdDocId
+        return createdDocId
+    }
+
+    private fun querySubfolderChildren(
+        context: Context,
+        treeUri: Uri,
+        subFolder: String,
+    ): Pair<String, List<SafDocEntry>>? {
+        val docId = getOrCreateSubfolderDocId(context, treeUri, subFolder) ?: return null
+        val children = queryChildren(context, treeUri, docId)
+        if (children != null) {
+            return docId to children
+        }
+        // Retry once in case the cached subfolder was deleted externally
+        val refreshedDocId = getOrCreateSubfolderDocId(
+            context = context,
+            treeUri = treeUri,
+            subFolder = subFolder,
+            forceRefresh = true,
+        ) ?: return null
+        val refreshedChildren = queryChildren(context, treeUri, refreshedDocId) ?: return null
+        return refreshedDocId to refreshedChildren
+    }
+
+    private fun writeIntoDirectory(
+        context: Context,
+        treeUri: Uri,
+        parentDocId: String,
+        existingEntries: List<SafDocEntry>,
+        fileName: String,
+        mimeType: String,
+        bytes: ByteArray,
+        cleanDuplicatePredicate: ((String) -> Boolean)?,
+    ): Uri? {
+        val resolver = context.contentResolver
+
+        if (cleanDuplicatePredicate != null) {
+            existingEntries.forEach { entry ->
+                if (entry.isFile &&
+                    !entry.name.equals(fileName, ignoreCase = true) &&
+                    cleanDuplicatePredicate(entry.name)
+                ) {
+                    try {
+                        DocumentsContract.deleteDocument(resolver, entry.uri)
+                    } catch (_: Exception) {
+                    }
+                }
+            }
+        }
+
+        val existing = existingEntries.firstOrNull {
+            it.isFile && it.name.equals(fileName, ignoreCase = true)
+        }
+
+        if (existing != null) {
+            val overwritten = try {
+                resolver.openOutputStream(existing.uri, "wt")?.use { out ->
+                    out.write(bytes)
+                    out.flush()
+                    true
+                } ?: false
+            } catch (_: Exception) {
+                false
+            }
+            if (overwritten) {
+                return existing.uri
+            }
+            try {
+                DocumentsContract.deleteDocument(resolver, existing.uri)
+            } catch (_: Exception) {
+            }
+        }
+
+        val parentDocUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, parentDocId)
+        val createdUri = try {
+            DocumentsContract.createDocument(resolver, parentDocUri, mimeType, fileName)
+        } catch (_: Exception) {
+            null
+        } ?: return null
+
+        val written = try {
+            resolver.openOutputStream(createdUri, "wt")?.use { out ->
+                out.write(bytes)
+                out.flush()
+                true
+            } ?: false
+        } catch (_: Exception) {
+            false
+        }
+        return if (written) createdUri else null
+    }
+
     fun getSavedTreeUri(context: Context): Uri? {
         val uriStr = try {
             context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -52,14 +312,7 @@ object AppStorageManager {
         val uri = uriString?.takeIf { it.isNotBlank() }?.toUri() ?: getSavedTreeUri(context)
         ?: return false
 
-        val hasPersistedGrant = try {
-            context.contentResolver.persistedUriPermissions.any { perm ->
-                perm.uri == uri && perm.isReadPermission && perm.isWritePermission
-            }
-        } catch (_: Exception) {
-            false
-        }
-        return hasPersistedGrant && try {
+        return hasPersistedReadWriteGrant(context, uri) && try {
             val root = DocumentFile.fromTreeUri(context, uri)
             root != null && root.exists() && root.isDirectory && root.canWrite()
         } catch (_: Exception) {
@@ -155,6 +408,11 @@ object AppStorageManager {
             } catch (_: Exception) {
             }
 
+            synchronized(this) {
+                subfolderDocIdCache.clear()
+                cachedTreeUriStr = treeUri.toString()
+            }
+
             ensureAllSubfoldersExist(context, treeUri)
             true
         } catch (e: Exception) {
@@ -164,28 +422,40 @@ object AppStorageManager {
     }
 
     fun ensureAllSubfoldersExist(context: Context, treeUri: Uri? = null) {
-        val uri = treeUri ?: getSavedTreeUri(context) ?: return
-        val root = DocumentFile.fromTreeUri(context, uri) ?: return
-        if (!root.exists() || !root.isDirectory || !root.canWrite()) return
+        val uri = treeUri ?: getActiveTreeUri(context) ?: return
+        ensureCacheMatchesTree(uri)
 
+        val rootDocId = try {
+            DocumentsContract.getTreeDocumentId(uri)
+        } catch (_: Exception) {
+            return
+        }
+
+        val existing = queryChildren(context, uri, rootDocId) ?: return
+        existing.forEach { entry ->
+            if (entry.isDirectory) {
+                subfolderDocIdCache[entry.name.lowercase()] = entry.documentId
+            }
+        }
+
+        val rootDocUri = DocumentsContract.buildDocumentUriUsingTree(uri, rootDocId)
         ALL_SUBFOLDERS.forEach { folderName ->
-            getOrCreateSubfolder(context, folderName, uri)
+            val key = folderName.lowercase()
+            if (!subfolderDocIdCache.containsKey(key)) {
+                try {
+                    val created = DocumentsContract.createDocument(
+                        context.contentResolver,
+                        rootDocUri,
+                        DocumentsContract.Document.MIME_TYPE_DIR,
+                        folderName,
+                    )
+                    if (created != null) {
+                        subfolderDocIdCache[key] = DocumentsContract.getDocumentId(created)
+                    }
+                } catch (_: Exception) {
+                }
+            }
         }
-    }
-
-    fun getOrCreateSubfolder(
-        context: Context,
-        subFolder: String,
-        treeUri: Uri? = null,
-    ): DocumentFile? {
-        val uri = treeUri ?: getSavedTreeUri(context) ?: return null
-        if (!hasValidConfirmedFolder(context, uri.toString())) return null
-
-        val root = DocumentFile.fromTreeUri(context, uri) ?: return null
-        val existing = root.listFiles().firstOrNull {
-            it.isDirectory && it.name.equals(subFolder, ignoreCase = true)
-        }
-        return existing ?: root.createDirectory(subFolder)
     }
 
     /**
@@ -201,52 +471,21 @@ object AppStorageManager {
         bytes: ByteArray,
         cleanDuplicatePredicate: ((String) -> Boolean)? = null,
     ): Uri? {
-        val dir = getOrCreateSubfolder(context, subFolder) ?: return null
+        val treeUri = getActiveTreeUri(context) ?: return null
+        val (subDocId, existingEntries) = querySubfolderChildren(context, treeUri, subFolder)
+            ?: return null
+
         return try {
-            val existingFiles = dir.listFiles()
-
-            if (cleanDuplicatePredicate != null) {
-                existingFiles.forEach { doc ->
-                    val name = doc.name ?: return@forEach
-                    if (!name.equals(
-                            fileName,
-                            ignoreCase = true
-                        ) && cleanDuplicatePredicate(name)
-                    ) {
-                        try {
-                            doc.delete()
-                        } catch (_: Exception) {
-                        }
-                    }
-                }
-            }
-
-            val existing = existingFiles.firstOrNull {
-                it.isFile && it.name.equals(fileName, ignoreCase = true)
-            }
-
-            val targetUri = if (existing != null) {
-                val overwritten = try {
-                    context.contentResolver.openOutputStream(existing.uri, "wt")?.use { out ->
-                        out.write(bytes)
-                        out.flush()
-                        true
-                    } ?: false
-                } catch (_: Exception) {
-                    false
-                }
-                if (overwritten) {
-                    existing.uri
-                } else {
-                    try {
-                        existing.delete()
-                    } catch (_: Exception) {
-                    }
-                    createAndWriteDocument(context, dir, mimeType, fileName, bytes)
-                }
-            } else {
-                createAndWriteDocument(context, dir, mimeType, fileName, bytes)
-            }
+            val targetUri = writeIntoDirectory(
+                context = context,
+                treeUri = treeUri,
+                parentDocId = subDocId,
+                existingEntries = existingEntries,
+                fileName = fileName,
+                mimeType = mimeType,
+                bytes = bytes,
+                cleanDuplicatePredicate = cleanDuplicatePredicate,
+            )
 
             if (targetUri != null) {
                 updateCacheMirror(context, subFolder, fileName, bytes)
@@ -270,55 +509,25 @@ object AppStorageManager {
         bytes: ByteArray,
         cleanDuplicatePredicate: ((String) -> Boolean)? = null,
     ): Uri? {
-        val uri = getSavedTreeUri(context) ?: return null
-        if (!hasValidConfirmedFolder(context, uri.toString())) return null
-        val root = DocumentFile.fromTreeUri(context, uri) ?: return null
+        val treeUri = getActiveTreeUri(context) ?: return null
+        val rootDocId = try {
+            DocumentsContract.getTreeDocumentId(treeUri)
+        } catch (_: Exception) {
+            return null
+        }
+        val existingEntries = queryChildren(context, treeUri, rootDocId) ?: return null
 
         return try {
-            val existingFiles = root.listFiles()
-
-            if (cleanDuplicatePredicate != null) {
-                existingFiles.forEach { doc ->
-                    val name = doc.name ?: return@forEach
-                    if (!name.equals(
-                            fileName,
-                            ignoreCase = true
-                        ) && cleanDuplicatePredicate(name)
-                    ) {
-                        try {
-                            doc.delete()
-                        } catch (_: Exception) {
-                        }
-                    }
-                }
-            }
-
-            val existing = existingFiles.firstOrNull {
-                it.isFile && it.name.equals(fileName, ignoreCase = true)
-            }
-
-            if (existing != null) {
-                val overwritten = try {
-                    context.contentResolver.openOutputStream(existing.uri, "wt")?.use { out ->
-                        out.write(bytes)
-                        out.flush()
-                        true
-                    } ?: false
-                } catch (_: Exception) {
-                    false
-                }
-                if (overwritten) {
-                    existing.uri
-                } else {
-                    try {
-                        existing.delete()
-                    } catch (_: Exception) {
-                    }
-                    createAndWriteDocument(context, root, mimeType, fileName, bytes)
-                }
-            } else {
-                createAndWriteDocument(context, root, mimeType, fileName, bytes)
-            }
+            writeIntoDirectory(
+                context = context,
+                treeUri = treeUri,
+                parentDocId = rootDocId,
+                existingEntries = existingEntries,
+                fileName = fileName,
+                mimeType = mimeType,
+                bytes = bytes,
+                cleanDuplicatePredicate = cleanDuplicatePredicate,
+            )
         } catch (e: Exception) {
             e.printStackTrace()
             null
@@ -333,12 +542,16 @@ object AppStorageManager {
         context: Context,
         fileName: String,
     ): ByteArray? {
-        val uri = getSavedTreeUri(context) ?: return null
-        if (!hasValidConfirmedFolder(context, uri.toString())) return null
-        val root = DocumentFile.fromTreeUri(context, uri) ?: return null
+        val treeUri = getActiveTreeUri(context) ?: return null
+        val rootDocId = try {
+            DocumentsContract.getTreeDocumentId(treeUri)
+        } catch (_: Exception) {
+            return null
+        }
+        val entries = queryChildren(context, treeUri, rootDocId) ?: return null
 
         return try {
-            val doc = root.listFiles().firstOrNull {
+            val doc = entries.firstOrNull {
                 it.isFile && it.name.equals(fileName, ignoreCase = true)
             } ?: return null
 
@@ -351,21 +564,6 @@ object AppStorageManager {
         }
     }
 
-    private fun createAndWriteDocument(
-        context: Context,
-        dir: DocumentFile,
-        mimeType: String,
-        fileName: String,
-        bytes: ByteArray,
-    ): Uri? {
-        val created = dir.createFile(mimeType, fileName) ?: return null
-        context.contentResolver.openOutputStream(created.uri, "wt")?.use { out ->
-            out.write(bytes)
-            out.flush()
-        } ?: return null
-        return created.uri
-    }
-
     /**
      * Copies a file from the confirmed SAF subfolder into a local cache mirror so APIs
      * requiring a `java.io.File` (Coil, BitmapFactory, PdfRenderer, FileProvider) work seamlessly.
@@ -375,15 +573,17 @@ object AppStorageManager {
         subFolder: String,
         fileName: String,
     ): File? {
-        val dir = getOrCreateSubfolder(context, subFolder) ?: return null
+        val treeUri = getActiveTreeUri(context) ?: return null
+        val (_, entries) = querySubfolderChildren(context, treeUri, subFolder) ?: return null
+
         return try {
-            val doc = dir.listFiles().firstOrNull {
+            val doc = entries.firstOrNull {
                 it.isFile && it.name.equals(fileName, ignoreCase = true)
             } ?: return null
 
             val cacheFile = getCacheMirrorFile(context, subFolder, fileName)
-            val docLen = doc.length()
-            val docMod = doc.lastModified()
+            val docLen = doc.size
+            val docMod = doc.lastModified
             if (cacheFile.exists() &&
                 cacheFile.length() > 0 &&
                 (docLen <= 0L || cacheFile.length() == docLen) &&
@@ -415,36 +615,35 @@ object AppStorageManager {
     }
 
     fun listFileNamesInSubfolder(context: Context, subFolder: String): Set<String>? {
-        val dir = getOrCreateSubfolder(context, subFolder) ?: return null
-        return try {
-            dir.listFiles()
-                .filter { it.isFile && it.length() > 0L }
-                .mapNotNull { it.name }
-                .toSet()
-        } catch (_: Exception) {
-            null
-        }
+        val treeUri = getActiveTreeUri(context) ?: return null
+        val (_, entries) = querySubfolderChildren(context, treeUri, subFolder) ?: return null
+        return entries
+            .asSequence()
+            .filter { it.isFile && it.size > 0L }
+            .map { it.name }
+            .toSet()
     }
 
     fun findLatestBackupToCache(context: Context): File? {
-        val uri = getSavedTreeUri(context) ?: return null
-        if (!hasValidConfirmedFolder(context, uri.toString())) return null
-        val root = DocumentFile.fromTreeUri(context, uri) ?: return null
+        val treeUri = getActiveTreeUri(context) ?: return null
+        val rootDocId = try {
+            DocumentsContract.getTreeDocumentId(treeUri)
+        } catch (_: Exception) {
+            return null
+        }
 
         return try {
-            val candidates = mutableListOf<DocumentFile>()
-            val dbBackupDir = root.listFiles().firstOrNull {
-                it.isDirectory && it.name.equals(SUBFOLDER_DB_BACKUP, ignoreCase = true)
-            }
-            dbBackupDir?.listFiles()?.filter {
-                it.isFile && it.name?.endsWith(".sqlite3", ignoreCase = true) == true
-            }?.let { candidates.addAll(it) }
+            val candidates = ArrayList<SafDocEntry>()
 
-            root.listFiles().filter {
-                it.isFile && it.name?.endsWith(".sqlite3", ignoreCase = true) == true
-            }.let { candidates.addAll(it) }
+            querySubfolderChildren(context, treeUri, SUBFOLDER_DB_BACKUP)?.second
+                ?.filter { it.isFile && it.name.endsWith(".sqlite3", ignoreCase = true) }
+                ?.let { candidates.addAll(it) }
 
-            val latest = candidates.maxByOrNull { it.lastModified() } ?: return null
+            queryChildren(context, treeUri, rootDocId)
+                ?.filter { it.isFile && it.name.endsWith(".sqlite3", ignoreCase = true) }
+                ?.let { candidates.addAll(it) }
+
+            val latest = candidates.maxByOrNull { it.lastModified } ?: return null
             val cacheFile = File(context.cacheDir, "saf_import_latest.sqlite3")
             val copied = context.contentResolver.openInputStream(latest.uri)?.use { input ->
                 cacheFile.outputStream().use { output -> input.copyTo(output) }
@@ -459,12 +658,14 @@ object AppStorageManager {
     }
 
     fun clearSubfolderFiles(context: Context, subFolder: String): Boolean {
-        val dir = getOrCreateSubfolder(context, subFolder) ?: return false
+        val treeUri = getActiveTreeUri(context) ?: return false
+        val (_, entries) = querySubfolderChildren(context, treeUri, subFolder) ?: return false
         return try {
-            dir.listFiles().forEach { doc ->
-                if (doc.isFile) {
+            val resolver = context.contentResolver
+            entries.forEach { entry ->
+                if (entry.isFile) {
                     try {
-                        doc.delete()
+                        DocumentsContract.deleteDocument(resolver, entry.uri)
                     } catch (_: Exception) {
                     }
                 }

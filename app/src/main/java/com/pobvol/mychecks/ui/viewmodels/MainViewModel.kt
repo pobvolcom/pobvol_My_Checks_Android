@@ -122,6 +122,7 @@ class MainViewModel(
     private val _isAddEditTextBlockDialogVisible = MutableStateFlow(false)
     private val _textBlockToEdit = MutableStateFlow<TextBlockEntity?>(null)
     private val _textBlockToDelete = MutableStateFlow<TextBlockEntity?>(null)
+    private val isSavingSubmission = java.util.concurrent.atomic.AtomicBoolean(false)
 
     private val _deepLinkPrefilledAnswers = MutableStateFlow<Map<String, AnswerInput>>(emptyMap())
     private val _deepLinkPrefilledInspector = MutableStateFlow("")
@@ -1321,7 +1322,9 @@ class MainViewModel(
         status: String = "IN_PROGRESS",
         answers: Map<String, AnswerInput>
     ) {
+        if (!isSavingSubmission.compareAndSet(false, true)) return
         viewModelScope.launch(Dispatchers.IO) {
+            try {
             val currentPreferredLang = settingsRepository.userSettings.first().preferredLanguage
             val isoDate = DateUtil.toIsoDate(date, currentPreferredLang)
             val formattedDate = isoDate.ifBlank {
@@ -1435,6 +1438,9 @@ class MainViewModel(
             withContext(Dispatchers.Main) {
                 closeFillChecklist()
             }
+            } finally {
+                isSavingSubmission.set(false)
+            }
         }
     }
 
@@ -1442,7 +1448,9 @@ class MainViewModel(
         updatedSubmission: ChecklistSubmissionEntity,
         updatedAnswersMap: Map<String, AnswerInput>,
     ) {
+        if (!isSavingSubmission.compareAndSet(false, true)) return
         viewModelScope.launch(Dispatchers.IO) {
+            try {
             val currentPreferredLang = settingsRepository.userSettings.first().preferredLanguage
             val isoDate = DateUtil.toIsoDate(updatedSubmission.date, currentPreferredLang)
             val normalizedSubmission = updatedSubmission.copy(date = isoDate)
@@ -1604,6 +1612,9 @@ class MainViewModel(
             }
             withContext(Dispatchers.Main) {
                 closeEditSubmission()
+            }
+            } finally {
+                isSavingSubmission.set(false)
             }
         }
     }

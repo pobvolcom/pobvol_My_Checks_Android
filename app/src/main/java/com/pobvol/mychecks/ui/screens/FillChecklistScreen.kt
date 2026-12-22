@@ -750,79 +750,96 @@ fun FillChecklistScreen(
     }
     val cardElevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
 
-    Box(modifier = modifier.fillMaxSize()) {
-    Scaffold(
-        modifier = Modifier.fillMaxSize(),
-        containerColor = Color.Transparent,
-        topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        text = stringResource(R.string.fill_out_checklist),
-                        //style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 2,
-                        //overflow = TextOverflow.Ellipsis,
-                    )
-                },
-                navigationIcon = {
-                    IconButton(onClick = onBackClick) {
-                        Icon(
-                            imageVector = Icons.Rounded.Cancel,
-                            contentDescription = stringResource(R.string.back),
-                        )
-                    }
-                },
-                actions = {
-                    Button(
-                        onClick = {
-                            var rangeError: String? = null
-                            for (question in uiState.questionsForSelectedChecklist) {
-                                val ans = answersMap[question.id]?.value ?: ""
-                                if (question.type.lowercase() == "number" && ans.isNotBlank()) {
-                                    val num = ans.replace(',', '.').toDoubleOrNull()
-                                    if (num == null) {
-                                        rangeError =
-                                            "Question \"${question.title}\" requires a valid number"
-                                        break
-                                    }
-                                    if (question.minValue != null && num < question.minValue) {
-                                        rangeError =
-                                            "Question \"${question.title}\" must be >= ${question.minValue}"
-                                        break
-                                    }
-                                    if (question.maxValue != null && num > question.maxValue) {
-                                        rangeError =
-                                            "Question \"${question.title}\" must be <= ${question.maxValue}"
-                                        break
-                                    }
-                                }
-                            }
+    var isSubmitting by remember(checklist.id) { mutableStateOf(false) }
 
-                            if (rangeError != null) {
-                                validationError = rangeError
-                            } else {
-                                validationError = null
-                                onSubmit(
-                                    checklist.id,
-                                    inspectorName,
-                                    inspectionLocation,
-                                    notes,
-                                    checkDate,
-                                    status,
-                                    answersMap.toMap(),
-                                )
-                            }
-                        },
+    val handleSubmit: () -> Unit = {
+        if (!isSubmitting) {
+            var rangeError: String? = null
+            for (question in uiState.questionsForSelectedChecklist) {
+                val ans = answersMap[question.id]?.value ?: ""
+                if (question.type.lowercase() == "number" && ans.isNotBlank()) {
+                    val num = ans.replace(',', '.').toDoubleOrNull()
+                    if (num == null) {
+                        rangeError =
+                            "Question \"${question.title}\" requires a valid number"
+                        break
+                    }
+                    if (question.minValue != null && num < question.minValue) {
+                        rangeError =
+                            "Question \"${question.title}\" must be >= ${question.minValue}"
+                        break
+                    }
+                    if (question.maxValue != null && num > question.maxValue) {
+                        rangeError =
+                            "Question \"${question.title}\" must be <= ${question.maxValue}"
+                        break
+                    }
+                }
+            }
+
+            if (rangeError != null) {
+                validationError = rangeError
+            } else {
+                validationError = null
+                isSubmitting = true
+                onSubmit(
+                    checklist.id,
+                    inspectorName,
+                    inspectionLocation,
+                    notes,
+                    checkDate,
+                    status,
+                    answersMap.toMap(),
+                )
+            }
+        }
+    }
+
+    Box(modifier = modifier.fillMaxSize()) {
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            containerColor = Color.Transparent,
+            topBar = {
+                TopAppBar(
+                    title = {
+                        Text(
+                            text = stringResource(R.string.fill_out_checklist),
+                            //style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 2,
+                            //overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                    navigationIcon = {
+                        IconButton(onClick = onBackClick) {
+                            Icon(
+                                imageVector = Icons.Rounded.Cancel,
+                                contentDescription = stringResource(R.string.back),
+                            )
+                        }
+                    },
+                    actions = {
+                        Button(
+                            onClick = handleSubmit,
+                            enabled = !isSubmitting,
                         colors = appPrimaryButtonColors(),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier.padding(end = 8.dp),
                     ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Save,
-                            contentDescription = null,
-                            modifier = Modifier.padding(end = 4.dp),
-                        )
+                            if (isSubmitting) {
+                                CircularProgressIndicator(
+                                    modifier = Modifier
+                                        .padding(end = 6.dp)
+                                        .size(16.dp),
+                                    strokeWidth = 2.dp,
+                                )
+                            } else {
+                                Icon(
+                                    imageVector = Icons.Rounded.Save,
+                                    contentDescription = null,
+                                    modifier = Modifier.padding(end = 4.dp),
+                                )
+                            }
                         Text(stringResource(R.string.save))
                     }
                 },
@@ -1249,51 +1266,26 @@ fun FillChecklistScreen(
                                 }
                             }
                             Button(
-                                onClick = {
-                                    var rangeError: String? = null
-                                    for (question in uiState.questionsForSelectedChecklist) {
-                                        val ans = answersMap[question.id]?.value ?: ""
-                                        if (question.type.lowercase() == "number" && ans.isNotBlank()) {
-                                            val num = ans.replace(',', '.').toDoubleOrNull()
-                                            if (num == null) {
-                                                rangeError = "Question \"${question.title}\" requires a valid number"
-                                                break
-                                            }
-                                            if (question.minValue != null && num < question.minValue) {
-                                                rangeError = "Question \"${question.title}\" must be >= ${question.minValue}"
-                                                break
-                                            }
-                                            if (question.maxValue != null && num > question.maxValue) {
-                                                rangeError = "Question \"${question.title}\" must be <= ${question.maxValue}"
-                                                break
-                                            }
-                                        }
-                                    }
-
-                                    if (rangeError != null) {
-                                        validationError = rangeError
-                                    } else {
-                                        validationError = null
-                                        onSubmit(
-                                            checklist.id,
-                                            inspectorName,
-                                            inspectionLocation,
-                                            notes,
-                                            checkDate,
-                                            status,
-                                            answersMap.toMap(),
-                                        )
-                                    }
-                                },
+                                onClick = handleSubmit,
+                                enabled = !isSubmitting,
                                 colors = appPrimaryButtonColors(),
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(12.dp),
                             ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.Save,
-                                    contentDescription = null,
-                                    modifier = Modifier.padding(end = 8.dp),
-                                )
+                                if (isSubmitting) {
+                                    CircularProgressIndicator(
+                                        modifier = Modifier
+                                            .padding(end = 8.dp)
+                                            .size(18.dp),
+                                        strokeWidth = 2.dp,
+                                    )
+                                } else {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Save,
+                                        contentDescription = null,
+                                        modifier = Modifier.padding(end = 8.dp),
+                                    )
+                                }
                                 Text(stringResource(R.string.save))
                             }
                         }

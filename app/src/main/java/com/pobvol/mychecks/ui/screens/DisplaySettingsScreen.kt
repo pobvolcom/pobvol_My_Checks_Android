@@ -101,7 +101,12 @@ private val DarkCardColorPresets = listOf(
     0xFF1E1E1EL, // Charcoal
     0xFF2B2930L, // Dark Surface
     0xFF263238L, // Dark Slate
+    0xFF0D1B2AL, // Midnight Navy
     0xFF1A2736L, // Deep Navy
+    0xFF102A43L, // Prussian Blue
+    0xFF162C46L, // Dark Ocean Blue
+    0xFF1B3A5CL, // Steel Dark Blue
+    0xFF1E2D52L, // Dark Cobalt
     0xFF1B3328L, // Dark Forest
     0xFF312438L, // Dark Plum
     0xFF332920L, // Dark Espresso
@@ -112,6 +117,9 @@ private val DarkCardColorPresets = listOf(
 private val ActiveButtonColorPresets = listOf(
     0xFF3B63B2L, // Selection Blue
     0xFF1565C0L, // Ocean Blue
+    0xFF0D47A1L, // Dark Royal Blue
+    0xFF1B3A6BL, // Dark Navy Blue
+    0xFF1A237EL, // Deep Indigo Blue
     0xFF00695CL, // Deep Teal
     0xFF2E7D32L, // Forest Green
     0xFF6A1B9AL, // Royal Purple
@@ -135,7 +143,10 @@ private val DarkInactiveButtonColorPresets = listOf(
     0xFF1E1E1EL, // Charcoal
     0xFF2D2D34L, // Dark Neutral
     0xFF37474FL, // Slate Grey
+    0xFF0F2238L, // Midnight Blue
+    0xFF1B3352L, // Dark Steel Blue
     0xFF243447L, // Muted Navy
+    0xFF253759L, // Dark Slate Blue
     0xFF253A30L, // Muted Forest
     0xFF3A2D42L, // Muted Plum
     0xFF424242L, // Mid Dark Grey
