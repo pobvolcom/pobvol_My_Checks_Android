@@ -1,6 +1,8 @@
 🌐
 **Idioma:** [English](help_en.md) | [Deutsch](help_de.md) | [Español](help_es.md) | [Français](help_fr.md)
 
+<img src="./images/social-preview.png" width="100%" alt="pobvol My Checks Banner">
+
 # ✅ pobvol My Checks - Ayuda del usuario
 
 <img src="./images/pobvol_my_checks.png" width="100" alt="Logo">Con la aplicación de Android
