@@ -524,7 +524,7 @@ fun StartOptionBox(
                     text = title,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = appearance.titleFontWeight,
-                    color = contentColor,
+                    color = appearance.resolvedTitleColor(contentColor),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -687,7 +687,7 @@ fun LogsByStatusCard(
                             text = stringResource(R.string.logs_by_status),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = appearance.titleFontWeight,
-                            color = contentColor,
+                            color = appearance.resolvedTitleColor(contentColor),
                             modifier = Modifier.weight(1f),
                         )
                         Icon(
@@ -948,7 +948,7 @@ fun LogsByMonthCard(
                             text = stringResource(R.string.logs_by_month),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = appearance.titleFontWeight,
-                            color = contentColor,
+                            color = appearance.resolvedTitleColor(contentColor),
                             modifier = Modifier.weight(1f),
                         )
                         Icon(
@@ -961,6 +961,7 @@ fun LogsByMonthCard(
                     Text(
                         text = stringResource(R.string.submissions_subtitle),
                         style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = appearance.textFontWeight,
                         color = contentColor,
                         maxLines = 3,
                         overflow = TextOverflow.Ellipsis,

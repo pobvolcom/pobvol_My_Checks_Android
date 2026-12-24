@@ -67,11 +67,11 @@ import androidx.compose.ui.unit.dp
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.ChecklistEntity
 import com.pobvol.mychecks.data.local.ChecklistSubmissionEntity
-import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.ui.theme.AppHeaderChipContentPadding
 import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
 import com.pobvol.mychecks.ui.theme.appFilterChipColors
+import com.pobvol.mychecks.ui.theme.isEffectiveDarkTheme
 import com.pobvol.mychecks.util.ChartPdfExportData
 import com.pobvol.mychecks.util.ChartPdfExporter
 import com.pobvol.mychecks.util.DateUtil
@@ -280,11 +280,7 @@ fun ChecklistChartScreen(
     var isExportingPdf by remember { mutableStateOf(false) }
 
     val systemDark = isSystemInDarkTheme()
-    val isDarkTheme = when (uiState.userSettings.themeMode) {
-        ThemeMode.LIGHT -> false
-        ThemeMode.DARK -> true
-        ThemeMode.SYSTEM -> systemDark
-    }
+    val isDarkTheme = uiState.userSettings.isEffectiveDarkTheme(systemDark)
 
     var chartTimeMode by remember { mutableStateOf(ChartTimeMode.ALL) }
     val preferredLang = uiState.userSettings.preferredLanguage

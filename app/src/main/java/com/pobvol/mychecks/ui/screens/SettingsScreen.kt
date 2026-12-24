@@ -9,6 +9,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -182,9 +183,10 @@ fun SettingsScreen(
                         CardSectionTitle(
                             text = stringResource(R.string.preferred_screen_mode),
                         )
-                        Row(
+                        FlowRow(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
                         ) {
                             ThemeMode.entries.forEach { mode ->
                                 val selected = uiState.userSettings.themeMode == mode
@@ -192,6 +194,7 @@ fun SettingsScreen(
                                     ThemeMode.SYSTEM -> stringResource(R.string.system)
                                     ThemeMode.LIGHT -> stringResource(R.string.light)
                                     ThemeMode.DARK -> stringResource(R.string.dark)
+                                    ThemeMode.CUSTOM -> stringResource(R.string.custom_theme)
                                 }
                                 FilterChip(
                                     selected = selected,
@@ -640,12 +643,12 @@ internal fun CardSectionTitle(
 ) {
     val appearance = LocalAppAppearance.current
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
-    val titleColor = if (isDark) Color.White else Color(0xFF5E35B1)
+    val titleColor = appearance.resolvedTitleColor(if (isDark) Color.White else Color(0xFF5E35B1))
     Text(
         text = text,
         style = MaterialTheme.typography.titleLarge.copy(
-            fontSize = 20.sp * appearance.textSizeScale,
-            lineHeight = 26.sp * appearance.textSizeScale,
+            fontSize = 20.sp * appearance.titleSizeScale,
+            lineHeight = 26.sp * appearance.titleSizeScale,
         ),
         fontWeight = appearance.titleFontWeight,
         color = titleColor,

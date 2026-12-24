@@ -9,7 +9,25 @@ import kotlinx.coroutines.flow.Flow
 enum class ThemeMode {
     SYSTEM,
     LIGHT,
-    DARK
+    DARK,
+    CUSTOM,
+}
+
+enum class CustomColorSlot {
+    CHECKLIST_CARD_BG,
+    CHECKLIST_CARD_TEXT,
+    LOG_CARD_BG,
+    LOG_CARD_TEXT,
+    OTHER_CARD_BG,
+    OTHER_CARD_TEXT,
+    ACTIVE_BUTTON_BG,
+    ACTIVE_BUTTON_TEXT,
+    INACTIVE_BUTTON_BG,
+    INACTIVE_BUTTON_TEXT,
+    INPUT_FIELD_BG,
+    INPUT_FIELD_TEXT,
+    TITLE_COLOR,
+    TEXT_COLOR,
 }
 
 data class UserSettings(
@@ -54,6 +72,22 @@ data class UserSettings(
     val darkOtherCardColor: Long = 0L,
     val darkActiveButtonColor: Long = 0L,
     val darkInactiveButtonColor: Long = 0L,
+    // User-defined custom theme colors (0L = automatic / default)
+    val customChecklistCardColor: Long = 0L,
+    val customChecklistCardTextColor: Long = 0L,
+    val customLogCardColor: Long = 0L,
+    val customLogCardTextColor: Long = 0L,
+    val customOtherCardColor: Long = 0L,
+    val customOtherCardTextColor: Long = 0L,
+    val customActiveButtonColor: Long = 0L,
+    val customActiveButtonTextColor: Long = 0L,
+    val customInactiveButtonColor: Long = 0L,
+    val customInactiveButtonTextColor: Long = 0L,
+    val customInputFieldColor: Long = 0L,
+    val customInputFieldTextColor: Long = 0L,
+    val customTitleColor: Long = 0L,
+    val customTextColor: Long = 0L,
+    val titleSizeScale: Float = 1.15f,
     val textSizeScale: Float = 1.15f,
     val titlesBold: Boolean = true,
     val textsBold: Boolean = false,
@@ -97,6 +131,8 @@ interface SettingsRepository {
     suspend fun updateOtherCardColor(isDark: Boolean, colorArgb: Long)
     suspend fun updateActiveButtonColor(isDark: Boolean, colorArgb: Long)
     suspend fun updateInactiveButtonColor(isDark: Boolean, colorArgb: Long)
+    suspend fun updateCustomColor(slot: CustomColorSlot, colorArgb: Long)
+    suspend fun updateTitleSizeScale(scale: Float)
     suspend fun updateTextSizeScale(scale: Float)
     suspend fun updateTitlesBold(bold: Boolean)
     suspend fun updateTextsBold(bold: Boolean)

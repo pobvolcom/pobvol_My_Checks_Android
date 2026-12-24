@@ -30,7 +30,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -150,6 +149,7 @@ import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.ui.components.QrCodeScannerDialog
 import com.pobvol.mychecks.ui.theme.AppInactiveButton
 import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
+import com.pobvol.mychecks.ui.theme.LocalAppAppearance
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
 import com.pobvol.mychecks.ui.theme.SelectionBlue
 import com.pobvol.mychecks.ui.theme.appFilterChipColors
@@ -169,7 +169,6 @@ import java.util.Calendar
 import java.util.Locale
 import java.util.TimeZone
 
-private val EditableFieldBackground = Color(0xFFFFFF99)
 private val EditableFieldText = Color.Black
 private val EditableFieldSecondaryText = Color(0xFF4F4F4F)
 private val EditableFieldBorder = Color(0xFF666666)
@@ -188,31 +187,35 @@ internal fun checklistEditableFieldTextStyle(): TextStyle =
 
 @Composable
 internal fun checklistEditableFieldColors(): TextFieldColors {
+    val appearance = LocalAppAppearance.current
+    val fieldBg = appearance.inputFieldColor
+    val fieldText = appearance.inputFieldContentColor
+    val fieldSecondaryText = fieldText.copy(alpha = 0.68f)
     val isLight = MaterialTheme.colorScheme.surface.luminance() >= 0.5f
     val focusedBorder = if (isLight) EditableFieldText else Color.White
     val unfocusedBorder = if (isLight) EditableFieldBorder else Color.White
     return OutlinedTextFieldDefaults.colors(
-        focusedTextColor = EditableFieldText,
-        unfocusedTextColor = EditableFieldText,
-        disabledTextColor = EditableFieldText,
-        errorTextColor = EditableFieldText,
-        focusedContainerColor = EditableFieldBackground,
-        unfocusedContainerColor = EditableFieldBackground,
-        disabledContainerColor = EditableFieldBackground,
-        errorContainerColor = EditableFieldBackground,
+        focusedTextColor = fieldText,
+        unfocusedTextColor = fieldText,
+        disabledTextColor = fieldText,
+        errorTextColor = fieldText,
+        focusedContainerColor = fieldBg,
+        unfocusedContainerColor = fieldBg,
+        disabledContainerColor = fieldBg,
+        errorContainerColor = fieldBg,
         focusedBorderColor = focusedBorder,
         unfocusedBorderColor = unfocusedBorder,
         disabledBorderColor = unfocusedBorder,
-        cursorColor = EditableFieldText,
-        focusedPlaceholderColor = EditableFieldSecondaryText,
-        unfocusedPlaceholderColor = EditableFieldSecondaryText,
-        disabledPlaceholderColor = EditableFieldSecondaryText,
-        focusedTrailingIconColor = EditableFieldText,
-        unfocusedTrailingIconColor = EditableFieldSecondaryText,
-        disabledTrailingIconColor = EditableFieldSecondaryText,
-        focusedLeadingIconColor = EditableFieldText,
-        unfocusedLeadingIconColor = EditableFieldSecondaryText,
-        disabledLeadingIconColor = EditableFieldSecondaryText,
+        cursorColor = fieldText,
+        focusedPlaceholderColor = fieldSecondaryText,
+        unfocusedPlaceholderColor = fieldSecondaryText,
+        disabledPlaceholderColor = fieldSecondaryText,
+        focusedTrailingIconColor = fieldText,
+        unfocusedTrailingIconColor = fieldSecondaryText,
+        disabledTrailingIconColor = fieldSecondaryText,
+        focusedLeadingIconColor = fieldText,
+        unfocusedLeadingIconColor = fieldSecondaryText,
+        disabledLeadingIconColor = fieldSecondaryText,
     )
 }
 
@@ -420,9 +423,12 @@ internal fun EditableFieldCheckbox(
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val appearance = LocalAppAppearance.current
+    val fieldBg = appearance.inputFieldColor
+    val fieldText = appearance.inputFieldContentColor
     val isLight = MaterialTheme.colorScheme.surface.luminance() >= 0.5f
     val borderColor = if (isLight) {
-        if (checked) EditableFieldText else EditableFieldBorder
+        if (checked) fieldText else EditableFieldBorder
     } else {
         Color.White
     }
@@ -441,7 +447,7 @@ internal fun EditableFieldCheckbox(
             modifier = Modifier
                 .size(22.dp)
                 .clip(EditableFieldShape)
-                .background(EditableFieldBackground)
+                .background(fieldBg)
                 .border(
                     width = 1.5.dp,
                     color = borderColor,
@@ -453,7 +459,7 @@ internal fun EditableFieldCheckbox(
                 Icon(
                     imageVector = Icons.Rounded.Check,
                     contentDescription = null,
-                    tint = EditableFieldText,
+                    tint = fieldText,
                     modifier = Modifier.size(18.dp),
                 )
             }
@@ -467,6 +473,9 @@ internal fun EditableFieldRadioButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val appearance = LocalAppAppearance.current
+    val fieldBg = appearance.inputFieldColor
+    val fieldText = appearance.inputFieldContentColor
     val isLight = MaterialTheme.colorScheme.surface.luminance() >= 0.5f
     Box(
         modifier = modifier
@@ -479,13 +488,17 @@ internal fun EditableFieldRadioButton(
             ),
         contentAlignment = Alignment.Center,
     ) {
-        if (isLight) {
-            val borderColor = if (selected) EditableFieldText else EditableFieldBorder
+        if (isLight || appearance.isCustomTheme) {
+            val borderColor = when {
+                !isLight -> Color.White
+                selected -> fieldText
+                else -> EditableFieldBorder
+            }
             Box(
                 modifier = Modifier
                     .size(22.dp)
                     .clip(CircleShape)
-                    .background(EditableFieldBackground)
+                    .background(fieldBg)
                     .border(
                         width = if (selected) 2.dp else 1.5.dp,
                         color = borderColor,
@@ -498,12 +511,12 @@ internal fun EditableFieldRadioButton(
                         modifier = Modifier
                             .size(10.dp)
                             .clip(CircleShape)
-                            .background(EditableFieldText),
+                            .background(fieldText),
                     )
                 }
             }
         } else {
-            val ringColor = if (selected) EditableFieldBackground else Color.White
+            val ringColor = if (selected) fieldBg else Color.White
             Box(
                 modifier = Modifier
                     .size(22.dp)
@@ -519,7 +532,7 @@ internal fun EditableFieldRadioButton(
                         modifier = Modifier
                             .size(11.dp)
                             .clip(CircleShape)
-                            .background(EditableFieldBackground),
+                            .background(fieldBg),
                     )
                 }
             }
@@ -1535,7 +1548,10 @@ fun AnswerQuestionItem(
     } else {
         BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
     }
-    val questionTitleColor = if (isDark) Color.White else Color(0xFF5E35B1)
+    val appearance = LocalAppAppearance.current
+    val questionTitleColor = appearance.resolvedTitleColor(
+        if (isDark) Color.White else Color(0xFF5E35B1)
+    )
     var isNotesExpanded by rememberSaveable(question.id) { mutableStateOf(false) }
     val showNotesField = currentNotes.isNotBlank() || isNotesExpanded
     val hasPicture = !currentImageUri.isNullOrBlank()

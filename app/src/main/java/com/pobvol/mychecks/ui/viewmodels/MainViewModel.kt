@@ -810,6 +810,17 @@ class MainViewModel(
         viewModelScope.launch { settingsRepository.updateInactiveButtonColor(isDark, colorArgb) }
     }
 
+    fun updateCustomColor(
+        slot: com.pobvol.mychecks.data.repository.CustomColorSlot,
+        colorArgb: Long,
+    ) {
+        viewModelScope.launch { settingsRepository.updateCustomColor(slot, colorArgb) }
+    }
+
+    fun updateTitleSizeScale(scale: Float) {
+        viewModelScope.launch { settingsRepository.updateTitleSizeScale(scale) }
+    }
+
     fun updateTextSizeScale(scale: Float) {
         viewModelScope.launch { settingsRepository.updateTextSizeScale(scale) }
     }

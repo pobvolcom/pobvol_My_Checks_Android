@@ -341,21 +341,36 @@ fun SubmissionsOverviewScreen(
                 val isAscSort = activeSort.direction == SubmissionSortDirection.ASC
 
                 CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) {
-                    Column(
+                    Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(top = 12.dp, bottom = 10.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                            .padding(
+                                start = 16.dp,
+                                top = if (isSearchActive || uiState.submissionSearchQuery.isNotEmpty()) 4.dp else 12.dp,
+                                end = 16.dp,
+                            ),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                        ),
+                        border = cardBorder,
+                        elevation = cardElevation,
                     ) {
-                        if (uiState.selectedChecklistForSubmissions != null || uiState.selectedSubmissionMonth != null) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .horizontalScroll(rememberScrollState())
-                                    .padding(horizontal = 16.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            if (uiState.selectedChecklistForSubmissions != null || uiState.selectedSubmissionMonth != null) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .horizontalScroll(rememberScrollState())
+                                        .padding(horizontal = 12.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                ) {
                                 if (uiState.selectedChecklistForSubmissions != null) {
                                     AssistChip(
                                         onClick = onClearChecklistFilter,
@@ -428,7 +443,7 @@ fun SubmissionsOverviewScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .horizontalScroll(rememberScrollState())
-                                .padding(horizontal = 16.dp),
+                                .padding(horizontal = 12.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
                             statuses.forEach { status ->
@@ -476,7 +491,7 @@ fun SubmissionsOverviewScreen(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .horizontalScroll(rememberScrollState())
-                                .padding(horizontal = 16.dp),
+                                .padding(horizontal = 12.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
@@ -562,6 +577,7 @@ fun SubmissionsOverviewScreen(
                                 )
                             }
                         }
+                        }
                     }
                 }
 
@@ -640,7 +656,7 @@ fun SubmissionsOverviewScreen(
                             modifier = Modifier.fillMaxSize(),
                             contentPadding = PaddingValues(
                                 start = 16.dp,
-                                top = 8.dp,
+                                top = 12.dp,
                                 end = 16.dp,
                                 bottom = if (uiState.selectedChecklistForSubmissions != null) 88.dp else 16.dp,
                             ),
@@ -792,6 +808,7 @@ fun SubmissionItem(
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val cardContainerColor = appearance.logCardColor
     val cardContentColor = appearance.logCardContentColor
+    val cardTitleColor = appearance.resolvedTitleColor(cardContentColor)
     val cardBorder = if (isDark) {
         BorderStroke(1.dp, DarkCardBorderGold)
     } else {
@@ -842,7 +859,7 @@ fun SubmissionItem(
                             text = DateUtil.formatDateByLanguage(submission.date, preferredLang),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = appearance.titleFontWeight,
-                            color = cardContentColor,
+                            color = cardTitleColor,
                             maxLines = 1,
                         )
                         Text(
@@ -854,8 +871,8 @@ fun SubmissionItem(
                         Text(
                             text = checklistTitle,
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = cardContentColor,
+                            fontWeight = appearance.titleFontWeight,
+                            color = cardTitleColor,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f),
@@ -889,8 +906,8 @@ fun SubmissionItem(
                                     preferredLang
                                 ),
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = cardContentColor,
+                                fontWeight = appearance.titleFontWeight,
+                                color = cardTitleColor,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
@@ -909,8 +926,8 @@ fun SubmissionItem(
                     Text(
                         text = checklistTitle,
                         style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = cardContentColor,
+                        fontWeight = appearance.titleFontWeight,
+                        color = cardTitleColor,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier
@@ -925,7 +942,7 @@ fun SubmissionItem(
                         text = submission.notes,
                         style = MaterialTheme.typography.bodyMedium,
                         color = cardContentColor,
-                        fontWeight = FontWeight.Normal,
+                        fontWeight = appearance.textFontWeight,
                         maxLines = 3,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(top = 0.dp),

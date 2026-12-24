@@ -4,6 +4,36 @@ All notable changes to **pobvol My Checks** are documented in this file.
 
 ## [Unreleased]
 
+## [26.2412.1] - 2026-12-24
+
+### Added
+
+- **User-defined Custom Theme** (`Custom`) alongside **System**, **Light**, and **Dark** modes
+  across all theme selectors and Display & Colors settings, with real-time **Live Preview** and full
+  JSON export/import support (`mychecks_settings.json`).
+- Full-spectrum color presets plus an interactive **Choose Custom Color** dialog (Hue, Saturation,
+  Brightness sliders and `#RRGGBB` hex input) in Custom Theme mode to configure:
+  - Background and text colors for **Checklist Cards**, **Submission / Log Cards**, and **All Other
+    Cards**.
+  - Background and text colors for **Active Buttons & Selected Options** and **Inactive Buttons &
+    Unselected Options**.
+  - Background and text colors for **Input Fields** (editable text fields, checkboxes, and radio
+    buttons).
+  - Independent **Title** and **Text** colors, sizes (Small / Normal / Large / Extra Large), and
+    weights (Normal / Bold).
+- Full 4-language localization (`EN`, `DE`, `ES`, `FR`) for all new Custom Theme and color picker
+  labels.
+
+### Changed
+
+- Wrapped the header filter and sort buttons on **My Checklists** and **Submissions Overview** in
+  Material 3 cards matching the list cards below.
+
+### Fixed
+
+- Prevented long color-picker row labels in **Display & Colors** from squishing the trailing
+  `Default` / hex indicator vertically on narrow screens.
+
 ## [26.2212.3] - 2026-12-23
 
 ### Added

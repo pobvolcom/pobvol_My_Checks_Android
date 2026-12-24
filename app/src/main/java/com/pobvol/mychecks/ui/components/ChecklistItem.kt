@@ -65,11 +65,12 @@ fun ChecklistItem(
     } else {
         BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
     }
-    val titleColor = if (!isDark && appearance.checklistCardColor == Color.White) {
+    val defaultTitleColor = if (!isDark && appearance.checklistCardColor == Color.White) {
         Color(0xFF5E35B1)
     } else {
         appearance.checklistCardContentColor
     }
+    val titleColor = appearance.resolvedTitleColor(defaultTitleColor)
     val iconTint = MaterialTheme.colorScheme.primary
 
     Card(
@@ -97,8 +98,8 @@ fun ChecklistItem(
                 Text(
                     text = checklist.title,
                     style = MaterialTheme.typography.titleLarge.copy(
-                        fontSize = 20.sp * appearance.textSizeScale,
-                        lineHeight = 26.sp * appearance.textSizeScale,
+                        fontSize = 20.sp * appearance.titleSizeScale,
+                        lineHeight = 26.sp * appearance.titleSizeScale,
                     ),
                     fontWeight = appearance.titleFontWeight,
                     color = titleColor,

@@ -6,6 +6,7 @@ package com.pobvol.mychecks.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -105,9 +106,10 @@ fun SettingsDialog(
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
-                    Row(
+                    FlowRow(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         ThemeMode.entries.forEach { mode ->
                             val selected = userSettings.themeMode == mode
@@ -115,6 +117,7 @@ fun SettingsDialog(
                                 ThemeMode.SYSTEM -> stringResource(R.string.system)
                                 ThemeMode.LIGHT -> stringResource(R.string.light)
                                 ThemeMode.DARK -> stringResource(R.string.dark)
+                                ThemeMode.CUSTOM -> stringResource(R.string.custom_theme)
                             }
                             FilterChip(
                                 selected = selected,

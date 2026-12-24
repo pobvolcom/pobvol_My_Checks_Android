@@ -88,6 +88,21 @@ object SettingsExporter {
             put("darkOtherCardColor", settings.darkOtherCardColor)
             put("darkActiveButtonColor", settings.darkActiveButtonColor)
             put("darkInactiveButtonColor", settings.darkInactiveButtonColor)
+            put("customChecklistCardColor", settings.customChecklistCardColor)
+            put("customChecklistCardTextColor", settings.customChecklistCardTextColor)
+            put("customLogCardColor", settings.customLogCardColor)
+            put("customLogCardTextColor", settings.customLogCardTextColor)
+            put("customOtherCardColor", settings.customOtherCardColor)
+            put("customOtherCardTextColor", settings.customOtherCardTextColor)
+            put("customActiveButtonColor", settings.customActiveButtonColor)
+            put("customActiveButtonTextColor", settings.customActiveButtonTextColor)
+            put("customInactiveButtonColor", settings.customInactiveButtonColor)
+            put("customInactiveButtonTextColor", settings.customInactiveButtonTextColor)
+            put("customInputFieldColor", settings.customInputFieldColor)
+            put("customInputFieldTextColor", settings.customInputFieldTextColor)
+            put("customTitleColor", settings.customTitleColor)
+            put("customTextColor", settings.customTextColor)
+            put("titleSizeScale", settings.titleSizeScale.toDouble())
             put("textSizeScale", settings.textSizeScale.toDouble())
             put("titlesBold", settings.titlesBold)
             put("textsBold", settings.textsBold)
@@ -126,6 +141,13 @@ object SettingsExporter {
                 "textSizeScale",
                 currentSettings.textSizeScale.toDouble(),
             ).toFloat().coerceIn(0.7f, 1.5f)
+            val parsedTitleScale = if (obj.has("titleSizeScale")) {
+                obj.optDouble("titleSizeScale", parsedTextScale.toDouble())
+                    .toFloat()
+                    .coerceIn(0.7f, 1.5f)
+            } else {
+                parsedTextScale
+            }
 
             val parsedSmall = obj.optInt("pdfPictureSizeSmall", currentSettings.pdfPictureSizeSmall)
                 .coerceIn(25, 600)
@@ -250,6 +272,63 @@ object SettingsExporter {
                     "darkInactiveButtonColor",
                     currentSettings.darkInactiveButtonColor,
                 ),
+                customChecklistCardColor = obj.optLong(
+                    "customChecklistCardColor",
+                    currentSettings.customChecklistCardColor,
+                ),
+                customChecklistCardTextColor = obj.optLong(
+                    "customChecklistCardTextColor",
+                    currentSettings.customChecklistCardTextColor,
+                ),
+                customLogCardColor = obj.optLong(
+                    "customLogCardColor",
+                    currentSettings.customLogCardColor,
+                ),
+                customLogCardTextColor = obj.optLong(
+                    "customLogCardTextColor",
+                    currentSettings.customLogCardTextColor,
+                ),
+                customOtherCardColor = obj.optLong(
+                    "customOtherCardColor",
+                    currentSettings.customOtherCardColor,
+                ),
+                customOtherCardTextColor = obj.optLong(
+                    "customOtherCardTextColor",
+                    currentSettings.customOtherCardTextColor,
+                ),
+                customActiveButtonColor = obj.optLong(
+                    "customActiveButtonColor",
+                    currentSettings.customActiveButtonColor,
+                ),
+                customActiveButtonTextColor = obj.optLong(
+                    "customActiveButtonTextColor",
+                    currentSettings.customActiveButtonTextColor,
+                ),
+                customInactiveButtonColor = obj.optLong(
+                    "customInactiveButtonColor",
+                    currentSettings.customInactiveButtonColor,
+                ),
+                customInactiveButtonTextColor = obj.optLong(
+                    "customInactiveButtonTextColor",
+                    currentSettings.customInactiveButtonTextColor,
+                ),
+                customInputFieldColor = obj.optLong(
+                    "customInputFieldColor",
+                    currentSettings.customInputFieldColor,
+                ),
+                customInputFieldTextColor = obj.optLong(
+                    "customInputFieldTextColor",
+                    currentSettings.customInputFieldTextColor,
+                ),
+                customTitleColor = obj.optLong(
+                    "customTitleColor",
+                    currentSettings.customTitleColor,
+                ),
+                customTextColor = obj.optLong(
+                    "customTextColor",
+                    currentSettings.customTextColor,
+                ),
+                titleSizeScale = parsedTitleScale,
                 textSizeScale = parsedTextScale,
                 titlesBold = obj.optBoolean("titlesBold", currentSettings.titlesBold),
                 textsBold = obj.optBoolean("textsBold", currentSettings.textsBold),

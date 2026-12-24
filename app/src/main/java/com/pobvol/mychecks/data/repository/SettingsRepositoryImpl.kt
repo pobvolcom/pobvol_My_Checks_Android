@@ -66,6 +66,23 @@ class SettingsRepositoryImpl(
         val DARK_OTHER_CARD_COLOR = longPreferencesKey("dark_other_card_color")
         val DARK_ACTIVE_BUTTON_COLOR = longPreferencesKey("dark_active_button_color")
         val DARK_INACTIVE_BUTTON_COLOR = longPreferencesKey("dark_inactive_button_color")
+        val CUSTOM_CHECKLIST_CARD_COLOR = longPreferencesKey("custom_checklist_card_color")
+        val CUSTOM_CHECKLIST_CARD_TEXT_COLOR =
+            longPreferencesKey("custom_checklist_card_text_color")
+        val CUSTOM_LOG_CARD_COLOR = longPreferencesKey("custom_log_card_color")
+        val CUSTOM_LOG_CARD_TEXT_COLOR = longPreferencesKey("custom_log_card_text_color")
+        val CUSTOM_OTHER_CARD_COLOR = longPreferencesKey("custom_other_card_color")
+        val CUSTOM_OTHER_CARD_TEXT_COLOR = longPreferencesKey("custom_other_card_text_color")
+        val CUSTOM_ACTIVE_BUTTON_COLOR = longPreferencesKey("custom_active_button_color")
+        val CUSTOM_ACTIVE_BUTTON_TEXT_COLOR = longPreferencesKey("custom_active_button_text_color")
+        val CUSTOM_INACTIVE_BUTTON_COLOR = longPreferencesKey("custom_inactive_button_color")
+        val CUSTOM_INACTIVE_BUTTON_TEXT_COLOR =
+            longPreferencesKey("custom_inactive_button_text_color")
+        val CUSTOM_INPUT_FIELD_COLOR = longPreferencesKey("custom_input_field_color")
+        val CUSTOM_INPUT_FIELD_TEXT_COLOR = longPreferencesKey("custom_input_field_text_color")
+        val CUSTOM_TITLE_COLOR = longPreferencesKey("custom_title_color")
+        val CUSTOM_TEXT_COLOR = longPreferencesKey("custom_text_color")
+        val TITLE_SIZE_SCALE = floatPreferencesKey("title_size_scale")
         val TEXT_SIZE_SCALE = floatPreferencesKey("text_size_scale")
         val TITLES_BOLD = booleanPreferencesKey("titles_bold")
         val TEXTS_BOLD = booleanPreferencesKey("texts_bold")
@@ -147,7 +164,32 @@ class SettingsRepositoryImpl(
             val darkActiveButtonColor = preferences[PreferencesKeys.DARK_ACTIVE_BUTTON_COLOR] ?: 0L
             val darkInactiveButtonColor =
                 preferences[PreferencesKeys.DARK_INACTIVE_BUTTON_COLOR] ?: 0L
+            val customChecklistCardColor =
+                preferences[PreferencesKeys.CUSTOM_CHECKLIST_CARD_COLOR] ?: 0L
+            val customChecklistCardTextColor =
+                preferences[PreferencesKeys.CUSTOM_CHECKLIST_CARD_TEXT_COLOR] ?: 0L
+            val customLogCardColor = preferences[PreferencesKeys.CUSTOM_LOG_CARD_COLOR] ?: 0L
+            val customLogCardTextColor =
+                preferences[PreferencesKeys.CUSTOM_LOG_CARD_TEXT_COLOR] ?: 0L
+            val customOtherCardColor = preferences[PreferencesKeys.CUSTOM_OTHER_CARD_COLOR] ?: 0L
+            val customOtherCardTextColor =
+                preferences[PreferencesKeys.CUSTOM_OTHER_CARD_TEXT_COLOR] ?: 0L
+            val customActiveButtonColor =
+                preferences[PreferencesKeys.CUSTOM_ACTIVE_BUTTON_COLOR] ?: 0L
+            val customActiveButtonTextColor =
+                preferences[PreferencesKeys.CUSTOM_ACTIVE_BUTTON_TEXT_COLOR] ?: 0L
+            val customInactiveButtonColor =
+                preferences[PreferencesKeys.CUSTOM_INACTIVE_BUTTON_COLOR] ?: 0L
+            val customInactiveButtonTextColor =
+                preferences[PreferencesKeys.CUSTOM_INACTIVE_BUTTON_TEXT_COLOR] ?: 0L
+            val customInputFieldColor =
+                preferences[PreferencesKeys.CUSTOM_INPUT_FIELD_COLOR] ?: 0L
+            val customInputFieldTextColor =
+                preferences[PreferencesKeys.CUSTOM_INPUT_FIELD_TEXT_COLOR] ?: 0L
+            val customTitleColor = preferences[PreferencesKeys.CUSTOM_TITLE_COLOR] ?: 0L
+            val customTextColor = preferences[PreferencesKeys.CUSTOM_TEXT_COLOR] ?: 0L
             val textSizeScale = preferences[PreferencesKeys.TEXT_SIZE_SCALE] ?: 1.15f
+            val titleSizeScale = preferences[PreferencesKeys.TITLE_SIZE_SCALE] ?: textSizeScale
             val titlesBold = preferences[PreferencesKeys.TITLES_BOLD] ?: true
             val textsBold = preferences[PreferencesKeys.TEXTS_BOLD] ?: false
             val savedExportUri = prefs?.getString("saved_export_folder_uri", null)
@@ -195,6 +237,21 @@ class SettingsRepositoryImpl(
                 darkOtherCardColor = darkOtherCardColor,
                 darkActiveButtonColor = darkActiveButtonColor,
                 darkInactiveButtonColor = darkInactiveButtonColor,
+                customChecklistCardColor = customChecklistCardColor,
+                customChecklistCardTextColor = customChecklistCardTextColor,
+                customLogCardColor = customLogCardColor,
+                customLogCardTextColor = customLogCardTextColor,
+                customOtherCardColor = customOtherCardColor,
+                customOtherCardTextColor = customOtherCardTextColor,
+                customActiveButtonColor = customActiveButtonColor,
+                customActiveButtonTextColor = customActiveButtonTextColor,
+                customInactiveButtonColor = customInactiveButtonColor,
+                customInactiveButtonTextColor = customInactiveButtonTextColor,
+                customInputFieldColor = customInputFieldColor,
+                customInputFieldTextColor = customInputFieldTextColor,
+                customTitleColor = customTitleColor,
+                customTextColor = customTextColor,
+                titleSizeScale = titleSizeScale,
                 textSizeScale = textSizeScale,
                 titlesBold = titlesBold,
                 textsBold = textsBold,
@@ -437,6 +494,34 @@ class SettingsRepositoryImpl(
         }
     }
 
+    override suspend fun updateCustomColor(slot: CustomColorSlot, colorArgb: Long) {
+        context.dataStore.edit { preferences ->
+            val key = when (slot) {
+                CustomColorSlot.CHECKLIST_CARD_BG -> PreferencesKeys.CUSTOM_CHECKLIST_CARD_COLOR
+                CustomColorSlot.CHECKLIST_CARD_TEXT -> PreferencesKeys.CUSTOM_CHECKLIST_CARD_TEXT_COLOR
+                CustomColorSlot.LOG_CARD_BG -> PreferencesKeys.CUSTOM_LOG_CARD_COLOR
+                CustomColorSlot.LOG_CARD_TEXT -> PreferencesKeys.CUSTOM_LOG_CARD_TEXT_COLOR
+                CustomColorSlot.OTHER_CARD_BG -> PreferencesKeys.CUSTOM_OTHER_CARD_COLOR
+                CustomColorSlot.OTHER_CARD_TEXT -> PreferencesKeys.CUSTOM_OTHER_CARD_TEXT_COLOR
+                CustomColorSlot.ACTIVE_BUTTON_BG -> PreferencesKeys.CUSTOM_ACTIVE_BUTTON_COLOR
+                CustomColorSlot.ACTIVE_BUTTON_TEXT -> PreferencesKeys.CUSTOM_ACTIVE_BUTTON_TEXT_COLOR
+                CustomColorSlot.INACTIVE_BUTTON_BG -> PreferencesKeys.CUSTOM_INACTIVE_BUTTON_COLOR
+                CustomColorSlot.INACTIVE_BUTTON_TEXT -> PreferencesKeys.CUSTOM_INACTIVE_BUTTON_TEXT_COLOR
+                CustomColorSlot.INPUT_FIELD_BG -> PreferencesKeys.CUSTOM_INPUT_FIELD_COLOR
+                CustomColorSlot.INPUT_FIELD_TEXT -> PreferencesKeys.CUSTOM_INPUT_FIELD_TEXT_COLOR
+                CustomColorSlot.TITLE_COLOR -> PreferencesKeys.CUSTOM_TITLE_COLOR
+                CustomColorSlot.TEXT_COLOR -> PreferencesKeys.CUSTOM_TEXT_COLOR
+            }
+            preferences[key] = colorArgb
+        }
+    }
+
+    override suspend fun updateTitleSizeScale(scale: Float) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.TITLE_SIZE_SCALE] = scale
+        }
+    }
+
     override suspend fun updateTextSizeScale(scale: Float) {
         context.dataStore.edit { preferences ->
             preferences[PreferencesKeys.TEXT_SIZE_SCALE] = scale
@@ -467,6 +552,21 @@ class SettingsRepositoryImpl(
             preferences[PreferencesKeys.DARK_OTHER_CARD_COLOR] = 0L
             preferences[PreferencesKeys.DARK_ACTIVE_BUTTON_COLOR] = 0L
             preferences[PreferencesKeys.DARK_INACTIVE_BUTTON_COLOR] = 0L
+            preferences[PreferencesKeys.CUSTOM_CHECKLIST_CARD_COLOR] = 0L
+            preferences[PreferencesKeys.CUSTOM_CHECKLIST_CARD_TEXT_COLOR] = 0L
+            preferences[PreferencesKeys.CUSTOM_LOG_CARD_COLOR] = 0L
+            preferences[PreferencesKeys.CUSTOM_LOG_CARD_TEXT_COLOR] = 0L
+            preferences[PreferencesKeys.CUSTOM_OTHER_CARD_COLOR] = 0L
+            preferences[PreferencesKeys.CUSTOM_OTHER_CARD_TEXT_COLOR] = 0L
+            preferences[PreferencesKeys.CUSTOM_ACTIVE_BUTTON_COLOR] = 0L
+            preferences[PreferencesKeys.CUSTOM_ACTIVE_BUTTON_TEXT_COLOR] = 0L
+            preferences[PreferencesKeys.CUSTOM_INACTIVE_BUTTON_COLOR] = 0L
+            preferences[PreferencesKeys.CUSTOM_INACTIVE_BUTTON_TEXT_COLOR] = 0L
+            preferences[PreferencesKeys.CUSTOM_INPUT_FIELD_COLOR] = 0L
+            preferences[PreferencesKeys.CUSTOM_INPUT_FIELD_TEXT_COLOR] = 0L
+            preferences[PreferencesKeys.CUSTOM_TITLE_COLOR] = 0L
+            preferences[PreferencesKeys.CUSTOM_TEXT_COLOR] = 0L
+            preferences[PreferencesKeys.TITLE_SIZE_SCALE] = 1.15f
             preferences[PreferencesKeys.TEXT_SIZE_SCALE] = 1.15f
             preferences[PreferencesKeys.TITLES_BOLD] = true
             preferences[PreferencesKeys.TEXTS_BOLD] = false
@@ -544,6 +644,30 @@ class SettingsRepositoryImpl(
             preferences[PreferencesKeys.DARK_ACTIVE_BUTTON_COLOR] = settings.darkActiveButtonColor
             preferences[PreferencesKeys.DARK_INACTIVE_BUTTON_COLOR] =
                 settings.darkInactiveButtonColor
+            preferences[PreferencesKeys.CUSTOM_CHECKLIST_CARD_COLOR] =
+                settings.customChecklistCardColor
+            preferences[PreferencesKeys.CUSTOM_CHECKLIST_CARD_TEXT_COLOR] =
+                settings.customChecklistCardTextColor
+            preferences[PreferencesKeys.CUSTOM_LOG_CARD_COLOR] = settings.customLogCardColor
+            preferences[PreferencesKeys.CUSTOM_LOG_CARD_TEXT_COLOR] =
+                settings.customLogCardTextColor
+            preferences[PreferencesKeys.CUSTOM_OTHER_CARD_COLOR] = settings.customOtherCardColor
+            preferences[PreferencesKeys.CUSTOM_OTHER_CARD_TEXT_COLOR] =
+                settings.customOtherCardTextColor
+            preferences[PreferencesKeys.CUSTOM_ACTIVE_BUTTON_COLOR] =
+                settings.customActiveButtonColor
+            preferences[PreferencesKeys.CUSTOM_ACTIVE_BUTTON_TEXT_COLOR] =
+                settings.customActiveButtonTextColor
+            preferences[PreferencesKeys.CUSTOM_INACTIVE_BUTTON_COLOR] =
+                settings.customInactiveButtonColor
+            preferences[PreferencesKeys.CUSTOM_INACTIVE_BUTTON_TEXT_COLOR] =
+                settings.customInactiveButtonTextColor
+            preferences[PreferencesKeys.CUSTOM_INPUT_FIELD_COLOR] = settings.customInputFieldColor
+            preferences[PreferencesKeys.CUSTOM_INPUT_FIELD_TEXT_COLOR] =
+                settings.customInputFieldTextColor
+            preferences[PreferencesKeys.CUSTOM_TITLE_COLOR] = settings.customTitleColor
+            preferences[PreferencesKeys.CUSTOM_TEXT_COLOR] = settings.customTextColor
+            preferences[PreferencesKeys.TITLE_SIZE_SCALE] = settings.titleSizeScale
             preferences[PreferencesKeys.TEXT_SIZE_SCALE] = settings.textSizeScale
             preferences[PreferencesKeys.TITLES_BOLD] = settings.titlesBold
             preferences[PreferencesKeys.TEXTS_BOLD] = settings.textsBold

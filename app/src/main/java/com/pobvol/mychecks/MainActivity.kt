@@ -52,7 +52,6 @@ import com.pobvol.mychecks.data.repository.DeviceRepositoryImpl
 import com.pobvol.mychecks.data.repository.LanguageRepositoryImpl
 import com.pobvol.mychecks.data.repository.SettingsRepositoryImpl
 import com.pobvol.mychecks.data.repository.TextBlockRepositoryImpl
-import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.components.CloudsBackground
 import com.pobvol.mychecks.ui.components.ExportFolderConfirmDialog
 import com.pobvol.mychecks.ui.screens.ChecklistChartScreen
@@ -70,6 +69,7 @@ import com.pobvol.mychecks.ui.screens.SubmissionDetailScreen
 import com.pobvol.mychecks.ui.screens.SubmissionsOverviewScreen
 import com.pobvol.mychecks.ui.screens.TextBlocksScreen
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
+import com.pobvol.mychecks.ui.theme.isEffectiveDarkTheme
 import com.pobvol.mychecks.ui.viewmodels.MainViewModel
 import com.pobvol.mychecks.util.AppStorageManager
 import com.pobvol.mychecks.util.SqlExporter
@@ -202,11 +202,7 @@ class MainActivity : AppCompatActivity() {
                 }
             }
 
-            val darkTheme = when (uiState.userSettings.themeMode) {
-                ThemeMode.LIGHT -> false
-                ThemeMode.DARK -> true
-                ThemeMode.SYSTEM -> isSystemInDarkTheme()
-            }
+            val darkTheme = uiState.userSettings.isEffectiveDarkTheme(isSystemInDarkTheme())
 
             LocalizedContent(languageCode = uiState.userSettings.preferredLanguage) {
                 MyChecksTheme(
@@ -400,6 +396,8 @@ class MainActivity : AppCompatActivity() {
                             onOtherCardColorSelected = viewModel::updateOtherCardColor,
                             onActiveButtonColorSelected = viewModel::updateActiveButtonColor,
                             onInactiveButtonColorSelected = viewModel::updateInactiveButtonColor,
+                            onCustomColorSelected = viewModel::updateCustomColor,
+                            onTitleSizeScaleSelected = viewModel::updateTitleSizeScale,
                             onTextSizeScaleSelected = viewModel::updateTextSizeScale,
                             onTitlesBoldChanged = viewModel::updateTitlesBold,
                             onTextsBoldChanged = viewModel::updateTextsBold,

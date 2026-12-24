@@ -278,64 +278,80 @@ fun ChecklistListScreen(
                     )
                 }
 
-                Row(
+                Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp, vertical = 10.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+                        .padding(
+                            start = 16.dp,
+                            top = if (isSearchActive || uiState.checklistSearchQuery.isNotEmpty()) 4.dp else 12.dp,
+                            end = 16.dp,
+                        ),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                    ),
+                    border = cardBorder,
+                    elevation = cardElevation,
                 ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .horizontalScroll(rememberScrollState())
+                            .padding(horizontal = 12.dp, vertical = 4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
 
-                    categories.forEach { category ->
-                        val isSelected = if (category == "All") {
-                            uiState.selectedCategory == null || uiState.selectedCategory == "All"
-                        } else {
-                            uiState.selectedCategory.equals(category, ignoreCase = true)
+                        categories.forEach { category ->
+                            val isSelected = if (category == "All") {
+                                uiState.selectedCategory == null || uiState.selectedCategory == "All"
+                            } else {
+                                uiState.selectedCategory.equals(category, ignoreCase = true)
+                            }
+
+                            FilterChip(
+                                selected = isSelected,
+                                onClick = {
+                                    if (category == "All") {
+                                        onCategoryFilterChange(null)
+                                    } else {
+                                        onCategoryFilterChange(category)
+                                    }
+                                },
+                                label = { Text(category) },
+                                colors = appFilterChipColors(),
+                                border = FilterChipDefaults.filterChipBorder(
+                                    enabled = true,
+                                    selected = isSelected,
+                                    borderColor = if (isDark) {
+                                        Color.White.copy(alpha = 0.45f)
+                                    } else {
+                                        MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
+                                    },
+                                    selectedBorderColor = Color.White.copy(alpha = 0.6f),
+                                ),
+                                shape = RoundedCornerShape(14.dp),
+                                contentPadding = AppHeaderChipContentPadding,
+                            )
                         }
 
-                        FilterChip(
-                            selected = isSelected,
-                            onClick = {
-                                if (category == "All") {
-                                    onCategoryFilterChange(null)
-                                } else {
-                                    onCategoryFilterChange(category)
-                                }
+                        /* Button to add new categories has been disabled by author. Creates errors!
+                        AssistChip(
+                            onClick = { isAddCategoryDialogVisible = true },
+                            label = { Text(stringResource(R.string.add_category)) },
+                            leadingIcon = {
+                                Icon(
+                                    imageVector = Icons.Rounded.Add,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(16.dp),
+                                )
                             },
-                            label = { Text(category) },
-                            colors = appFilterChipColors(),
-                            border = FilterChipDefaults.filterChipBorder(
-                                enabled = true,
-                                selected = isSelected,
-                                borderColor = if (isDark) {
-                                    Color.White.copy(alpha = 0.45f)
-                                } else {
-                                    MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)
-                                },
-                                selectedBorderColor = Color.White.copy(alpha = 0.6f),
-                            ),
-                            shape = RoundedCornerShape(14.dp),
-                            contentPadding = AppHeaderChipContentPadding,
+                            shape = RoundedCornerShape(12.dp),
                         )
+                         */
+
                     }
-
-                /* Button to add new categories has been disabled by author. Creates errors!
-                AssistChip(
-                    onClick = { isAddCategoryDialogVisible = true },
-                    label = { Text(stringResource(R.string.add_category)) },
-                    leadingIcon = {
-                        Icon(
-                            imageVector = Icons.Rounded.Add,
-                            contentDescription = null,
-                            modifier = Modifier.size(16.dp),
-                        )
-                    },
-                    shape = RoundedCornerShape(12.dp),
-                )
-                 */
-
-            }
+                }
 
             if (isAddCategoryDialogVisible) {
                 var newCategoryName by remember { mutableStateOf("") }

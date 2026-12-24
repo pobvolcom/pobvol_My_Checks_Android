@@ -93,9 +93,9 @@ import com.mikepenz.markdown.model.State
 import com.mikepenz.markdown.model.markdownPadding
 import com.mikepenz.markdown.model.rememberMarkdownState
 import com.pobvol.mychecks.R
-import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
+import com.pobvol.mychecks.ui.theme.isEffectiveDarkTheme
 import kotlinx.coroutines.launch
 import org.intellij.markdown.MarkdownElementTypes
 import org.intellij.markdown.MarkdownTokenTypes
@@ -138,11 +138,7 @@ fun HelpScreen(
 
     BackHandler(onBack = onBackClick)
 
-    val darkTheme = when (uiState.userSettings.themeMode) {
-        ThemeMode.LIGHT -> false
-        ThemeMode.DARK -> true
-        ThemeMode.SYSTEM -> isSystemInDarkTheme()
-    }
+    val darkTheme = uiState.userSettings.isEffectiveDarkTheme(isSystemInDarkTheme())
 
     val initialLang =
         uiState.userSettings.preferredLanguage.takeIf { it.isNotBlank() }?.lowercase() ?: "en"
