@@ -239,6 +239,10 @@
     <string name="remove">Supprimer</string>
     <string name="pdf_report_designer">Concepteur de Rapport PDF</string>
     <string name="pdf_header_section">Design d\'En-tête</string>
+    <string name="pdf_table_header_section">En-tête de Tableau</string>
+    <string name="pdf_table_header_pos_label">Colonne 1 (Position)</string>
+    <string name="pdf_table_header_checkpoint_label">Colonne 2 (Point de contrôle/Question)</string>
+    <string name="pdf_table_header_result_label">Colonne 3 (Résultat)</string>
     <string name="pdf_answer_section">Design des Réponses</string>
     <string name="pdf_footer_section">Design de Pied de Page</string>
     <string name="pdf_include_checklist_title">Inclure le Titre de la Liste</string>

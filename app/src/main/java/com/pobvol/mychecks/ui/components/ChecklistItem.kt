@@ -53,6 +53,7 @@ fun ChecklistItem(
     onEditClick: (ChecklistEntity) -> Unit,
     onDeleteClick: (ChecklistEntity) -> Unit,
     modifier: Modifier = Modifier,
+    categoryDisplayTitle: String = checklist.category,
     submissionCount: Int = 0,
     onSelectChecklist: (ChecklistEntity) -> Unit = {},
     onCopyClick: (ChecklistEntity) -> Unit = {},
@@ -114,7 +115,7 @@ fun ChecklistItem(
                     onClick = { },
                     label = {
                         Text(
-                            text = checklist.category,
+                            text = categoryDisplayTitle,
                             style = MaterialTheme.typography.labelSmall,
                         )
                     },

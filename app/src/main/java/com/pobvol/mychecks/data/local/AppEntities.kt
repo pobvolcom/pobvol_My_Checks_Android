@@ -81,18 +81,24 @@ data class TextBlockEntity(
 
 /*
 table: categories
-HEALTH      Health
-UVV         UVV
+HEALTH      Health        en
+HEALTH      Gesundheit    de
+UVV         UVV           de
+PERSONAL    Persönlich    de
+DEMO        Demo          de
+MASTER_DATA Stammdaten    de
+TASKS       Tasks         de
 */
 @Entity(
     tableName = "categories",
-    indices = [Index(value = ["category"], unique = true)]
+    indices = [Index(value = ["category", "language"], unique = true)]
 )
 data class CategoryEntity(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
     val category: String,
     val title: String,
+    val language: String = "en",
     val icon: String? = null,
     val color: String? = null
 )

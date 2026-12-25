@@ -59,10 +59,22 @@ fun AddEditChecklistDialog(
     onDismiss: () -> Unit,
     onSave: (title: String, language: String, description: String, category: String, icon: String, templateChecklistId: String?) -> Unit
 ) {
-    val categoriesList = remember(availableCategories, checklistToEdit) {
+    val resolvedInitialCategory = remember(availableCategories, checklistToEdit) {
+        val current = checklistToEdit?.category?.trim().orEmpty()
+        if (current.isBlank()) {
+            null
+        } else {
+            com.pobvol.mychecks.data.local.AppDatabase.resolveCategoryDisplayTitle(
+                current,
+                availableCategories
+            )
+        }
+    }
+
+    val categoriesList = remember(availableCategories, resolvedInitialCategory) {
         val dbCategories = availableCategories.map { it.title.ifBlank { it.category } }
         val base = if (dbCategories.isEmpty()) listOf("UVV", "Health") else dbCategories
-        val current = checklistToEdit?.category?.trim().orEmpty()
+        val current = resolvedInitialCategory.orEmpty()
         if (current.isNotBlank() && base.none { it.equals(current, ignoreCase = true) }) {
             listOf(current) + base
         } else {
@@ -76,9 +88,9 @@ fun AddEditChecklistDialog(
         preferredLanguage
     ) { mutableStateOf(checklistToEdit?.language ?: preferredLanguage) }
     var description by remember(checklistToEdit) { mutableStateOf(checklistToEdit?.description ?: "") }
-    var category by remember(checklistToEdit) {
+    var category by remember(checklistToEdit, resolvedInitialCategory) {
         mutableStateOf(
-            checklistToEdit?.category?.takeIf { it.isNotBlank() }
+            resolvedInitialCategory?.takeIf { it.isNotBlank() }
                 ?: categoriesList.firstOrNull()
                 ?: "UVV"
         )

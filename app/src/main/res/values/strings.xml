@@ -239,6 +239,10 @@
     <string name="remove">Remove</string>
     <string name="pdf_report_designer">PDF Report Designer</string>
     <string name="pdf_header_section">Header Design</string>
+    <string name="pdf_table_header_section">Table Header</string>
+    <string name="pdf_table_header_pos_label">Column 1 (Position)</string>
+    <string name="pdf_table_header_checkpoint_label">Column 2 (Checkpoint/Question)</string>
+    <string name="pdf_table_header_result_label">Column 3 (Result)</string>
     <string name="pdf_answer_section">Answer Design</string>
     <string name="pdf_footer_section">Footer Design</string>
     <string name="pdf_include_checklist_title">Include Checklist Title</string>

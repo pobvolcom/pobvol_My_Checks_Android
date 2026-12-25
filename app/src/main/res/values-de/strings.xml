@@ -239,6 +239,10 @@
     <string name="remove">Entfernen</string>
     <string name="pdf_report_designer">PDF-Berichts-Designer</string>
     <string name="pdf_header_section">Kopfzeilen-Design</string>
+    <string name="pdf_table_header_section">Tabellenüberschrift</string>
+    <string name="pdf_table_header_pos_label">Spalte 1 (Position)</string>
+    <string name="pdf_table_header_checkpoint_label">Spalte 2 (Checkpunkte/Fragen)</string>
+    <string name="pdf_table_header_result_label">Spalte 3 (Ergebnis)</string>
     <string name="pdf_answer_section">Antworten-Design</string>
     <string name="pdf_footer_section">Fußzeilen-Design</string>
     <string name="pdf_include_checklist_title">Checklisten-Titel einschließen</string>

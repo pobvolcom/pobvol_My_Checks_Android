@@ -294,31 +294,33 @@ object SqlExporter {
             if (questions.isNotEmpty()) {
                 append("-- Questions\n")
                 questions.forEach { q ->
+                    val posSql = q.pos?.let { "'${escapeSql(it)}'" } ?: "NULL"
                     // minValue, not min_value
-                    append("INSERT OR REPLACE INTO `checklist_questions` (`id`, `checklistid`, `title`, `description`, `type`, `options`, `required`, `sortno`, `minValue`, `maxValue`, `displayInOverview`, `showInCharts`, `sortInOverview`) VALUES (\n")
+                    append("INSERT OR REPLACE INTO `checklist_questions` (`id`, `checklistid`, `sortno`, `pos`, `title`, `description`, `type`, `options`, `required`, `minValue`, `maxValue`, `displayInOverview`, `showInCharts`, `sortInOverview`, `timestamp`) VALUES (\n")
                     append(
-                        "  '${q.id}', '${q.checklistid}', '${escapeSql(q.title)}', '${escapeSql(q.description ?: "")}', '${
+                        "  '${q.id}', '${q.checklistid}', ${q.sortno}, $posSql, '${escapeSql(q.title)}', '${escapeSql(q.description ?: "")}', '${
                             escapeSql(
                                 q.type
                             )
-                        }', '${escapeSql(q.options ?: "")}', ${if (q.required) 1 else 0}, ${q.sortno}, ${q.minValue ?: "NULL"}, ${q.maxValue ?: "NULL"}, '${
+                        }', '${escapeSql(q.options ?: "")}', ${if (q.required) 1 else 0}, ${q.minValue ?: "NULL"}, ${q.maxValue ?: "NULL"}, '${
                             escapeSql(
                                 q.displayInOverview
                             )
-                        }', ${if (q.showInCharts) 1 else 0}, '${escapeSql(q.sortInOverview)}'\n);\n"
+                        }', ${if (q.showInCharts) 1 else 0}, '${escapeSql(q.sortInOverview)}', ${q.timestamp}\n);\n"
                     )
                 }
                 append("\n")
             }
 
             append("-- Submission\n")
-            append("INSERT OR REPLACE INTO `checklist_submissions` (`id`, `checklistid`, `status`, `inspector`, `notes`, `date`, `timestamp`) VALUES (\n")
+            val locationSql = submission.location?.let { "'${escapeSql(it)}'" } ?: "NULL"
+            append("INSERT OR REPLACE INTO `checklist_submissions` (`id`, `checklistid`, `status`, `inspector`, `location`, `notes`, `date`, `timestamp`) VALUES (\n")
             append(
                 "  '${submission.id}', '${submission.checklistid}', '${escapeSql(submission.status)}', '${
                     escapeSql(
                         submission.inspector ?: ""
                     )
-                }', '${escapeSql(submission.notes ?: "")}', '${
+                }', $locationSql, '${escapeSql(submission.notes ?: "")}', '${
                     escapeSql(
                         DateUtil.toIsoDate(
                             submission.date,
@@ -545,6 +547,17 @@ object SqlExporter {
                 null,
                 android.database.sqlite.SQLiteDatabase.OPEN_READWRITE
             )
+            val currentVersion = try {
+                db.rawQuery("PRAGMA user_version", null).use { cursor ->
+                    if (cursor.moveToFirst()) cursor.getInt(0) else 0
+                }
+            } catch (_: Exception) {
+                0
+            }
+            if (currentVersion >= 15) {
+                db.close()
+                return
+            }
             try {
                 db.execSQL("PRAGMA foreign_keys = OFF")
             } catch (_: Exception) {

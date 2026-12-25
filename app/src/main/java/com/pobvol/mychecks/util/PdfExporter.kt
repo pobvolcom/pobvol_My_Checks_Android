@@ -501,6 +501,50 @@ object PdfExporter {
             }
         }
 
+        val blueBgPaint = Paint().apply {
+            color = "#82CFFD".toColorInt()
+            style = Paint.Style.FILL
+            isAntiAlias = true
+        }
+
+        val tableHeaderPosText =
+            settings.pdfTableHeaderPos.ifBlank { context.getString(R.string.pdf_pos) }
+        val tableHeaderCheckpointText =
+            settings.pdfTableHeaderCheckpoint.ifBlank { context.getString(R.string.pdf_checkpoint) }
+        val tableHeaderResultText =
+            settings.pdfTableHeaderResult.ifBlank { context.getString(R.string.pdf_status) }
+
+        fun drawTableHeader() {
+            val tableHeaderRect = RectF(startX, y, endX, y + 20f)
+            canvas.drawRect(tableHeaderRect, blueBgPaint)
+
+            paint.textSize = 10f
+            paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
+            paint.color = Color.BLACK
+
+            val posX = startX + 6f
+            val resultRightX = endX - 12f
+            val maxPosWidth = (endX - startX) * 0.25f
+            val drawnPos = truncateText(paint, tableHeaderPosText, maxPosWidth)
+            val maxResultWidth = (endX - startX) * 0.30f
+            val drawnResult = truncateText(paint, tableHeaderResultText, maxResultWidth)
+
+            val checkpointX = maxOf(startX + 40f, posX + paint.measureText(drawnPos) + 8f)
+            val resultWidth = paint.measureText(drawnResult)
+            val maxCheckpointWidth =
+                (resultRightX - resultWidth - 8f - checkpointX).coerceAtLeast(40f)
+            val drawnCheckpoint =
+                truncateText(paint, tableHeaderCheckpointText, maxCheckpointWidth)
+
+            canvas.drawText(drawnPos, posX, y + 14f, paint)
+            canvas.drawText(drawnCheckpoint, checkpointX, y + 14f, paint)
+            paint.textAlign = Paint.Align.RIGHT
+            canvas.drawText(drawnResult, resultRightX, y + 14f, paint)
+            paint.textAlign = Paint.Align.LEFT
+
+            y += 24f
+        }
+
         fun startNewPage(): Float {
             drawFooter()
             pdfDocument.finishPage(page)
@@ -567,30 +611,7 @@ object PdfExporter {
                 y += 4f
             }
 
-            val blueBgPaint = Paint().apply {
-                color = "#82CFFD".toColorInt()
-                style = Paint.Style.FILL
-                isAntiAlias = true
-            }
-
-            val tableHeaderRect = RectF(startX, y, endX, y + 20f)
-            canvas.drawRect(tableHeaderRect, blueBgPaint)
-
-            paint.textSize = 10f
-            paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-            paint.color = Color.BLACK
-            canvas.drawText(context.getString(R.string.pdf_pos), startX + 6f, y + 14f, paint)
-            canvas.drawText(
-                context.getString(R.string.pdf_checkpoint),
-                startX + 40f,
-                y + 14f,
-                paint
-            )
-            paint.textAlign = Paint.Align.RIGHT
-            canvas.drawText(context.getString(R.string.pdf_status), endX - 12f, y + 14f, paint)
-            paint.textAlign = Paint.Align.LEFT
-
-            y += 24f
+            drawTableHeader()
             return y
         }
 
@@ -678,31 +699,13 @@ object PdfExporter {
             y += 4f
         }
 
-        val blueBgPaint = Paint().apply {
-            color = "#82CFFD".toColorInt()
-            style = Paint.Style.FILL
-            isAntiAlias = true
-        }
-
         val greenLinePaint = Paint().apply {
             color = "#008000".toColorInt()
             strokeWidth = 3f
             isAntiAlias = true
         }
 
-        val tableHeaderRect = RectF(startX, y, endX, y + 20f)
-        canvas.drawRect(tableHeaderRect, blueBgPaint)
-
-        paint.textSize = 10f
-        paint.typeface = Typeface.create(Typeface.DEFAULT, Typeface.BOLD)
-        paint.color = Color.BLACK
-        canvas.drawText(context.getString(R.string.pdf_pos), startX + 6f, y + 14f, paint)
-        canvas.drawText(context.getString(R.string.pdf_checkpoint), startX + 40f, y + 14f, paint)
-        paint.textAlign = Paint.Align.RIGHT
-        canvas.drawText(context.getString(R.string.pdf_status), endX - 12f, y + 14f, paint)
-        paint.textAlign = Paint.Align.LEFT
-
-        y += 24f
+        drawTableHeader()
 
         val allSorted = questions.sortedWith(compareBy({ it.sortno }, { it.id }))
 

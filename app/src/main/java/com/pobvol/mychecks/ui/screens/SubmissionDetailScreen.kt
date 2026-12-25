@@ -174,6 +174,15 @@ fun SubmissionDetailScreen(
                             }
                         }
                     }
+
+                    "date" -> {
+                        val current = answersMap[q.id] ?: AnswerInput()
+                        if (current.value.isBlank()) {
+                            answersMap[q.id] = current.copy(
+                                value = DateUtil.toIsoDate("", uiState.userSettings.preferredLanguage),
+                            )
+                        }
+                    }
                 }
             }
             defaultsApplied = true

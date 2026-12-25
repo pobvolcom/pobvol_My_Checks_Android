@@ -61,6 +61,9 @@ object SettingsExporter {
             put("pdfIncludeStatus", settings.pdfIncludeStatus)
             put("pdfIncludeNotes", settings.pdfIncludeNotes)
             put("pdfNotesBold", settings.pdfNotesBold)
+            put("pdfTableHeaderPos", settings.pdfTableHeaderPos)
+            put("pdfTableHeaderCheckpoint", settings.pdfTableHeaderCheckpoint)
+            put("pdfTableHeaderResult", settings.pdfTableHeaderResult)
             put("includeTimestamp", settings.includeTimestamp)
             put("pdfIncludePageNumber", settings.pdfIncludePageNumber)
             put("includeUnansweredQuestions", settings.includeUnansweredQuestions)
@@ -189,6 +192,18 @@ object SettingsExporter {
                     currentSettings.pdfIncludeNotes,
                 ),
                 pdfNotesBold = obj.optBoolean("pdfNotesBold", currentSettings.pdfNotesBold),
+                pdfTableHeaderPos = obj.optString(
+                    "pdfTableHeaderPos",
+                    currentSettings.pdfTableHeaderPos,
+                ),
+                pdfTableHeaderCheckpoint = obj.optString(
+                    "pdfTableHeaderCheckpoint",
+                    currentSettings.pdfTableHeaderCheckpoint,
+                ),
+                pdfTableHeaderResult = obj.optString(
+                    "pdfTableHeaderResult",
+                    currentSettings.pdfTableHeaderResult,
+                ),
                 includeTimestamp = obj.optBoolean(
                     "includeTimestamp",
                     currentSettings.includeTimestamp,

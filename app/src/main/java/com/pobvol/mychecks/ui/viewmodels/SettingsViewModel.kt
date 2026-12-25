@@ -7,6 +7,7 @@ package com.pobvol.mychecks.ui.viewmodels
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.pobvol.mychecks.data.local.AppDatabase
 import com.pobvol.mychecks.data.local.CategoryEntity
 import com.pobvol.mychecks.data.local.DeviceEntity
 import com.pobvol.mychecks.data.local.LanguageEntity
@@ -20,6 +21,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -51,11 +53,21 @@ class SettingsViewModel(
         _isPdfSettingsVisible,
     ) { flows ->
         @Suppress("UNCHECKED_CAST")
+        val settings = flows[0] as UserSettings
+        val targetLang = AppDatabase.normalizeCategoryLanguage(settings.preferredLanguage)
+
+        @Suppress("UNCHECKED_CAST")
+        val allCategories = flows[3] as List<CategoryEntity>
+        val localizedCategories = allCategories
+            .filter { AppDatabase.normalizeCategoryLanguage(it.language) == targetLang }
+            .sortedBy { it.title.ifBlank { it.category }.lowercase() }
+
+        @Suppress("UNCHECKED_CAST")
         SettingsUiState(
-            userSettings = flows[0] as UserSettings,
+            userSettings = settings,
             availableDevices = flows[1] as List<DeviceEntity>,
             availableLanguages = flows[2] as List<LanguageEntity>,
-            categories = flows[3] as List<CategoryEntity>,
+            categories = localizedCategories,
             isSettingsDialogVisible = flows[4] as Boolean,
             isPdfSettingsVisible = flows[5] as Boolean,
         )
@@ -101,7 +113,12 @@ class SettingsViewModel(
         if (categoryName.isBlank()) return
         viewModelScope.launch {
             val title = categoryName.trim()
-            categoryRepository.insertCategory(CategoryEntity(category = title, title = title))
+            val lang = AppDatabase.normalizeCategoryLanguage(
+                settingsRepository.userSettings.first().preferredLanguage
+            )
+            categoryRepository.insertCategory(
+                CategoryEntity(category = title, title = title, language = lang)
+            )
         }
     }
 
@@ -111,6 +128,18 @@ class SettingsViewModel(
 
     fun updatePdfHeaderTitle(title: String) {
         viewModelScope.launch { settingsRepository.updatePdfHeaderTitle(title) }
+    }
+
+    fun updatePdfTableHeaderPos(text: String) {
+        viewModelScope.launch { settingsRepository.updatePdfTableHeaderPos(text) }
+    }
+
+    fun updatePdfTableHeaderCheckpoint(text: String) {
+        viewModelScope.launch { settingsRepository.updatePdfTableHeaderCheckpoint(text) }
+    }
+
+    fun updatePdfTableHeaderResult(text: String) {
+        viewModelScope.launch { settingsRepository.updatePdfTableHeaderResult(text) }
     }
 
     fun updatePdfIncludeChecklistTitle(include: Boolean) {

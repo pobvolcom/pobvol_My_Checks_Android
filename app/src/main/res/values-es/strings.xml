@@ -239,6 +239,10 @@
     <string name="remove">Eliminar</string>
     <string name="pdf_report_designer">Diseñador de Informes PDF</string>
     <string name="pdf_header_section">Diseño de Encabezado</string>
+    <string name="pdf_table_header_section">Encabezado de Tabla</string>
+    <string name="pdf_table_header_pos_label">Columna 1 (Posición)</string>
+    <string name="pdf_table_header_checkpoint_label">Columna 2 (Punto de control/Pregunta)</string>
+    <string name="pdf_table_header_result_label">Columna 3 (Resultado)</string>
     <string name="pdf_answer_section">Diseño de Respuestas</string>
     <string name="pdf_footer_section">Diseño de Pie de Página</string>
     <string name="pdf_include_checklist_title">Incluir Título de Lista</string>

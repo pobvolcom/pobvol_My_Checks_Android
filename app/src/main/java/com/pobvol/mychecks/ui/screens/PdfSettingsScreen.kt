@@ -56,6 +56,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.ui.ChecklistUiState
@@ -82,6 +83,9 @@ fun PdfSettingsScreen(
     onPdfIncludeStatusChanged: (Boolean) -> Unit = {},
     onPdfIncludeNotesChanged: (Boolean) -> Unit = {},
     onPdfNotesBoldChanged: (Boolean) -> Unit = {},
+    onPdfTableHeaderPosChanged: (String) -> Unit = {},
+    onPdfTableHeaderCheckpointChanged: (String) -> Unit = {},
+    onPdfTableHeaderResultChanged: (String) -> Unit = {},
     onPdfIncludeTimestampChanged: (Boolean) -> Unit = {},
     onPdfIncludePageNumberChanged: (Boolean) -> Unit = {},
     onPdfIncludeUnansweredQuestionsChanged: (Boolean) -> Unit = {},
@@ -229,6 +233,129 @@ fun PdfSettingsScreen(
                             userSettings.pdfNotesBold,
                             onPdfNotesBoldChanged,
                         )
+                    }
+                }
+            }
+
+            // 1b. Table Header Design Card
+            item(key = "pdf_table_header_section") {
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(16.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                    ),
+                    border = cardBorder,
+                    elevation = cardElevation,
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        CardSectionTitle(
+                            text = stringResource(R.string.pdf_table_header_section),
+                        )
+
+                        val defaultPosHeader = stringResource(R.string.pdf_pos)
+                        val defaultCheckpointHeader = stringResource(R.string.pdf_checkpoint)
+                        val defaultResultHeader = stringResource(R.string.pdf_status)
+
+                        var tableHeaderPosText by remember(userSettings.pdfTableHeaderPos) {
+                            mutableStateOf(userSettings.pdfTableHeaderPos)
+                        }
+                        var tableHeaderCheckpointText by remember(userSettings.pdfTableHeaderCheckpoint) {
+                            mutableStateOf(userSettings.pdfTableHeaderCheckpoint)
+                        }
+                        var tableHeaderResultText by remember(userSettings.pdfTableHeaderResult) {
+                            mutableStateOf(userSettings.pdfTableHeaderResult)
+                        }
+
+                        // Live preview of the blue PDF table header bar
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(Color(0xFF82CFFD))
+                                .padding(horizontal = 10.dp, vertical = 6.dp),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(
+                                text = tableHeaderPosText.ifBlank { defaultPosHeader },
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.Black,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                            Text(
+                                text = tableHeaderCheckpointText.ifBlank { defaultCheckpointHeader },
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.Black,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f),
+                            )
+                            Text(
+                                text = tableHeaderResultText.ifBlank { defaultResultHeader },
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.Black,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            EditableFieldHeaderLabel(
+                                text = stringResource(R.string.pdf_table_header_pos_label),
+                            )
+                            EditableOutlinedTextField(
+                                value = tableHeaderPosText,
+                                onValueChange = { newText ->
+                                    tableHeaderPosText = newText
+                                    onPdfTableHeaderPosChanged(newText)
+                                },
+                                placeholder = { Text(defaultPosHeader) },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            EditableFieldHeaderLabel(
+                                text = stringResource(R.string.pdf_table_header_checkpoint_label),
+                            )
+                            EditableOutlinedTextField(
+                                value = tableHeaderCheckpointText,
+                                onValueChange = { newText ->
+                                    tableHeaderCheckpointText = newText
+                                    onPdfTableHeaderCheckpointChanged(newText)
+                                },
+                                placeholder = { Text(defaultCheckpointHeader) },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
+
+                        Column(modifier = Modifier.fillMaxWidth()) {
+                            EditableFieldHeaderLabel(
+                                text = stringResource(R.string.pdf_table_header_result_label),
+                            )
+                            EditableOutlinedTextField(
+                                value = tableHeaderResultText,
+                                onValueChange = { newText ->
+                                    tableHeaderResultText = newText
+                                    onPdfTableHeaderResultChanged(newText)
+                                },
+                                placeholder = { Text(defaultResultHeader) },
+                                singleLine = true,
+                                modifier = Modifier.fillMaxWidth(),
+                            )
+                        }
                     }
                 }
             }

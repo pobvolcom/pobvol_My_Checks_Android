@@ -56,6 +56,9 @@ class SettingsRepositoryImpl(
         val SIGNATURE_PATH = stringPreferencesKey("signature_path")
         val PDF_DEFAULT_LOCATION = stringPreferencesKey("pdf_default_location")
         val PDF_NOTES_BOLD = booleanPreferencesKey("pdf_notes_bold")
+        val PDF_TABLE_HEADER_POS = stringPreferencesKey("pdf_table_header_pos")
+        val PDF_TABLE_HEADER_CHECKPOINT = stringPreferencesKey("pdf_table_header_checkpoint")
+        val PDF_TABLE_HEADER_RESULT = stringPreferencesKey("pdf_table_header_result")
         val LIGHT_CHECKLIST_CARD_COLOR = longPreferencesKey("light_checklist_card_color")
         val LIGHT_LOG_CARD_COLOR = longPreferencesKey("light_log_card_color")
         val LIGHT_OTHER_CARD_COLOR = longPreferencesKey("light_other_card_color")
@@ -149,6 +152,10 @@ class SettingsRepositoryImpl(
             val signaturePath = preferences[PreferencesKeys.SIGNATURE_PATH] ?: ""
             val pdfDefaultLocation = preferences[PreferencesKeys.PDF_DEFAULT_LOCATION] ?: ""
             val pdfNotesBold = preferences[PreferencesKeys.PDF_NOTES_BOLD] ?: false
+            val pdfTableHeaderPos = preferences[PreferencesKeys.PDF_TABLE_HEADER_POS] ?: ""
+            val pdfTableHeaderCheckpoint =
+                preferences[PreferencesKeys.PDF_TABLE_HEADER_CHECKPOINT] ?: ""
+            val pdfTableHeaderResult = preferences[PreferencesKeys.PDF_TABLE_HEADER_RESULT] ?: ""
             val lightChecklistCardColor =
                 preferences[PreferencesKeys.LIGHT_CHECKLIST_CARD_COLOR] ?: 0L
             val lightLogCardColor = preferences[PreferencesKeys.LIGHT_LOG_CARD_COLOR] ?: 0L
@@ -227,6 +234,9 @@ class SettingsRepositoryImpl(
                 signaturePath = signaturePath,
                 pdfDefaultLocation = pdfDefaultLocation,
                 pdfNotesBold = pdfNotesBold,
+                pdfTableHeaderPos = pdfTableHeaderPos,
+                pdfTableHeaderCheckpoint = pdfTableHeaderCheckpoint,
+                pdfTableHeaderResult = pdfTableHeaderResult,
                 lightChecklistCardColor = lightChecklistCardColor,
                 lightLogCardColor = lightLogCardColor,
                 lightOtherCardColor = lightOtherCardColor,
@@ -448,6 +458,24 @@ class SettingsRepositoryImpl(
         }
     }
 
+    override suspend fun updatePdfTableHeaderPos(text: String) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.PDF_TABLE_HEADER_POS] = text
+        }
+    }
+
+    override suspend fun updatePdfTableHeaderCheckpoint(text: String) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.PDF_TABLE_HEADER_CHECKPOINT] = text
+        }
+    }
+
+    override suspend fun updatePdfTableHeaderResult(text: String) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.PDF_TABLE_HEADER_RESULT] = text
+        }
+    }
+
     override suspend fun updatePictureSize(size: String) {
         context.dataStore.edit { preferences ->
             preferences[PreferencesKeys.PICTURE_SIZE] = size
@@ -631,6 +659,10 @@ class SettingsRepositoryImpl(
             preferences[PreferencesKeys.SIGNATURE_PATH] = settings.signaturePath
             preferences[PreferencesKeys.PDF_DEFAULT_LOCATION] = settings.pdfDefaultLocation
             preferences[PreferencesKeys.PDF_NOTES_BOLD] = settings.pdfNotesBold
+            preferences[PreferencesKeys.PDF_TABLE_HEADER_POS] = settings.pdfTableHeaderPos
+            preferences[PreferencesKeys.PDF_TABLE_HEADER_CHECKPOINT] =
+                settings.pdfTableHeaderCheckpoint
+            preferences[PreferencesKeys.PDF_TABLE_HEADER_RESULT] = settings.pdfTableHeaderResult
             preferences[PreferencesKeys.LIGHT_CHECKLIST_CARD_COLOR] =
                 settings.lightChecklistCardColor
             preferences[PreferencesKeys.LIGHT_LOG_CARD_COLOR] = settings.lightLogCardColor

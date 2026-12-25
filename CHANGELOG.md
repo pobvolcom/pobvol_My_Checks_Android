@@ -4,6 +4,43 @@ All notable changes to **pobvol My Checks** are documented in this file.
 
 ## [Unreleased]
 
+## [26.2512.1] - 2026-12-25
+
+### Added
+
+- **Configurable PDF table column headers** in the **PDF Report Designer**: users can now view and
+  customize all three table header texts (**Pos**, **Checkpoint/Question**, **Result**) with a live
+  preview of the blue PDF table header bar, automatic fallback to localized defaults when left
+  blank, full JSON settings export/import (`mychecks_settings.json`), and rendering on both page 1
+  and continuation pages (localized in `EN`, `DE`, `ES`, `FR`).
+- **Language-dependent checklist categories** (Room database schema v15 with `Migration(14, 15)`):
+  categories now use stable keys with localized titles across `EN`, `DE`, `ES`, and `FR`, including
+  built-in **Master Data** (`MASTER_DATA`) and **Tasks** (`TASKS`) categories.
+
+### Changed
+
+- **Submissions Overview cards**:
+  - Hid the redundant checklist title inside each submission card when opened from a specific
+    checklist (already displayed in the screen header).
+  - Rendered the overview answer summary string in the same clean plain-text style as protocol
+    notes.
+- **Large-screen & Desktop performance**:
+  - Cached the multi-pass sky & clouds gradient in `CloudsBackground` into a size- and theme-keyed
+    `ImageBitmap` (capped at `720px` longest edge) to avoid expensive per-frame shader redraws.
+  - Hoisted `BoxWithConstraints` above the `LazyColumn` in `SubmissionsOverviewScreen` to eliminate
+    per-item subcomposition while scrolling.
+- Automatically pre-filled empty **Date** checkpoints with today's date when creating or editing a
+  protocol.
+- Hardened the PowerShell SQL import middleware (`middleware/import-sql-files/pss-import-sql-files.ps1`)
+  with strict fail-fast error handling (`-bail`, explicit exit-code verification, and atomic dump
+  generation).
+
+### Fixed
+
+- **SQL export completeness** (`SqlExporter`): added the missing `pos` and `timestamp` columns to
+  exported `checklist_questions` statements and `location` to `checklist_submissions` so all table
+  columns are included, and updated imported-database patching for Room schema v15.
+
 ## [26.2412.1] - 2026-12-24
 
 ### Added

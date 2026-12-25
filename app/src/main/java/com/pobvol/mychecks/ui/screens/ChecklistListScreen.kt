@@ -308,6 +308,11 @@ fun ChecklistListScreen(
                             } else {
                                 uiState.selectedCategory.equals(category, ignoreCase = true)
                             }
+                            val displayLabel = if (category == "All") {
+                                stringResource(R.string.status_all)
+                            } else {
+                                category
+                            }
 
                             FilterChip(
                                 selected = isSelected,
@@ -318,7 +323,7 @@ fun ChecklistListScreen(
                                         onCategoryFilterChange(category)
                                     }
                                 },
-                                label = { Text(category) },
+                                label = { Text(displayLabel) },
                                 colors = appFilterChipColors(),
                                 border = FilterChipDefaults.filterChipBorder(
                                     enabled = true,
@@ -439,8 +444,15 @@ fun ChecklistListScreen(
                         contentType = { "checklist" },
                     ) { checklist ->
                         val subCount = submissionCountByChecklist[checklist.id] ?: 0
+                        val categoryDisplayTitle = remember(checklist.category, uiState.categories) {
+                            com.pobvol.mychecks.data.local.AppDatabase.resolveCategoryDisplayTitle(
+                                checklist.category,
+                                uiState.categories
+                            )
+                        }
                         ChecklistItem(
                             checklist = checklist,
+                            categoryDisplayTitle = categoryDisplayTitle,
                             submissionCount = subCount,
                             onSelectChecklist = onSelectChecklist,
                             onQuestionsClick = onQuestionsClick,

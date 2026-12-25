@@ -61,6 +61,9 @@ data class UserSettings(
     val signaturePath: String = "",
     val pdfDefaultLocation: String = "",
     val pdfNotesBold: Boolean = false,
+    val pdfTableHeaderPos: String = "",
+    val pdfTableHeaderCheckpoint: String = "",
+    val pdfTableHeaderResult: String = "",
     // Display & Theme customization (0L = theme default)
     val lightChecklistCardColor: Long = 0L,
     val lightLogCardColor: Long = 0L,
@@ -101,6 +104,9 @@ interface SettingsRepository {
     suspend fun updateUserName(userName: String)
     suspend fun updatePdfDefaultLocation(location: String)
     suspend fun updatePdfNotesBold(bold: Boolean)
+    suspend fun updatePdfTableHeaderPos(text: String)
+    suspend fun updatePdfTableHeaderCheckpoint(text: String)
+    suspend fun updatePdfTableHeaderResult(text: String)
     suspend fun updatePdfHeaderTitle(title: String)
     suspend fun updatePdfIncludeChecklistTitle(include: Boolean)
     suspend fun updatePdfIncludeChecklistDescription(include: Boolean)

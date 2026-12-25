@@ -1,20 +1,13 @@
 #
 # Script:          pss-import-sql-files.ps1
 # Task:            Import sql-files to SQLite database (mychecksdb.sqlite3)
-# 
-# This file is part of the software solution pobvol My Checks, developed in 2026 
+#
+# This file is part of the software solution pobvol My Checks, developed in 2026
 # Copyright © 2026 Volker Pobloth, pobvol Software Services
 #
 #---------------------------------------------------------------------------------------
 
-Function LogWrite {
-    Param ([string]$strMessage)
-    $strCurrentDateTime = Get-Date -Format "dd.MM.yyyy HH:mm:ss"
-    $strValue = "$strCurrentDateTime  $strMessage"
-    Add-Content -Path $strLogfile -Value $strValue
-    Write-Host $strMessage
-}
-#---------------------------------------------------------------------------------------
+$ErrorActionPreference = "Stop"
 
 # Current path
 $MyPath = $PSScriptRoot
@@ -28,20 +21,112 @@ $MyDBDumpFile = Join-Path $MyPath "mychecksdb_dump.sql"
 # Log file name
 $strLogfile = Join-Path $MyPath "log.txt"
 
-# Error flag
-$strError = ""
+# SQLite CLI executable
+$sqliteExe = "C:\Programme\SQLite\sqlite3.exe"
 
-#---------------------------------------------------------------------------
+#---------------------------------------------------------------------------------------
+# Logging & Error Handling Helpers
+#---------------------------------------------------------------------------------------
+Function LogWrite {
+    Param (
+        [string]$strMessage,
+        [switch]$IsError,
+        [switch]$BestEffortLog
+    )
 
-LogWrite ""
-LogWrite "pobvol My Checks: pss-import-sql-files.ps1 started ...."
-LogWrite "Current folder: $MyPath"
-LogWrite "SQLite db: $MyDB"
-LogWrite "Log file: $strLogfile"
+    $strCurrentDateTime = Get-Date -Format "dd.MM.yyyy HH:mm:ss"
+    $strValue = "$strCurrentDateTime  $strMessage"
 
-#---------------------------------------------------------------------------
+    if ($IsError) {
+        Write-Host $strMessage -ForegroundColor Red
+    } else {
+        Write-Host $strMessage
+    }
+
+    try {
+        Add-Content -Path $strLogfile -Value $strValue -Encoding UTF8 -ErrorAction Stop
+    } catch {
+        $logErr = "ERROR: Could not write to log file '$strLogfile': $($_.Exception.Message)"
+        Write-Host $logErr -ForegroundColor Red
+        if (-not $BestEffortLog) {
+            Write-Host "pobvol My Checks: Processing aborted due to a logging/storage error." -ForegroundColor Red
+            exit 1
+        }
+    }
+}
+
+Function Fail-Script {
+    Param (
+        [Parameter(Mandatory = $true)]
+        [string]$ErrorMessage
+    )
+
+    LogWrite "ERROR: $ErrorMessage" -IsError -BestEffortLog
+    LogWrite "pobvol My Checks: Processing aborted due to an error." -IsError -BestEffortLog
+    exit 1
+}
+
+#---------------------------------------------------------------------------------------
+# Helper Function to Execute sqlite3.exe with Strict Error Detection
+#---------------------------------------------------------------------------------------
+Function Invoke-Sqlite3 {
+    Param (
+        [Parameter(Mandatory = $true)]
+        [string]$SqliteExePath,
+        [Parameter(Mandatory = $true)]
+        [string]$DatabasePath,
+        [Parameter(Mandatory = $true)]
+        [string[]]$SqlCommands
+    )
+
+    $psi = New-Object System.Diagnostics.ProcessStartInfo
+    $psi.FileName = $SqliteExePath
+    $psi.UseShellExecute = $false
+    $psi.RedirectStandardOutput = $true
+    $psi.RedirectStandardError = $true
+    $psi.CreateNoWindow = $true
+    $psi.StandardOutputEncoding = [System.Text.Encoding]::UTF8
+    $psi.StandardErrorEncoding = [System.Text.Encoding]::UTF8
+
+    $argList = New-Object System.Collections.Generic.List[string]
+    $argList.Add("-bail")
+    $argList.Add("-cmd")
+    $argList.Add('".timeout 5000"')
+    $argList.Add('"' + ($DatabasePath -replace '"', '\"') + '"')
+    foreach ($cmd in $SqlCommands) {
+        $argList.Add('"' + ($cmd -replace '"', '\"') + '"')
+    }
+    $psi.Arguments = $argList -join " "
+
+    $proc = New-Object System.Diagnostics.Process
+    $proc.StartInfo = $psi
+
+    try {
+        if (-not $proc.Start()) {
+            throw "Failed to start SQLite process: $SqliteExePath"
+        }
+
+        $stdOutTask = $proc.StandardOutput.ReadToEndAsync()
+        $stdErrTask = $proc.StandardError.ReadToEndAsync()
+        $proc.WaitForExit()
+
+        $stdOut = $stdOutTask.GetAwaiter().GetResult()
+        $stdErr = $stdErrTask.GetAwaiter().GetResult()
+        $exitCode = $proc.ExitCode
+    } finally {
+        $proc.Dispose()
+    }
+
+    return [PSCustomObject]@{
+        ExitCode = $exitCode
+        StdOut   = if ($null -ne $stdOut) { $stdOut.Trim() } else { "" }
+        StdErr   = if ($null -ne $stdErr) { $stdErr.Trim() } else { "" }
+    }
+}
+
+#---------------------------------------------------------------------------------------
 # Helper Function for File Sync (Google Drive -> Local Subfolders)
-#---------------------------------------------------------------------------
+#---------------------------------------------------------------------------------------
 Function Sync-DriveFiles {
     Param (
         [string]$SourceDir,
@@ -49,23 +134,30 @@ Function Sync-DriveFiles {
         [string]$Filter
     )
 
-    if (Test-Path -Path $SourceDir) {
-        if (!(Test-Path -Path $TargetDir)) {
-            New-Item -ItemType Directory -Path $TargetDir -Force | Out-Null
+    if (Test-Path -LiteralPath $SourceDir) {
+        try {
+            if (-not (Test-Path -LiteralPath $TargetDir)) {
+                New-Item -ItemType Directory -Path $TargetDir -Force -ErrorAction Stop | Out-Null
+            }
+
+            $files = Get-ChildItem -LiteralPath $SourceDir -Filter $Filter -File -ErrorAction Stop | Sort-Object Name
+        } catch {
+            Fail-Script "Error accessing sync directories ('$SourceDir' -> '$TargetDir'): $($_.Exception.Message)"
         }
 
-        $files = Get-ChildItem -Path $SourceDir -Filter $Filter | Sort-Object Name
         foreach ($f in $files) {
             $targetFilePath = Join-Path $TargetDir $f.Name
             LogWrite "Copying file: $($f.FullName) to $targetFilePath"
 
             try {
-                Copy-Item -Path $f.FullName -Destination $targetFilePath -Force -ErrorAction Stop
-                if (Test-Path -Path $targetFilePath -PathType Leaf) {
-                    Remove-Item -Path $f.FullName -Force -ErrorAction Stop
+                Copy-Item -LiteralPath $f.FullName -Destination $targetFilePath -Force -ErrorAction Stop
+                $copiedItem = Get-Item -LiteralPath $targetFilePath -ErrorAction Stop
+                if ($copiedItem.Length -ne $f.Length) {
+                    throw "File size mismatch after copy (source: $($f.Length) bytes, target: $($copiedItem.Length) bytes)."
                 }
+                Remove-Item -LiteralPath $f.FullName -Force -ErrorAction Stop
             } catch {
-                LogWrite "Error syncing file $($f.Name): $_"
+                Fail-Script "Error syncing file '$($f.Name)' to '$targetFilePath': $($_.Exception.Message)"
             }
         }
     } else {
@@ -73,80 +165,141 @@ Function Sync-DriveFiles {
     }
 }
 
-#---------------------------------------------------------------------------
-# 1. Sync Folders from Google Drive
-#---------------------------------------------------------------------------
-$GdriveBase = "G:\Meine Ablage\pobvolMyChecks"
+#---------------------------------------------------------------------------------------
+# Main Processing
+#---------------------------------------------------------------------------------------
+try {
+    LogWrite ""
+    LogWrite "pobvol My Checks: pss-import-sql-files.ps1 started ...."
+    LogWrite "Current folder: $MyPath"
+    LogWrite "SQLite db: $MyDB"
+    LogWrite "Log file: $strLogfile"
 
-Sync-DriveFiles -SourceDir (Join-Path $GdriveBase "dbbackup") -TargetDir (Join-Path $MyPath "dbbackup") -Filter "*.*"
-Sync-DriveFiles -SourceDir (Join-Path $GdriveBase "pdf")      -TargetDir (Join-Path $MyPath "pdf")      -Filter "*.pdf"
-Sync-DriveFiles -SourceDir (Join-Path $GdriveBase "sql")      -TargetDir (Join-Path $MyPath "sql")      -Filter "*.sql"
-Sync-DriveFiles -SourceDir (Join-Path $GdriveBase "sql")      -TargetDir (Join-Path $MyPath "sql")      -Filter "*.txt"
-Sync-DriveFiles -SourceDir (Join-Path $GdriveBase "sql")      -TargetDir (Join-Path $MyPath "sql")      -Filter "*.sha256"
-Sync-DriveFiles -SourceDir (Join-Path $GdriveBase "sql")      -TargetDir (Join-Path $MyPath "pictures") -Filter "*.jpg"
-Sync-DriveFiles -SourceDir (Join-Path $GdriveBase "pictures") -TargetDir (Join-Path $MyPath "pictures") -Filter "*.*"
+    #---------------------------------------------------------------------------
+    # 1. Sync Folders from Google Drive
+    #---------------------------------------------------------------------------
+    $GdriveBase = "G:\Meine Ablage\pobvolMyChecks"
 
-#---------------------------------------------------------------------------
-# Check if SQLite database exists
-#---------------------------------------------------------------------------
-if (!(Test-Path -Path $MyDB)) {
-    $strError = "Error"
-    LogWrite "Processing skipped. Missing database file: $MyDB"
-}
+    Sync-DriveFiles -SourceDir (Join-Path $GdriveBase "dbbackup")  -TargetDir (Join-Path $MyPath "dbbackup")  -Filter "*.*"
+    Sync-DriveFiles -SourceDir (Join-Path $GdriveBase "pdf")       -TargetDir (Join-Path $MyPath "pdf")       -Filter "*.pdf"
+    Sync-DriveFiles -SourceDir (Join-Path $GdriveBase "documents") -TargetDir (Join-Path $MyPath "documents") -Filter "*.pdf"
+    Sync-DriveFiles -SourceDir (Join-Path $GdriveBase "pictures")  -TargetDir (Join-Path $MyPath "pictures")  -Filter "*.*"
+    Sync-DriveFiles -SourceDir (Join-Path $GdriveBase "sql")       -TargetDir (Join-Path $MyPath "sql")       -Filter "*.sql"
+    Sync-DriveFiles -SourceDir (Join-Path $GdriveBase "sql")       -TargetDir (Join-Path $MyPath "sql")       -Filter "*.txt"
+    Sync-DriveFiles -SourceDir (Join-Path $GdriveBase "sql")       -TargetDir (Join-Path $MyPath "sql")       -Filter "*.sha256"
+    Sync-DriveFiles -SourceDir (Join-Path $GdriveBase "sql")       -TargetDir (Join-Path $MyPath "pictures")  -Filter "*.jpg"
+    Sync-DriveFiles -SourceDir (Join-Path $GdriveBase "sql")       -TargetDir (Join-Path $MyPath "documents") -Filter "*.pdf"
 
-#---------------------------------------------------------------------------
-# Import SQL file(s) (Sorted by Name)
-#---------------------------------------------------------------------------
-if ($strError -eq "") {
+    #---------------------------------------------------------------------------
+    # 2. Validate SQLite Database and Executable
+    #---------------------------------------------------------------------------
+    if (-not (Test-Path -LiteralPath $MyDB -PathType Leaf)) {
+        Fail-Script "Missing database file: $MyDB"
+    }
+
+    if (-not (Test-Path -LiteralPath $sqliteExe -PathType Leaf)) {
+        Fail-Script "SQLite executable not found at: $sqliteExe"
+    }
+
+    #---------------------------------------------------------------------------
+    # 3. Import SQL file(s) (Sorted by Name)
+    #---------------------------------------------------------------------------
     $MyImportPath = Join-Path $MyPath "sql"
-    
-    if (Test-Path -Path $MyImportPath) {
-        # Get all sql files sorted alphabetically/numerically (e.g., 001.sql, 002.sql)
-        $files = Get-ChildItem -Path $MyImportPath -Filter *.sql | Sort-Object Name
 
-        $sqliteExe = "C:\Programme\SQLite\sqlite3.exe"
+    if (Test-Path -LiteralPath $MyImportPath) {
+        # Get all sql files sorted alphabetically/numerically (e.g., 001.sql, 002.sql)
+        $files = Get-ChildItem -LiteralPath $MyImportPath -Filter "*.sql" -File -ErrorAction Stop | Sort-Object Name
 
         foreach ($f in $files) {
-            $readFile = ".read `"$($f.FullName)`""
+            $sqlPathForSqlite = $f.FullName -replace '\\', '/'
+            $readCmd = ".read `"$sqlPathForSqlite`""
             $outfile = "$($f.FullName).done"
-            
+
             LogWrite "Importing SQL file: $($f.Name)"
 
-            if (Test-Path -Path $sqliteExe) {
-                try {
-                    $result = & $sqliteExe $MyDB $readFile 2>&1
-                    LogWrite "Result from sqlite3: $result"
+            try {
+                $result = Invoke-Sqlite3 -SqliteExePath $sqliteExe -DatabasePath $MyDB -SqlCommands @($readCmd)
+            } catch {
+                Fail-Script "Failed to execute sqlite3 for '$($f.Name)': $($_.Exception.Message)"
+            }
 
-                    # Rename processed file to .done
-                    Copy-Item -Path $f.FullName -Destination $outfile -Force -ErrorAction Stop
-                    Remove-Item -Path $f.FullName -Force -ErrorAction Stop
-                    LogWrite "Successfully processed and renamed to: $(Split-Path $outfile -Leaf)"
-                } catch {
-                    LogWrite "Error importing $($f.Name): $_"
+            $hasSqlError = ($result.ExitCode -ne 0) -or
+                (-not [string]::IsNullOrWhiteSpace($result.StdErr)) -or
+                ($result.StdOut -match '(?im)^(Error|Parse error|Runtime error):')
+
+            if ($hasSqlError) {
+                $details = New-Object System.Collections.Generic.List[string]
+                $details.Add("ExitCode=$($result.ExitCode)")
+                if (-not [string]::IsNullOrWhiteSpace($result.StdErr)) {
+                    $details.Add("StdErr=$($result.StdErr)")
                 }
-            } else {
-                LogWrite "SQLite executable not found at: $sqliteExe"
+                if (-not [string]::IsNullOrWhiteSpace($result.StdOut)) {
+                    $details.Add("StdOut=$($result.StdOut)")
+                }
+                Fail-Script "SQLite error while importing '$($f.Name)' ($($details -join '; ')). File was NOT renamed to .done."
+            }
+
+            if (-not [string]::IsNullOrWhiteSpace($result.StdOut)) {
+                LogWrite "Result from sqlite3: $($result.StdOut)"
+            }
+
+            # Rename processed file to .done only after successful import
+            try {
+                Move-Item -LiteralPath $f.FullName -Destination $outfile -Force -ErrorAction Stop
+                LogWrite "Successfully processed and renamed to: $(Split-Path $outfile -Leaf)"
+            } catch {
+                Fail-Script "SQL file '$($f.Name)' was imported, but renaming to '$(Split-Path $outfile -Leaf)' failed: $($_.Exception.Message)"
             }
         }
     }
-}
 
-#---------------------------------------------------------------------------
-# Create a Database Dump
-#---------------------------------------------------------------------------
-if ($strError -eq "") {
-    $sqliteExe = "C:\Programme\SQLite\sqlite3.exe"
-    if (Test-Path -Path $sqliteExe) {
-        try {
-            LogWrite "Creating database dump file: $MyDBDumpFile"
-            & $sqliteExe $MyDB ".dump" > $MyDBDumpFile
-            LogWrite "Database dump created successfully."
-        } catch {
-            LogWrite "Error creating database dump: $_"
+    #---------------------------------------------------------------------------
+    # 4. Create a Database Dump (Write to temp file first, then replace atomically)
+    #---------------------------------------------------------------------------
+    $tmpDumpFile = "$MyDBDumpFile.tmp"
+    $tmpDumpPathForSqlite = $tmpDumpFile -replace '\\', '/'
+
+    LogWrite "Creating database dump file: $MyDBDumpFile"
+    try {
+        if (Test-Path -LiteralPath $tmpDumpFile) {
+            Remove-Item -LiteralPath $tmpDumpFile -Force -ErrorAction Stop
         }
-    }
-}
 
-#---------------------------------------------------------------------------
-LogWrite "pobvol My Checks: pss-import-sql-files.ps1 finished ...."
-LogWrite ""
+        $dumpResult = Invoke-Sqlite3 -SqliteExePath $sqliteExe -DatabasePath $MyDB -SqlCommands @(
+            ".output `"$tmpDumpPathForSqlite`"",
+            ".dump"
+        )
+
+        $hasDumpError = ($dumpResult.ExitCode -ne 0) -or
+            (-not [string]::IsNullOrWhiteSpace($dumpResult.StdErr)) -or
+            (-not (Test-Path -LiteralPath $tmpDumpFile -PathType Leaf)) -or
+            ((Get-Item -LiteralPath $tmpDumpFile -ErrorAction Stop).Length -eq 0)
+
+        if ($hasDumpError) {
+            $details = New-Object System.Collections.Generic.List[string]
+            $details.Add("ExitCode=$($dumpResult.ExitCode)")
+            if (-not [string]::IsNullOrWhiteSpace($dumpResult.StdErr)) {
+                $details.Add("StdErr=$($dumpResult.StdErr)")
+            }
+            if (-not [string]::IsNullOrWhiteSpace($dumpResult.StdOut)) {
+                $details.Add("StdOut=$($dumpResult.StdOut)")
+            }
+            throw "SQLite dump failed ($($details -join '; '))."
+        }
+
+        Move-Item -LiteralPath $tmpDumpFile -Destination $MyDBDumpFile -Force -ErrorAction Stop
+        LogWrite "Database dump created successfully."
+    } catch {
+        if (Test-Path -LiteralPath $tmpDumpFile) {
+            try { Remove-Item -LiteralPath $tmpDumpFile -Force -ErrorAction SilentlyContinue } catch {}
+        }
+        Fail-Script "Error creating database dump '$MyDBDumpFile': $($_.Exception.Message)"
+    }
+
+    #---------------------------------------------------------------------------
+    LogWrite "pobvol My Checks: pss-import-sql-files.ps1 finished ...."
+    LogWrite ""
+    exit 0
+} catch {
+    Fail-Script "Unexpected error: $($_.Exception.Message)"
+}

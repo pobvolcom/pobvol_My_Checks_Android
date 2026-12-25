@@ -93,11 +93,14 @@ interface TextBlockDAO {
 @Dao
 interface CategoryDAO {
 
-    @Query("SELECT * FROM categories ORDER BY category ASC")
+    @Query("SELECT * FROM categories ORDER BY title COLLATE NOCASE ASC")
     fun getAllCategories(): Flow<List<CategoryEntity>>
 
-    @Query("SELECT * FROM categories WHERE category = :category")
-    suspend fun getCategory(category: String): CategoryEntity?
+    @Query("SELECT * FROM categories WHERE LOWER(language) = LOWER(:language) ORDER BY title COLLATE NOCASE ASC")
+    fun getCategoriesByLanguage(language: String): Flow<List<CategoryEntity>>
+
+    @Query("SELECT * FROM categories WHERE category = :category AND LOWER(language) = LOWER(:language) LIMIT 1")
+    suspend fun getCategory(category: String, language: String): CategoryEntity?
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertCategory(category: CategoryEntity): Long
@@ -105,8 +108,8 @@ interface CategoryDAO {
     @Delete
     suspend fun deleteCategory(category: CategoryEntity)
 
-    @Query("DELETE FROM categories WHERE id = :id OR category = :name OR title = :name")
-    suspend fun deleteCategoryByName(id: Int, name: String)
+    @Query("DELETE FROM categories WHERE id = :id OR ((category = :name OR title = :name) AND LOWER(language) = LOWER(:language))")
+    suspend fun deleteCategoryByName(id: Int, name: String, language: String)
 
 }
 

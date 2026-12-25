@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -65,7 +66,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -243,29 +243,36 @@ fun SubmissionsOverviewScreen(
                 }
             },
             topBar = {
-                TopAppBar(
-                    title = {
-                        Text(
-                            text = stringResource(R.string.submissions),
-                            fontWeight = FontWeight.Bold,
-                        )
-                    },
-                    navigationIcon = {
+                Surface(
+                    color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+                    contentColor = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .windowInsetsPadding(TopAppBarDefaults.windowInsets)
+                            .heightIn(min = 64.dp)
+                            .padding(horizontal = 4.dp, vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
                         IconButton(onClick = onBackClick) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                                 contentDescription = stringResource(R.string.back_to_dashboard),
                             )
                         }
-                    },
-                    actions = {
 
-                        /*IconButton(onClick = onOpenHelpClick) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.Help,
-                                contentDescription = stringResource(R.string.help),
-                            )
-                        }*/
+                        Text(
+                            text = uiState.selectedChecklistForSubmissions?.title
+                                ?: stringResource(R.string.submissions),
+                            style = MaterialTheme.typography.titleLarge,
+                            fontWeight = appearance.titleFontWeight,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(horizontal = 4.dp),
+                        )
 
                         IconButton(onClick = onOpenPdfSettingsClick) {
                             Icon(
@@ -289,11 +296,8 @@ fun SubmissionsOverviewScreen(
                                 )
                             )
                         }
-                    },
-                    colors = TopAppBarDefaults.topAppBarColors(
-                        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
-                    ),
-                )
+                    }
+                }
             },
             snackbarHost = { com.pobvol.mychecks.ui.components.CustomSnackbarHost(hostState = snackbarHostState) },
         ) { innerPadding ->
@@ -362,7 +366,7 @@ fun SubmissionsOverviewScreen(
                                 .padding(vertical = 8.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            if (uiState.selectedChecklistForSubmissions != null || uiState.selectedSubmissionMonth != null) {
+                            if (uiState.selectedSubmissionMonth != null) {
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -371,34 +375,6 @@ fun SubmissionsOverviewScreen(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 ) {
-                                if (uiState.selectedChecklistForSubmissions != null) {
-                                    AssistChip(
-                                        onClick = onClearChecklistFilter,
-                                        label = {
-                                            Text(
-                                                stringResource(
-                                                    R.string.filter_prefix,
-                                                    uiState.selectedChecklistForSubmissions.title,
-                                                )
-                                            )
-                                        },
-                                        trailingIcon = {
-                                            Icon(
-                                                imageVector = Icons.Rounded.Close,
-                                                contentDescription = stringResource(R.string.clear_checklist_filter),
-                                                modifier = Modifier.size(16.dp),
-                                            )
-                                        },
-                                        colors = assistChipColors,
-                                        border = AssistChipDefaults.assistChipBorder(
-                                            enabled = true,
-                                            borderColor = chipUnselectedBorderColor,
-                                        ),
-                                        shape = RoundedCornerShape(12.dp),
-                                        contentPadding = AppHeaderChipContentPadding,
-                                    )
-                                }
-                                if (uiState.selectedSubmissionMonth != null) {
                                     val formattedMonth = remember(
                                         uiState.selectedSubmissionMonth,
                                         uiState.userSettings.preferredLanguage,
@@ -435,7 +411,6 @@ fun SubmissionsOverviewScreen(
                                     )
                                 }
                             }
-                        }
 
                         val statuses = listOf("All", "SIGNED", "COMPLETED", "IN_PROGRESS")
 
@@ -495,9 +470,8 @@ fun SubmissionsOverviewScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            val isQuestionSortSelected = activeSort.questionId != null
                             FilterChip(
-                                selected = isQuestionSortSelected,
+                                selected = true,
                                 onClick = { isSortDialogVisible = true },
                                 leadingIcon = {
                                     Icon(
@@ -519,7 +493,7 @@ fun SubmissionsOverviewScreen(
                                 colors = chipColors,
                                 border = FilterChipDefaults.filterChipBorder(
                                     enabled = true,
-                                    selected = isQuestionSortSelected,
+                                    selected = true,
                                     borderColor = chipUnselectedBorderColor,
                                     selectedBorderColor = Color.White.copy(alpha = 0.6f),
                                 ),
@@ -652,76 +626,82 @@ fun SubmissionsOverviewScreen(
                                 .mapValues { (_, list) -> list.associateBy { it.questionid } }
                         }
 
-                        LazyColumn(
-                            modifier = Modifier.fillMaxSize(),
-                            contentPadding = PaddingValues(
-                                start = 16.dp,
-                                top = 12.dp,
-                                end = 16.dp,
-                                bottom = if (uiState.selectedChecklistForSubmissions != null) 88.dp else 16.dp,
-                            ),
-                            verticalArrangement = Arrangement.spacedBy(12.dp),
-                        ) {
-                        items(
-                            items = uiState.submissions,
-                            key = { it.id },
-                            contentType = { "submission" },
-                        ) { submission ->
-                            val checklistTitle = checklistMap[submission.checklistid]?.title ?: "Checklist #${submission.checklistid}"
-                            val overviewQuestions =
-                                overviewQuestionsByChecklist[submission.checklistid].orEmpty()
-                            val subAnswers = answersBySubmission[submission.id].orEmpty()
+                        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+                            val isTablet = (maxWidth - 32.dp) > 600.dp
 
-                            val overviewItemsText = remember(
-                                submission.id,
-                                overviewQuestions,
-                                subAnswers,
-                                uiState.userSettings.preferredLanguage,
-                                activeSort.questionId
+                            LazyColumn(
+                                modifier = Modifier.fillMaxSize(),
+                                contentPadding = PaddingValues(
+                                    start = 16.dp,
+                                    top = 12.dp,
+                                    end = 16.dp,
+                                    bottom = if (uiState.selectedChecklistForSubmissions != null) 88.dp else 16.dp,
+                                ),
+                                verticalArrangement = Arrangement.spacedBy(12.dp),
                             ) {
-                                OverviewSummaryUtil.buildOverviewSummary(
-                                    overviewQuestions = overviewQuestions,
-                                    answersByQuestionId = subAnswers,
-                                    preferredLang = uiState.userSettings.preferredLanguage,
-                                    activeSortQuestionId = activeSort.questionId,
-                                )
-                            }
+                                items(
+                                    items = uiState.submissions,
+                                    key = { it.id },
+                                    contentType = { "submission" },
+                                ) { submission ->
+                                    val checklistTitle = checklistMap[submission.checklistid]?.title ?: "Checklist #${submission.checklistid}"
+                                    val overviewQuestions =
+                                        overviewQuestionsByChecklist[submission.checklistid].orEmpty()
+                                    val subAnswers = answersBySubmission[submission.id].orEmpty()
 
-                            SubmissionItem(
-                                submission = submission,
-                                checklistTitle = checklistTitle,
-                                overviewText = overviewItemsText,
-                                preferredLang = uiState.userSettings.preferredLanguage,
-                                hasPdfFile = submission.id in existingPdfIds,
-                                onExportPdfClick = { onExportPdfClick(submission) },
-                                onSignPdfClick = { onSignPdfClick(submission) },
-                                onExportSqlClick = { onExportSqlClick(submission) },
-                                onEditClick = { onEditSubmissionClick(submission) },
-                                onDeleteClick = { onDeleteSubmissionClick(submission) },
-                            )
-                        }
-
-                        if (uiState.totalMatchingSubmissionsCount > uiState.submissions.size) {
-                            item {
-                                Button(
-                                    onClick = onLoadMoreClick,
-                                    shape = RoundedCornerShape(12.dp),
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(vertical = 8.dp),
-                                ) {
-                                    Text(
-                                        text = pluralStringResource(
-                                            R.plurals.load_more_submissions,
-                                            uiState.submissions.size,
-                                            uiState.submissions.size,
-                                            uiState.totalMatchingSubmissionsCount
+                                    val overviewItemsText = remember(
+                                        submission.id,
+                                        overviewQuestions,
+                                        subAnswers,
+                                        uiState.userSettings.preferredLanguage,
+                                        activeSort.questionId
+                                    ) {
+                                        OverviewSummaryUtil.buildOverviewSummary(
+                                            overviewQuestions = overviewQuestions,
+                                            answersByQuestionId = subAnswers,
+                                            preferredLang = uiState.userSettings.preferredLanguage,
+                                            activeSortQuestionId = activeSort.questionId,
                                         )
+                                    }
+
+                                    SubmissionItem(
+                                        submission = submission,
+                                        checklistTitle = checklistTitle,
+                                        isTablet = isTablet,
+                                        showChecklistTitle = uiState.selectedChecklistForSubmissions == null,
+                                        overviewText = overviewItemsText,
+                                        preferredLang = uiState.userSettings.preferredLanguage,
+                                        hasPdfFile = submission.id in existingPdfIds,
+                                        onExportPdfClick = { onExportPdfClick(submission) },
+                                        onSignPdfClick = { onSignPdfClick(submission) },
+                                        onExportSqlClick = { onExportSqlClick(submission) },
+                                        onEditClick = { onEditSubmissionClick(submission) },
+                                        onDeleteClick = { onDeleteSubmissionClick(submission) },
                                     )
+                                }
+
+                                if (uiState.totalMatchingSubmissionsCount > uiState.submissions.size) {
+                                    item {
+                                        Button(
+                                            onClick = onLoadMoreClick,
+                                            shape = RoundedCornerShape(12.dp),
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .padding(vertical = 8.dp),
+                                        ) {
+                                            Text(
+                                                text = pluralStringResource(
+                                                    R.plurals.load_more_submissions,
+                                                    uiState.submissions.size,
+                                                    uiState.submissions.size,
+                                                    uiState.totalMatchingSubmissionsCount
+                                                )
+                                            )
+                                        }
+                                    }
                                 }
                             }
                         }
-                    }
                 }
             }
         }
@@ -797,6 +777,8 @@ fun SubmissionItem(
     onEditClick: () -> Unit,
     onDeleteClick: () -> Unit,
     modifier: Modifier = Modifier,
+    isTablet: Boolean = false,
+    showChecklistTitle: Boolean = true,
     overviewText: String = "",
     preferredLang: String = "en",
     hasPdfFile: Boolean = false,
@@ -826,14 +808,11 @@ fun SubmissionItem(
         border = cardBorder,
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
     ) {
-        BoxWithConstraints {
-            val isTablet = maxWidth > 600.dp
-
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp),
-            ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+        ) {
                 val submissionStatusText = when (submission.status.uppercase()) {
                     "All" -> stringResource(R.string.status_all)
                     "SIGNED" -> stringResource(R.string.status_signed)
@@ -862,21 +841,25 @@ fun SubmissionItem(
                             color = cardTitleColor,
                             maxLines = 1,
                         )
-                        Text(
-                            text = "/",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = cardContentColor.copy(alpha = 0.5f),
-                        )
-                        Text(
-                            text = checklistTitle,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = appearance.titleFontWeight,
-                            color = cardTitleColor,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f),
-                        )
+                        if (showChecklistTitle) {
+                            Text(
+                                text = "/",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = cardContentColor.copy(alpha = 0.5f),
+                            )
+                            Text(
+                                text = checklistTitle,
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = appearance.titleFontWeight,
+                                color = cardTitleColor,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f),
+                            )
+                        } else {
+                            Spacer(modifier = Modifier.weight(1f))
+                        }
                         AssistChip(
                             onClick = {},
                             label = { Text(submissionStatusText, fontWeight = FontWeight.Bold) },
@@ -923,18 +906,20 @@ fun SubmissionItem(
                             shape = RoundedCornerShape(12.dp)
                         )
                     }
-                    Text(
-                        text = checklistTitle,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = appearance.titleFontWeight,
-                        color = cardTitleColor,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(top = 0.dp),
-                        lineHeight = MaterialTheme.typography.titleMedium.lineHeight * 0.9f
-                    )
+                    if (showChecklistTitle) {
+                        Text(
+                            text = checklistTitle,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = appearance.titleFontWeight,
+                            color = cardTitleColor,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(top = 0.dp),
+                            lineHeight = MaterialTheme.typography.titleMedium.lineHeight * 0.9f
+                        )
+                    }
                 }
 
                 if (!submission.notes.isNullOrBlank()) {
@@ -951,24 +936,18 @@ fun SubmissionItem(
                 }
 
                 if (overviewText.isNotBlank()) {
-                    val isLightTheme = MaterialTheme.colorScheme.surface.luminance() >= 0.5f
-                    Spacer(modifier = Modifier.height(6.dp))
-                    Surface(
-                        color = if (isLightTheme) Color.White else MaterialTheme.colorScheme.surface,
-                        border = if (isLightTheme) null else BorderStroke(1.dp, Color.White),
-                        shape = RoundedCornerShape(8.dp),
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(
-                            text = overviewText,
-                            style = MaterialTheme.typography.bodyMedium,
-                            fontWeight = FontWeight.Medium,
-                            color = if (isLightTheme) Color.Black else Color.White,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
-                        )
-                    }
+                    Text(
+                        text = overviewText,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = cardContentColor,
+                        fontWeight = appearance.textFontWeight,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(
+                            top = if (!submission.notes.isNullOrBlank()) 4.dp else 0.dp
+                        ),
+                        lineHeight = MaterialTheme.typography.bodyMedium.lineHeight * 0.9f
+                    )
                 }
 
                 // Status chip moved to the top row in both modes now
@@ -1036,7 +1015,6 @@ fun SubmissionItem(
                 }
             }
             } // end Column
-        } // end BoxWithConstraints
     }
 }
 

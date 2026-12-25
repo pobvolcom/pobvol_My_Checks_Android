@@ -73,24 +73,46 @@ class ChecklistsViewModel(
 
         val targetLang = normalizeLanguage(settings.preferredLanguage)
         val effective = rawChecklists.filter { normalizeLanguage(it.language) == targetLang }
+        val effectiveCategories = categories
+            .filter { normalizeLanguage(it.language) == targetLang }
+            .sortedBy { it.title.ifBlank { it.category }.lowercase() }
+        val selectedCatCanonical =
+            com.pobvol.mychecks.data.local.AppDatabase.canonicalStandardCategoryKey(category)
 
         val filtered = effective.filter { checklist ->
+            val resolvedCategoryTitle =
+                com.pobvol.mychecks.data.local.AppDatabase.resolveCategoryDisplayTitle(
+                    checklist.category,
+                    effectiveCategories
+                )
+            val checklistCatCanonical =
+                com.pobvol.mychecks.data.local.AppDatabase.canonicalStandardCategoryKey(
+                    checklist.category
+                )
+
             val matchesQuery = query.isBlank() ||
                     checklist.title.contains(query, ignoreCase = true) ||
                     checklist.description.contains(query, ignoreCase = true) ||
-                    checklist.category.contains(query, ignoreCase = true)
+                    checklist.category.contains(query, ignoreCase = true) ||
+                    resolvedCategoryTitle.contains(query, ignoreCase = true)
 
             val matchesCategory = category == null ||
                     checklist.category.equals(category, ignoreCase = true) ||
-                    categories.any { cat ->
-                        (cat.title.equals(category, ignoreCase = true) || cat.category.equals(
-                            category,
-                            ignoreCase = true
-                        )) &&
-                                (checklist.category.equals(
-                                    cat.category,
+                    resolvedCategoryTitle.equals(category, ignoreCase = true) ||
+                    effectiveCategories.any { cat ->
+                        val isSelected = cat.title.equals(category, ignoreCase = true) ||
+                                cat.category.equals(category, ignoreCase = true) ||
+                                (selectedCatCanonical != null && cat.category.equals(
+                                    selectedCatCanonical,
                                     ignoreCase = true
-                                ) || checklist.category.equals(cat.title, ignoreCase = true))
+                                ))
+                        val matchesRow = checklist.category.equals(cat.category, ignoreCase = true) ||
+                                checklist.category.equals(cat.title, ignoreCase = true) ||
+                                (checklistCatCanonical != null && cat.category.equals(
+                                    checklistCatCanonical,
+                                    ignoreCase = true
+                                ))
+                        isSelected && matchesRow
                     }
 
             matchesQuery && matchesCategory

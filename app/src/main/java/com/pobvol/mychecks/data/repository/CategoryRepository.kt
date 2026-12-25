@@ -6,7 +6,8 @@ import kotlinx.coroutines.flow.Flow
 interface CategoryRepository {
 
     fun getAllCategories(): Flow<List<CategoryEntity>>
-    suspend fun getCategory(category: String): CategoryEntity?
+    fun getCategoriesByLanguage(language: String): Flow<List<CategoryEntity>>
+    suspend fun getCategory(category: String, language: String): CategoryEntity?
     suspend fun insertCategory(category: CategoryEntity): Long
     suspend fun deleteCategory(category: CategoryEntity)
 

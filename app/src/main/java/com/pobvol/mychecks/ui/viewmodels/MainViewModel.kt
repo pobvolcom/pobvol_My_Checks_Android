@@ -265,25 +265,44 @@ class MainViewModel(
         val targetLangCode = normalizeLanguage(userSettings.preferredLanguage)
         val effectiveChecklists =
             checklists.filter { normalizeLanguage(it.language) == targetLangCode }
+        val effectiveCategories = categories
+            .filter { normalizeLanguage(it.language) == targetLangCode }
+            .sortedBy { it.title.ifBlank { it.category }.lowercase() }
         val languageChecklistIds = effectiveChecklists.map { it.id }.toSet()
 
+        val selectedCatCanonical = AppDatabase.canonicalStandardCategoryKey(category)
         val filteredChecklists = effectiveChecklists.filter { checklist ->
+            val resolvedCategoryTitle = AppDatabase.resolveCategoryDisplayTitle(
+                checklist.category,
+                effectiveCategories
+            )
+            val checklistCatCanonical = AppDatabase.canonicalStandardCategoryKey(
+                checklist.category
+            )
+
             val matchesQuery = checklistQuery.isBlank() ||
                     checklist.title.contains(checklistQuery, ignoreCase = true) ||
                     checklist.description.contains(checklistQuery, ignoreCase = true) ||
-                    checklist.category.contains(checklistQuery, ignoreCase = true)
+                    checklist.category.contains(checklistQuery, ignoreCase = true) ||
+                    resolvedCategoryTitle.contains(checklistQuery, ignoreCase = true)
 
             val matchesCategory = category == null ||
                     checklist.category.equals(category, ignoreCase = true) ||
-                    categories.any { cat ->
-                        (cat.title.equals(category, ignoreCase = true) || cat.category.equals(
-                            category,
-                            ignoreCase = true
-                        )) &&
-                                (checklist.category.equals(
-                                    cat.category,
+                    resolvedCategoryTitle.equals(category, ignoreCase = true) ||
+                    effectiveCategories.any { cat ->
+                        val isSelected = cat.title.equals(category, ignoreCase = true) ||
+                                cat.category.equals(category, ignoreCase = true) ||
+                                (selectedCatCanonical != null && cat.category.equals(
+                                    selectedCatCanonical,
                                     ignoreCase = true
-                                ) || checklist.category.equals(cat.title, ignoreCase = true))
+                                ))
+                        val matchesRow = checklist.category.equals(cat.category, ignoreCase = true) ||
+                                checklist.category.equals(cat.title, ignoreCase = true) ||
+                                (checklistCatCanonical != null && cat.category.equals(
+                                    checklistCatCanonical,
+                                    ignoreCase = true
+                                ))
+                        isSelected && matchesRow
                     }
 
             matchesQuery && matchesCategory
@@ -448,7 +467,7 @@ class MainViewModel(
             allQuestions = allQuestionsList,
             userMessage = userMessage,
             userSettings = userSettings,
-            categories = categories,
+            categories = effectiveCategories,
             selectedChecklistToAnswer = selectedChecklistToAnswer,
             submissions = sortedFilteredSubmissions.take(limit),
             totalMatchingSubmissionsCount = sortedFilteredSubmissions.size,
@@ -742,6 +761,7 @@ class MainViewModel(
     }
 
     fun updatePreferredLanguage(lang: String) {
+        _selectedCategory.value = null
         viewModelScope.launch { settingsRepository.updatePreferredLanguage(lang) }
     }
 
@@ -761,10 +781,14 @@ class MainViewModel(
         if (cat.isBlank()) return
         viewModelScope.launch(Dispatchers.IO) {
             val t = cat.trim()
+            val lang = AppDatabase.normalizeCategoryLanguage(
+                settingsRepository.userSettings.first().preferredLanguage
+            )
             categoryRepository.insertCategory(
                 com.pobvol.mychecks.data.local.CategoryEntity(
                     category = t,
-                    title = t
+                    title = t,
+                    language = lang,
                 )
             )
         }
@@ -954,6 +978,18 @@ class MainViewModel(
 
     fun updatePdfNotesBold(b: Boolean) {
         viewModelScope.launch { settingsRepository.updatePdfNotesBold(b) }
+    }
+
+    fun updatePdfTableHeaderPos(t: String) {
+        viewModelScope.launch { settingsRepository.updatePdfTableHeaderPos(t) }
+    }
+
+    fun updatePdfTableHeaderCheckpoint(t: String) {
+        viewModelScope.launch { settingsRepository.updatePdfTableHeaderCheckpoint(t) }
+    }
+
+    fun updatePdfTableHeaderResult(t: String) {
+        viewModelScope.launch { settingsRepository.updatePdfTableHeaderResult(t) }
     }
 
     fun updatePdfIncludeTimestamp(i: Boolean) {
