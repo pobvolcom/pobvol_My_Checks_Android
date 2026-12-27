@@ -45,8 +45,7 @@ La aplicación fue desarrollada con Google Android Studio y Gemini.
 * 🔍 **[Mis registros](#mis-registros)**
   * Filtrar, buscar y ordenar de forma flexible los registros de inspección por fecha o por
     cualquier pregunta/respuesta (ascendente/descendente)
-    * Mostrar resúmenes destacados directamente en las tarjetas de registro (hasta 2 líneas
-      concatenadas)
+    * Mostrar resúmenes completos destacados directamente en las tarjetas de registro
   * **Informes PDF de inspección** listos para enviar con imágenes, documentos PDF adjuntos y
     sellos de inspección digitales
 
@@ -249,7 +248,8 @@ abrirá el diálogo "Agregar pregunta". Introduzca un nombre en el campo Título
 de respuesta. Según el tipo elegido, se requerirán o permitirán datos adicionales. Si lo desea,
 añada una breve descripción y un número de orden (la app también lo asigna automáticamente). Las
 nuevas preguntas se marcan por defecto como obligatorias; cambie esta opción si es opcional. Con la
-opción **Mostrar en el resumen del protocolo** (*No*, *Sí (solo valor)* o *Sí (Título: Valor)*)
+opción **Mostrar en el resumen del protocolo** (*No*, *Sí (solo valor)*, *Sí (Título: Valor)*, *Sí –
+nueva línea (solo valor)* o *Sí – nueva línea (Título: Valor)*)
 puede elegir si la respuesta se muestra directamente en las tarjetas de registros. Mediante
 **Ordenar resumen del protocolo por esta pregunta** (*No (Predeterminado: Fecha ↓)*,
 *Ascendente (↑)* o *Descendente (↓)*) puede definir además la pregunta como criterio de orden
@@ -502,6 +502,12 @@ data;Clientes;A002 Import;Calle 2, 12345 Ciudad;B. Nombre;0123-789;b@example.com
   opcional `**key**`, cada fila `data` puede indicar el título de la pregunta que actúa como clave
   única (p. ej. `IDCliente`). Si ya existe un registro en esa lista con el mismo valor clave (p. ej.
   `A001`), se sobrescribe; en caso contrario, se crea un registro nuevo.
+* **Campos de cabecera del protocolo (opcionales):** Mediante las columnas de control opcionales
+  `**inspector**` (inspector), `**location**` (ubicación), `**date**` (fecha, p. ej. `27/12/2026` o
+  `2026-12-27`), `**notes**` (notas) y `**status**` (`IN_PROGRESS`, `COMPLETED` o `SIGNED`), puede
+  definir los detalles del protocolo por fila. Si faltan o están vacías, se aplican los valores
+  predeterminados de la app (configuración, fecha actual y estado automático según las preguntas
+  obligatorias).
 * **Registro de la app:** Cada importación (archivos procesados, registros creados/actualizados,
   avisos por listas o columnas no encontradas y errores) queda registrada localmente en el
   **Registro de la app**. Puede abrirlo directamente con el botón **Ver registro** del diálogo final

@@ -46,8 +46,7 @@ L'application a été développée avec Google Android Studio ainsi que Gemini.
 * 🔍 **[Mes journaux](#mes-journaux)**
   * Filtrer, rechercher et trier librement les journaux d'inspection par date ou par n'importe
     quelle question/réponse (croissant/décroissant)
-    * Afficher des résumés mis en évidence directement sur les cartes de journal (jusqu'à 2 lignes
-      concaténées)
+    * Afficher des résumés complets mis en évidence directement sur les cartes de journal
   * **Rapports d'inspection PDF** prêts à être envoyés, avec images, documents PDF joints et
     vignettes de contrôle numériques
 
@@ -254,7 +253,8 @@ ouvrir « Ajouter une question ». Saisissez un titre et choisissez un type de r
 d'autres informations sont requises ou facultatives. Vous pouvez saisir une courte description et un
 numéro de tri (attribué automatiquement sinon). Les nouvelles questions sont marquées comme requises
 par défaut ; modifiez ce réglage si la réponse est facultative. L'option **Afficher dans l'aperçu
-des protocoles** (*Non*, *Oui (valeur seule)* ou *Oui (Titre : Valeur)*) détermine si la réponse
+des protocoles** (*Non*, *Oui (valeur seule)*, *Oui (Titre : Valeur)*, *Oui – nouvelle ligne (valeur
+seule)* ou *Oui – nouvelle ligne (Titre : Valeur)*) détermine si la réponse
 s'affiche directement sur les cartes des journaux. L'option **Trier l'aperçu des protocoles par
 cette question** (*Non (Par défaut : Date ↓)*, *Croissant (↑)* ou *Décroissant (↓)*) permet en
 outre de définir cette question comme critère de tri par défaut pour les journaux de la liste (une
@@ -508,6 +508,12 @@ data;Clients;A002 Import;Rue 2, 12345 Ville;B. Nom;0123-789;b@example.com;A002;I
   contrôle optionnelle `**key**`, chaque ligne `data` peut indiquer le titre de la question servant
   de clé unique (p. ex. `IDClient`). Si un rapport existe déjà dans la liste cible avec la même
   valeur clé (p. ex. `A001`), il est écrasé ; sinon, un nouveau rapport est créé.
+* **Champs d'en-tête du rapport (optionnels) :** Les colonnes de contrôle optionnelles
+  `**inspector**` (inspecteur), `**location**` (lieu), `**date**` (date, p. ex. `27/12/2026` ou
+  `2026-12-27`), `**notes**` (notes) et `**status**` (`IN_PROGRESS`, `COMPLETED` ou `SIGNED`)
+  permettent de définir les détails du rapport par ligne. En leur absence ou si une cellule est
+  vide, les valeurs par défaut de l'application s'appliquent (paramètres enregistrés, date du jour
+  et statut automatique selon les questions obligatoires).
 * **Journal de l'application :** Chaque import (fichiers traités, rapports créés/mis à jour,
   avertissements sur des listes ou colonnes introuvables et erreurs) est enregistré localement dans
   le **Journal de l'application**. Vous pouvez l'ouvrir directement via le bouton **Voir le

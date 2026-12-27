@@ -589,6 +589,8 @@ object SqlExporter {
                         CASE
                             WHEN UPPER(CAST(displayInOverview AS TEXT)) IN ('1', 'YES', 'TITLE_VALUE') THEN 'TITLE_VALUE'
                             WHEN UPPER(CAST(displayInOverview AS TEXT)) IN ('VALUE', 'VALUE_ONLY') THEN 'VALUE'
+                            WHEN UPPER(CAST(displayInOverview AS TEXT)) = 'NEWLINE_TITLE_VALUE' THEN 'NEWLINE_TITLE_VALUE'
+                            WHEN UPPER(CAST(displayInOverview AS TEXT)) = 'NEWLINE_VALUE' THEN 'NEWLINE_VALUE'
                             ELSE 'NO'
                         END
                         """.trimIndent()

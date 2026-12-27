@@ -33,6 +33,7 @@ import com.pobvol.mychecks.ui.CsvImportDialogState
 import com.pobvol.mychecks.util.AppLogManager
 import com.pobvol.mychecks.util.CsvSubmissionImporter
 import com.pobvol.mychecks.util.DateUtil
+import com.pobvol.mychecks.util.OverviewSummaryUtil
 import com.pobvol.mychecks.util.PdfExporter
 import com.pobvol.mychecks.util.SqlExporter
 import com.pobvol.mychecks.util.SubmissionSortDirection
@@ -416,13 +417,9 @@ class MainViewModel(
 
                         else -> rawVal
                     }
-                    val titleMatches = (q.displayInOverview.equals(
-                        "TITLE_VALUE",
-                        ignoreCase = true
-                    ) || q.displayInOverview.equals(
-                        "1",
-                        ignoreCase = true
-                    )) && q.title.contains(submissionQuery, ignoreCase = true)
+                    val titleMatches = OverviewSummaryUtil.includesTitleInOverview(
+                        q.displayInOverview
+                    ) && q.title.contains(submissionQuery, ignoreCase = true)
                     titleMatches || rawVal.contains(
                         submissionQuery,
                         ignoreCase = true

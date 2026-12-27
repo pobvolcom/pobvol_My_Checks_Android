@@ -1000,8 +1000,6 @@ fun SubmissionItem(
                         style = MaterialTheme.typography.bodyMedium,
                         color = cardContentColor,
                         fontWeight = appearance.textFontWeight,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(
                             top = if (!submission.notes.isNullOrBlank()) 4.dp else 0.dp
                         ),

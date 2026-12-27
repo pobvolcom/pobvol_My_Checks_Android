@@ -116,6 +116,8 @@
     <string name="display_in_overview_no">Nein</string>
     <string name="display_in_overview_value">Ja (nur Wert)</string>
     <string name="display_in_overview_title_value">Ja (Titel: Wert)</string>
+    <string name="display_in_overview_newline_value">Ja – neue Zeile (nur Wert)</string>
+    <string name="display_in_overview_newline_title_value">Ja – neue Zeile (Titel: Wert)</string>
     <string name="sort_in_overview_label">In Protokollübersicht sortieren</string>
     <string name="sort_in_overview_none">Nein (Standard: Datum ↓)</string>
     <string name="sort_in_overview_asc">Aufsteigend (↑)</string>

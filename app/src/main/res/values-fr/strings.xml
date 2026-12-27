@@ -116,6 +116,8 @@
     <string name="display_in_overview_no">Non</string>
     <string name="display_in_overview_value">Oui (valeur seule)</string>
     <string name="display_in_overview_title_value">Oui (Titre : Valeur)</string>
+    <string name="display_in_overview_newline_value">Oui – nouvelle ligne (valeur seule)</string>
+    <string name="display_in_overview_newline_title_value">Oui – nouvelle ligne (Titre : Valeur)</string>
     <string name="sort_in_overview_label">Trier l\'aperçu des protocoles par cette question</string>
     <string name="sort_in_overview_none">Non (Par défaut : Date ↓)</string>
     <string name="sort_in_overview_asc">Croissant (↑)</string>

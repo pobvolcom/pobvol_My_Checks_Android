@@ -343,4 +343,148 @@ class CsvSubmissionImporterTest {
         )
         assertEquals("0999-222", answersA002.first { it.questionid == qPhone.id }.value)
     }
+
+    @Test
+    fun parseAndImportHeaderControlColumnsOverridesDefaultsAndWarnsOnInvalidValues() = runTest {
+        val checklist = ChecklistEntity(
+            id = "cl-uvv",
+            title = "UVV Leitern",
+            language = "de",
+            description = "",
+            category = "UVV",
+            icon = null,
+        )
+        val qSnr = ChecklistQuestionEntity(
+            id = "q-snr",
+            checklistid = checklist.id,
+            sortno = 1,
+            title = "SNR",
+            description = null,
+            type = "text",
+            options = null,
+            required = true,
+        )
+        val qNote = ChecklistQuestionEntity(
+            id = "q-note",
+            checklistid = checklist.id,
+            sortno = 2,
+            title = "Notizen",
+            description = null,
+            type = "text",
+            options = null,
+            required = false,
+        )
+
+        val storedSubmissions = LinkedHashMap<String, ChecklistSubmissionEntity>()
+        val storedAnswers = LinkedHashMap<String, ChecklistAnswerEntity>()
+
+        val questionRepo = object : ChecklistQuestionRepository {
+            override fun getAllChecklistQuestions() = flowOf(listOf(qSnr, qNote))
+            override fun getChecklistQuestionsByChecklistId(checklistid: String) =
+                flowOf(listOf(qSnr, qNote))
+            override suspend fun getQuestionsListByChecklistId(checklistid: String) = listOf(qSnr, qNote)
+            override suspend fun getChecklistQuestionById(id: String) = null
+            override suspend fun insertChecklistQuestion(question: ChecklistQuestionEntity) = 1L
+            override suspend fun updateChecklistQuestion(question: ChecklistQuestionEntity) {}
+            override suspend fun deleteChecklistQuestion(question: ChecklistQuestionEntity) {}
+            override suspend fun insertChecklistQuestions(questions: List<ChecklistQuestionEntity>) =
+                Unit
+
+            override suspend fun updateChecklistQuestions(questions: List<ChecklistQuestionEntity>) =
+                Unit
+        }
+        val submissionRepo = object : ChecklistSubmissionRepository {
+            override fun getAllChecklistSubmissions() = flowOf(storedSubmissions.values.toList())
+            override suspend fun getChecklistSubmissionsByChecklistId(checklistid: String) = null
+            override suspend fun getChecklistSubmissionById(id: String) = storedSubmissions[id]
+            override suspend fun insertChecklistSubmission(submission: ChecklistSubmissionEntity): Long {
+                storedSubmissions[submission.id] = submission
+                return 1L
+            }
+
+            override suspend fun updateChecklistSubmission(submission: ChecklistSubmissionEntity) {
+                storedSubmissions[submission.id] = submission
+            }
+
+            override suspend fun deleteChecklistSubmission(submission: ChecklistSubmissionEntity) {
+                storedSubmissions.remove(submission.id)
+            }
+        }
+        val answerRepo = object : ChecklistAnswerRepository {
+            override fun getAllChecklistAnswers() = flowOf(storedAnswers.values.toList())
+            override suspend fun getChecklistAnswerById(id: String) = storedAnswers[id]
+            override suspend fun getChecklistAnswerByQuestionId(questionid: String) = null
+            override suspend fun getChecklistAnswersBySubmissionId(submissionid: String) = null
+            override suspend fun getChecklistAnswersListBySubmissionId(submissionid: String) =
+                storedAnswers.values.filter { it.submissionid == submissionid }
+
+            override suspend fun insertChecklistAnswer(answer: ChecklistAnswerEntity): Long {
+                storedAnswers[answer.id] = answer
+                return 1L
+            }
+
+            override suspend fun updateChecklistAnswer(answer: ChecklistAnswerEntity) {
+                storedAnswers[answer.id] = answer
+            }
+
+            override suspend fun deleteChecklistAnswer(answer: ChecklistAnswerEntity) {
+                storedAnswers.remove(answer.id)
+            }
+        }
+
+        val csv = """
+            header;checklist;**inspector**;**location**;**date**;**notes**;**status**;SNR;Notizen
+            data;UVV Leitern;Max Mustermann;Halle 3;15.06.2026;Jahresprüfung;in Bearbeitung;L-100;Frage-Notiz
+            data;UVV Leitern;;;ungültig;;UNBEKANNT;L-200;
+        """.trimIndent()
+
+        val parsed = CsvSubmissionImporter.parseCsvContent(csv)
+        assertNull(parsed.error)
+        assertEquals(2, parsed.rows.size)
+        // Control columns must not leak into question answers
+        assertEquals(listOf("SNR" to "L-100", "Notizen" to "Frage-Notiz"), parsed.rows[0].answersByQuestionTitle)
+        assertEquals("Max Mustermann", parsed.rows[0].inspector)
+        assertEquals("Halle 3", parsed.rows[0].location)
+        assertEquals("15.06.2026", parsed.rows[0].date)
+        assertEquals("Jahresprüfung", parsed.rows[0].notes)
+        assertEquals("in Bearbeitung", parsed.rows[0].status)
+
+        val warnings = mutableListOf<String>()
+        val stats = CsvSubmissionImporter.importParsedRows(
+            fileName = "uvv.csv",
+            rows = parsed.rows,
+            allChecklists = listOf(checklist),
+            questionsCache = mutableMapOf(),
+            submissionsById = mutableMapOf(),
+            answersBySubmissionId = mutableMapOf(),
+            preferredLanguage = "de",
+            inspector = "Default Prüfer",
+            location = "Essen",
+            todayIso = "2026-12-27",
+            questionRepository = questionRepo,
+            submissionRepository = submissionRepo,
+            answerRepository = answerRepo,
+            onWarn = { warnings.add(it) },
+        )
+
+        assertEquals(2, stats.submissionsCreated)
+        assertEquals(2, warnings.size) // invalid date + invalid status on row 2
+
+        val subs = storedSubmissions.values.toList()
+        // Row 1 uses explicit header overrides (and does not collide with question "Notizen")
+        assertEquals("Max Mustermann", subs[0].inspector)
+        assertEquals("Halle 3", subs[0].location)
+        assertEquals("2026-06-15", subs[0].date)
+        assertEquals("Jahresprüfung", subs[0].notes)
+        assertEquals("IN_PROGRESS", subs[0].status)
+        val row1Answers = storedAnswers.values.filter { it.submissionid == subs[0].id }
+        assertEquals("Frage-Notiz", row1Answers.first { it.questionid == qNote.id }.value)
+
+        // Row 2 falls back cleanly to defaults when cells are blank or invalid
+        assertEquals("Default Prüfer", subs[1].inspector)
+        assertEquals("Essen", subs[1].location)
+        assertEquals("2026-12-27", subs[1].date)
+        assertNull(subs[1].notes)
+        assertEquals("COMPLETED", subs[1].status)
+    }
 }

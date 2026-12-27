@@ -1,0 +1,9 @@
+header;checklist;Kunde;KDNR;Leiter;Standort;SNR;**key**
+data;Leitern;A001 Import / Strasse 1, D-12345 Ort / KDNR: A001;A001;Alu-Leiter XXL;Lager 1, Regal 1;tst-101;SNR
+data;Leitern;A001 Import / Strasse 1, D-12345 Ort / KDNR: A001;A001;Holzleiter;Lager 1, Regal 2;tst-102;SNR
+data;Leitern;A001 Import / Strasse 1, D-12345 Ort / KDNR: A001;A001;Tritt ABC 123-1;Lager 2, Regal 3;tst-103;SNR
+data;Leitern;A001 Import / Strasse 1, D-12345 Ort / KDNR: A001;A001;Alu-Leiter XXL;Lager 2, Regal 4;tst-104;SNR
+data;Leitern;A001 Import / Strasse 1, D-12345 Ort / KDNR: A001;A001;Holzleiter;Lager 2, Regal 5;tst-105;SNR
+data;Leitern;A002 Import / Strasse 2, D-12345 Ort / KDNR: A002;A002;Tritt ABC 123-1;Lager 1, Regal 1;tst-106;SNR
+data;Leitern;A002 Import / Strasse 2, D-12345 Ort / KDNR: A002;A002;Alu-Leiter XXL;Lager 1, Regal 2;tst-107;SNR
+data;Leitern;A002 Import / Strasse 2, D-12345 Ort / KDNR: A002;A002;Holzleiter;Lager 1, Regal 3;tst-108;SNR

@@ -878,9 +878,11 @@ fun AddEditQuestionDialog(
 
                     var overviewDropdownExpanded by remember { mutableStateOf(false) }
                     val overviewOptions = listOf(
-                        "NO" to stringResource(R.string.display_in_overview_no),
-                        "VALUE" to stringResource(R.string.display_in_overview_value),
-                        "TITLE_VALUE" to stringResource(R.string.display_in_overview_title_value)
+                        OverviewSummaryUtil.OVERVIEW_NO to stringResource(R.string.display_in_overview_no),
+                        OverviewSummaryUtil.OVERVIEW_VALUE to stringResource(R.string.display_in_overview_value),
+                        OverviewSummaryUtil.OVERVIEW_TITLE_VALUE to stringResource(R.string.display_in_overview_title_value),
+                        OverviewSummaryUtil.OVERVIEW_NEWLINE_VALUE to stringResource(R.string.display_in_overview_newline_value),
+                        OverviewSummaryUtil.OVERVIEW_NEWLINE_TITLE_VALUE to stringResource(R.string.display_in_overview_newline_title_value),
                     )
                     val currentDisplayLabel = overviewOptions.find {
                         it.first.equals(

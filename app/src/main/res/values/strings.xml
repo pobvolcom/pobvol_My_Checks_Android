@@ -116,6 +116,8 @@
     <string name="display_in_overview_no">No</string>
     <string name="display_in_overview_value">Yes (Value only)</string>
     <string name="display_in_overview_title_value">Yes (Title: Value)</string>
+    <string name="display_in_overview_newline_value">Yes – new line (Value only)</string>
+    <string name="display_in_overview_newline_title_value">Yes – new line (Title: Value)</string>
     <string name="sort_in_overview_label">Sort submission overview by this question</string>
     <string name="sort_in_overview_none">No (Default: Date ↓)</string>
     <string name="sort_in_overview_asc">Ascending (↑)</string>

@@ -1,0 +1,7 @@
+header;checklist;Kunde und Leiter;KDNR;SNR;Pruef-Id;**key**;**inspector**;**location**;**date**;**notes**
+data;UVV Pruefung Leitern und Tritte;"A001 Import / Strasse 1, D-12345 Ort / KDNR: A001
+Alu-Leiter XXL / Lager 1, Regal 1 / SNR: tst-101";A001;tst-101;A001-2701-001;Pruef-Id;Volker;Ort1;2027-01-10;
+data;UVV Pruefung Leitern und Tritte;"A001 Import / Strasse 1, D-12345 Ort / KDNR: A001
+Holzleiter / Lager 1, Regal 2 / SNR: tst-102";A001;tst-102;A001-2701-002;Pruef-Id;Volker;Ort1;2027-01-10;
+data;UVV Pruefung Leitern und Tritte;"A002 Import / Strasse 1, D-12345 Ort / KDNR: A002
+Alu-Leiter XXL / Lager 1, Regal 2 / SNR: tst-107";A001;tst-107;A002-2701-251;Pruef-Id;Volker;Ort2;2027-01-11;

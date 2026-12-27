@@ -44,8 +44,7 @@ Die App wurde mit Google Android Studio sowie Gemini entwickelt.
 * 🔍 **[Meine Protokolle](#meine-protokolle)**
   * Prüfprotokolle filtern, durchsuchen und flexibel nach Datum oder beliebiger Frage/Antwort
     (aufsteigend/absteigend) sortieren
-  * Hervorgehobene Zusammenfassungen direkt auf den Protokollkarten anzeigen (bis zu 2 Zeilen
-    verkettet)
+  * Hervorgehobene Zusammenfassungen direkt vollständig auf den Protokollkarten anzeigen
   * Versandfertige **PDF-Prüfberichte** mit Bildern, angehängten PDF-Belegen und digitalen
     Prüfplaketten
 
@@ -263,7 +262,8 @@ Antworttyp sind weitere Angaben erforderlich oder möglich. Wenn Sie mögen, geb
 Beschreibung ein. Sie können auch die Sortiernummer eintragen, das macht die App aber für Sie
 automatisch. Neue Checkpunkte/Fragen werden automatisch als erforderlich markiert. Ändern Sie diese
 Einstellung, wenn die Frage nicht unbedingt beantwortet werden muss. Über die Option **In
-Protokollübersicht anzeigen** (*Nein*, *Ja (nur Wert)* oder *Ja (Titel: Wert)*) legen Sie fest, ob
+Protokollübersicht anzeigen** (*Nein*, *Ja (nur Wert)*, *Ja (Titel: Wert)*, *Ja – neue Zeile (nur
+Wert)* oder *Ja – neue Zeile (Titel: Wert)*) legen Sie fest, ob und ggf. ab einer neuen Zeile die
 die Antwort direkt auf den Protokollkarten angezeigt wird. Über **In Protokollübersicht sortieren**
 (*Nein (Standard: Datum ↓)*, *Aufsteigend (↑)* oder *Absteigend (↓)*) können Sie die Frage
 zusätzlich
@@ -352,7 +352,7 @@ Es öffnet sich das Formular "Checkliste ausfüllen".
 
 - **Andere Checkliste (Stammdaten übernehmen)**: Bei Fragen vom Typ *Andere Checkliste* tippen Sie
   auf das Checklisten-Symbol rechts im Eingabefeld (analog zu den Textbausteinen). Es öffnet sich
-  ein Auswahlmenü mit den 2-zeiligen Übersichts-Strings aller Protokolle der verknüpften
+  ein Auswahlmenü mit den vollständigen Übersichts-Strings aller Protokolle der verknüpften
   Quell-Checkliste (z. B. alle Einträge Ihrer Checkliste *Kunde*). Mit einem Tipp auf den
   gewünschten Eintrag wird der Text direkt übernommen (und ersetzt eine eventuell vorherige Auswahl)
   – gleichnamige bearbeitbare Felder derselben Checkliste (z. B. `KDNR`, `Telefon`) werden dabei
@@ -539,6 +539,12 @@ data;Kunden;A002 Import;Strasse 2, D-12345 Ort;B. Name;0123-789;b@example.com;A0
   eindeutiger Schlüssel dient (z. B. `KDNR`). Existiert in der Ziel-Checkliste bereits ein Protokoll
   mit demselben Schlüsselwert (z. B. `A001`), wird dieses Protokoll überschrieben; andernfalls wird
   ein neues Protokoll angelegt.
+* **Protokoll-Header optional übergeben:** Über die optionalen Steuerspalten `**inspector**`
+  (Prüfer), `**location**` (Prüfort), `**date**` (Datum, z. B. `27.12.2026` oder `2026-12-27`),
+  `**notes**` (Notizen) und `**status**` (`IN_PROGRESS` / `in Bearbeitung`, `COMPLETED` /
+  `Abgeschlossen` oder `SIGNED` / `Signiert`) lassen sich die Protokolldetails pro Zeile gezielt
+  setzen. Fehlen Spalten oder sind Zellen leer, greifen die Standardwerte der App (Einstellungen,
+  heutiges Datum, automatischer Status anhand der Pflichtfragen).
 * **App-Log:** Jeder Import-Vorgang (verarbeitete Dateien, neu angelegte/überschriebene Protokolle,
   Warnungen bei nicht gefundenen Checklisten oder Spalten sowie Fehler) wird im lokalen **App-Log**
   protokolliert. Sie können das Log direkt über den Button **App-Log anzeigen** im Abschlussdialog

@@ -28,6 +28,13 @@ object CsvSubmissionImporter {
     private const val ROW_TYPE_DATA = "data"
     private const val COLUMN_CHECKLIST = "checklist"
     private const val COLUMN_KEY = "**key**"
+    private const val COLUMN_INSPECTOR = "**inspector**"
+    private const val COLUMN_LOCATION = "**location**"
+    private const val COLUMN_DATE = "**date**"
+    private const val COLUMN_NOTES = "**notes**"
+    private const val COLUMN_STATUS = "**status**"
+
+    private val STRICT_ISO_DATE_REGEX = Regex("""^(\d{4})-(\d{2})-(\d{2})$""")
 
     data class CsvQuestionColumn(
         val columnIndex: Int,
@@ -44,6 +51,11 @@ object CsvSubmissionImporter {
         val checklistTitle: String,
         val answersByQuestionTitle: List<Pair<String, String>>,
         val keyQuestionTitle: String? = null,
+        val inspector: String? = null,
+        val location: String? = null,
+        val date: String? = null,
+        val notes: String? = null,
+        val status: String? = null,
     )
 
     data class ParsedCsv(
@@ -259,6 +271,11 @@ object CsvSubmissionImporter {
 
         var checklistColumnIndex = -1
         var keyColumnIndex = -1
+        var inspectorColumnIndex = -1
+        var locationColumnIndex = -1
+        var dateColumnIndex = -1
+        var notesColumnIndex = -1
+        var statusColumnIndex = -1
         var questionColumns: List<CsvQuestionColumn> = emptyList()
         var hasHeader = false
         val dataRows = mutableListOf<CsvDataRow>()
@@ -281,14 +298,31 @@ object CsvSubmissionImporter {
                             error = "Line $lineNumber: Header row is missing the 'checklist' column.",
                         )
                     }
-                    val foundKeyIdx = cells.indexOfFirst {
-                        it.equals(COLUMN_KEY, ignoreCase = true)
-                    }
+                    fun findControlColumn(name: String): Int =
+                        cells.indexOfFirst { it.equals(name, ignoreCase = true) }
+                            .takeIf { it >= 1 } ?: -1
+
                     checklistColumnIndex = foundChecklistIdx
-                    keyColumnIndex = if (foundKeyIdx >= 1) foundKeyIdx else -1
+                    keyColumnIndex = findControlColumn(COLUMN_KEY)
+                    inspectorColumnIndex = findControlColumn(COLUMN_INSPECTOR)
+                    locationColumnIndex = findControlColumn(COLUMN_LOCATION)
+                    dateColumnIndex = findControlColumn(COLUMN_DATE)
+                    notesColumnIndex = findControlColumn(COLUMN_NOTES)
+                    statusColumnIndex = findControlColumn(COLUMN_STATUS)
+
+                    val controlColumnIndices = setOf(
+                        checklistColumnIndex,
+                        keyColumnIndex,
+                        inspectorColumnIndex,
+                        locationColumnIndex,
+                        dateColumnIndex,
+                        notesColumnIndex,
+                        statusColumnIndex,
+                    )
+
                     questionColumns = ((foundChecklistIdx + 1) until cells.size)
                         .mapNotNull { colIdx ->
-                            if (colIdx == keyColumnIndex) return@mapNotNull null
+                            if (colIdx in controlColumnIndices) return@mapNotNull null
                             val title = cells[colIdx].trim()
                             if (title.isNotEmpty()) CsvQuestionColumn(colIdx, title) else null
                         }
@@ -305,11 +339,13 @@ object CsvSubmissionImporter {
                         warnings.add("Line $lineNumber: Data row skipped because checklist title is empty.")
                         continue
                     }
-                    val keyQuestionTitle = if (keyColumnIndex >= 1) {
-                        cells.getOrNull(keyColumnIndex)?.trim()?.takeIf { it.isNotEmpty() }
-                    } else {
-                        null
-                    }
+                    fun readOptionalCell(colIdx: Int): String? =
+                        if (colIdx >= 1) {
+                            cells.getOrNull(colIdx)?.trim()?.takeIf { it.isNotEmpty() }
+                        } else {
+                            null
+                        }
+
                     val answers = questionColumns.map { col ->
                         val value = cells.getOrNull(col.columnIndex)?.trim().orEmpty()
                         col.title to value
@@ -319,7 +355,12 @@ object CsvSubmissionImporter {
                             rowNumber = lineNumber,
                             checklistTitle = checklistTitle,
                             answersByQuestionTitle = answers,
-                            keyQuestionTitle = keyQuestionTitle,
+                            keyQuestionTitle = readOptionalCell(keyColumnIndex),
+                            inspector = readOptionalCell(inspectorColumnIndex),
+                            location = readOptionalCell(locationColumnIndex),
+                            date = readOptionalCell(dateColumnIndex),
+                            notes = readOptionalCell(notesColumnIndex),
+                            status = readOptionalCell(statusColumnIndex),
                         )
                     )
                 }
@@ -592,7 +633,28 @@ object CsvSubmissionImporter {
             val allRequiredAnswered = answerableQuestions.all { q ->
                 !q.required || answeredQuestionIds.contains(q.id)
             }
-            val finalStatus = if (allRequiredAnswered) "COMPLETED" else "IN_PROGRESS"
+            val autoStatus = if (allRequiredAnswered) "COMPLETED" else "IN_PROGRESS"
+            val finalStatus = resolveSubmissionStatus(
+                rawStatus = row.status,
+                fallbackStatus = autoStatus,
+                fileName = fileName,
+                rowNumber = row.rowNumber,
+                onWarn = { msg ->
+                    warningsCount++
+                    onWarn(msg)
+                },
+            )
+            val resolvedDate = resolveSubmissionDate(
+                rawDate = row.date,
+                preferredLanguage = preferredLanguage,
+                fallbackDateIso = todayIso,
+                fileName = fileName,
+                rowNumber = row.rowNumber,
+                onWarn = { msg ->
+                    warningsCount++
+                    onWarn(msg)
+                },
+            )
             val rowTimestamp = baseTimestamp + rowIndex
 
             val existingSubmission = findExistingSubmissionByKey(
@@ -613,9 +675,10 @@ object CsvSubmissionImporter {
             if (existingSubmission != null) {
                 val updatedSubmission = existingSubmission.copy(
                     status = finalStatus,
-                    inspector = inspector ?: existingSubmission.inspector,
-                    location = location ?: existingSubmission.location,
-                    date = todayIso,
+                    inspector = row.inspector ?: inspector ?: existingSubmission.inspector,
+                    location = row.location ?: location ?: existingSubmission.location,
+                    notes = row.notes ?: existingSubmission.notes,
+                    date = resolvedDate,
                     timestamp = rowTimestamp,
                 )
                 submissionRepository.updateChecklistSubmission(updatedSubmission)
@@ -662,10 +725,10 @@ object CsvSubmissionImporter {
                 val submission = ChecklistSubmissionEntity(
                     checklistid = checklist.id,
                     status = finalStatus,
-                    inspector = inspector,
-                    location = location,
-                    notes = null,
-                    date = todayIso,
+                    inspector = row.inspector ?: inspector,
+                    location = row.location ?: location,
+                    notes = row.notes,
+                    date = resolvedDate,
                     timestamp = rowTimestamp,
                 )
                 submissionRepository.insertChecklistSubmission(submission)
@@ -740,6 +803,55 @@ object CsvSubmissionImporter {
                                 ans.value.trim().equals(keyValue, ignoreCase = true)
                     } == true
             }
+    }
+
+    private fun resolveSubmissionDate(
+        rawDate: String?,
+        preferredLanguage: String,
+        fallbackDateIso: String,
+        fileName: String,
+        rowNumber: Int,
+        onWarn: (String) -> Unit,
+    ): String {
+        val cleaned = rawDate?.trim().orEmpty()
+        if (cleaned.isEmpty()) return fallbackDateIso
+
+        val converted = DateUtil.toIsoDate(cleaned, preferredLanguage).trim()
+        val match = STRICT_ISO_DATE_REGEX.matchEntire(converted)
+        if (match != null) {
+            val month = match.groupValues[2].toIntOrNull() ?: 0
+            val day = match.groupValues[3].toIntOrNull() ?: 0
+            if (month in 1..12 && day in 1..31) {
+                return converted
+            }
+        }
+        onWarn(
+            "$fileName: Line $rowNumber: Unrecognized date '$cleaned' in '**date**' column; using default date ($fallbackDateIso)."
+        )
+        return fallbackDateIso
+    }
+
+    private fun resolveSubmissionStatus(
+        rawStatus: String?,
+        fallbackStatus: String,
+        fileName: String,
+        rowNumber: Int,
+        onWarn: (String) -> Unit,
+    ): String {
+        val cleaned = rawStatus?.trim().orEmpty()
+        if (cleaned.isEmpty()) return fallbackStatus
+
+        return when (cleaned.lowercase(Locale.ROOT).replace('-', '_').replace(' ', '_')) {
+            "completed", "abgeschlossen", "completado", "terminé", "termine", "done" -> "COMPLETED"
+            "in_progress", "in_bearbeitung", "en_progreso", "en_cours", "open", "offen" -> "IN_PROGRESS"
+            "signed", "signiert", "firmado", "signé", "signe" -> "SIGNED"
+            else -> {
+                onWarn(
+                    "$fileName: Line $rowNumber: Unrecognized status '$cleaned' in '**status**' column; using automatic status ($fallbackStatus)."
+                )
+                fallbackStatus
+            }
+        }
     }
 
     private fun findMatchingChecklist(

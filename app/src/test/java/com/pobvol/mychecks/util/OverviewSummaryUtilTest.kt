@@ -295,4 +295,55 @@ class OverviewSummaryUtilTest {
             updates,
         )
     }
+
+    @Test
+    fun buildOverviewSummaryInsertsLineBreakBeforeNewlineQuestionsWithoutLeadingBlankLine() {
+        val qCustomer = question(
+            id = "q1",
+            title = "Kunde",
+            sortno = 1,
+            displayInOverview = OverviewSummaryUtil.OVERVIEW_NEWLINE_VALUE,
+        )
+        val qKdnr = question(
+            id = "q2",
+            title = "KDNR",
+            sortno = 2,
+            displayInOverview = OverviewSummaryUtil.OVERVIEW_TITLE_VALUE,
+        )
+        val qLadderNo = question(
+            id = "q3",
+            title = "Leiter-Nr.",
+            sortno = 3,
+            displayInOverview = OverviewSummaryUtil.OVERVIEW_NEWLINE_TITLE_VALUE,
+        )
+        val qLadderType = question(
+            id = "q4",
+            title = "Typ",
+            sortno = 4,
+            displayInOverview = OverviewSummaryUtil.OVERVIEW_VALUE,
+        )
+        val qResult = question(
+            id = "q5",
+            title = "Ergebnis",
+            sortno = 5,
+            displayInOverview = OverviewSummaryUtil.OVERVIEW_NEWLINE_VALUE,
+        )
+
+        val summary = OverviewSummaryUtil.buildOverviewSummary(
+            overviewQuestions = listOf(qCustomer, qKdnr, qLadderNo, qLadderType, qResult),
+            answersByQuestionId = mapOf(
+                "q1" to answer("s1", "q1", "A001 Import"),
+                "q2" to answer("s1", "q2", "A001"),
+                "q3" to answer("s1", "q3", "L-42"),
+                "q4" to answer("s1", "q4", "Stehleiter"),
+                "q5" to answer("s1", "q5", "OK"),
+            ),
+            preferredLang = "de",
+        )
+
+        assertEquals(
+            "A001 Import / KDNR: A001\nLeiter-Nr.: L-42 / Stehleiter\nOK",
+            summary,
+        )
+    }
 }

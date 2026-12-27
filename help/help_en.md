@@ -42,7 +42,7 @@ The app was developed with Google Android Studio and Gemini.
 * 🔍 **[My Logs](#my-logs)**
   * Filter, search, and flexibly sort inspection logs by date or by any question/answer
     (ascending/descending)
-    * Display highlighted summaries directly on the log cards (up to 2 concatenated lines)
+    * Display highlighted full summaries directly on the log cards
   * Ready-to-send **PDF inspection reports** with images, attached PDF documents, and digital
     inspection badges
 
@@ -240,7 +240,9 @@ and select an answer type. Depending on the answer type, additional details are 
 optional. You may also enter a short description and a sort number, although the app assigns the
 sort number automatically. New checkpoints/questions are automatically marked as required; change
 this setting if answering is optional. Use **Display in submission overview** (*No*, *Yes (Value
-only)*, or *Yes (Title: Value)*) to choose whether the answer is shown directly on the log cards.
+only)*, *Yes (Title: Value)*, *Yes – new line (Value only)*, or *Yes – new line (Title: Value)*) to
+choose whether the answer is shown directly on the log cards and whether it should start on a new
+line.
 Use **Sort submission overview by this question** (*No (Default: Date ↓)*, *Ascending (↑)*, or
 *Descending (↓)*) to configure the question as the default sort criterion for this checklist's log
 overview (at most one question per checklist can be the default sort criterion; the configured
@@ -482,6 +484,11 @@ data;Customers;A002 Import;Main St 2, 12345 City;B. Name;0123-789;b@example.com;
   `**key**`, each `data` row may specify the title of a question to act as a unique key (e.g.
   `CustomerID`). If a log for that checklist already exists with the same key value (e.g. `A001`),
   that log is overwritten in place; otherwise a new log is created.
+* **Optional log header columns:** You can also pass log details per row using the optional control
+  columns `**inspector**`, `**location**`, `**date**` (e.g. `2026-12-27` or `12/27/2026`),
+  `**notes**`, and `**status**` (`IN_PROGRESS`, `COMPLETED`, or `SIGNED`). If omitted or left blank,
+  the app falls back to its defaults (saved settings, today's date, and automatic status based on
+  required questions).
 * **App Log:** Every import run (processed files, created/updated logs, warnings for unmatched
   checklists or columns, and errors) is recorded in the local **App Log**. You can open the log
   directly via **Open App Log** in the completion dialog or anytime under **Settings → App Log**,

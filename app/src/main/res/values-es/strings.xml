@@ -116,6 +116,8 @@
     <string name="display_in_overview_no">No</string>
     <string name="display_in_overview_value">Sí (solo valor)</string>
     <string name="display_in_overview_title_value">Sí (Título: Valor)</string>
+    <string name="display_in_overview_newline_value">Sí – nueva línea (solo valor)</string>
+    <string name="display_in_overview_newline_title_value">Sí – nueva línea (Título: Valor)</string>
     <string name="sort_in_overview_label">Ordenar resumen del protocolo por esta pregunta</string>
     <string name="sort_in_overview_none">No (Predeterminado: Fecha ↓)</string>
     <string name="sort_in_overview_asc">Ascendente (↑)</string>

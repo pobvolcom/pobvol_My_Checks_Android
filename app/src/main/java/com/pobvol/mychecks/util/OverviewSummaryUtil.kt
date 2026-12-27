@@ -19,15 +19,33 @@ data class ProtocolSummaryItem(
 object OverviewSummaryUtil {
 
     const val OTHER_CHECKLIST_TYPE = "other_checklist"
+    const val OVERVIEW_NO = "NO"
+    const val OVERVIEW_VALUE = "VALUE"
+    const val OVERVIEW_TITLE_VALUE = "TITLE_VALUE"
+    const val OVERVIEW_NEWLINE_VALUE = "NEWLINE_VALUE"
+    const val OVERVIEW_NEWLINE_TITLE_VALUE = "NEWLINE_TITLE_VALUE"
 
     fun normalizeQuestionTitle(title: String?): String =
         title?.trim()?.lowercase(Locale.ROOT).orEmpty()
 
     fun isDisplayedInOverview(displayInOverview: String?): Boolean {
         if (displayInOverview.isNullOrBlank()) return false
-        return !displayInOverview.equals("NO", ignoreCase = true) &&
+        return !displayInOverview.equals(OVERVIEW_NO, ignoreCase = true) &&
                 !displayInOverview.equals("false", ignoreCase = true) &&
                 !displayInOverview.equals("0", ignoreCase = true)
+    }
+
+    fun includesTitleInOverview(displayInOverview: String?): Boolean {
+        if (displayInOverview.isNullOrBlank()) return false
+        return displayInOverview.equals(OVERVIEW_TITLE_VALUE, ignoreCase = true) ||
+                displayInOverview.equals(OVERVIEW_NEWLINE_TITLE_VALUE, ignoreCase = true) ||
+                displayInOverview.equals("1", ignoreCase = true)
+    }
+
+    fun startsOnNewLineInOverview(displayInOverview: String?): Boolean {
+        if (displayInOverview.isNullOrBlank()) return false
+        return displayInOverview.equals(OVERVIEW_NEWLINE_VALUE, ignoreCase = true) ||
+                displayInOverview.equals(OVERVIEW_NEWLINE_TITLE_VALUE, ignoreCase = true)
     }
 
     fun overviewQuestionsFor(
@@ -76,25 +94,33 @@ object OverviewSummaryUtil {
         preferredLang: String,
         activeSortQuestionId: String? = null,
     ): String {
-        val itemStrings = overviewQuestions.mapNotNull { q ->
+        val items = overviewQuestions.mapNotNull { q ->
             val rawValue = answersByQuestionId[q.id]?.value
             if (!rawValue.isNullOrBlank()) {
                 val formattedValue = formatAnswerForOverview(q, rawValue, preferredLang)
                 val forceTitleForActiveSort =
                     q.id == activeSortQuestionId && !isDisplayedInOverview(q.displayInOverview)
                 val includeTitle = forceTitleForActiveSort ||
-                        q.displayInOverview.equals("TITLE_VALUE", ignoreCase = true) ||
-                        q.displayInOverview.equals("1", ignoreCase = true)
-                if (includeTitle) {
+                        includesTitleInOverview(q.displayInOverview)
+                val text = if (includeTitle) {
                     "${q.title}: $formattedValue"
                 } else {
                     formattedValue
                 }
+                startsOnNewLineInOverview(q.displayInOverview) to text
             } else {
                 null
             }
         }
-        return itemStrings.joinToString(" / ")
+        if (items.isEmpty()) return ""
+        return buildString {
+            items.forEachIndexed { index, (startsOnNewLine, text) ->
+                if (index > 0) {
+                    append(if (startsOnNewLine) "\n" else " / ")
+                }
+                append(text)
+            }
+        }
     }
 
     fun buildSelectableProtocolSummaries(

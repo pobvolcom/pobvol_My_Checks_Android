@@ -22,8 +22,30 @@ All notable changes to **pobvol My Checks** are documented in this file.
   current checklist that share an identical question title (case-insensitive, including fields not
   shown in the source overview) in both `FillChecklistScreen` and `SubmissionDetailScreen`, updating
   or clearing stale auto-filled values on re-selection while preserving manually entered text.
-- Added unit tests for sibling auto-fill (`OverviewSummaryUtilTest`) and `LOOKUP` formulas
-  (`FormulaUtilTest`).
+- **Line breaks in submission overview summaries** (`OverviewSummaryUtil`, `AddEditQuestionDialog`,
+  `MainViewModel`, `SqlExporter`): added **Yes – new line (Value only)** (`NEWLINE_VALUE`) and
+  **Yes – new line (Title: Value)** (`NEWLINE_TITLE_VALUE`) directly to the **Display in submission
+  overview** dropdown (no database schema migration required) so groups of answers (e.g., customer
+  data and equipment data) start on separate lines, with full search and SQL backup/restore support.
+- **Optional submission header control columns in CSV import (`CsvSubmissionImporter`)**: added
+  support for `**inspector**`, `**location**`, `**date**` (ISO and localized date formats),
+  `**notes**`, and `**status**` (`IN_PROGRESS`, `COMPLETED`, `SIGNED` and localized aliases) in CSV
+  files, falling back to app defaults when omitted or blank and logging warnings on unrecognized
+  date/status values.
+- **Unit tests & sample CSV data**: added unit tests for sibling auto-fill and overview line breaks
+  (`OverviewSummaryUtilTest`), `LOOKUP` formulas (`FormulaUtilTest`), and CSV header control columns
+  (`CsvSubmissionImporterTest`), plus updated sample CSV files in `middleware/import_test/`
+  (`tstKunden.csv`, `tstLeitern.csv`, `tstUVV-Leitern.csv`).
+
+### Changed
+
+- **Unlimited lines for submission overview summaries**: removed the 2-line truncation on submission
+  overview cards (`SubmissionsOverviewScreen`) and in the *Other checklist* picker dialog
+  (`FillChecklistScreen`) so the full concatenated overview string is always displayed.
+- **Localized user help (`help_de.md`, `help_en.md`, `help_es.md`, `help_fr.md`)**: documented the
+  `LOOKUP` formula option, automatic sibling prefill, unlimited/multi-line overview summaries, and
+  optional CSV submission header columns (`**inspector**`, `**location**`, `**date**`, `**notes**`,
+  `**status**`).
 
 ## [26.2712.1] - 2026-12-27
 

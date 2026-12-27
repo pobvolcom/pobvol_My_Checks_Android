@@ -601,7 +601,7 @@ internal fun OtherChecklistPickerTrailingIcon(
             searchPlaceholder = stringResource(R.string.search_other_checklist_placeholder),
             emptyListText = stringResource(R.string.other_checklist_no_protocols),
             items = items,
-            maxItemLines = 2,
+            maxItemLines = Int.MAX_VALUE,
             onDismiss = { dialogOpen = false },
             onItemSelected = { selectedKey, _ ->
                 dialogOpen = false
