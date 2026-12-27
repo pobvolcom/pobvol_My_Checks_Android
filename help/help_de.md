@@ -53,6 +53,11 @@ Die App wurde mit Google Android Studio sowie Gemini entwickelt.
   * Checklisten direkt per `pobvolmychecks://fill?...` (oder `mychecks://fill?...`) öffnen und
     Prüfer, Prüfort, Datum, Notizen sowie passende Checkpunkte automatisch vorbelegen.
 
+* 📥 **[Import aus csv-Dateien](#import-aus-csv-dateien)**
+  * Protokolle automatisch beim App-Start aus `Download/pobvolMyChecks/import/` importieren,
+    optional bestehende Einträge über die Spalte `**key**` überschreiben und den Verlauf im
+    **App-Log** einsehen.
+
 * 💾 **[Datenverwaltung](#datenverwaltung)**
   * Vollständige Offline-Funktionalität mit lokalem Export/Import von Sicherungskopien, Zurücksetzen
     der Datenbank und integrierten Beispieldaten.
@@ -487,6 +492,49 @@ Sonderzeichen müssen URL-codiert werden.)*
   URL-Schemas aus Sicherheitsgründen. Nutzen Sie stattdessen HTML-Dateien im Browser oder QR-Codes
   (ein Beispiel mit Excel-Testplan und PowerShell-Skript befindet sich im GitHub-Repository unter
   `middleware/deep_link_test`).
+
+[Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
+
+---
+
+## Import aus csv-Dateien
+
+Über den automatischen CSV-Import können Sie Protokolle (z. B. Kunden-, Anlagen- oder
+Gerätestammdaten) gesammelt aus CSV-Dateien in bestehende Checklisten importieren.
+
+* **Import-Ordner:** Legen Sie eine oder mehrere `.csv`-Dateien im Unterordner
+  `Download/pobvolMyChecks/import/` ab.
+* **Automatischer Start:** Nach dem Start der App (sowie direkt nach Bestätigung des Export-Ordners)
+  werden alle vorhandenen `.csv`-Dateien automatisch verarbeitet. Während des Imports zeigt ein
+  Dialog den aktuellen Fortschritt und nach Abschluss das Ergebnis (neu angelegt, überschrieben,
+  Hinweise/Fehler) an.
+* **Schutz vor Doppelimport:** Jede verarbeitete Datei `<name>.csv` wird im Anschluss automatisch in
+  `<name>.csv.done` umbenannt und beim nächsten App-Start übersprungen.
+
+**Aufbau einer CSV-Datei:**
+
+```csv
+header;checklist;Name / Firma;Adresse;Kontakt;Telefon;E-Mail;KDNR;**key**
+data;Kunden;A001 Import;Strasse 1, D-12345 Ort;A. Name;0123-456;a@example.com;A001;KDNR
+data;Kunden;A002 Import;Strasse 2, D-12345 Ort;B. Name;0123-789;b@example.com;A002;KDNR
+```
+
+* **Kopfzeile (`header`):** Die erste Spalte enthält das Schlüsselwort `header`, die zweite Spalte
+  `checklist`. Alle weiteren Spaltenüberschriften geben die Titel der Fragen/Checkpunkte an, in
+  welche die Antworten eingetragen werden sollen (Groß-/Kleinschreibung wird ignoriert).
+* **Datenzeilen (`data`):** Die erste Spalte enthält das Schlüsselwort `data`, die zweite Spalte den
+  Titel der Ziel-Checkliste (z. B. `Kunden`), gefolgt von den jeweiligen Antwortwerten.
+* **Trennzeichen & Zeichensatz:** Trennzeichen (`;`, `,` oder Tabulator) sowie UTF-8 (mit/ohne BOM)
+  und Windows-1252/ISO-8859-1 (z. B. Excel-Exporte mit Umlauten) werden automatisch erkannt.
+* **Bestehende Protokolle überschreiben (`**key**`):** Enthält die Kopfzeile die optionale
+  Steuerspalte `**key**`, kann in jeder `data`-Zeile der Titel einer Frage angegeben werden, die als
+  eindeutiger Schlüssel dient (z. B. `KDNR`). Existiert in der Ziel-Checkliste bereits ein Protokoll
+  mit demselben Schlüsselwert (z. B. `A001`), wird dieses Protokoll überschrieben; andernfalls wird
+  ein neues Protokoll angelegt.
+* **App-Log:** Jeder Import-Vorgang (verarbeitete Dateien, neu angelegte/überschriebene Protokolle,
+  Warnungen bei nicht gefundenen Checklisten oder Spalten sowie Fehler) wird im lokalen **App-Log**
+  protokolliert. Sie können das Log direkt über den Button **App-Log anzeigen** im Abschlussdialog
+  oder jederzeit unter **Einstellungen → App-Log** einsehen und bei Bedarf leeren.
 
 [Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
 

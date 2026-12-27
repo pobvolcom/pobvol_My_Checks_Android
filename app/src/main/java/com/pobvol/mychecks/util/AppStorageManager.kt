@@ -26,6 +26,7 @@ object AppStorageManager {
     const val SUBFOLDER_PICTURES = "pictures"
     const val SUBFOLDER_DOCUMENTS = "documents"
     const val SUBFOLDER_DB_BACKUP = "dbbackup"
+    const val SUBFOLDER_IMPORT = "import"
 
     private const val PREFS_NAME = "my_checks_prefs"
     private const val KEY_EXPORT_FOLDER_URI = "saved_export_folder_uri"
@@ -37,6 +38,14 @@ object AppStorageManager {
         SUBFOLDER_PICTURES,
         SUBFOLDER_DOCUMENTS,
         SUBFOLDER_DB_BACKUP,
+        SUBFOLDER_IMPORT,
+    )
+
+    class PendingImportFile(
+        val name: String,
+        val bytes: ByteArray,
+        val safUri: Uri? = null,
+        val directFile: File? = null,
     )
 
     private val CHILD_PROJECTION = arrayOf(
@@ -374,7 +383,7 @@ object AppStorageManager {
                     if (uri != null) {
                         resolver.openOutputStream(uri)?.use { out ->
                             out.write(
-                                "My Checks export folder (pdf, sql, pictures, documents, dbbackup).\n"
+                                "My Checks export folder (pdf, sql, pictures, documents, dbbackup, import).\n"
                                     .toByteArray()
                             )
                         }
@@ -677,6 +686,133 @@ object AppStorageManager {
             true
         } catch (e: Exception) {
             e.printStackTrace()
+            false
+        }
+    }
+
+    /**
+     * Lists all pending `*.csv` files in the `import` subfolder (ignoring `*.csv.done` and
+     * other extensions), sorted alphabetically by filename.
+     * Uses the confirmed SAF folder when available and falls back to the direct
+     * `Download/pobvolMyChecks/import` directory otherwise.
+     */
+    fun listPendingImportCsvFiles(context: Context): List<PendingImportFile> {
+        val treeUri = getActiveTreeUri(context)
+        if (treeUri != null) {
+            val (_, entries) = querySubfolderChildren(context, treeUri, SUBFOLDER_IMPORT)
+                ?: return emptyList()
+            return entries
+                .asSequence()
+                .filter { it.isFile && it.name.endsWith(".csv", ignoreCase = true) }
+                .sortedBy { it.name.lowercase() }
+                .mapNotNull { entry ->
+                    try {
+                        val bytes = context.contentResolver.openInputStream(entry.uri)?.use {
+                            it.readBytes()
+                        } ?: return@mapNotNull null
+                        PendingImportFile(
+                            name = entry.name,
+                            bytes = bytes,
+                            safUri = entry.uri,
+                            directFile = null,
+                        )
+                    } catch (_: Exception) {
+                        null
+                    }
+                }
+                .toList()
+        }
+
+        val directImportDir = File(
+            File(
+                Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
+                DEFAULT_ROOT_FOLDER_NAME,
+            ),
+            SUBFOLDER_IMPORT,
+        )
+        if (!directImportDir.exists() || !directImportDir.isDirectory) return emptyList()
+
+        return try {
+            directImportDir.listFiles()
+                ?.asSequence()
+                ?.filter { it.isFile && it.name.endsWith(".csv", ignoreCase = true) }
+                ?.sortedBy { it.name.lowercase() }
+                ?.mapNotNull { file ->
+                    try {
+                        PendingImportFile(
+                            name = file.name,
+                            bytes = file.readBytes(),
+                            safUri = null,
+                            directFile = file,
+                        )
+                    } catch (_: Exception) {
+                        null
+                    }
+                }
+                ?.toList()
+                ?: emptyList()
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }
+
+    /**
+     * Renames a processed CSV file `<name>.csv` to `<name>.csv.done` inside `import/`.
+     * Replaces any existing `<name>.csv.done` to avoid duplicate numbered suffixes.
+     */
+    fun markImportCsvFileDone(context: Context, file: PendingImportFile): Boolean {
+        val targetName = "${file.name}.done"
+
+        val safUri = file.safUri
+        if (safUri != null) {
+            val resolver = context.contentResolver
+            val treeUri = getActiveTreeUri(context)
+            if (treeUri != null) {
+                querySubfolderChildren(context, treeUri, SUBFOLDER_IMPORT)?.second
+                    ?.firstOrNull { it.isFile && it.name.equals(targetName, ignoreCase = true) }
+                    ?.let { existingDone ->
+                        try {
+                            DocumentsContract.deleteDocument(resolver, existingDone.uri)
+                        } catch (_: Exception) {
+                        }
+                    }
+            }
+
+            val renamed = try {
+                DocumentsContract.renameDocument(resolver, safUri, targetName) != null
+            } catch (_: Exception) {
+                false
+            }
+            if (renamed) return true
+
+            // Fallback for DocumentsProviders that reject renameDocument: copy to .done + delete original
+            val writtenUri = writeFile(
+                context = context,
+                subFolder = SUBFOLDER_IMPORT,
+                fileName = targetName,
+                mimeType = "text/plain",
+                bytes = file.bytes,
+            )
+            return writtenUri != null && try {
+                DocumentsContract.deleteDocument(resolver, safUri)
+            } catch (_: Exception) {
+                false
+            }
+        }
+
+        val directFile = file.directFile ?: return false
+        return try {
+            val targetFile = File(directFile.parentFile, targetName)
+            if (targetFile.exists()) {
+                targetFile.delete()
+            }
+            if (directFile.renameTo(targetFile)) {
+                true
+            } else {
+                targetFile.writeBytes(file.bytes)
+                directFile.delete()
+            }
+        } catch (_: Exception) {
             false
         }
     }

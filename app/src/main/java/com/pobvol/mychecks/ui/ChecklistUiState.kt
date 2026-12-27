@@ -13,6 +13,7 @@ import com.pobvol.mychecks.data.local.DeviceEntity
 import com.pobvol.mychecks.data.local.LanguageEntity
 import com.pobvol.mychecks.data.local.TextBlockEntity
 import com.pobvol.mychecks.data.repository.UserSettings
+import com.pobvol.mychecks.util.CsvSubmissionImporter
 import com.pobvol.mychecks.util.SubmissionSortSpec
 
 data class ChecklistUiState(
@@ -36,7 +37,8 @@ data class ChecklistUiState(
     val userSettings: UserSettings = UserSettings(),
     val availableLanguages: List<LanguageEntity> = emptyList(),
     val availableDevices: List<DeviceEntity> = emptyList(),
-    val isSettingsDialogVisible: Boolean = false,
+    val isSettingsMenuVisible: Boolean = false,
+    val isInspectorPromptDialogVisible: Boolean = false,
     val isDisplaySettingsVisible: Boolean = false,
     val isManageDatabaseDialogVisible: Boolean = false,
     val isPdfSettingsVisible: Boolean = false,
@@ -83,5 +85,12 @@ data class AnswerInput(
     val pictureSize: String = "medium",
     val documentUri: String? = null,
     val documentPath: String? = null,
+)
+
+data class CsvImportDialogState(
+    val isRunning: Boolean = false,
+    val progress: CsvSubmissionImporter.ImportProgress? = null,
+    val summary: CsvSubmissionImporter.ImportSummary? = null,
+    val fatalError: String? = null,
 )
 

@@ -84,7 +84,6 @@ import com.pobvol.mychecks.data.local.CategoryEntity
 import com.pobvol.mychecks.data.local.ChecklistSubmissionEntity
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.ChecklistUiState
-import com.pobvol.mychecks.ui.components.ManageDatabaseDialog
 import com.pobvol.mychecks.ui.theme.AppInactiveButton
 import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
 import com.pobvol.mychecks.ui.theme.LocalAppAppearance
@@ -235,38 +234,10 @@ fun StartScreen(
                             }
                         )
                         DropdownMenuItem(
-                            text = { Text(stringResource(R.string.menu_manage_database)) },
-                            onClick = {
-                                menuExpanded = false
-                                onOpenManageDatabaseClick()
-                            }
-                        )
-                        DropdownMenuItem(
                             text = { Text(stringResource(R.string.settings_menu)) },
                             onClick = {
                                 menuExpanded = false
                                 onOpenSettingsClick()
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.display_settings_title)) },
-                            onClick = {
-                                menuExpanded = false
-                                onOpenDisplaySettingsClick()
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.pdf_designer)) },
-                            onClick = {
-                                menuExpanded = false
-                                onOpenPdfSettingsClick()
-                            }
-                        )
-                        DropdownMenuItem(
-                            text = { Text(stringResource(R.string.menu_text_blocks)) },
-                            onClick = {
-                                menuExpanded = false
-                                onOpenTextBlocksClick()
                             }
                         )
                         DropdownMenuItem(
@@ -445,23 +416,6 @@ fun StartScreen(
             }
 
         }
-
-
-
-
-
-        if (uiState.isManageDatabaseDialogVisible) {
-            ManageDatabaseDialog(
-                onExportDbClick = onExportDbClick,
-                onImportDbClick = onImportDbClick,
-                onLoadDemoClick = onLoadDemoClick,
-                onResetDbClick = onResetDbClick,
-                onClearCacheClick = onClearCacheClick,
-                onDismissRequest = onDismissManageDatabaseDialog,
-            )
-        }
-
-
     }
     }
 }

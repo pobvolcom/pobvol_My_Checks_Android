@@ -4,6 +4,57 @@ All notable changes to **pobvol My Checks** are documented in this file.
 
 ## [Unreleased]
 
+## [26.2712.1] - 2026-12-27
+
+### Added
+
+- **Unified Settings Menu (`SettingsMenuScreen`)**: replaced the legacy General Settings screen with
+  an alphanumerically sorted (locale-aware) settings hub and dedicated dialogs for **Manage
+  Database**, **Display Mode**, **Language**, **Inspector & Signature**, **Audio Feedback**,
+  **Export Folder**, **Export Settings**, **Import Settings**, **Manage Categories**, **Display &
+  Colors**, **PDF Report Designer**, **Text Blocks**, and **App Log** (fully localized in `EN`,
+  `DE`, `ES`, `FR`).
+- **Automatic CSV submission import** (`CsvSubmissionImporter`, `AppStorageManager`):
+  - Automatically scans `Download/pobvolMyChecks/import/` on app startup (and after confirming the
+    export folder) for pending `*.csv` files using `header` / `data` row markers and the `checklist`
+    target column, with automatic delimiter detection (`;`, `,`, Tab) and UTF-8 / Windows-1252
+    encoding fallback.
+  - Supports optional `**key**`-based upserts: when a `**key**` column specifies a question title
+    (e.g., `KDNR`), existing submissions for that checklist with the same key value are overwritten
+    in place; otherwise new submissions are created.
+  - Renames processed `<name>.csv` files to `<name>.csv.done` and logs full details to the App Log.
+  - Added a live **CSV Import** progress and completion dialog (`CsvImportProgressDialog`) showing
+    the current file and step, final counts (created, overwritten, answers, skipped, warnings,
+    errors), and a direct **Open App Log** button.
+- **Persistent local App Log (`AppLogManager`)**: records CSV import activity and warnings/errors to
+  internal storage (`mychecks_app.log`), viewable and clearable via the **App Log** entry in the
+  Settings Menu.
+- **Startup Inspector check**: automatically opens the **Inspector** dialog on app start if no
+  inspector name is set yet.
+- Added unit tests for CSV parsing, character encoding fallback, and `**key**`-based overwrite logic
+  (`CsvSubmissionImporterTest`).
+
+### Changed
+
+- **Navigation & Settings access**: streamlined the Dashboard menu and wired the top-bar Settings
+  gear icon in both **My Checklists** (`ChecklistListScreen`) and **Submissions Overview**
+  (`SubmissionsOverviewScreen`) directly to the unified **Settings Menu**.
+- **PDF Report Designer (`PdfSettingsScreen`)**: removed the redundant **Signature** section now
+  that inspector name and signature are managed together in Settings.
+- **Settings dialogs button styling**: aligned active/inactive button emphasis across the **App
+  Log**, **Preferred Display Mode**, and **Export Folder** dialogs (highlighting **Confirm Export
+  Folder** only while unconfirmed, and **Close** once confirmed).
+- **Single-choice (`combobox`) checkpoints**: removed automatic pre-selection of the first option in
+  `FillChecklistScreen` and `SubmissionDetailScreen` so questions remain unanswered until explicitly
+  selected by the user.
+
+### Fixed
+
+- **Submissions Overview search input (`SubmissionsOverviewScreen`)**: replaced live per-keystroke
+  `StateFlow` binding with synchronous local input state and explicit search execution via the
+  **Search** button or **Enter** key (IME Search and hardware Enter/NumPadEnter), eliminating cursor
+  jumps and Backspace stutter while typing.
+
 ## [26.2512.1] - 2026-12-25
 
 ### Added

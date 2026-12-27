@@ -56,6 +56,12 @@ L'application a été développée avec Google Android Studio ainsi que Gemini.
       `mychecks://fill?...`) et pré-remplir automatiquement l'inspecteur, le lieu, la date, les
       remarques ainsi que les points de contrôle correspondants.
 
+* 📥 **[Import depuis des fichiers CSV](#import-depuis-des-fichiers-csv)**
+    * Importer automatiquement des rapports au démarrage depuis `Download/pobvolMyChecks/import/`,
+      écraser en option des entrées existantes via la colonne `**key**` et consulter les détails
+      dans
+      le **Journal de l'application**.
+
 * 💾 **[Gestion des données](#gestion-des-données)**
     * Fonctionnement 100 % hors ligne avec export/import local de copies de sauvegarde,
       réinitialisation de la base de données et données de démonstration intégrées.
@@ -453,6 +459,51 @@ des caractères spéciaux doivent être encodées en URL.)*
   personnalisés pour des raisons de sécurité. Privilégiez les fichiers HTML ouverts dans un
   navigateur ou les codes QR (un exemple avec Excel et PowerShell est disponible sur GitHub dans
   `middleware/deep_link_test`).
+
+[Haut ↑](#-pobvol-my-checks---aide-utilisateur)
+
+---
+
+## Import depuis des fichiers CSV
+
+L'importation CSV automatique vous permet d'importer en masse des rapports (par exemple des données
+de base clients, équipements ou sites) depuis des fichiers CSV dans des listes de contrôle
+existantes.
+
+* **Dossier d'import :** Placez un ou plusieurs fichiers `.csv` dans le sous-dossier
+  `Download/pobvolMyChecks/import/`.
+* **Exécution automatique :** Au démarrage de l'application (ainsi qu'immédiatement après la
+  confirmation du dossier d'exportation), tous les fichiers `.csv` présents sont traités
+  automatiquement. Une boîte de dialogue affiche l'avancement en direct puis un récapitulatif final
+  (nouveaux, mis à jour, avertissements/erreurs).
+* **Protection contre les doublons :** Une fois traité, chaque fichier `<nom>.csv` est
+  automatiquement renommé en `<nom>.csv.done` afin de ne pas être réimporté au démarrage suivant.
+
+**Structure d'un fichier CSV :**
+
+```csv
+header;checklist;Nom / Entreprise;Adresse;Contact;Téléphone;E-Mail;IDClient;**key**
+data;Clients;A001 Import;Rue 1, 12345 Ville;A. Nom;0123-456;a@example.com;A001;IDClient
+data;Clients;A002 Import;Rue 2, 12345 Ville;B. Nom;0123-789;b@example.com;A002;IDClient
+```
+
+* **Ligne d'en-tête (`header`) :** La première colonne contient le marqueur `header` et la deuxième
+  `checklist`. Les en-têtes suivants correspondent aux titres des questions/points de contrôle qui
+  recevront les réponses (sans tenir compte de la casse).
+* **Lignes de données (`data`) :** La première colonne contient le marqueur `data`, la deuxième le
+  titre de la liste de contrôle cible (p. ex. `Clients`), suivie des valeurs de réponse.
+* **Séparateurs et encodage :** Les séparateurs (`;`, `,` ou tabulation) ainsi que l'encodage UTF-8
+  (avec ou sans BOM) et Windows-1252/ISO-8859-1 (p. ex. exports Excel) sont détectés
+  automatiquement.
+* **Écrasement de rapports existants (`**key**`) :** Si la ligne d'en-tête contient la colonne de
+  contrôle optionnelle `**key**`, chaque ligne `data` peut indiquer le titre de la question servant
+  de clé unique (p. ex. `IDClient`). Si un rapport existe déjà dans la liste cible avec la même
+  valeur clé (p. ex. `A001`), il est écrasé ; sinon, un nouveau rapport est créé.
+* **Journal de l'application :** Chaque import (fichiers traités, rapports créés/mis à jour,
+  avertissements sur des listes ou colonnes introuvables et erreurs) est enregistré localement dans
+  le **Journal de l'application**. Vous pouvez l'ouvrir directement via le bouton **Voir le
+  journal** de la boîte de dialogue de fin ou à tout moment via **Paramètres → Journal de
+  l'application**, et le vider si besoin.
 
 [Haut ↑](#-pobvol-my-checks---aide-utilisateur)
 

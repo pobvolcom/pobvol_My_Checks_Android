@@ -34,6 +34,7 @@ import androidx.compose.material.icons.rounded.Clear
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SearchOff
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -200,12 +201,12 @@ fun ChecklistListScreen(
                             )
                         }*/
 
-                        /*IconButton(onClick = onOpenSettingsClick) {
+                        IconButton(onClick = onOpenSettingsClick) {
                             Icon(
                                 imageVector = Icons.Rounded.Settings,
-                                contentDescription = stringResource(R.string.settings_content_description),
+                                contentDescription = stringResource(R.string.settings_menu),
                             )
-                        }*/
+                        }
 
                         IconButton(
                             onClick = {

@@ -29,6 +29,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.FactCheck
@@ -52,12 +54,14 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -74,16 +78,24 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -190,8 +202,22 @@ fun SubmissionsOverviewScreen(
         }
     }
 
-    var isSearchActive by remember { mutableStateOf(false) }
+    var isSearchActive by rememberSaveable { mutableStateOf(false) }
+    var searchDraft by rememberSaveable { mutableStateOf(uiState.submissionSearchQuery) }
+    val keyboardController = LocalSoftwareKeyboardController.current
     var isSortDialogVisible by remember { mutableStateOf(false) }
+
+    LaunchedEffect(uiState.submissionSearchQuery) {
+        if (uiState.submissionSearchQuery != searchDraft) {
+            searchDraft = uiState.submissionSearchQuery
+        }
+    }
+
+    val showSearchBar = isSearchActive || uiState.submissionSearchQuery.isNotEmpty()
+    val executeSearch: () -> Unit = {
+        onSearchQueryChange(searchDraft.trim())
+        keyboardController?.hide()
+    }
 
     BackHandler(onBack = onBackClick)
 
@@ -274,24 +300,27 @@ fun SubmissionsOverviewScreen(
                                 .padding(horizontal = 4.dp),
                         )
 
-                        IconButton(onClick = onOpenPdfSettingsClick) {
+                        IconButton(onClick = onOpenSettingsClick) {
                             Icon(
                                 imageVector = Icons.Rounded.Settings,
-                                contentDescription = stringResource(R.string.configure_pdf_settings),
+                                contentDescription = stringResource(R.string.settings_menu),
                             )
                         }
 
                         IconButton(
                             onClick = {
-                                isSearchActive = !isSearchActive
-                                if (!isSearchActive) {
+                                val nextActive = !showSearchBar
+                                isSearchActive = nextActive
+                                if (!nextActive) {
+                                    searchDraft = ""
                                     onSearchQueryChange("")
+                                    keyboardController?.hide()
                                 }
                             }
                         ) {
                             Icon(
-                                imageVector = if (isSearchActive) Icons.Rounded.Close else Icons.Rounded.Search,
-                                contentDescription = if (isSearchActive) stringResource(R.string.clear_search) else stringResource(
+                                imageVector = if (showSearchBar) Icons.Rounded.Close else Icons.Rounded.Search,
+                                contentDescription = if (showSearchBar) stringResource(R.string.clear_search) else stringResource(
                                     R.string.search
                                 )
                             )
@@ -306,32 +335,62 @@ fun SubmissionsOverviewScreen(
                     .fillMaxSize()
                     .padding(innerPadding),
             ) {
-                if (isSearchActive || uiState.submissionSearchQuery.isNotEmpty()) {
-                    EditableOutlinedTextField(
-                        value = uiState.submissionSearchQuery,
-                        onValueChange = onSearchQueryChange,
-                        placeholder = { Text(stringResource(R.string.search_submissions)) },
-                        leadingIcon = {
-                            Icon(
-                                imageVector = Icons.Rounded.Search,
-                                contentDescription = null,
-                                tint = Color(0xFF1C1B1F),
-                            )
-                        },
-                        trailingIcon = if (uiState.submissionSearchQuery.isNotEmpty()) {
-                            {
-                                EditableFieldTrailingIconButton(
-                                    imageVector = Icons.Rounded.Close,
-                                    contentDescription = stringResource(R.string.clear_search),
-                                    onClick = { onSearchQueryChange("") },
-                                )
-                            }
-                        } else null,
-                        singleLine = true,
+                if (showSearchBar) {
+                    Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp, vertical = 8.dp),
-                    )
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        EditableOutlinedTextField(
+                            value = searchDraft,
+                            onValueChange = { searchDraft = it },
+                            placeholder = { Text(stringResource(R.string.search_submissions)) },
+                            trailingIcon = if (searchDraft.isNotEmpty() || uiState.submissionSearchQuery.isNotEmpty()) {
+                                {
+                                    EditableFieldTrailingIconButton(
+                                        imageVector = Icons.Rounded.Close,
+                                        contentDescription = stringResource(R.string.clear_search),
+                                        onClick = {
+                                            searchDraft = ""
+                                            onSearchQueryChange("")
+                                        },
+                                    )
+                                }
+                            } else null,
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                            keyboardActions = KeyboardActions(
+                                onSearch = { executeSearch() },
+                            ),
+                            modifier = Modifier
+                                .weight(1f)
+                                .onPreviewKeyEvent { keyEvent ->
+                                    if (keyEvent.key == Key.Enter || keyEvent.key == Key.NumPadEnter) {
+                                        if (keyEvent.type == KeyEventType.KeyDown) {
+                                            executeSearch()
+                                        }
+                                        true
+                                    } else {
+                                        false
+                                    }
+                                },
+                        )
+
+                        FilledIconButton(
+                            onClick = executeSearch,
+                            colors = IconButtonDefaults.filledIconButtonColors(
+                                containerColor = MaterialTheme.colorScheme.primary,
+                                contentColor = MaterialTheme.colorScheme.onPrimary,
+                            ),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Search,
+                                contentDescription = stringResource(R.string.search),
+                            )
+                        }
+                    }
                 }
 
                 val activeSort = uiState.activeSubmissionSort
@@ -350,7 +409,7 @@ fun SubmissionsOverviewScreen(
                             .fillMaxWidth()
                             .padding(
                                 start = 16.dp,
-                                top = if (isSearchActive || uiState.submissionSearchQuery.isNotEmpty()) 4.dp else 12.dp,
+                                top = if (showSearchBar) 4.dp else 12.dp,
                                 end = 16.dp,
                             ),
                         shape = RoundedCornerShape(16.dp),

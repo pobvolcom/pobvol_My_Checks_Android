@@ -153,18 +153,6 @@ fun SubmissionDetailScreen(
         if (!defaultsApplied && submissionQuestions.isNotEmpty()) {
             submissionQuestions.forEach { q ->
                 when (q.type.lowercase()) {
-                    "combobox" -> {
-                        val options =
-                            q.options?.split(",")?.map { it.trim() }?.filter { it.isNotBlank() }
-                                ?: emptyList()
-                        if (options.isNotEmpty()) {
-                            val current = answersMap[q.id] ?: AnswerInput()
-                            if (current.value.isBlank()) {
-                                answersMap[q.id] = current.copy(value = options.first())
-                            }
-                        }
-                    }
-
                     "number" -> {
                         val defaultVal = q.options?.trim().orEmpty()
                         if (defaultVal.isNotBlank()) {

@@ -29,6 +29,9 @@ import com.pobvol.mychecks.data.repository.SettingsRepository
 import com.pobvol.mychecks.data.repository.TextBlockRepository
 import com.pobvol.mychecks.ui.AnswerInput
 import com.pobvol.mychecks.ui.ChecklistUiState
+import com.pobvol.mychecks.ui.CsvImportDialogState
+import com.pobvol.mychecks.util.AppLogManager
+import com.pobvol.mychecks.util.CsvSubmissionImporter
 import com.pobvol.mychecks.util.DateUtil
 import com.pobvol.mychecks.util.PdfExporter
 import com.pobvol.mychecks.util.SqlExporter
@@ -39,6 +42,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
@@ -104,7 +108,8 @@ class MainViewModel(
     private val _selectedSubmissionMonth = MutableStateFlow<String?>(null)
     private val _submissionSortOverride = MutableStateFlow<SubmissionSortSpec?>(null)
 
-    private val _isSettingsDialogVisible = MutableStateFlow(false)
+    private val _isSettingsMenuVisible = MutableStateFlow(false)
+    private val _isInspectorPromptDialogVisible = MutableStateFlow(false)
     private val _isDisplaySettingsVisible = MutableStateFlow(false)
     private val _isPdfSettingsVisible = MutableStateFlow(false)
     private val _isSubmissionsOverviewVisible = MutableStateFlow(false)
@@ -123,6 +128,9 @@ class MainViewModel(
     private val _textBlockToEdit = MutableStateFlow<TextBlockEntity?>(null)
     private val _textBlockToDelete = MutableStateFlow<TextBlockEntity?>(null)
     private val isSavingSubmission = java.util.concurrent.atomic.AtomicBoolean(false)
+    private val isImportingCsv = java.util.concurrent.atomic.AtomicBoolean(false)
+    private val _csvImportDialogState = MutableStateFlow<CsvImportDialogState?>(null)
+    val csvImportDialogState: StateFlow<CsvImportDialogState?> = _csvImportDialogState.asStateFlow()
 
     private val _deepLinkPrefilledAnswers = MutableStateFlow<Map<String, AnswerInput>>(emptyMap())
     private val _deepLinkPrefilledInspector = MutableStateFlow("")
@@ -134,7 +142,7 @@ class MainViewModel(
         viewModelScope.launch {
             val settings = settingsRepository.userSettings.first()
             if (settings.userName.isBlank()) {
-                _isSettingsDialogVisible.value = true
+                _isInspectorPromptDialogVisible.value = true
             }
         }
     }
@@ -164,7 +172,7 @@ class MainViewModel(
         _selectedChecklistForSubmissions,
         _selectedSubmissionToEdit,
         _submissionToDelete,
-        _isSettingsDialogVisible,
+        _isSettingsMenuVisible,
         _isPdfSettingsVisible,
         _isAddEditChecklistDialogVisible,
         _checklistToEdit,
@@ -190,6 +198,7 @@ class MainViewModel(
         _selectedSubmissionMonth,
         _submissionSortOverride,
         _isDisplaySettingsVisible,
+        _isInspectorPromptDialogVisible,
     ) { flows ->
         @Suppress("UNCHECKED_CAST")
         val checklists = flows[0] as List<ChecklistEntity>
@@ -229,7 +238,7 @@ class MainViewModel(
         val selectedChecklistSub = flows[21] as ChecklistEntity?
         val selectedSubmissionToEdit = flows[22] as ChecklistSubmissionEntity?
         val submissionToDelete = flows[23] as ChecklistSubmissionEntity?
-        val isSettingsDialogVisible = flows[24] as Boolean
+        val isSettingsMenuVisible = flows[24] as Boolean
         val isPdfSettingsVisible = flows[25] as Boolean
         val isAddEditChecklistDialogVisible = flows[26] as Boolean
         val checklistToEdit = flows[27] as ChecklistEntity?
@@ -261,6 +270,7 @@ class MainViewModel(
         val selectedMonth = flows[47] as String?
         val submissionSortOverride = flows[48] as SubmissionSortSpec?
         val isDisplaySettingsVisible = flows[49] as Boolean
+        val isInspectorPromptDialogVisible = flows[50] as Boolean
 
         val targetLangCode = normalizeLanguage(userSettings.preferredLanguage)
         val effectiveChecklists =
@@ -496,7 +506,8 @@ class MainViewModel(
             isChecklistHelpVisible = isChecklistHelpVisible,
             isLicenseScreenVisible = isLicenseScreenVisible,
             isManageDatabaseDialogVisible = isManageDbVisible,
-            isSettingsDialogVisible = isSettingsDialogVisible,
+            isSettingsMenuVisible = isSettingsMenuVisible,
+            isInspectorPromptDialogVisible = isInspectorPromptDialogVisible,
             isDisplaySettingsVisible = isDisplaySettingsVisible,
             isPdfSettingsVisible = isPdfSettingsVisible,
             deepLinkPrefilledAnswers = deepLinkPrefilledAnswers,
@@ -798,12 +809,16 @@ class MainViewModel(
         viewModelScope.launch(Dispatchers.IO) { categoryRepository.deleteCategory(cat) }
     }
 
-    fun openSettingsDialog() {
-        _isSettingsDialogVisible.value = true
+    fun openSettingsMenu() {
+        _isSettingsMenuVisible.value = true
     }
 
-    fun dismissSettingsDialog() {
-        _isSettingsDialogVisible.value = false
+    fun closeSettingsMenu() {
+        _isSettingsMenuVisible.value = false
+    }
+
+    fun dismissInspectorPromptDialog() {
+        _isInspectorPromptDialogVisible.value = false
     }
 
     fun openDisplaySettings() {
@@ -1976,6 +1991,52 @@ class MainViewModel(
                 _deepLinkPrefilledNotes.value = data.notes ?: ""
                 _deepLinkPrefilledDate.value = data.date ?: ""
                 _selectedChecklistToAnswer.value = targetChecklist
+            }
+        }
+    }
+
+    fun dismissCsvImportDialog() {
+        if (_csvImportDialogState.value?.isRunning != true) {
+            _csvImportDialogState.value = null
+        }
+    }
+
+    fun runPendingCsvImports(callerContext: Context) {
+        if (!isImportingCsv.compareAndSet(false, true)) return
+        viewModelScope.launch {
+            try {
+                val summary = withContext(Dispatchers.IO) {
+                    CsvSubmissionImporter.importPendingFiles(
+                        context = callerContext,
+                        checklistRepository = repository,
+                        questionRepository = questionRepository,
+                        submissionRepository = submissionRepository,
+                        answerRepository = answerRepository,
+                        settingsRepository = settingsRepository,
+                        onProgress = { progress ->
+                            _csvImportDialogState.value = CsvImportDialogState(
+                                isRunning = true,
+                                progress = progress,
+                            )
+                        },
+                    )
+                }
+                if (summary.filesProcessed > 0) {
+                    _csvImportDialogState.value = CsvImportDialogState(
+                        isRunning = false,
+                        summary = summary,
+                    )
+                } else {
+                    _csvImportDialogState.value = null
+                }
+            } catch (e: Exception) {
+                AppLogManager.error(callerContext, "CSV import aborted with unexpected error", e)
+                _csvImportDialogState.value = CsvImportDialogState(
+                    isRunning = false,
+                    fatalError = e.message?.takeIf { it.isNotBlank() } ?: e.javaClass.simpleName,
+                )
+            } finally {
+                isImportingCsv.set(false)
             }
         }
     }

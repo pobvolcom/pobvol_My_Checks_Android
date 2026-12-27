@@ -55,6 +55,11 @@ La aplicación fue desarrollada con Google Android Studio y Gemini.
       `mychecks://fill?...`) y precompletar automáticamente inspector, ubicación, fecha, notas y
       puntos de control coincidentes.
 
+* 📥 **[Importar desde archivos CSV](#importar-desde-archivos-csv)**
+    * Importar registros automáticamente al iniciar la app desde `Download/pobvolMyChecks/import/`,
+      sobrescribir opcionalmente entradas existentes mediante la columna `**key**` y consultar el
+      detalle en el **Registro de la app**.
+
 * 💾 **[Gestión de datos](#gestión-de-datos)**
     * Funcionalidad 100 % sin conexión con exportación/importación local de copias de seguridad,
       restablecimiento de la base de datos y datos de demostración integrados.
@@ -450,6 +455,49 @@ especiales deben ir codificados en URL.)*
   personalizados por motivos de seguridad. Utilice en su lugar archivos HTML en el navegador o
   códigos QR (en el repositorio de GitHub hay un ejemplo con Excel y PowerShell en
   `middleware/deep_link_test`).
+
+[Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
+
+---
+
+## Importar desde archivos CSV
+
+Mediante la importación automática de CSV puede importar registros de forma masiva (p. ej., datos
+maestros de clientes, equipos o instalaciones) desde archivos CSV directamente en listas de control
+existentes.
+
+* **Carpeta de importación:** Coloque uno o varios archivos `.csv` en la subcarpeta
+  `Download/pobvolMyChecks/import/`.
+* **Inicio automático:** Al iniciar la aplicación (y justo después de confirmar la carpeta de
+  exportación), todos los archivos `.csv` pendientes se procesan automáticamente. Un diálogo muestra
+  el progreso en vivo y, al finalizar, un resumen del resultado (nuevos, actualizados,
+  avisos/errores).
+* **Protección contra duplicados:** Tras el procesamiento, cada archivo `<nombre>.csv` se renombra
+  automáticamente a `<nombre>.csv.done` para evitar volver a importarlo en el siguiente inicio.
+
+**Estructura del archivo CSV:**
+
+```csv
+header;checklist;Nombre / Empresa;Dirección;Contacto;Teléfono;E-Mail;IDCliente;**key**
+data;Clientes;A001 Import;Calle 1, 12345 Ciudad;A. Nombre;0123-456;a@example.com;A001;IDCliente
+data;Clientes;A002 Import;Calle 2, 12345 Ciudad;B. Nombre;0123-789;b@example.com;A002;IDCliente
+```
+
+* **Fila de encabezado (`header`):** La primera columna contiene la marca `header` y la segunda
+  `checklist`. Los demás encabezados indican los títulos de las preguntas/puntos de control donde se
+  guardarán las respuestas (sin distinguir mayúsculas/minúsculas).
+* **Filas de datos (`data`):** La primera columna contiene la marca `data`, la segunda el título de
+  la lista de control de destino (p. ej. `Clientes`) y a continuación los valores de cada respuesta.
+* **Delimitadores y codificación:** Los delimitadores (`;`, `,` o tabulador) así como UTF-8 (con o
+  sin BOM) y Windows-1252/ISO-8859-1 (p. ej., exportaciones de Excel) se detectan automáticamente.
+* **Sobrescribir registros existentes (`**key**`):** Si el encabezado incluye la columna de control
+  opcional `**key**`, cada fila `data` puede indicar el título de la pregunta que actúa como clave
+  única (p. ej. `IDCliente`). Si ya existe un registro en esa lista con el mismo valor clave (p. ej.
+  `A001`), se sobrescribe; en caso contrario, se crea un registro nuevo.
+* **Registro de la app:** Cada importación (archivos procesados, registros creados/actualizados,
+  avisos por listas o columnas no encontradas y errores) queda registrada localmente en el
+  **Registro de la app**. Puede abrirlo directamente con el botón **Ver registro** del diálogo final
+  o en cualquier momento desde **Configuración → Registro de la app** y vaciarlo si lo desea.
 
 [Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
 

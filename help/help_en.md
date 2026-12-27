@@ -50,6 +50,10 @@ The app was developed with Google Android Studio and Gemini.
     * Open checklists directly via `pobvolmychecks://fill?...` (or `mychecks://fill?...`) and
       automatically pre-fill inspector, location, date, notes, and matching checkpoints.
 
+* 📥 **[Import from CSV Files](#import-from-csv-files)**
+    * Automatically import logs on app startup from `Download/pobvolMyChecks/import/`, optionally
+      overwrite existing entries via the `**key**` column, and review details in the **App Log**.
+
 * 💾 **[Data Management](#data-management)**
     * Full offline functionality with local export/import of backup copies, database reset, and
       built-in demo data.
@@ -432,6 +436,47 @@ must be URL-encoded.)*
   reasons. Use HTML files opened in a browser or QR codes instead (an example with an Excel test
   plan and PowerShell script is included in the GitHub repository under
   `middleware/deep_link_test`).
+
+[Top ↑](#-pobvol-my-checks---user-help)
+
+---
+
+## Import from CSV Files
+
+With automatic CSV import, you can bulk-import logs (such as customer, asset, or equipment master
+data) from CSV files directly into existing checklists.
+
+* **Import folder:** Place one or more `.csv` files in the subfolder
+  `Download/pobvolMyChecks/import/`.
+* **Automatic execution:** On app startup (and right after confirming the export folder), all
+  pending `.csv` files are processed automatically. A progress dialog shows the current file and
+  step, followed by a completion summary (created, updated, warnings/errors).
+* **Duplicate protection:** After processing, each `<name>.csv` file is automatically renamed to
+  `<name>.csv.done` so it will not be imported again on subsequent launches.
+
+**CSV file format:**
+
+```csv
+header;checklist;Name / Company;Address;Contact;Phone;E-Mail;CustomerID;**key**
+data;Customers;A001 Import;Main St 1, 12345 City;A. Name;0123-456;a@example.com;A001;CustomerID
+data;Customers;A002 Import;Main St 2, 12345 City;B. Name;0123-789;b@example.com;A002;CustomerID
+```
+
+* **Header row (`header`):** Column 1 contains the marker `header`, column 2 contains `checklist`.
+  All subsequent column headers match the titles of the checklist's questions/checkpoints
+  (case-insensitive).
+* **Data rows (`data`):** Column 1 contains the marker `data`, column 2 contains the target
+  checklist title (e.g. `Customers`), followed by the corresponding answer values.
+* **Delimiters & encoding:** Delimiters (`;`, `,`, or Tab) as well as UTF-8 (with or without BOM)
+  and Windows-1252/ISO-8859-1 (e.g., Excel exports) are detected automatically.
+* **Overwriting existing logs (`**key**`):** If the header includes the optional control column
+  `**key**`, each `data` row may specify the title of a question to act as a unique key (e.g.
+  `CustomerID`). If a log for that checklist already exists with the same key value (e.g. `A001`),
+  that log is overwritten in place; otherwise a new log is created.
+* **App Log:** Every import run (processed files, created/updated logs, warnings for unmatched
+  checklists or columns, and errors) is recorded in the local **App Log**. You can open the log
+  directly via **Open App Log** in the completion dialog or anytime under **Settings → App Log**,
+  and clear it whenever needed.
 
 [Top ↑](#-pobvol-my-checks---user-help)
 

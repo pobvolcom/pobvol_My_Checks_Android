@@ -53,16 +53,20 @@ import com.pobvol.mychecks.data.repository.LanguageRepositoryImpl
 import com.pobvol.mychecks.data.repository.SettingsRepositoryImpl
 import com.pobvol.mychecks.data.repository.TextBlockRepositoryImpl
 import com.pobvol.mychecks.ui.components.CloudsBackground
+import com.pobvol.mychecks.ui.components.CsvImportProgressDialog
 import com.pobvol.mychecks.ui.components.ExportFolderConfirmDialog
+import com.pobvol.mychecks.ui.components.ManageDatabaseDialog
+import com.pobvol.mychecks.ui.screens.AppLogDialog
 import com.pobvol.mychecks.ui.screens.ChecklistChartScreen
 import com.pobvol.mychecks.ui.screens.ChecklistListScreen
 import com.pobvol.mychecks.ui.screens.ChecklistQuestionsScreen
 import com.pobvol.mychecks.ui.screens.DisplaySettingsScreen
 import com.pobvol.mychecks.ui.screens.FillChecklistScreen
 import com.pobvol.mychecks.ui.screens.HelpScreen
+import com.pobvol.mychecks.ui.screens.InspectorAndSignatureDialog
 import com.pobvol.mychecks.ui.screens.LicenseScreen
 import com.pobvol.mychecks.ui.screens.PdfSettingsScreen
-import com.pobvol.mychecks.ui.screens.SettingsScreen
+import com.pobvol.mychecks.ui.screens.SettingsMenuScreen
 import com.pobvol.mychecks.ui.screens.SplashScreen
 import com.pobvol.mychecks.ui.screens.StartScreen
 import com.pobvol.mychecks.ui.screens.SubmissionDetailScreen
@@ -152,8 +156,10 @@ class MainActivity : AppCompatActivity() {
             )
             viewModelRef = viewModel
             val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+            val csvImportDialogState by viewModel.csvImportDialogState.collectAsStateWithLifecycle()
 
             var isSplashVisible by rememberSaveable { mutableStateOf(true) }
+            var showAppLogFromImport by rememberSaveable { mutableStateOf(false) }
 
             LaunchedEffect(Unit) {
                 window.setBackgroundDrawable(null)
@@ -305,6 +311,7 @@ class MainActivity : AppCompatActivity() {
                             } else if (!exportFolderDismissedThisSession) {
                                 showExportFolderDialog = true
                             }
+                            viewModel.runPendingCsvImports(this@MainActivity)
                         }
                     }
 
@@ -315,8 +322,8 @@ class MainActivity : AppCompatActivity() {
                             (uiState.selectedChecklistForChart != null ||
                                     uiState.isPdfSettingsVisible ||
                                     uiState.isDisplaySettingsVisible ||
-                                    uiState.isSettingsDialogVisible ||
                                     uiState.isTextBlocksVisible ||
+                                    uiState.isSettingsMenuVisible ||
                                     uiState.selectedSubmissionToEdit != null ||
                                     uiState.selectedChecklistToAnswer != null ||
                                     uiState.isSubmissionsOverviewVisible ||
@@ -386,7 +393,6 @@ class MainActivity : AppCompatActivity() {
                             onPdfPictureSizeSmallChanged = viewModel::updatePdfPictureSizeSmall,
                             onPdfPictureSizeMediumChanged = viewModel::updatePdfPictureSizeMedium,
                             onPdfPictureSizeLargeChanged = viewModel::updatePdfPictureSizeLarge,
-                            onSignatureCaptured = viewModel::updateSignaturePath,
                             modifier = Modifier.fillMaxSize(),
                         )
                     } else if (uiState.isDisplaySettingsVisible) {
@@ -407,17 +413,36 @@ class MainActivity : AppCompatActivity() {
                             onResetDisplaySettings = viewModel::resetDisplaySettings,
                             modifier = Modifier.fillMaxSize(),
                         )
-                    } else if (uiState.isSettingsDialogVisible) {
-                        SettingsScreen(
+                    } else if (uiState.isTextBlocksVisible) {
+                        TextBlocksScreen(
                             uiState = uiState,
-                            onBackClick = viewModel::dismissSettingsDialog,
+                            onBackClick = viewModel::closeTextBlocksScreen,
                             onOpenHelpClick = viewModel::openHelpScreen,
+                            onAddTextBlockClick = viewModel::openAddTextBlockDialog,
+                            onEditTextBlockClick = viewModel::openEditTextBlockDialog,
+                            onDeleteTextBlockClick = viewModel::requestDeleteTextBlockConfirmation,
+                            onMoveTextBlockUp = viewModel::moveTextBlockUp,
+                            onMoveTextBlockDown = viewModel::moveTextBlockDown,
+                            onDismissAddEditDialog = viewModel::dismissAddEditTextBlockDialog,
+                            onSaveTextBlock = viewModel::saveTextBlock,
+                            onDismissDeleteDialog = viewModel::dismissDeleteTextBlockConfirmation,
+                            onConfirmDeleteTextBlock = viewModel::confirmDeleteTextBlock,
+                            onUserMessageShown = viewModel::userMessageShown,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    } else if (uiState.isSettingsMenuVisible) {
+                        SettingsMenuScreen(
+                            uiState = uiState,
+                            onBackClick = viewModel::closeSettingsMenu,
+                            onOpenManageDatabaseClick = viewModel::openManageDatabaseDialog,
+                            onOpenDisplaySettingsClick = viewModel::openDisplaySettings,
+                            onOpenPdfSettingsClick = viewModel::openPdfSettings,
+                            onOpenTextBlocksClick = viewModel::openTextBlocksScreen,
                             onThemeModeSelected = viewModel::updateThemeMode,
                             onLanguageSelected = viewModel::updatePreferredLanguage,
                             onUserNameChanged = viewModel::updateUserName,
+                            onSignatureCaptured = viewModel::updateSignaturePath,
                             onAudioFeedbackChanged = viewModel::updateAudioFeedback,
-                            onOpenPdfSettingsClick = viewModel::openPdfSettings,
-                            onOpenDisplaySettingsClick = viewModel::openDisplaySettings,
                             onChooseExportFolderClick = {
                                 val alreadyConfirmed = AppStorageManager.hasValidConfirmedFolder(
                                     this@MainActivity,
@@ -437,23 +462,7 @@ class MainActivity : AppCompatActivity() {
                             },
                             onAddCategory = viewModel::addCategory,
                             onDeleteCategory = viewModel::deleteCategory,
-                            onUserMessageShown = viewModel::userMessageShown,
-                            modifier = Modifier.fillMaxSize(),
-                        )
-                    } else if (uiState.isTextBlocksVisible) {
-                        TextBlocksScreen(
-                            uiState = uiState,
-                            onBackClick = viewModel::closeTextBlocksScreen,
                             onOpenHelpClick = viewModel::openHelpScreen,
-                            onAddTextBlockClick = viewModel::openAddTextBlockDialog,
-                            onEditTextBlockClick = viewModel::openEditTextBlockDialog,
-                            onDeleteTextBlockClick = viewModel::requestDeleteTextBlockConfirmation,
-                            onMoveTextBlockUp = viewModel::moveTextBlockUp,
-                            onMoveTextBlockDown = viewModel::moveTextBlockDown,
-                            onDismissAddEditDialog = viewModel::dismissAddEditTextBlockDialog,
-                            onSaveTextBlock = viewModel::saveTextBlock,
-                            onDismissDeleteDialog = viewModel::dismissDeleteTextBlockConfirmation,
-                            onConfirmDeleteTextBlock = viewModel::confirmDeleteTextBlock,
                             onUserMessageShown = viewModel::userMessageShown,
                             modifier = Modifier.fillMaxSize(),
                         )
@@ -505,8 +514,8 @@ class MainActivity : AppCompatActivity() {
                             onResetSortToDefault = viewModel::resetSubmissionSortToDefault,
                             onBackClick = viewModel::closeSubmissionsOverview,
                             onOpenHelpClick = viewModel::openHelpScreen,
-                            onOpenSettingsClick = viewModel::openSettingsDialog,
-                            onDismissSettingsDialog = viewModel::dismissSettingsDialog,
+                            onOpenSettingsClick = viewModel::openSettingsMenu,
+                            onDismissSettingsDialog = viewModel::closeSettingsMenu,
                             onThemeModeSelected = viewModel::updateThemeMode,
                             onLanguageSelected = viewModel::updatePreferredLanguage,
                             onUserNameChanged = viewModel::updateUserName,
@@ -597,8 +606,8 @@ class MainActivity : AppCompatActivity() {
                             onUserMessageShown = viewModel::userMessageShown,
                             onBackClick = viewModel::closeChecklistsScreen,
                             onOpenHelpClick = viewModel::openHelpScreen,
-                            onOpenSettingsClick = viewModel::openSettingsDialog,
-                            onDismissSettingsDialog = viewModel::dismissSettingsDialog,
+                            onOpenSettingsClick = viewModel::openSettingsMenu,
+                            onDismissSettingsDialog = viewModel::closeSettingsMenu,
                             onSignatureCaptured = viewModel::updateSignaturePath,
                             onOpenPdfSettingsClick = viewModel::openPdfSettings,
                             onDismissPdfSettingsDialog = viewModel::closePdfSettings,
@@ -639,10 +648,10 @@ class MainActivity : AppCompatActivity() {
                             onOpenSubmissionsForMonthClick = viewModel::openSubmissionsOverviewForMonth,
                             onOpenTextBlocksClick = viewModel::openTextBlocksScreen,
                             onOpenLicenseClick = viewModel::openLicenseScreen,
-                            onOpenSettingsClick = viewModel::openSettingsDialog,
+                            onOpenSettingsClick = viewModel::openSettingsMenu,
                             onOpenDisplaySettingsClick = viewModel::openDisplaySettings,
                             onOpenHelpClick = viewModel::openHelpScreen,
-                            onDismissSettingsDialog = viewModel::dismissSettingsDialog,
+                            onDismissSettingsDialog = viewModel::closeSettingsMenu,
                             onSignatureCaptured = viewModel::updateSignaturePath,
                             onOpenPdfSettingsClick = viewModel::openPdfSettings,
                             onDismissPdfSettingsDialog = viewModel::closePdfSettings,
@@ -740,6 +749,74 @@ class MainActivity : AppCompatActivity() {
                     }
                 }
 
+                        if (uiState.isManageDatabaseDialogVisible) {
+                            ManageDatabaseDialog(
+                                onExportDbClick = {
+                                    lifecycleScope.launch(Dispatchers.IO) {
+                                        val success =
+                                            SqlExporter.exportDatabaseCopy(this@MainActivity)
+                                        withContext(Dispatchers.Main) {
+                                            val msg =
+                                                if (success) getString(R.string.msg_db_backup_saved) else "Failed to export database"
+                                            Toast.makeText(
+                                                this@MainActivity,
+                                                msg,
+                                                Toast.LENGTH_LONG,
+                                            ).show()
+                                        }
+                                    }
+                                },
+                                onImportDbClick = {
+                                    importDbLauncher.launch(arrayOf("*/*"))
+                                },
+                                onLoadDemoClick = {
+                                    lifecycleScope.launch(Dispatchers.IO) {
+                                        val success =
+                                            viewModel.loadDemoDatabase(this@MainActivity)
+                                        withContext(Dispatchers.Main) {
+                                            if (success) {
+                                                Toast.makeText(
+                                                    this@MainActivity,
+                                                    R.string.msg_demo_data_loaded,
+                                                    Toast.LENGTH_LONG,
+                                                ).show()
+                                                restartApp(this@MainActivity)
+                                            } else {
+                                                Toast.makeText(
+                                                    this@MainActivity,
+                                                    "Failed to load demo database",
+                                                    Toast.LENGTH_LONG,
+                                                ).show()
+                                            }
+                                        }
+                                    }
+                                },
+                                onResetDbClick = {
+                                    lifecycleScope.launch(Dispatchers.IO) {
+                                        val success = viewModel.resetDatabase(this@MainActivity)
+                                        withContext(Dispatchers.Main) {
+                                            if (success) {
+                                                Toast.makeText(
+                                                    this@MainActivity,
+                                                    R.string.msg_db_reset,
+                                                    Toast.LENGTH_LONG,
+                                                ).show()
+                                                restartApp(this@MainActivity)
+                                            } else {
+                                                Toast.makeText(
+                                                    this@MainActivity,
+                                                    "Failed to reset database",
+                                                    Toast.LENGTH_LONG,
+                                                ).show()
+                                            }
+                                        }
+                                    }
+                                },
+                                onClearCacheClick = { viewModel.clearAppCache(this@MainActivity) },
+                                onDismissRequest = viewModel::closeManageDatabaseDialog,
+                            )
+                        }
+
                         if (showExportFolderDialog &&
                             !isSplashVisible &&
                             uiState.userSettings.isLicenseAccepted &&
@@ -753,6 +830,57 @@ class MainActivity : AppCompatActivity() {
                                     showExportFolderDialog = false
                                     exportFolderDismissedThisSession = true
                                 },
+                            )
+                        }
+
+                        val activeCsvImportState = csvImportDialogState
+                        if (activeCsvImportState != null &&
+                            !showExportFolderDialog &&
+                            !isSplashVisible &&
+                            uiState.userSettings.isLicenseAccepted &&
+                            !uiState.isLicenseScreenVisible
+                        ) {
+                            CsvImportProgressDialog(
+                                state = activeCsvImportState,
+                                onOpenAppLogClick = {
+                                    viewModel.dismissCsvImportDialog()
+                                    showAppLogFromImport = true
+                                },
+                                onDismissRequest = viewModel::dismissCsvImportDialog,
+                            )
+                        }
+
+                        if (showAppLogFromImport &&
+                            !isSplashVisible &&
+                            uiState.userSettings.isLicenseAccepted &&
+                            !uiState.isLicenseScreenVisible
+                        ) {
+                            AppLogDialog(
+                                onDismissRequest = { showAppLogFromImport = false },
+                                onLogCleared = {
+                                    Toast.makeText(
+                                        this@MainActivity,
+                                        R.string.app_log_cleared_msg,
+                                        Toast.LENGTH_SHORT,
+                                    ).show()
+                                },
+                            )
+                        }
+
+                        if (uiState.isInspectorPromptDialogVisible &&
+                            !showExportFolderDialog &&
+                            activeCsvImportState == null &&
+                            !showAppLogFromImport &&
+                            !isSplashVisible &&
+                            uiState.userSettings.isLicenseAccepted &&
+                            !uiState.isLicenseScreenVisible
+                        ) {
+                            InspectorAndSignatureDialog(
+                                userName = uiState.userSettings.userName,
+                                signaturePath = uiState.userSettings.signaturePath,
+                                onUserNameChanged = viewModel::updateUserName,
+                                onSignatureCaptured = viewModel::updateSignaturePath,
+                                onDismissRequest = viewModel::dismissInspectorPromptDialog,
                             )
                         }
                     }
