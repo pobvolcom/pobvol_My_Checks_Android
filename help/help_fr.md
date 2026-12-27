@@ -222,14 +222,17 @@ Coordonnées GPS, Calcul et Autre liste.
   peuvent être modifiées manuellement à tout moment et ouvertes dans n'importe quelle application
   cartographique installée via **Ouvrir sur la carte**.
 
-- **Calcul** : Calcule automatiquement des résultats à partir d'autres champs de la même liste de
-  contrôle sans avoir à saisir de syntaxe de formule. Prend en charge les opérations numériques
-  (`A − B`, `A + B`, `A × B`, `A ÷ B` avec unité et décimales facultatives, p. ex. `Kilométrage
-  arrivée − Kilométrage départ` en `km`) ainsi que les différences de temps entre deux champs Date
-  ou Date et heure (p. ex. `Arrivée − Départ` au format `1,25 h (1 h 15 min)`, `1 h 15 min`, heures
-  décimales, minutes ou jours). Un calcul peut également référencer d'autres calculs (p. ex. vitesse
-  moyenne `Distance ÷ Durée`). L'option **Afficher dans les graphiques** détermine si le résultat
-  est présélectionné dans les graphiques statistiques.
+- **Calcul** : Calcule automatiquement des résultats en lecture seule à partir d'autres champs de
+  la même liste de contrôle sans avoir à saisir de syntaxe de formule. Prend en charge les
+  opérations numériques (`A − B`, `A + B`, `A × B`, `A ÷ B` avec unité et décimales facultatives,
+  p. ex. `Kilométrage arrivée − Kilométrage départ` en `km`), les différences de temps entre deux
+  champs Date ou Date et heure (p. ex. `Arrivée − Départ` au format `1,25 h (1 h 15 min)`,
+  `1 h 15 min`, heures décimales, minutes ou jours) ainsi que **Valeur d'une liste liée** (extrait
+  automatiquement n'importe quel champ du protocole choisi dans une question de type *Autre liste*
+  en lecture seule, p. ex. `Client → N° client` ou `Client → Tarif horaire`). Un calcul peut
+  également référencer d'autres calculs (p. ex. vitesse moyenne `Distance ÷ Durée` ou réutiliser une
+  valeur numérique extraite dans une autre formule). L'option **Afficher dans les graphiques**
+  détermine si le résultat est présélectionné dans les graphiques statistiques.
 
 - **Autre liste** : Relie une **liste source** (par exemple une liste dédiée aux données de
   référence telles que *Clients*, *Machines*, *Sites* ou *Appareils de mesure*) afin de pouvoir
@@ -237,10 +240,14 @@ Coordonnées GPS, Calcul et Autre liste.
   entrées proposées reprennent exactement la chaîne de résumé affichée dans l'aperçu des protocoles
   de la liste source (tous les champs configurés avec **Afficher dans l'aperçu des protocoles**).
   L'ordre respecte automatiquement le tri configuré dans la liste source (par défaut : date
-  décroissante, ou la question définie via **Trier l'aperçu des protocoles par cette question**). Le
-  texte choisi étant enregistré directement dans la réponse, les rapports d'inspection restent
-  fiables et historiquement intacts même si les données de référence sont modifiées ultérieurement,
-  et fonctionnent immédiatement dans l'aperçu, la recherche, les rapports PDF et les exports SQL.
+  décroissante, ou la question définie via **Trier l'aperçu des protocoles par cette question**). Si
+  la liste actuelle comporte d'autres champs modifiables portant le **même titre de question** que
+  dans la liste source (p. ex. `N° client`, `Adresse` ou `Téléphone`), ils sont préremplis
+  automatiquement lors de la sélection ; pour des champs de référence en lecture seule, utilisez une
+  question de type **Calcul** avec **Valeur d'une liste liée**. Les valeurs choisies étant
+  enregistrées directement dans le protocole, les rapports d'inspection restent fiables et
+  historiquement intacts même si les données de référence sont modifiées ultérieurement, et
+  fonctionnent immédiatement dans l'aperçu, la recherche, les rapports PDF et les exports SQL.
 
 **Ajouter un point de contrôle/question** : Appuyez sur le bouton **`+`** en bas à droite pour
 ouvrir « Ajouter une question ». Saisissez un titre et choisissez un type de réponse. Selon le type,
@@ -326,8 +333,10 @@ pour ouvrir ses journaux. Démarrez la saisie d'une inspection en appuyant sur l
   appuyez sur l'icône de liste à droite du champ de saisie (comme pour les blocs de texte) afin
   d'ouvrir un menu déroulant contenant les chaînes de résumé de tous les protocoles enregistrés dans
   la liste source associée (p. ex. tous vos clients). Appuyer sur une entrée remplace directement le
-  texte du champ par cette chaîne de résumé — ce qui évite toute saisie répétitive lors des
-  contrôles UVV ou périodiques, tout en vous permettant de modifier le texte manuellement si besoin.
+  texte du champ par cette chaîne de résumé, préremplit automatiquement les autres champs
+  modifiables portant le même titre (p. ex. `N° client`, `Téléphone`) et met à jour en temps réel
+  les champs **Calcul (Valeur d'une liste liée)** en lecture seule — ce qui évite toute saisie
+  répétitive tout en permettant de modifier les champs éditables manuellement si besoin.
 
 - **Balises NFC** : Pour les questions NFC, appuyez sur le bouton NFC et approchez une balise NFC de
   l'arrière de votre appareil pour la lire. Assurez-vous que le NFC est activé sur votre appareil.

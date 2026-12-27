@@ -30,8 +30,8 @@ android {
         applicationId = "com.pobvol.mychecks"
         minSdk = 24
         targetSdk = 37
-        versionCode = 65
-        versionName = "26.2712.1"
+        versionCode = 66
+        versionName = "26.2712.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

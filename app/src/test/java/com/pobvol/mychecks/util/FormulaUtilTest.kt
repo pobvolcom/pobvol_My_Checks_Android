@@ -159,4 +159,142 @@ class FormulaUtilTest {
         assertEquals("newA", parsed?.fieldAId)
         assertEquals("newB", parsed?.fieldBId)
     }
+
+    @Test
+    fun lookupFormulaResolvesLinkedChecklistFieldAndChainsIntoArithmetic() {
+        val qCustomer = ChecklistQuestionEntity(
+            id = "q-cust",
+            checklistid = "inspection",
+            title = "Kunde",
+            description = null,
+            type = OverviewSummaryUtil.OTHER_CHECKLIST_TYPE,
+            options = "customers",
+        )
+        val qKdnr = ChecklistQuestionEntity(
+            id = "q-kdnr",
+            checklistid = "inspection",
+            title = "Kundennummer",
+            description = null,
+            type = "formula",
+            options = FormulaUtil.serialize(
+                FormulaConfig(
+                    operation = FormulaOperation.LOOKUP,
+                    fieldAId = "q-cust",
+                    fieldBId = "src-kdnr",
+                )
+            ),
+        )
+        val qRate = ChecklistQuestionEntity(
+            id = "q-rate",
+            checklistid = "inspection",
+            title = "Stundensatz",
+            description = null,
+            type = "formula",
+            options = FormulaUtil.serialize(
+                FormulaConfig(
+                    operation = FormulaOperation.LOOKUP,
+                    fieldAId = "q-cust",
+                    fieldBId = "src-rate",
+                )
+            ),
+        )
+        val qHours = ChecklistQuestionEntity(
+            id = "q-hours",
+            checklistid = "inspection",
+            title = "Stunden",
+            description = null,
+            type = "number",
+            options = null,
+        )
+        val qTotal = ChecklistQuestionEntity(
+            id = "q-total",
+            checklistid = "inspection",
+            title = "Gesamt",
+            description = null,
+            type = "formula",
+            options = FormulaUtil.serialize(
+                FormulaConfig(
+                    operation = FormulaOperation.MUL,
+                    fieldAId = "q-hours",
+                    fieldBId = "q-rate",
+                    unit = "€",
+                    decimals = 2,
+                )
+            ),
+        )
+
+        val summaries = mapOf(
+            "customers" to listOf(
+                ProtocolSummaryItem(
+                    submissionId = "sub-1",
+                    summaryText = "A001 Import / Strasse 1",
+                    answersByQuestionId = mapOf(
+                        "src-kdnr" to "A001",
+                        "src-rate" to "85,50",
+                    ),
+                ),
+                ProtocolSummaryItem(
+                    submissionId = "sub-2",
+                    summaryText = "A001 Import / Strasse 1",
+                    answersByQuestionId = mapOf(
+                        "src-kdnr" to "A002",
+                        "src-rate" to "100,00",
+                    ),
+                ),
+            )
+        )
+
+        val resultsBySummary = FormulaUtil.evaluateAllFormulas(
+            questions = listOf(qCustomer, qKdnr, qRate, qHours, qTotal),
+            answerValues = mapOf(
+                "q-cust" to "A001 Import / Strasse 1",
+                "q-hours" to "2",
+            ),
+            preferredLang = "de",
+            otherChecklistSummariesBySourceId = summaries,
+        )
+        assertEquals("A001", resultsBySummary["q-kdnr"])
+        assertEquals("85,50", resultsBySummary["q-rate"])
+        assertEquals("171,00 €", resultsBySummary["q-total"])
+
+        // Disambiguates identical summary text via selectedProtocolIdsByQuestionId
+        val resultsById = FormulaUtil.evaluateAllFormulas(
+            questions = listOf(qCustomer, qKdnr, qRate, qHours, qTotal),
+            answerValues = mapOf(
+                "q-cust" to "A001 Import / Strasse 1",
+                "q-hours" to "2",
+            ),
+            preferredLang = "de",
+            otherChecklistSummariesBySourceId = summaries,
+            selectedProtocolIdsByQuestionId = mapOf("q-cust" to "sub-2"),
+        )
+        assertEquals("A002", resultsById["q-kdnr"])
+        assertEquals("200,00 €", resultsById["q-total"])
+
+        // Clearing customer clears the lookup result
+        val resultsCleared = FormulaUtil.evaluateAllFormulas(
+            questions = listOf(qCustomer, qKdnr),
+            answerValues = mapOf("q-cust" to ""),
+            preferredLang = "de",
+            otherChecklistSummariesBySourceId = summaries,
+            selectedProtocolIdsByQuestionId = mapOf("q-cust" to "sub-2"),
+        )
+        assertEquals("", resultsCleared["q-kdnr"])
+    }
+
+    @Test
+    fun remapQuestionIdsPreservesExternalLookupSourceFieldId() {
+        val raw = FormulaUtil.serialize(
+            FormulaConfig(
+                operation = FormulaOperation.LOOKUP,
+                fieldAId = "old-customer-q",
+                fieldBId = "external-kdnr-q",
+            )
+        )
+        val remapped = FormulaUtil.remapQuestionIds(raw, mapOf("old-customer-q" to "new-customer-q"))
+        val parsed = FormulaUtil.parse(remapped)
+        assertEquals(FormulaOperation.LOOKUP, parsed?.operation)
+        assertEquals("new-customer-q", parsed?.fieldAId)
+        assertEquals("external-kdnr-q", parsed?.fieldBId)
+    }
 }

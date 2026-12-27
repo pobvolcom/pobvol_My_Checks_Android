@@ -163,9 +163,14 @@
     <string name="formula_op_mul">Product (A × B)</string>
     <string name="formula_op_div">Quotient (A ÷ B)</string>
     <string name="formula_op_time_diff">Time difference (A − B)</string>
+    <string name="formula_op_lookup">Lookup from linked checklist</string>
     <string name="formula_field_a">Field A</string>
     <string name="formula_field_b">Field B</string>
+    <string name="formula_lookup_reference_field">Linked checklist field</string>
+    <string name="formula_lookup_source_field">Field from linked checklist</string>
     <string name="formula_no_compatible_fields">Please add compatible questions to this checklist first.</string>
+    <string name="formula_lookup_no_reference_fields">Please add a question of type \"Other checklist\" to this checklist first.</string>
+    <string name="formula_lookup_no_source_fields">The linked checklist has no fields yet.</string>
     <string name="formula_unit_optional">Unit (optional, e.g. km)</string>
     <string name="formula_decimals_label">Decimal places</string>
     <string name="formula_decimals_auto">Auto</string>

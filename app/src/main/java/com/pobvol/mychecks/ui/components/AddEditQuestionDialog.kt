@@ -64,6 +64,7 @@ fun AddEditQuestionDialog(
     onSave: (title: String, description: String, type: String, options: String, required: Boolean, sortno: Int, minValue: Double?, maxValue: Double?, pos: String?, displayInOverview: String, showInCharts: Boolean, sortInOverview: String) -> Unit,
     modifier: Modifier = Modifier,
     existingQuestions: List<ChecklistQuestionEntity> = emptyList(),
+    allQuestions: List<ChecklistQuestionEntity> = emptyList(),
     availableChecklists: List<ChecklistEntity> = emptyList(),
     currentChecklistId: String? = null,
 ) {
@@ -456,10 +457,13 @@ fun AddEditQuestionDialog(
                                 .filter { it.id != questionToEdit?.id }
                                 .filter { q ->
                                     val t = q.type.lowercase()
-                                    if (formulaOperation.isTimeOperation) {
-                                        t == "date_time" || t == "datetime" || t == "date"
-                                    } else {
-                                        t == "number" || t == "formula"
+                                    when {
+                                        formulaOperation.isLookupOperation ->
+                                            t == OverviewSummaryUtil.OTHER_CHECKLIST_TYPE
+                                        formulaOperation.isTimeOperation ->
+                                            t == "date_time" || t == "datetime" || t == "date"
+                                        else ->
+                                            t == "number" || t == "formula"
                                     }
                                 }
                                 .sortedBy { it.sortno }
@@ -473,6 +477,7 @@ fun AddEditQuestionDialog(
                         FormulaOperation.MUL to stringResource(R.string.formula_op_mul),
                         FormulaOperation.DIV to stringResource(R.string.formula_op_div),
                         FormulaOperation.TIME_DIFF to stringResource(R.string.formula_op_time_diff),
+                        FormulaOperation.LOOKUP to stringResource(R.string.formula_op_lookup),
                     )
                     val currentOpLabel = opOptions.find { it.first == formulaOperation }?.second
                         ?: stringResource(R.string.formula_op_sub)
@@ -513,7 +518,8 @@ fun AddEditQuestionDialog(
                                         },
                                         onClick = {
                                             val switchingKind =
-                                                op.isTimeOperation != formulaOperation.isTimeOperation
+                                                op.isTimeOperation != formulaOperation.isTimeOperation ||
+                                                        op.isLookupOperation != formulaOperation.isLookupOperation
                                             formulaOperation = op
                                             if (switchingKind) {
                                                 formulaFieldAId = ""
@@ -529,7 +535,13 @@ fun AddEditQuestionDialog(
 
                     if (compatibleQuestions.isEmpty()) {
                         Text(
-                            text = stringResource(R.string.formula_no_compatible_fields),
+                            text = stringResource(
+                                if (formulaOperation.isLookupOperation) {
+                                    R.string.formula_lookup_no_reference_fields
+                                } else {
+                                    R.string.formula_no_compatible_fields
+                                }
+                            ),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.error,
                         )
@@ -539,7 +551,13 @@ fun AddEditQuestionDialog(
                         val selectedA = compatibleQuestions.find { it.id == formulaFieldAId }
                         Column(modifier = Modifier.fillMaxWidth()) {
                             EditableFieldHeaderLabel(
-                                text = stringResource(R.string.formula_field_a),
+                                text = stringResource(
+                                    if (formulaOperation.isLookupOperation) {
+                                        R.string.formula_lookup_reference_field
+                                    } else {
+                                        R.string.formula_field_a
+                                    }
+                                ),
                             )
                             ExposedDropdownMenuBox(
                                 expanded = fieldAExpanded,
@@ -576,7 +594,14 @@ fun AddEditQuestionDialog(
                                                 )
                                             },
                                             onClick = {
+                                                val previousLinkedId = selectedA?.options?.trim()
+                                                val newLinkedId = q.options?.trim()
                                                 formulaFieldAId = q.id
+                                                if (formulaOperation.isLookupOperation &&
+                                                    previousLinkedId != newLinkedId
+                                                ) {
+                                                    formulaFieldBId = ""
+                                                }
                                                 fieldAExpanded = false
                                             },
                                         )
@@ -586,51 +611,92 @@ fun AddEditQuestionDialog(
                         }
 
                         // Field B dropdown
-                        var fieldBExpanded by remember { mutableStateOf(false) }
-                        val selectedB = compatibleQuestions.find { it.id == formulaFieldBId }
-                        Column(modifier = Modifier.fillMaxWidth()) {
-                            EditableFieldHeaderLabel(
-                                text = stringResource(R.string.formula_field_b),
+                        val linkedChecklistId = if (formulaOperation.isLookupOperation) {
+                            selectedA?.options?.trim().orEmpty()
+                        } else {
+                            ""
+                        }
+                        val fieldBOptions = remember(
+                            formulaOperation,
+                            compatibleQuestions,
+                            allQuestions,
+                            linkedChecklistId,
+                        ) {
+                            if (formulaOperation.isLookupOperation) {
+                                if (linkedChecklistId.isEmpty()) {
+                                    emptyList()
+                                } else {
+                                    allQuestions
+                                        .filter { q ->
+                                            q.checklistid == linkedChecklistId &&
+                                                    !q.type.equals("header", ignoreCase = true)
+                                        }
+                                        .sortedWith(compareBy<ChecklistQuestionEntity> { it.sortno }.thenBy { it.id })
+                                }
+                            } else {
+                                compatibleQuestions
+                            }
+                        }
+
+                        if (formulaOperation.isLookupOperation && selectedA != null && fieldBOptions.isEmpty()) {
+                            Text(
+                                text = stringResource(R.string.formula_lookup_no_source_fields),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.error,
                             )
-                            ExposedDropdownMenuBox(
-                                expanded = fieldBExpanded,
-                                onExpandedChange = { fieldBExpanded = !fieldBExpanded },
-                                modifier = Modifier.fillMaxWidth(),
-                            ) {
-                                EditableOutlinedTextField(
-                                    value = selectedB?.let { "#${it.sortno} ${it.title}" } ?: "",
-                                    onValueChange = {},
-                                    readOnly = true,
-                                    singleLine = true,
-                                    trailingIcon = {
-                                        EditableFieldDropdownTrailingIcon(
-                                            expanded = fieldBExpanded
-                                        )
-                                    },
-                                    modifier = Modifier
-                                        .menuAnchor(
-                                            ExposedDropdownMenuAnchorType.PrimaryNotEditable,
-                                            true
-                                        )
-                                        .fillMaxWidth(),
+                        } else if (!formulaOperation.isLookupOperation || selectedA != null) {
+                            var fieldBExpanded by remember { mutableStateOf(false) }
+                            val selectedB = fieldBOptions.find { it.id == formulaFieldBId }
+                            Column(modifier = Modifier.fillMaxWidth()) {
+                                EditableFieldHeaderLabel(
+                                    text = stringResource(
+                                        if (formulaOperation.isLookupOperation) {
+                                            R.string.formula_lookup_source_field
+                                        } else {
+                                            R.string.formula_field_b
+                                        }
+                                    ),
                                 )
-                                ExposedDropdownMenu(
+                                ExposedDropdownMenuBox(
                                     expanded = fieldBExpanded,
-                                    onDismissRequest = { fieldBExpanded = false },
+                                    onExpandedChange = { fieldBExpanded = !fieldBExpanded },
+                                    modifier = Modifier.fillMaxWidth(),
                                 ) {
-                                    compatibleQuestions.forEach { q ->
-                                        DropdownMenuItem(
-                                            text = {
-                                                Text(
-                                                    text = "#${q.sortno} ${q.title}",
-                                                    fontWeight = if (q.id == formulaFieldBId) FontWeight.Bold else FontWeight.Normal,
-                                                )
-                                            },
-                                            onClick = {
-                                                formulaFieldBId = q.id
-                                                fieldBExpanded = false
-                                            },
-                                        )
+                                    EditableOutlinedTextField(
+                                        value = selectedB?.let { "#${it.sortno} ${it.title}" } ?: "",
+                                        onValueChange = {},
+                                        readOnly = true,
+                                        singleLine = true,
+                                        trailingIcon = {
+                                            EditableFieldDropdownTrailingIcon(
+                                                expanded = fieldBExpanded
+                                            )
+                                        },
+                                        modifier = Modifier
+                                            .menuAnchor(
+                                                ExposedDropdownMenuAnchorType.PrimaryNotEditable,
+                                                true
+                                            )
+                                            .fillMaxWidth(),
+                                    )
+                                    ExposedDropdownMenu(
+                                        expanded = fieldBExpanded,
+                                        onDismissRequest = { fieldBExpanded = false },
+                                    ) {
+                                        fieldBOptions.forEach { q ->
+                                            DropdownMenuItem(
+                                                text = {
+                                                    Text(
+                                                        text = "#${q.sortno} ${q.title}",
+                                                        fontWeight = if (q.id == formulaFieldBId) FontWeight.Bold else FontWeight.Normal,
+                                                    )
+                                                },
+                                                onClick = {
+                                                    formulaFieldBId = q.id
+                                                    fieldBExpanded = false
+                                                },
+                                            )
+                                        }
                                     }
                                 }
                             }
@@ -697,7 +763,7 @@ fun AddEditQuestionDialog(
                                 }
                             }
                         }
-                    } else {
+                    } else if (!formulaOperation.isLookupOperation) {
                         Column(modifier = Modifier.fillMaxWidth()) {
                             EditableFieldHeaderLabel(
                                 text = stringResource(R.string.formula_unit_optional),

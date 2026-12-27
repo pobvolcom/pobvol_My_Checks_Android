@@ -4,6 +4,27 @@ All notable changes to **pobvol My Checks** are documented in this file.
 
 ## [Unreleased]
 
+## [26.2712.2] - 2026-12-27
+
+### Added
+
+- **Lookup from linked checklist (`FormulaOperation.LOOKUP`)**: added a new calculation mode for
+  `formula` questions (`FormulaUtil`, `AddEditQuestionDialog`, `ChecklistQuestionsScreen`,
+  `FillChecklistScreen`, `SubmissionDetailScreen`, localized in `EN`, `DE`, `ES`, `FR`):
+  - Select a question of type **Other checklist** (e.g., `Kunde`) and any field from its linked
+    source checklist (e.g., `KDNR`, `Adresse`, `Stundensatz`) to display that value automatically as
+    a read-only calculated field (`Kunde → KDNR`).
+  - Automatically updates or clears when the linked selection changes, supports chaining numeric
+    lookup results into arithmetic formulas, and preserves the external source field reference when
+    copying checklists.
+- **Automatic sibling prefill for *Other checklist* selections (`OverviewSummaryUtil`)**: selecting
+  a protocol in an *Other checklist* field now automatically fills other editable questions in the
+  current checklist that share an identical question title (case-insensitive, including fields not
+  shown in the source overview) in both `FillChecklistScreen` and `SubmissionDetailScreen`, updating
+  or clearing stale auto-filled values on re-selection while preserving manually entered text.
+- Added unit tests for sibling auto-fill (`OverviewSummaryUtilTest`) and `LOOKUP` formulas
+  (`FormulaUtilTest`).
+
 ## [26.2712.1] - 2026-12-27
 
 ### Added

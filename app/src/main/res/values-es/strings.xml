@@ -163,9 +163,14 @@
     <string name="formula_op_mul">Producto (A × B)</string>
     <string name="formula_op_div">Cociente (A ÷ B)</string>
     <string name="formula_op_time_diff">Diferencia de tiempo (A − B)</string>
+    <string name="formula_op_lookup">Valor de lista vinculada</string>
     <string name="formula_field_a">Campo A</string>
     <string name="formula_field_b">Campo B</string>
+    <string name="formula_lookup_reference_field">Campo vinculado</string>
+    <string name="formula_lookup_source_field">Campo de la lista vinculada</string>
     <string name="formula_no_compatible_fields">Por favor, añada primero preguntas compatibles a esta lista.</string>
+    <string name="formula_lookup_no_reference_fields">Por favor, añada primero una pregunta del tipo «Otra lista» a esta lista.</string>
+    <string name="formula_lookup_no_source_fields">La lista vinculada aún no tiene campos.</string>
     <string name="formula_unit_optional">Unidad (opcional, p. ej. km)</string>
     <string name="formula_decimals_label">Decimales</string>
     <string name="formula_decimals_auto">Automático</string>

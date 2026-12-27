@@ -74,6 +74,7 @@ import com.pobvol.mychecks.ui.theme.darkGoldDialogBorder
 import com.pobvol.mychecks.util.DateUtil
 import com.pobvol.mychecks.util.FormulaUtil
 import com.pobvol.mychecks.util.OverviewSummaryUtil
+import com.pobvol.mychecks.util.ProtocolSummaryItem
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -177,40 +178,9 @@ fun SubmissionDetailScreen(
         }
     }
 
-    val nonFormulaQuestionIds = remember(uiState.questionsForSelectedChecklist) {
-        uiState.questionsForSelectedChecklist
-            .filterNot { it.type.equals("formula", ignoreCase = true) }
-            .map { it.id }
+    val selectedOtherChecklistProtocolIds = remember(submission.id) {
+        mutableStateMapOf<String, String>()
     }
-    val formulaInputsSnapshot =
-        nonFormulaQuestionIds.map { id -> id to (answersMap[id]?.value ?: "") }
-    LaunchedEffect(
-        uiState.questionsForSelectedChecklist,
-        uiState.userSettings.preferredLanguage,
-        formulaInputsSnapshot,
-    ) {
-        if (uiState.questionsForSelectedChecklist.any {
-                it.type.equals(
-                    "formula",
-                    ignoreCase = true
-                )
-            }) {
-            val evaluated = FormulaUtil.evaluateAllFormulas(
-                questions = uiState.questionsForSelectedChecklist,
-                answerValues = answersMap.mapValues { it.value.value },
-                preferredLang = uiState.userSettings.preferredLanguage,
-            )
-            evaluated.forEach { (qId, computedValue) ->
-                val current = answersMap[qId] ?: AnswerInput()
-                if (current.value != computedValue) {
-                    answersMap[qId] = current.copy(value = computedValue)
-                }
-            }
-        }
-    }
-
-    var activeNfcQuestionId by remember { mutableStateOf<String?>(null) }
-    var isSubmitting by remember(submission.id) { mutableStateOf(false) }
 
     val otherChecklistSummariesBySourceId = remember(
         uiState.questionsForSelectedChecklist,
@@ -236,6 +206,46 @@ fun SubmissionDetailScreen(
                 )
             }
     }
+
+    val nonFormulaQuestionIds = remember(uiState.questionsForSelectedChecklist) {
+        uiState.questionsForSelectedChecklist
+            .filterNot { it.type.equals("formula", ignoreCase = true) }
+            .map { it.id }
+    }
+    val formulaInputsSnapshot =
+        nonFormulaQuestionIds.map { id -> id to (answersMap[id]?.value ?: "") }
+    val selectedProtocolIdsSnapshot = selectedOtherChecklistProtocolIds.toMap()
+    LaunchedEffect(
+        uiState.questionsForSelectedChecklist,
+        uiState.userSettings.preferredLanguage,
+        formulaInputsSnapshot,
+        otherChecklistSummariesBySourceId,
+        selectedProtocolIdsSnapshot,
+    ) {
+        if (uiState.questionsForSelectedChecklist.any {
+                it.type.equals(
+                    "formula",
+                    ignoreCase = true
+                )
+            }) {
+            val evaluated = FormulaUtil.evaluateAllFormulas(
+                questions = uiState.questionsForSelectedChecklist,
+                answerValues = answersMap.mapValues { it.value.value },
+                preferredLang = uiState.userSettings.preferredLanguage,
+                otherChecklistSummariesBySourceId = otherChecklistSummariesBySourceId,
+                selectedProtocolIdsByQuestionId = selectedProtocolIdsSnapshot,
+            )
+            evaluated.forEach { (qId, computedValue) ->
+                val current = answersMap[qId] ?: AnswerInput()
+                if (current.value != computedValue) {
+                    answersMap[qId] = current.copy(value = computedValue)
+                }
+            }
+        }
+    }
+
+    var activeNfcQuestionId by remember { mutableStateOf<String?>(null) }
+    var isSubmitting by remember(submission.id) { mutableStateOf(false) }
 
     val handleSave: () -> Unit = {
         if (!isSubmitting) {
@@ -747,6 +757,28 @@ fun SubmissionDetailScreen(
                         } else {
                             emptyList()
                         }
+                        val onOtherChecklistProtocolSelectedForQ = remember(
+                            question.id,
+                            otherSummariesForQ,
+                            uiState.questionsForSelectedChecklist,
+                        ) {
+                            { selectedProtocol: ProtocolSummaryItem ->
+                                selectedOtherChecklistProtocolIds[question.id] =
+                                    selectedProtocol.submissionId
+                                val siblingUpdates = OverviewSummaryUtil.resolveMatchingSiblingAnswers(
+                                    triggerQuestionId = question.id,
+                                    selectedProtocol = selectedProtocol,
+                                    allSourceProtocols = otherSummariesForQ,
+                                    targetQuestions = uiState.questionsForSelectedChecklist,
+                                    currentAnswersByQuestionId = answersMap.mapValues { it.value.value },
+                                    maxTextLength = MAX_TEXT_INPUT_LENGTH,
+                                )
+                                siblingUpdates.forEach { (targetQuestionId, newValue) ->
+                                    val current = answersMap[targetQuestionId] ?: AnswerInput()
+                                    answersMap[targetQuestionId] = current.copy(value = newValue)
+                                }
+                            }
+                        }
 
                         AnswerQuestionItem(
                             question = question,
@@ -764,6 +796,7 @@ fun SubmissionDetailScreen(
                             onActivateNfcScan = onActivateNfcScanForQ,
                             textBlocks = uiState.textBlocks,
                             otherChecklistSummaries = otherSummariesForQ,
+                            onOtherChecklistProtocolSelected = onOtherChecklistProtocolSelectedForQ,
                             currentPictureSize = answersMap[question.id]?.pictureSize ?: "medium",
                             onPictureSizeChanged = onPictureSizeChangedForQ,
                             preferredLang = uiState.userSettings.preferredLanguage,

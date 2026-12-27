@@ -19,10 +19,14 @@ enum class FormulaOperation(val code: String) {
     ADD("ADD"),
     MUL("MUL"),
     DIV("DIV"),
-    TIME_DIFF("TIME_DIFF");
+    TIME_DIFF("TIME_DIFF"),
+    LOOKUP("LOOKUP");
 
     val isTimeOperation: Boolean
         get() = this == TIME_DIFF
+
+    val isLookupOperation: Boolean
+        get() = this == LOOKUP
 
     companion object {
         fun fromCode(code: String?): FormulaOperation {
@@ -110,15 +114,28 @@ object FormulaUtil {
         return serialize(mapped)
     }
 
+    private const val LOOKUP_SUMMARY_MAX_LENGTH = 500
+
     fun evaluateAllFormulas(
         questions: List<ChecklistQuestionEntity>,
         answerValues: Map<String, String>,
         preferredLang: String,
+        otherChecklistSummariesBySourceId: Map<String, List<ProtocolSummaryItem>> = emptyMap(),
+        selectedProtocolIdsByQuestionId: Map<String, String> = emptyMap(),
     ): Map<String, String> {
         val questionById = questions.associateBy { it.id }
         val formattedResults = mutableMapOf<String, String>()
         val numericResults = mutableMapOf<String, Double?>()
         val visiting = mutableSetOf<String>()
+
+        fun resolveLookup(config: FormulaConfig): String =
+            resolveLookupValue(
+                config = config,
+                questionById = questionById,
+                answerValues = answerValues,
+                otherChecklistSummariesBySourceId = otherChecklistSummariesBySourceId,
+                selectedProtocolIdsByQuestionId = selectedProtocolIdsByQuestionId,
+            )
 
         fun resolveNumeric(questionId: String): Double? {
             val q = questionById[questionId] ?: return null
@@ -131,13 +148,17 @@ object FormulaUtil {
                 }
                 val config = parse(q.options)
                 val computed = if (config != null) {
-                    evaluateConfigNumeric(
-                        config,
-                        questionById,
-                        answerValues,
-                        preferredLang,
-                        ::resolveNumeric
-                    )
+                    if (config.operation.isLookupOperation) {
+                        extractNumericValue(resolveLookup(config))
+                    } else {
+                        evaluateConfigNumeric(
+                            config,
+                            questionById,
+                            answerValues,
+                            preferredLang,
+                            ::resolveNumeric
+                        )
+                    }
                 } else {
                     null
                 }
@@ -155,7 +176,11 @@ object FormulaUtil {
                 return@forEach
             }
 
-            if (config.operation.isTimeOperation) {
+            if (config.operation.isLookupOperation) {
+                val lookupText = resolveLookup(config)
+                formattedResults[q.id] = lookupText
+                numericResults[q.id] = extractNumericValue(lookupText)
+            } else if (config.operation.isTimeOperation) {
                 val diffMinutes = computeTimeDiffMinutes(
                     valueA = answerValues[config.fieldAId],
                     valueB = answerValues[config.fieldBId],
@@ -194,6 +219,44 @@ object FormulaUtil {
         return formattedResults
     }
 
+    private fun resolveLookupValue(
+        config: FormulaConfig,
+        questionById: Map<String, ChecklistQuestionEntity>,
+        answerValues: Map<String, String>,
+        otherChecklistSummariesBySourceId: Map<String, List<ProtocolSummaryItem>>,
+        selectedProtocolIdsByQuestionId: Map<String, String>,
+    ): String {
+        val refQuestion = questionById[config.fieldAId] ?: return ""
+        if (!refQuestion.type.equals(OverviewSummaryUtil.OTHER_CHECKLIST_TYPE, ignoreCase = true)) {
+            return ""
+        }
+        val sourceChecklistId = refQuestion.options?.trim().orEmpty()
+        if (sourceChecklistId.isEmpty()) return ""
+
+        val selectedAnswer = answerValues[config.fieldAId]?.trim().orEmpty()
+        if (selectedAnswer.isEmpty()) return ""
+
+        val protocols = otherChecklistSummariesBySourceId[sourceChecklistId].orEmpty()
+        if (protocols.isEmpty()) return ""
+
+        fun matchesAnswer(protocol: ProtocolSummaryItem): Boolean {
+            val fullSummary = protocol.summaryText.trim()
+            if (fullSummary.equals(selectedAnswer, ignoreCase = true)) return true
+            val truncatedSummary = protocol.summaryText.take(LOOKUP_SUMMARY_MAX_LENGTH).trim()
+            return truncatedSummary.equals(selectedAnswer, ignoreCase = true)
+        }
+
+        val preferredSubmissionId = selectedProtocolIdsByQuestionId[config.fieldAId]
+        val matchedProtocol = if (!preferredSubmissionId.isNullOrBlank()) {
+            protocols.firstOrNull { it.submissionId == preferredSubmissionId && matchesAnswer(it) }
+                ?: protocols.firstOrNull(::matchesAnswer)
+        } else {
+            protocols.firstOrNull(::matchesAnswer)
+        }
+
+        return matchedProtocol?.answersByQuestionId?.get(config.fieldBId).orEmpty()
+    }
+
     private fun evaluateConfigNumeric(
         config: FormulaConfig,
         questionById: Map<String, ChecklistQuestionEntity>,
@@ -225,7 +288,8 @@ object FormulaUtil {
             FormulaOperation.ADD -> a + b
             FormulaOperation.MUL -> a * b
             FormulaOperation.DIV -> if (b == 0.0) null else a / b
-            FormulaOperation.TIME_DIFF -> null
+            FormulaOperation.TIME_DIFF,
+            FormulaOperation.LOOKUP -> null
         }
     }
 

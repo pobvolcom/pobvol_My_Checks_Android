@@ -163,9 +163,14 @@
     <string name="formula_op_mul">Produkt (A × B)</string>
     <string name="formula_op_div">Quotient (A ÷ B)</string>
     <string name="formula_op_time_diff">Zeitdifferenz (A − B)</string>
+    <string name="formula_op_lookup">Wert aus verknüpfter Checkliste</string>
     <string name="formula_field_a">Feld A</string>
     <string name="formula_field_b">Feld B</string>
+    <string name="formula_lookup_reference_field">Verknüpftes Feld</string>
+    <string name="formula_lookup_source_field">Feld aus verknüpfter Checkliste</string>
     <string name="formula_no_compatible_fields">Bitte legen Sie zuerst passende Fragen in dieser Checkliste an.</string>
+    <string name="formula_lookup_no_reference_fields">Bitte legen Sie zuerst eine Frage vom Typ „Andere Checkliste“ in dieser Checkliste an.</string>
+    <string name="formula_lookup_no_source_fields">Die verknüpfte Checkliste enthält noch keine Felder.</string>
     <string name="formula_unit_optional">Einheit (optional, z. B. km)</string>
     <string name="formula_decimals_label">Nachkommastellen</string>
     <string name="formula_decimals_auto">Automatisch</string>

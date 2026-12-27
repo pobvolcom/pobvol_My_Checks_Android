@@ -209,13 +209,16 @@ and Other checklist.
   (without Google Play Services) in `latitude, longitude` format. Coordinates can be edited manually
   at any time and opened in any installed map app via **Open in Map**.
 
-- **Calculation**: Automatically calculates results from other fields in the same checklist without
-  having to type formula syntax. Supports numeric operations (`A − B`, `A + B`, `A × B`, `A ÷ B`
-  with optional unit and decimal places, e.g., `Destination Odometer − Start Odometer` in `km`) as
-  well as time differences between two Date or Date & Time fields (e.g., `Arrival − Departure` as
-  `1.25 h (1 h 15 min)`, `1 h 15 min`, decimal hours, minutes, or days). Calculations can also
-  reference other calculations (e.g., average speed `Distance ÷ Drive Time`). Use **Show in charts**
-  to control whether the calculated value is selected by default on the charts screen.
+- **Calculation**: Automatically calculates read-only results from other fields in the same
+  checklist without having to type formula syntax. Supports numeric operations (`A − B`, `A + B`,
+  `A × B`, `A ÷ B` with optional unit and decimal places, e.g., `Destination Odometer − Start
+  Odometer` in `km`), time differences between two Date or Date & Time fields (e.g., `Arrival −
+  Departure` as `1.25 h (1 h 15 min)`, `1 h 15 min`, decimal hours, minutes, or days), and **Lookup
+  from linked checklist** (automatically pulls any field from the protocol chosen in an *Other
+  checklist* field as a read-only value, e.g., `Customer → Customer No.` or `Customer → Hourly
+  Rate`). Calculations can also reference other calculations (e.g., average speed `Distance ÷ Drive
+  Time` or using a looked-up numeric rate in another formula). Use **Show in charts** to control
+  whether the calculated value is selected by default on the charts screen.
 
 - **Other checklist**: Links a **source checklist** (for example, a dedicated *Customers*,
   *Machines*, *Locations*, or *Test Equipment* master-data checklist) so you can pick any of its
@@ -223,9 +226,13 @@ and Other checklist.
   concatenated summary string shown in the source checklist's log overview (all fields configured
   with **Display in submission overview**). The list automatically follows the source checklist's
   configured sort order (default: date descending, or the question configured via **Sort submission
-  overview by this question**). Because the selected summary text is copied directly into the
-  answer, your inspection logs remain audit-safe even if the master-data entry is later changed or
-  deleted, and the value works seamlessly in log overviews, search, PDF reports, and SQL exports.
+  overview by this question**). If the current checklist contains other editable fields with the
+  **same question title** as in the source checklist (e.g., `Customer No.`, `Address`, or `Phone`),
+  they are prefilled automatically upon selection; for read-only master-data fields, use a
+  **Calculation** question with **Lookup from linked checklist** instead. Because the selected
+  values are stored directly in the log, completed inspections remain audit-safe even if master data
+  is later changed or deleted, and work seamlessly in log overviews, search, PDF reports, and SQL
+  exports.
 
 **Add Checkpoint/Question**: Simply tap the **`+`** button in the lower right corner. The "Add
 Checkpoint/Question" dialog opens. Enter a name for your new checkpoint/question in the Title field
@@ -308,8 +315,10 @@ corner. The "Fill Out Checklist" form opens.
   icon on the right side of the input field (similar to Text Blocks) to open a dropdown menu listing
   the overview summary strings of all logs recorded in the linked source checklist (e.g., all
   entries from your *Customers* checklist). Tapping an entry replaces the field text with that
-  summary string — saving repetitive typing during UVV or recurring inspections while still letting
-  you adjust the text manually if needed.
+  summary string, automatically prefills editable sibling fields with matching titles (e.g.,
+  `Customer No.`, `Phone`), and updates any **Calculation (Lookup from linked checklist)** fields in
+  real time as read-only values — saving repetitive typing during recurring inspections while still
+  letting you adjust editable fields manually if needed.
 
 - **NFC Tags**: For NFC questions, tap the NFC button and hold an NFC tag against the back of your
   device to scan it. Once scanned, the data is inserted into the answer field. Please ensure NFC is

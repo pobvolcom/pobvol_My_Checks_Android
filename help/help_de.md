@@ -230,14 +230,17 @@ GPS-Koordinaten, Berechnung und Andere Checkliste.
   manuell angepasst und über **Auf Karte öffnen** in einer installierten Karten-App angezeigt
   werden.
 
-- **Berechnung**: Berechnet automatisch Ergebnisse aus anderen Feldern derselben Checkliste – ohne
-  Formelsyntax eingeben zu müssen. Unterstützt werden numerische Operationen (`A − B`, `A + B`,
-  `A × B`, `A ÷ B` mit optionaler Einheit und Nachkommastellen, z. B. `Kilometerstand Zielort −
-  Kilometerstand Startort` in `km`) sowie Zeitdifferenzen zwischen zwei Datums- oder
-  Datum-&-Uhrzeit-Feldern (z. B. `Ankunft − Abfahrt` als `1,25 Std (1 Std 15 Min)`, `1 Std 15 Min`,
-  Dezimalstunden, Minuten oder Tage). Berechnungen können auch auf andere Berechnungen zugreifen (z.
-  B. Durchschnittsgeschwindigkeit `Strecke ÷ Fahrzeit`). Über **In Diagrammen anzeigen** legen
-  Sie fest, ob das Ergebnis standardmäßig in den Statistik-Diagrammen erscheint.
+- **Berechnung**: Berechnet automatisch schreibgeschützte Ergebnisse aus anderen Feldern derselben
+  Checkliste – ohne Formelsyntax eingeben zu müssen. Unterstützt werden numerische Operationen
+  (`A − B`, `A + B`, `A × B`, `A ÷ B` mit optionaler Einheit und Nachkommastellen, z. B.
+  `Kilometerstand Zielort − Kilometerstand Startort` in `km`), Zeitdifferenzen zwischen zwei Datums-
+  oder Datum-&-Uhrzeit-Feldern (z. B. `Ankunft − Abfahrt` als `1,25 Std (1 Std 15 Min)`,
+  `1 Std 15 Min`, Dezimalstunden, Minuten oder Tage) sowie **Wert aus verknüpfter Checkliste**
+  (liest ein beliebiges Feld aus dem gewählten Protokoll einer Frage vom Typ *Andere Checkliste*
+  schreibgeschützt aus, z. B. `Kunde → KDNR` oder `Kunde → Stundensatz`). Berechnungen können auch
+  auf andere Berechnungen zugreifen (z. B. Durchschnittsgeschwindigkeit `Strecke ÷ Fahrzeit` oder
+  Weiterrechnen mit einem ausgelesenen Zahlenwert). Über **In Diagrammen anzeigen** legen Sie fest,
+  ob das Ergebnis standardmäßig in den Statistik-Diagrammen erscheint.
 
 - **Andere Checkliste**: Verknüpft eine **Quell-Checkliste** (z. B. eine eigene Stammdaten-Checkliste
   wie *Kunde*, *Maschinen*, *Standorte* oder *Prüfmittel*), sodass bereits erfasste Protokolle
@@ -245,10 +248,13 @@ GPS-Koordinaten, Berechnung und Andere Checkliste.
   exakt der zusammengesetzte Übersichts-String jedes Protokolls aus der Quell-Checkliste (alle
   Fragen mit aktivierter Option **In Protokollübersicht anzeigen**). Die Reihenfolge im Auswahlmenü
   richtet sich automatisch nach der Sortierung der Quell-Checkliste (Standard: Datum absteigend oder
-  die über **In Protokollübersicht sortieren** festgelegte Frage). Da der gewählte Text direkt als
-  Antwort gespeichert wird, bleiben abgeschlossene Prüfprotokolle auch bei späteren Änderungen an
-  den Stammdaten revisionssicher und funktionieren nahtlos in Protokollübersicht, Suche, PDF-Bericht
-  und SQL-Export.
+  die über **In Protokollübersicht sortieren** festgelegte Frage). Enthält die aktuelle Checkliste
+  weitere bearbeitbare Felder mit **demselben Fragentitel** wie in der Quell-Checkliste (z. B.
+  `KDNR`, `Adresse` oder `Telefon`), werden diese beim Auswählen automatisch vorbelegt; für
+  schreibgeschützte Stammdatenfelder steht alternativ die Berechnungsart **Wert aus verknüpfter
+  Checkliste** zur Verfügung. Da die gewählten Werte direkt im Protokoll gespeichert werden, bleiben
+  abgeschlossene Prüfprotokolle auch bei späteren Änderungen an den Stammdaten revisionssicher und
+  funktionieren nahtlos in Protokollübersicht, Suche, PDF-Bericht und SQL-Export.
 
 **Checkpunkt/Frage hinzufügen**: Klicken Sie einfach auf den **`+`** Button in der unteren rechten
 Ecke. Es öffnet sich der Dialog "Checkpunkt/Frage hinzufügen". Tragen Sie im Feld Titel einen Namen
@@ -349,8 +355,10 @@ Es öffnet sich das Formular "Checkliste ausfüllen".
   ein Auswahlmenü mit den 2-zeiligen Übersichts-Strings aller Protokolle der verknüpften
   Quell-Checkliste (z. B. alle Einträge Ihrer Checkliste *Kunde*). Mit einem Tipp auf den
   gewünschten Eintrag wird der Text direkt übernommen (und ersetzt eine eventuell vorherige Auswahl)
-  – das spart viel Tipparbeit bei wiederkehrenden Prüfungen (z. B. UVV), und bei Bedarf lässt sich
-  der übernommene Text im Feld noch manuell anpassen.
+  – gleichnamige bearbeitbare Felder derselben Checkliste (z. B. `KDNR`, `Telefon`) werden dabei
+  automatisch mit ausgefüllt und passende **Berechnung (Wert aus verknüpfter Checkliste)**-Felder
+  aktualisieren sich schreibgeschützt in Echtzeit. Das spart viel Tipparbeit bei wiederkehrenden
+  Prüfungen (z. B. UVV), und bei Bedarf lassen sich bearbeitbare Felder noch manuell anpassen.
 
 - **NFC Tags**: Für NFC-Fragen Klicken Sie auf den NFC-Button und halten einen NFC-Tag an die
   Rückseite Ihres Geräts, damit dieser gescannt werden kann. Wenn alles geklappt hat, wurden die

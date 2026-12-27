@@ -218,14 +218,17 @@ NFC, Código QR, Coordenadas GPS, Cálculo y Otra lista.
   pueden editar manualmente en cualquier momento y abrirse en cualquier aplicación de mapas
   instalada mediante **Abrir en el mapa**.
 
-- **Cálculo**: Calcula automáticamente resultados a partir de otros campos de la misma lista de
-  control sin tener que escribir sintaxis de fórmulas. Admite operaciones numéricas (`A − B`,
-  `A + B`, `A × B`, `A ÷ B` con unidad y decimales opcionales, p. ej., `Kilometraje destino −
-  Kilometraje origen` en `km`) así como diferencias de tiempo entre dos campos de Fecha o Fecha y
+- **Cálculo**: Calcula automáticamente resultados de solo lectura a partir de otros campos de la
+  misma lista de control sin tener que escribir sintaxis de fórmulas. Admite operaciones numéricas
+  (`A − B`, `A + B`, `A × B`, `A ÷ B` con unidad y decimales opcionales, p. ej., `Kilometraje
+  destino − Kilometraje origen` en `km`), diferencias de tiempo entre dos campos de Fecha o Fecha y
   hora (p. ej., `Llegada − Salida` como `1,25 h (1 h 15 min)`, `1 h 15 min`, horas decimales,
-  minutos o días). Un cálculo también puede basarse en otros cálculos (p. ej., velocidad media
-  `Distancia ÷ Tiempo de viaje`). Con **Mostrar en gráficos** decide si el resultado se
-  preselecciona en los gráficos estadísticos.
+  minutos o días) y **Valor de lista vinculada** (extrae automáticamente cualquier campo del
+  registro elegido en una pregunta de tipo *Otra lista* como valor de solo lectura, p. ej.,
+  `Cliente → N.º cliente` o `Cliente → Tarifa por hora`). Un cálculo también puede basarse en otros
+  cálculos (p. ej., velocidad media `Distancia ÷ Tiempo de viaje` o seguir calculando con un valor
+  numérico extraído). Con **Mostrar en gráficos** decide si el resultado se preselecciona en los
+  gráficos estadísticos.
 
 - **Otra lista**: Vincula una **lista de origen** (por ejemplo, una lista dedicada a datos maestros
   como *Clientes*, *Equipos*, *Ubicaciones* o *Instrumentos de medición*) para poder seleccionar
@@ -233,10 +236,13 @@ NFC, Código QR, Coordenadas GPS, Cálculo y Otra lista.
   exactamente la misma cadena de resumen que aparece en el resumen de protocolos de la lista de
   origen (todos los campos marcados con **Mostrar en el resumen del protocolo**). El orden sigue
   automáticamente la ordenación configurada en la lista de origen (por defecto: fecha descendente o
-  la pregunta configurada en **Ordenar resumen del protocolo por esta pregunta**). Como el texto
-  seleccionado se guarda directamente en la respuesta, los protocolos permanecen inalterables aunque
-  los datos maestros cambien más adelante, y funcionan automáticamente en el resumen, la búsqueda,
-  el PDF y la exportación SQL.
+  la pregunta configurada en **Ordenar resumen del protocolo por esta pregunta**). Si la lista
+  actual contiene otros campos editables con el **mismo título de pregunta** que en la lista de
+  origen (p. ej., `N.º cliente`, `Dirección` o `Teléfono`), se rellenan automáticamente al elegir un
+  registro; para campos de datos maestros de solo lectura, utilice una pregunta de tipo **Cálculo**
+  con **Valor de lista vinculada**. Como los valores seleccionados se guardan directamente en el
+  protocolo, los registros permanecen inalterables aunque los datos maestros cambien más adelante, y
+  funcionan automáticamente en el resumen, la búsqueda, el PDF y la exportación SQL.
 
 **Agregar punto de control/pregunta**: Pulse el botón **`+`** en la esquina inferior derecha. Se
 abrirá el diálogo "Agregar pregunta". Introduzca un nombre en el campo Título y seleccione un tipo
@@ -322,8 +328,10 @@ derecha. Se abrirá el formulario "Rellenar lista".
   de lista a la derecha del campo de entrada (de forma similar a los bloques de texto) para abrir un
   menú desplegable con las cadenas de resumen de todos los registros guardados en la lista de origen
   vinculada (p. ej., todos los clientes). Al tocar una entrada, el texto del campo se sustituye por
-  dicha cadena de resumen — ahorrando escritura repetitiva en inspecciones UVV o periódicas y
-  permitiendo ajustar el texto manualmente si lo necesita.
+  dicha cadena de resumen, los demás campos editables con el mismo título (p. ej., `N.º cliente`,
+  `Teléfono`) se rellenan automáticamente y los campos de **Cálculo (Valor de lista vinculada)** se
+  actualizan en tiempo real como valores de solo lectura — ahorrando escritura repetitiva y
+  permitiendo ajustar manualmente los campos editables si lo necesita.
 
 - **Etiquetas NFC**: Para preguntas NFC, pulse el botón NFC y acerque una etiqueta NFC a la parte
   trasera del dispositivo para escanearla. Asegúrese de que NFC esté activado en su dispositivo.

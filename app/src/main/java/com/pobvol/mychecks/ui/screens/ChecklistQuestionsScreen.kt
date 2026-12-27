@@ -203,6 +203,7 @@ fun ChecklistQuestionsScreen(
                         QuestionItem(
                             question = question,
                             allQuestions = uiState.questionsForSelectedChecklist,
+                            allDatabaseQuestions = uiState.allQuestions,
                             allChecklists = uiState.allChecklists,
                             isFirst = index == 0,
                             isLast = index == uiState.questionsForSelectedChecklist.lastIndex,
@@ -236,6 +237,7 @@ fun ChecklistQuestionsScreen(
             AddEditQuestionDialog(
                 questionToEdit = uiState.questionToEdit,
                 existingQuestions = uiState.questionsForSelectedChecklist,
+                allQuestions = uiState.allQuestions,
                 availableChecklists = selectableChecklists,
                 currentChecklistId = checklist.id,
                 onDismiss = onDismissAddEditQuestionDialog,
@@ -264,6 +266,7 @@ fun QuestionItem(
     onEditClick: () -> Unit,
     onDeleteClick: () -> Unit,
     modifier: Modifier = Modifier,
+    allDatabaseQuestions: List<ChecklistQuestionEntity> = emptyList(),
     allChecklists: List<ChecklistEntity> = emptyList(),
 ) {
     Card(
@@ -366,19 +369,31 @@ fun QuestionItem(
                 val cfg = com.pobvol.mychecks.util.FormulaUtil.parse(question.options)
                 if (cfg != null) {
                     val nameA = allQuestions.find { it.id == cfg.fieldAId }?.title ?: "?"
-                    val nameB = allQuestions.find { it.id == cfg.fieldBId }?.title ?: "?"
-                    val opSymbol = when (cfg.operation) {
-                        com.pobvol.mychecks.util.FormulaOperation.ADD -> "+"
-                        com.pobvol.mychecks.util.FormulaOperation.MUL -> "×"
-                        com.pobvol.mychecks.util.FormulaOperation.DIV -> "÷"
-                        com.pobvol.mychecks.util.FormulaOperation.SUB,
-                        com.pobvol.mychecks.util.FormulaOperation.TIME_DIFF -> "−"
+                    val nameB = if (cfg.operation.isLookupOperation) {
+                        allDatabaseQuestions.find { it.id == cfg.fieldBId }?.title
+                            ?: allQuestions.find { it.id == cfg.fieldBId }?.title
+                            ?: "?"
+                    } else {
+                        allQuestions.find { it.id == cfg.fieldBId }?.title ?: "?"
                     }
-                    val unitSuffix =
-                        if (!cfg.operation.isTimeOperation && cfg.unit.isNotBlank()) " (${cfg.unit})" else ""
+                    val formulaText = if (cfg.operation.isLookupOperation) {
+                        "$nameA → $nameB"
+                    } else {
+                        val opSymbol = when (cfg.operation) {
+                            com.pobvol.mychecks.util.FormulaOperation.ADD -> "+"
+                            com.pobvol.mychecks.util.FormulaOperation.MUL -> "×"
+                            com.pobvol.mychecks.util.FormulaOperation.DIV -> "÷"
+                            com.pobvol.mychecks.util.FormulaOperation.SUB,
+                            com.pobvol.mychecks.util.FormulaOperation.TIME_DIFF,
+                            com.pobvol.mychecks.util.FormulaOperation.LOOKUP -> "−"
+                        }
+                        val unitSuffix =
+                            if (!cfg.operation.isTimeOperation && cfg.unit.isNotBlank()) " (${cfg.unit})" else ""
+                        "$nameA $opSymbol $nameB$unitSuffix"
+                    }
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "$nameA $opSymbol $nameB$unitSuffix",
+                        text = formulaText,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.primary,
                     )

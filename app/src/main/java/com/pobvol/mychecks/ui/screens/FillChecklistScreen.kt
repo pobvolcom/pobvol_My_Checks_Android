@@ -564,7 +564,7 @@ internal fun TextBlockPickerTrailingIcon(
             items = items,
             maxItemLines = 3,
             onDismiss = { dialogOpen = false },
-            onItemSelected = { selectedText ->
+            onItemSelected = { _, selectedText ->
                 dialogOpen = false
                 onTextBlockSelected(selectedText)
             },
@@ -575,7 +575,7 @@ internal fun TextBlockPickerTrailingIcon(
 @Composable
 internal fun OtherChecklistPickerTrailingIcon(
     protocolSummaries: List<ProtocolSummaryItem>,
-    onProtocolSelected: (String) -> Unit,
+    onProtocolSelected: (ProtocolSummaryItem) -> Unit,
 ) {
     var dialogOpen by remember { mutableStateOf(false) }
 
@@ -591,6 +591,11 @@ internal fun OtherChecklistPickerTrailingIcon(
                 "${item.submissionId}_$index" to item.summaryText
             }
         }
+        val itemByKey = remember(protocolSummaries) {
+            protocolSummaries.mapIndexed { index, item ->
+                "${item.submissionId}_$index" to item
+            }.toMap()
+        }
         SearchableSelectionDialog(
             title = stringResource(R.string.other_checklist_pick_protocol),
             searchPlaceholder = stringResource(R.string.search_other_checklist_placeholder),
@@ -598,9 +603,9 @@ internal fun OtherChecklistPickerTrailingIcon(
             items = items,
             maxItemLines = 2,
             onDismiss = { dialogOpen = false },
-            onItemSelected = { selectedSummary ->
+            onItemSelected = { selectedKey, _ ->
                 dialogOpen = false
-                onProtocolSelected(selectedSummary)
+                itemByKey[selectedKey]?.let(onProtocolSelected)
             },
         )
     }
@@ -614,7 +619,7 @@ private fun SearchableSelectionDialog(
     items: List<Pair<String, String>>,
     maxItemLines: Int,
     onDismiss: () -> Unit,
-    onItemSelected: (String) -> Unit,
+    onItemSelected: (String, String) -> Unit,
 ) {
     var filterQuery by remember { mutableStateOf("") }
     val filteredItems = remember(items, filterQuery) {
@@ -721,7 +726,7 @@ private fun SearchableSelectionDialog(
                             itemsIndexed(
                                 items = filteredItems,
                                 key = { _, (key, _) -> key },
-                            ) { index, (_, text) ->
+                            ) { index, (itemKey, text) ->
                                 if (index > 0) {
                                     HorizontalDivider(
                                         color = MaterialTheme.colorScheme.outlineVariant,
@@ -731,7 +736,7 @@ private fun SearchableSelectionDialog(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .clip(RoundedCornerShape(8.dp))
-                                        .clickable { onItemSelected(text) }
+                                        .clickable { onItemSelected(itemKey, text) }
                                         .padding(horizontal = 8.dp, vertical = 12.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                 ) {
@@ -851,39 +856,9 @@ fun FillChecklistScreen(
         }
     }
 
-    val nonFormulaQuestionIds = remember(uiState.questionsForSelectedChecklist) {
-        uiState.questionsForSelectedChecklist
-            .filterNot { it.type.equals("formula", ignoreCase = true) }
-            .map { it.id }
+    val selectedOtherChecklistProtocolIds = remember(checklist.id) {
+        mutableStateMapOf<String, String>()
     }
-    val formulaInputsSnapshot =
-        nonFormulaQuestionIds.map { id -> id to (answersMap[id]?.value ?: "") }
-    LaunchedEffect(
-        uiState.questionsForSelectedChecklist,
-        uiState.userSettings.preferredLanguage,
-        formulaInputsSnapshot,
-    ) {
-        if (uiState.questionsForSelectedChecklist.any {
-                it.type.equals(
-                    "formula",
-                    ignoreCase = true
-                )
-            }) {
-            val evaluated = FormulaUtil.evaluateAllFormulas(
-                questions = uiState.questionsForSelectedChecklist,
-                answerValues = answersMap.mapValues { it.value.value },
-                preferredLang = uiState.userSettings.preferredLanguage,
-            )
-            evaluated.forEach { (qId, computedValue) ->
-                val current = answersMap[qId] ?: AnswerInput()
-                if (current.value != computedValue) {
-                    answersMap[qId] = current.copy(value = computedValue)
-                }
-            }
-        }
-    }
-    var validationError by remember { mutableStateOf<String?>(null) }
-    var activeNfcQuestionId by remember { mutableStateOf<String?>(null) }
 
     val otherChecklistSummariesBySourceId = remember(
         uiState.questionsForSelectedChecklist,
@@ -909,6 +884,45 @@ fun FillChecklistScreen(
                 )
             }
     }
+
+    val nonFormulaQuestionIds = remember(uiState.questionsForSelectedChecklist) {
+        uiState.questionsForSelectedChecklist
+            .filterNot { it.type.equals("formula", ignoreCase = true) }
+            .map { it.id }
+    }
+    val formulaInputsSnapshot =
+        nonFormulaQuestionIds.map { id -> id to (answersMap[id]?.value ?: "") }
+    val selectedProtocolIdsSnapshot = selectedOtherChecklistProtocolIds.toMap()
+    LaunchedEffect(
+        uiState.questionsForSelectedChecklist,
+        uiState.userSettings.preferredLanguage,
+        formulaInputsSnapshot,
+        otherChecklistSummariesBySourceId,
+        selectedProtocolIdsSnapshot,
+    ) {
+        if (uiState.questionsForSelectedChecklist.any {
+                it.type.equals(
+                    "formula",
+                    ignoreCase = true
+                )
+            }) {
+            val evaluated = FormulaUtil.evaluateAllFormulas(
+                questions = uiState.questionsForSelectedChecklist,
+                answerValues = answersMap.mapValues { it.value.value },
+                preferredLang = uiState.userSettings.preferredLanguage,
+                otherChecklistSummariesBySourceId = otherChecklistSummariesBySourceId,
+                selectedProtocolIdsByQuestionId = selectedProtocolIdsSnapshot,
+            )
+            evaluated.forEach { (qId, computedValue) ->
+                val current = answersMap[qId] ?: AnswerInput()
+                if (current.value != computedValue) {
+                    answersMap[qId] = current.copy(value = computedValue)
+                }
+            }
+        }
+    }
+    var validationError by remember { mutableStateOf<String?>(null) }
+    var activeNfcQuestionId by remember { mutableStateOf<String?>(null) }
 
     BackHandler(onBack = onBackClick)
 
@@ -1429,6 +1443,28 @@ fun FillChecklistScreen(
                         } else {
                             emptyList()
                         }
+                        val onOtherChecklistProtocolSelectedForQ = remember(
+                            question.id,
+                            otherSummariesForQ,
+                            uiState.questionsForSelectedChecklist,
+                        ) {
+                            { selectedProtocol: ProtocolSummaryItem ->
+                                selectedOtherChecklistProtocolIds[question.id] =
+                                    selectedProtocol.submissionId
+                                val siblingUpdates = OverviewSummaryUtil.resolveMatchingSiblingAnswers(
+                                    triggerQuestionId = question.id,
+                                    selectedProtocol = selectedProtocol,
+                                    allSourceProtocols = otherSummariesForQ,
+                                    targetQuestions = uiState.questionsForSelectedChecklist,
+                                    currentAnswersByQuestionId = answersMap.mapValues { it.value.value },
+                                    maxTextLength = MAX_TEXT_INPUT_LENGTH,
+                                )
+                                siblingUpdates.forEach { (targetQuestionId, newValue) ->
+                                    val current = answersMap[targetQuestionId] ?: AnswerInput()
+                                    answersMap[targetQuestionId] = current.copy(value = newValue)
+                                }
+                            }
+                        }
 
                         AnswerQuestionItem(
                             question = question,
@@ -1446,6 +1482,7 @@ fun FillChecklistScreen(
                             onActivateNfcScan = onActivateNfcScanForQ,
                             textBlocks = uiState.textBlocks,
                             otherChecklistSummaries = otherSummariesForQ,
+                            onOtherChecklistProtocolSelected = onOtherChecklistProtocolSelectedForQ,
                             currentPictureSize = answersMap[question.id]?.pictureSize ?: "medium",
                             onPictureSizeChanged = onPictureSizeChangedForQ,
                             preferredLang = uiState.userSettings.preferredLanguage,
@@ -1534,6 +1571,7 @@ fun AnswerQuestionItem(
     onActivateNfcScan: () -> Unit = {},
     textBlocks: List<TextBlockEntity> = emptyList(),
     otherChecklistSummaries: List<ProtocolSummaryItem> = emptyList(),
+    onOtherChecklistProtocolSelected: ((ProtocolSummaryItem) -> Unit)? = null,
     currentPictureSize: String = "medium",
     onPictureSizeChanged: (String) -> Unit = {},
     preferredLang: String = "en",
@@ -2425,8 +2463,9 @@ fun AnswerQuestionItem(
                         trailingIcon = {
                             OtherChecklistPickerTrailingIcon(
                                 protocolSummaries = otherChecklistSummaries,
-                                onProtocolSelected = { selectedSummary ->
-                                    onAnswerChanged(selectedSummary.take(MAX_TEXT_INPUT_LENGTH))
+                                onProtocolSelected = { selectedItem ->
+                                    onAnswerChanged(selectedItem.summaryText.take(MAX_TEXT_INPUT_LENGTH))
+                                    onOtherChecklistProtocolSelected?.invoke(selectedItem)
                                 },
                             )
                         },

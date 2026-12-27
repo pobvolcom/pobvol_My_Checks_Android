@@ -7,15 +7,21 @@ package com.pobvol.mychecks.util
 import com.pobvol.mychecks.data.local.ChecklistAnswerEntity
 import com.pobvol.mychecks.data.local.ChecklistQuestionEntity
 import com.pobvol.mychecks.data.local.ChecklistSubmissionEntity
+import java.util.Locale
 
 data class ProtocolSummaryItem(
     val submissionId: String,
     val summaryText: String,
+    val answersByNormalizedTitle: Map<String, String> = emptyMap(),
+    val answersByQuestionId: Map<String, String> = emptyMap(),
 )
 
 object OverviewSummaryUtil {
 
     const val OTHER_CHECKLIST_TYPE = "other_checklist"
+
+    fun normalizeQuestionTitle(title: String?): String =
+        title?.trim()?.lowercase(Locale.ROOT).orEmpty()
 
     fun isDisplayedInOverview(displayInOverview: String?): Boolean {
         if (displayInOverview.isNullOrBlank()) return false
@@ -103,7 +109,9 @@ object OverviewSummaryUtil {
         val sourceSubmissions = allSubmissions.filter { it.checklistid == sourceChecklistId }
         if (sourceSubmissions.isEmpty()) return emptyList()
 
-        val sourceQuestions = allQuestions.filter { it.checklistid == sourceChecklistId }
+        val sourceQuestions = allQuestions
+            .filter { it.checklistid == sourceChecklistId }
+            .sortedWith(compareBy<ChecklistQuestionEntity> { it.sortno }.thenBy { it.id })
         val overviewQuestions = overviewQuestionsFor(sourceQuestions, activeSortQuestionId = null)
         if (overviewQuestions.isEmpty()) return emptyList()
 
@@ -138,13 +146,149 @@ object OverviewSummaryUtil {
                 activeSortQuestionId = null,
             )
             if (summary.isNotBlank()) {
+                val answersByTitle = LinkedHashMap<String, String>(sourceQuestions.size)
+                val answersById = LinkedHashMap<String, String>(sourceQuestions.size)
+                for (q in sourceQuestions) {
+                    val rawValue = subAnswers[q.id]?.value?.trim().orEmpty()
+                    val displayValue = if (rawValue.isNotEmpty()) {
+                        formatAnswerForOverview(q, rawValue, preferredLang)
+                    } else {
+                        ""
+                    }
+                    answersById[q.id] = displayValue
+                    val normalizedTitle = normalizeQuestionTitle(q.title)
+                    if (normalizedTitle.isEmpty()) continue
+                    if (normalizedTitle !in answersByTitle ||
+                        (answersByTitle[normalizedTitle].isNullOrEmpty() && rawValue.isNotEmpty())
+                    ) {
+                        answersByTitle[normalizedTitle] = rawValue
+                    }
+                }
                 ProtocolSummaryItem(
                     submissionId = submission.id,
                     summaryText = summary,
+                    answersByNormalizedTitle = answersByTitle,
+                    answersByQuestionId = answersById,
                 )
             } else {
                 null
             }
+        }
+    }
+
+    /**
+     * Resolves automatic answer updates for sibling questions in the target checklist whose
+     * title matches a question title in the selected protocol of a linked source checklist
+     * (case-insensitive, trimmed).
+     */
+    fun resolveMatchingSiblingAnswers(
+        triggerQuestionId: String,
+        selectedProtocol: ProtocolSummaryItem,
+        allSourceProtocols: List<ProtocolSummaryItem>,
+        targetQuestions: List<ChecklistQuestionEntity>,
+        currentAnswersByQuestionId: Map<String, String>,
+        maxTextLength: Int = 500,
+    ): Map<String, String> {
+        if (selectedProtocol.answersByNormalizedTitle.isEmpty()) return emptyMap()
+
+        val updates = LinkedHashMap<String, String>()
+        for (targetQuestion in targetQuestions) {
+            if (targetQuestion.id == triggerQuestionId) continue
+
+            val targetType = targetQuestion.type.lowercase(Locale.ROOT)
+            if (targetType == "formula" || targetType == OTHER_CHECKLIST_TYPE) continue
+
+            val normalizedTitle = normalizeQuestionTitle(targetQuestion.title)
+            if (normalizedTitle.isEmpty()) continue
+            if (normalizedTitle !in selectedProtocol.answersByNormalizedTitle) continue
+
+            val rawSourceValue = selectedProtocol.answersByNormalizedTitle[normalizedTitle]
+                .orEmpty()
+                .trim()
+
+            if (rawSourceValue.isNotEmpty()) {
+                val adaptedValue = adaptAnswerValueForTargetQuestion(
+                    targetQuestion = targetQuestion,
+                    rawSourceValue = rawSourceValue,
+                    maxTextLength = maxTextLength,
+                )
+                if (adaptedValue != null) {
+                    updates[targetQuestion.id] = adaptedValue
+                }
+            } else {
+                val currentValue = currentAnswersByQuestionId[targetQuestion.id].orEmpty().trim()
+                if (currentValue.isNotEmpty()) {
+                    val matchesPreviousSourceValue = allSourceProtocols.any { candidate ->
+                        val candidateRaw = candidate.answersByNormalizedTitle[normalizedTitle]
+                            .orEmpty()
+                            .trim()
+                        if (candidateRaw.isEmpty()) {
+                            false
+                        } else {
+                            val adaptedCandidate = adaptAnswerValueForTargetQuestion(
+                                targetQuestion = targetQuestion,
+                                rawSourceValue = candidateRaw,
+                                maxTextLength = maxTextLength,
+                            )
+                            adaptedCandidate != null &&
+                                    adaptedCandidate.equals(currentValue, ignoreCase = true)
+                        }
+                    }
+                    if (matchesPreviousSourceValue) {
+                        updates[targetQuestion.id] = ""
+                    }
+                }
+            }
+        }
+        return updates
+    }
+
+    private fun adaptAnswerValueForTargetQuestion(
+        targetQuestion: ChecklistQuestionEntity,
+        rawSourceValue: String,
+        maxTextLength: Int,
+    ): String? {
+        return when (targetQuestion.type.lowercase(Locale.ROOT)) {
+            "checkbox" -> when (rawSourceValue.lowercase(Locale.ROOT)) {
+                "true", "yes", "ja", "1", "x", "✓" -> "true"
+                "false", "no", "nein", "0" -> "false"
+                else -> null
+            }
+
+            "combobox" -> {
+                val optionsList = targetQuestion.options
+                    ?.split(",")
+                    ?.map { it.trim() }
+                    ?.filter { it.isNotBlank() }
+                    .orEmpty()
+                if (optionsList.isEmpty()) {
+                    rawSourceValue.take(maxTextLength)
+                } else {
+                    optionsList.firstOrNull { it.equals(rawSourceValue, ignoreCase = true) }
+                }
+            }
+
+            "multiselect" -> {
+                val optionsList = targetQuestion.options
+                    ?.split(",")
+                    ?.map { it.trim() }
+                    ?.filter { it.isNotBlank() }
+                    .orEmpty()
+                val sourceTokens = rawSourceValue
+                    .split(",")
+                    .map { it.trim() }
+                    .filter { it.isNotBlank() }
+                if (optionsList.isEmpty()) {
+                    sourceTokens.joinToString(", ").take(maxTextLength)
+                } else {
+                    val matched = optionsList.filter { opt ->
+                        sourceTokens.any { token -> token.equals(opt, ignoreCase = true) }
+                    }
+                    if (matched.isEmpty()) null else matched.joinToString(", ")
+                }
+            }
+
+            else -> rawSourceValue.take(maxTextLength)
         }
     }
 }
