@@ -1,0 +1,11 @@
+header;checklist;Name / Firma;Adresse;Kontakt;Telefon;E-Mail;KDNR;**key**
+data;Kunden;A001 Import;Strasse 1, D-12345 Ort;A. Name;Telefon;E-Mail;A001;KDNR
+data;Kunden;A002 Import;Strasse 2, D-12345 Ort;B. Name;Telefon;E-Mail;A002;KDNR
+data;Kunden;A003 Import;Strasse 3, D-12345 Ort;C. Name;Telefon;E-Mail;A003;KDNR
+data;Kunden;A004 Import;Strasse 4, D-12345 Ort;D. Name;Telefon;E-Mail;A004;KDNR
+data;Kunden;A005 Import;Strasse 5, D-12345 Ort;E. Name;Telefon;E-Mail;A005;KDNR
+data;Kunden;A006 Import;Strasse 6, D-12345 Ort;F. Name;Telefon;E-Mail;A006;KDNR
+data;Kunden;A007 Import;Strasse 7, D-12345 Ort;G. Name;Telefon;E-Mail;A007;KDNR
+data;Kunden;A008 Import;Strasse 8, D-12345 Ort;H. Name;Telefon;E-Mail;A008;KDNR
+data;Kunden;A009 Import;Strasse 9, D-12345 Ort;I. Name;Telefon;E-Mail;A009;KDNR
+data;Kunden;A010 Import;Strasse 10, D-12345 Ort;J. Name;Telefon;E-Mail;A010;KDNR
