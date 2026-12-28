@@ -124,9 +124,8 @@ a:hover {
 
 .hero-banner {
   width: 100%;
+  height: auto;
   display: block;
-  max-height: 340px;
-  object-fit: cover;
 }
 
 .hero-body {
