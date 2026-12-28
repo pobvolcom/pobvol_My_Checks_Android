@@ -74,12 +74,12 @@
     <string name="no_submissions_hint">"Tap the '+' button at the bottom to add a log."</string>
     <string name="delete_submission_title">Delete log?</string>
     <string name="delete_submission_message">Are you sure you want to delete this log? All associated checkpoints/answers will also be removed.</string>
-    <string name="edit_submission">Edit Log</string>
+    <string name="edit_submission">Edit Entry</string>
     <string name="pdf_report">PDF</string>
     <string name="save_changes">Save</string>
     <string name="check_date">Inspection Date</string>
     <string name="no_questions_for_submission">No checkpoint/question found</string>
-    <string name="fill_out_checklist">Fill Out Checklist</string>
+    <string name="fill_out_checklist">Add Entry</string>
     <string name="inspector_user_name">Inspector</string>
     <string name="notes_optional">Notes (Optional)</string>
     <string name="no_questions_in_checklist">No checkpoints/questions in this checklist</string>
@@ -188,7 +188,7 @@
     <string name="other_checklist_select_source">Select checklist…</string>
     <string name="other_checklist_source_required">Please select a source checklist</string>
     <string name="other_checklist_no_other_checklists">No other checklists available.</string>
-    <string name="other_checklist_pick_protocol">Select log from checklist</string>
+    <string name="other_checklist_pick_protocol">Select entry</string>
     <string name="other_checklist_no_protocols">No logs with overview fields available.</string>
     <string name="other_checklist_deleted">Checklist not found</string>
     <string name="show_in_charts_label">Show in charts</string>
@@ -205,8 +205,8 @@
     <string name="msg_text_block_updated">Text block updated successfully</string>
     <string name="msg_text_block_deleted">Text block deleted successfully</string>
     <string name="help">User Help</string>
-    <string name="submission_detail_title">Edit Submission</string>
-    <string name="submission_details_header">Submission Details</string>
+    <string name="submission_detail_title">Edit Entry</string>
+    <string name="submission_details_header">General Data</string>
     <string name="yes_checked">Yes / Checked</string>
     <string name="no_unchecked">No / Unchecked</string>
     <string name="manage_questions">Manage questions</string>
@@ -241,6 +241,7 @@
     <string name="add_notes_or_picture">Notes / Picture / PDF</string>
     <string name="hide_notes_or_picture">Hide notes &amp; attachments</string>
     <string name="answer_notes_action">Answer Notes</string>
+    <string name="reset_question_answer_action">Reset input</string>
     <string name="take_picture_action">Take Picture</string>
     <string name="upload_picture_action">Upload Picture</string>
     <string name="pdf_document_optional">PDF Document (Optional)</string>
@@ -386,7 +387,7 @@ By clicking [Accept &amp; Agree], you confirm that you have read, understood and
     <string name="default_value_invalid">Please enter a valid number within the min/max range</string>
     <string name="display_settings_title">Display &amp; Colors</string>
     <string name="display_customize_button">Customize Colors &amp; Text</string>
-    <string name="display_editing_mode">Customize Colors For</string>
+    <string name="display_editing_mode">Customize For</string>
     <string name="display_mode_light">Light Mode</string>
     <string name="display_mode_dark">Dark Mode</string>
     <string name="display_mode_custom">Custom Theme</string>
@@ -411,6 +412,10 @@ By clicking [Accept &amp; Agree], you confirm that you have read, understood and
     <string name="display_color_picker_hex">Hex Color (#RRGGBB)</string>
     <string name="display_color_picker_apply">Apply</string>
     <string name="display_typography_section">Typography</string>
+    <string name="display_card_type_label">Card Type</string>
+    <string name="display_card_type_checklist">Checklist</string>
+    <string name="display_card_type_log">Logs</string>
+    <string name="display_card_type_other">Other</string>
     <string name="display_title_size">Title Size</string>
     <string name="display_title_color">Title Color</string>
     <string name="display_text_size">Text Size</string>
@@ -467,6 +472,9 @@ By clicking [Accept &amp; Agree], you confirm that you have read, understood and
     <string name="app_log_empty">No log entries yet.</string>
     <string name="app_log_clear">Clear Log</string>
     <string name="app_log_cleared_msg">CSV Import Log cleared.</string>
+    <string name="app_log_word_wrap">Line wrap</string>
+    <string name="app_log_zoom_out">Decrease text size</string>
+    <string name="app_log_zoom_in">Increase text size</string>
     <string name="msg_csv_import_completed">CSV import completed: %1$d submission(s) imported from %2$d file(s).</string>
     <string name="msg_csv_import_completed_with_warnings">CSV import completed (%1$d submission(s), %2$d file(s)) with warnings/errors — see CSV Import Log.</string>
     <string name="csv_import_dialog_title">CSV Import</string>

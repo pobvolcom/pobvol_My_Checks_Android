@@ -4,6 +4,7 @@
 
 package com.pobvol.mychecks.ui.screens
 
+import android.content.Context
 import android.graphics.BitmapFactory
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
@@ -53,6 +54,8 @@ import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.Upload
 import androidx.compose.material.icons.rounded.Warning
+import androidx.compose.material.icons.rounded.ZoomIn
+import androidx.compose.material.icons.rounded.ZoomOut
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -95,9 +98,11 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.core.content.edit
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.CategoryEntity
 import com.pobvol.mychecks.data.local.LanguageEntity
@@ -476,9 +481,27 @@ internal fun AppLogDialog(
 ) {
     val context = LocalContext.current
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    val prefs = remember(context) {
+        context.getSharedPreferences("my_checks_prefs", Context.MODE_PRIVATE)
+    }
     var reloadCounter by remember { mutableIntStateOf(0) }
     var logText by remember { mutableStateOf("") }
     var isLoading by remember { mutableStateOf(true) }
+    var wordWrap by rememberSaveable {
+        mutableStateOf(prefs.getBoolean("csv_import_log_word_wrap", true))
+    }
+    var textZoomPercent by rememberSaveable {
+        mutableIntStateOf(prefs.getInt("csv_import_log_zoom_percent", 100).coerceIn(55, 205))
+    }
+    val updateWordWrap: (Boolean) -> Unit = { enabled ->
+        wordWrap = enabled
+        prefs.edit { putBoolean("csv_import_log_word_wrap", enabled) }
+    }
+    val updateZoomPercent: (Int) -> Unit = { next ->
+        val clamped = next.coerceIn(55, 205)
+        textZoomPercent = clamped
+        prefs.edit { putInt("csv_import_log_zoom_percent", clamped) }
+    }
     val scope = rememberCoroutineScope()
 
     LaunchedEffect(reloadCounter) {
@@ -513,13 +536,74 @@ internal fun AppLogDialog(
                     .padding(20.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                CardSectionTitle(text = stringResource(R.string.app_log_dialog_title))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    CardSectionTitle(
+                        text = stringResource(R.string.app_log_dialog_title),
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(end = 8.dp),
+                    )
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        IconButton(
+                            onClick = { updateZoomPercent(textZoomPercent - 15) },
+                            enabled = textZoomPercent > 55,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.ZoomOut,
+                                contentDescription = stringResource(R.string.app_log_zoom_out),
+                            )
+                        }
+                        Text(
+                            text = "$textZoomPercent%",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(8.dp))
+                                .clickable { updateZoomPercent(100) }
+                                .padding(horizontal = 4.dp, vertical = 4.dp),
+                        )
+                        IconButton(
+                            onClick = { updateZoomPercent(textZoomPercent + 15) },
+                            enabled = textZoomPercent < 205,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.ZoomIn,
+                                contentDescription = stringResource(R.string.app_log_zoom_in),
+                            )
+                        }
+                    }
+                }
 
                 Text(
-                    text = AppLogManager.LOG_FILE_NAME,
-                    style = MaterialTheme.typography.labelMedium,
+                    text = remember(context) { AppLogManager.getDisplayLogPath(context) },
+                    style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
+
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { updateWordWrap(!wordWrap) },
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = stringResource(R.string.app_log_word_wrap),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(end = 12.dp),
+                    )
+                    Switch(
+                        checked = wordWrap,
+                        onCheckedChange = updateWordWrap,
+                    )
+                }
 
                 val boxBg = if (isDark) Color(0xFF121418) else Color(0xFFF4F6FA)
                 val boxBorder = if (isDark) {
@@ -531,7 +615,7 @@ internal fun AppLogDialog(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .heightIn(min = 180.dp, max = 420.dp)
+                        .heightIn(min = 180.dp, max = 460.dp)
                         .clip(RoundedCornerShape(12.dp))
                         .background(boxBg)
                         .border(1.dp, boxBorder, RoundedCornerShape(12.dp))
@@ -541,7 +625,7 @@ internal fun AppLogDialog(
                         isLoading -> {
                             Text(
                                 text = "...",
-                                style = MaterialTheme.typography.bodySmall,
+                                style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
@@ -549,25 +633,44 @@ internal fun AppLogDialog(
                         logText.isBlank() -> {
                             Text(
                                 text = stringResource(R.string.app_log_empty),
-                                style = MaterialTheme.typography.bodyMedium,
+                                style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
 
                         else -> {
+                            val zoomFactor = textZoomPercent / 100f
+                            val baseLogStyle = MaterialTheme.typography.bodyLarge
+                            val scaledLogStyle = baseLogStyle.copy(
+                                fontFamily = FontFamily.Monospace,
+                                fontSize = if (baseLogStyle.fontSize.isSpecified) {
+                                    baseLogStyle.fontSize * zoomFactor
+                                } else {
+                                    baseLogStyle.fontSize
+                                },
+                                lineHeight = if (baseLogStyle.lineHeight.isSpecified) {
+                                    baseLogStyle.lineHeight * zoomFactor
+                                } else {
+                                    baseLogStyle.lineHeight
+                                },
+                            )
+                            val textScrollModifier = if (wordWrap) {
+                                Modifier
+                                    .fillMaxWidth()
+                                    .verticalScroll(verticalScrollState)
+                            } else {
+                                Modifier
+                                    .fillMaxWidth()
+                                    .verticalScroll(verticalScrollState)
+                                    .horizontalScroll(horizontalScrollState)
+                            }
                             SelectionContainer {
                                 Text(
                                     text = logText.trimEnd(),
-                                    style = MaterialTheme.typography.bodySmall.copy(
-                                        fontFamily = FontFamily.Monospace,
-                                        fontSize = 12.sp,
-                                        lineHeight = 17.sp,
-                                    ),
+                                    style = scaledLogStyle,
+                                    softWrap = wordWrap,
                                     color = if (isDark) Color(0xFFE6EBF2) else Color(0xFF1B2430),
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .verticalScroll(verticalScrollState)
-                                        .horizontalScroll(horizontalScrollState),
+                                    modifier = textScrollModifier,
                                 )
                             }
                         }
@@ -1282,12 +1385,13 @@ private fun SettingsMenuItemCard(
     modifier: Modifier = Modifier,
 ) {
     val appearance = LocalAppAppearance.current
-    val contentColor = appearance.otherCardContentColor
-    val titleColor = appearance.resolvedTitleColor(contentColor)
-    val subtitleColor = if (appearance.textColor != Color.Unspecified) {
-        appearance.textColor
+    val otherStyle = appearance.otherCardStyle
+    val contentColor = otherStyle.textColor
+    val titleColor = otherStyle.resolvedTitleColor(contentColor)
+    val subtitleColor = if (otherStyle.hasCustomTextColor) {
+        otherStyle.textColor
     } else {
-        contentColor.copy(alpha = 0.78f)
+        contentColor.copy(alpha = 0.85f)
     }
     val iconContainerColor = appearance.activeButtonColor.copy(alpha = 0.16f)
     val iconTint = if (appearance.isDark) {
@@ -1338,14 +1442,14 @@ private fun SettingsMenuItemCard(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = appearance.titleFontWeight,
+                    fontWeight = otherStyle.titleFontWeight,
                     color = titleColor,
                 )
                 if (subtitle.isNotBlank()) {
                     Text(
                         text = subtitle,
                         style = MaterialTheme.typography.bodySmall,
-                        fontWeight = appearance.textFontWeight,
+                        fontWeight = otherStyle.textFontWeight,
                         color = subtitleColor,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -1369,15 +1473,16 @@ internal fun CardSectionTitle(
     modifier: Modifier = Modifier,
 ) {
     val appearance = LocalAppAppearance.current
+    val otherStyle = appearance.otherCardStyle
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
-    val titleColor = appearance.resolvedTitleColor(if (isDark) Color.White else Color(0xFF5E35B1))
+    val titleColor = otherStyle.resolvedTitleColor(if (isDark) Color.White else Color(0xFF5E35B1))
     Text(
         text = text,
         style = MaterialTheme.typography.titleLarge.copy(
-            fontSize = 20.sp * appearance.titleSizeScale,
-            lineHeight = 26.sp * appearance.titleSizeScale,
+            fontSize = 20.sp * otherStyle.titleSizeScale,
+            lineHeight = 26.sp * otherStyle.titleSizeScale,
         ),
-        fontWeight = appearance.titleFontWeight,
+        fontWeight = otherStyle.titleFontWeight,
         color = titleColor,
         modifier = modifier,
     )

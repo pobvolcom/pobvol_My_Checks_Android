@@ -90,6 +90,42 @@ class SettingsRepositoryImpl(
         val TITLES_BOLD = booleanPreferencesKey("titles_bold")
         val TEXTS_BOLD = booleanPreferencesKey("texts_bold")
         val EXPORT_FOLDER_URI = stringPreferencesKey("export_folder_uri")
+
+        data class CardTextStyleKeys(
+            val titleColor: Preferences.Key<Long>,
+            val textColor: Preferences.Key<Long>,
+            val titleSizeScale: Preferences.Key<Float>,
+            val textSizeScale: Preferences.Key<Float>,
+            val titlesBold: Preferences.Key<Boolean>,
+            val textsBold: Preferences.Key<Boolean>,
+        )
+
+        private fun buildCardTextStyleKeys(
+            mode: DisplayStyleMode,
+            cardType: CardType,
+        ): CardTextStyleKeys {
+            val prefix = "${mode.name.lowercase()}_${cardType.name.lowercase()}"
+            return CardTextStyleKeys(
+                titleColor = longPreferencesKey("${prefix}_title_color"),
+                textColor = longPreferencesKey("${prefix}_text_color"),
+                titleSizeScale = floatPreferencesKey("${prefix}_title_size_scale"),
+                textSizeScale = floatPreferencesKey("${prefix}_text_size_scale"),
+                titlesBold = booleanPreferencesKey("${prefix}_titles_bold"),
+                textsBold = booleanPreferencesKey("${prefix}_texts_bold"),
+            )
+        }
+
+        val CARD_TEXT_STYLE_KEYS: Map<Pair<DisplayStyleMode, CardType>, CardTextStyleKeys> =
+            buildMap {
+                DisplayStyleMode.entries.forEach { mode ->
+                    CardType.entries.forEach { cardType ->
+                        put(mode to cardType, buildCardTextStyleKeys(mode, cardType))
+                    }
+                }
+            }
+
+        fun cardTextStyleKeys(mode: DisplayStyleMode, cardType: CardType): CardTextStyleKeys =
+            CARD_TEXT_STYLE_KEYS.getValue(mode to cardType)
     }
 
     override val userSettings: Flow<UserSettings> = context.dataStore.data
@@ -203,6 +239,33 @@ class SettingsRepositoryImpl(
             val exportFolderUri =
                 preferences[PreferencesKeys.EXPORT_FOLDER_URI] ?: savedExportUri ?: ""
 
+            fun readCardTextStyle(
+                mode: DisplayStyleMode,
+                cardType: CardType,
+            ): CardTextStyleSettings {
+                val keys = PreferencesKeys.cardTextStyleKeys(mode, cardType)
+                val fallbackTitleColor =
+                    if (mode == DisplayStyleMode.CUSTOM) customTitleColor else 0L
+                val fallbackTextColor = if (mode == DisplayStyleMode.CUSTOM) {
+                    val legacyCardText = when (cardType) {
+                        CardType.CHECKLIST -> customChecklistCardTextColor
+                        CardType.LOG -> customLogCardTextColor
+                        CardType.OTHER -> customOtherCardTextColor
+                    }
+                    if (legacyCardText != 0L) legacyCardText else customTextColor
+                } else {
+                    0L
+                }
+                return CardTextStyleSettings(
+                    titleColor = preferences[keys.titleColor] ?: fallbackTitleColor,
+                    textColor = preferences[keys.textColor] ?: fallbackTextColor,
+                    titleSizeScale = preferences[keys.titleSizeScale] ?: titleSizeScale,
+                    textSizeScale = preferences[keys.textSizeScale] ?: textSizeScale,
+                    titlesBold = preferences[keys.titlesBold] ?: titlesBold,
+                    textsBold = preferences[keys.textsBold] ?: textsBold,
+                )
+            }
+
             UserSettings(
                 themeMode = themeMode,
                 preferredLanguage = preferredLanguage,
@@ -265,6 +328,24 @@ class SettingsRepositoryImpl(
                 textSizeScale = textSizeScale,
                 titlesBold = titlesBold,
                 textsBold = textsBold,
+                lightChecklistTextStyle = readCardTextStyle(
+                    DisplayStyleMode.LIGHT,
+                    CardType.CHECKLIST,
+                ),
+                lightLogTextStyle = readCardTextStyle(DisplayStyleMode.LIGHT, CardType.LOG),
+                lightOtherTextStyle = readCardTextStyle(DisplayStyleMode.LIGHT, CardType.OTHER),
+                darkChecklistTextStyle = readCardTextStyle(
+                    DisplayStyleMode.DARK,
+                    CardType.CHECKLIST,
+                ),
+                darkLogTextStyle = readCardTextStyle(DisplayStyleMode.DARK, CardType.LOG),
+                darkOtherTextStyle = readCardTextStyle(DisplayStyleMode.DARK, CardType.OTHER),
+                customChecklistTextStyle = readCardTextStyle(
+                    DisplayStyleMode.CUSTOM,
+                    CardType.CHECKLIST,
+                ),
+                customLogTextStyle = readCardTextStyle(DisplayStyleMode.CUSTOM, CardType.LOG),
+                customOtherTextStyle = readCardTextStyle(DisplayStyleMode.CUSTOM, CardType.OTHER),
                 exportFolderUri = exportFolderUri,
             )
         }
@@ -568,6 +649,22 @@ class SettingsRepositoryImpl(
         }
     }
 
+    override suspend fun updateCardTextStyle(
+        mode: DisplayStyleMode,
+        cardType: CardType,
+        style: CardTextStyleSettings,
+    ) {
+        context.dataStore.edit { preferences ->
+            val keys = PreferencesKeys.cardTextStyleKeys(mode, cardType)
+            preferences[keys.titleColor] = style.titleColor
+            preferences[keys.textColor] = style.textColor
+            preferences[keys.titleSizeScale] = style.titleSizeScale
+            preferences[keys.textSizeScale] = style.textSizeScale
+            preferences[keys.titlesBold] = style.titlesBold
+            preferences[keys.textsBold] = style.textsBold
+        }
+    }
+
     override suspend fun resetDisplaySettings() {
         context.dataStore.edit { preferences ->
             preferences[PreferencesKeys.LIGHT_CHECKLIST_CARD_COLOR] = 0L
@@ -598,6 +695,18 @@ class SettingsRepositoryImpl(
             preferences[PreferencesKeys.TEXT_SIZE_SCALE] = 1.15f
             preferences[PreferencesKeys.TITLES_BOLD] = true
             preferences[PreferencesKeys.TEXTS_BOLD] = false
+            val defaultStyle = CardTextStyleSettings()
+            DisplayStyleMode.entries.forEach { mode ->
+                CardType.entries.forEach { cardType ->
+                    val keys = PreferencesKeys.cardTextStyleKeys(mode, cardType)
+                    preferences[keys.titleColor] = defaultStyle.titleColor
+                    preferences[keys.textColor] = defaultStyle.textColor
+                    preferences[keys.titleSizeScale] = defaultStyle.titleSizeScale
+                    preferences[keys.textSizeScale] = defaultStyle.textSizeScale
+                    preferences[keys.titlesBold] = defaultStyle.titlesBold
+                    preferences[keys.textsBold] = defaultStyle.textsBold
+                }
+            }
         }
     }
 
@@ -703,6 +812,18 @@ class SettingsRepositoryImpl(
             preferences[PreferencesKeys.TEXT_SIZE_SCALE] = settings.textSizeScale
             preferences[PreferencesKeys.TITLES_BOLD] = settings.titlesBold
             preferences[PreferencesKeys.TEXTS_BOLD] = settings.textsBold
+            DisplayStyleMode.entries.forEach { mode ->
+                CardType.entries.forEach { cardType ->
+                    val style = settings.cardTextStyle(mode, cardType)
+                    val keys = PreferencesKeys.cardTextStyleKeys(mode, cardType)
+                    preferences[keys.titleColor] = style.titleColor
+                    preferences[keys.textColor] = style.textColor
+                    preferences[keys.titleSizeScale] = style.titleSizeScale
+                    preferences[keys.textSizeScale] = style.textSizeScale
+                    preferences[keys.titlesBold] = style.titlesBold
+                    preferences[keys.textsBold] = style.textsBold
+                }
+            }
         }
     }
 }

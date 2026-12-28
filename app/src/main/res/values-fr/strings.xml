@@ -74,12 +74,12 @@
     <string name="no_submissions_hint">"« Appuie sur le bouton '+' en bas pour ajouter une bûche. »</string>
     <string name="delete_submission_title">Supprimer la soumission ?</string>
     <string name="delete_submission_message">Êtes-vous sûr de vouloir supprimer cette soumission ? Toutes les réponses associées seront également supprimées.</string>
-    <string name="edit_submission">Modifier la soumission</string>
+    <string name="edit_submission">Modifier l\'entrée</string>
     <string name="pdf_report">Rapport PDF</string>
     <string name="save_changes">Enregistrer les modifications</string>
     <string name="check_date">Date du contrôle</string>
     <string name="no_questions_for_submission">Aucune question trouvée pour cette soumission</string>
-    <string name="fill_out_checklist">Remplir la liste</string>
+    <string name="fill_out_checklist">Ajouter une entrée</string>
     <string name="inspector_user_name">"Inspecteur / Nom d'utilisateur"</string>
     <string name="notes_optional">Remarques (Facultatif)</string>
     <string name="no_questions_in_checklist">Aucune question dans cette liste</string>
@@ -188,7 +188,7 @@
     <string name="other_checklist_select_source">Sélectionner une liste…</string>
     <string name="other_checklist_source_required">Veuillez sélectionner une liste source</string>
     <string name="other_checklist_no_other_checklists">Aucune autre liste disponible.</string>
-    <string name="other_checklist_pick_protocol">Sélectionner un rapport de la liste</string>
+    <string name="other_checklist_pick_protocol">Sélectionner une entrée</string>
     <string name="other_checklist_no_protocols">Aucun rapport avec des données d\'aperçu disponible.</string>
     <string name="other_checklist_deleted">Liste introuvable</string>
     <string name="show_in_charts_label">Afficher dans les graphiques</string>
@@ -205,8 +205,8 @@
     <string name="msg_text_block_updated">Bloc de texte mis à jour avec succès</string>
     <string name="msg_text_block_deleted">Bloc de texte supprimé avec succès</string>
     <string name="help">Aide Utilisateur</string>
-    <string name="submission_detail_title">Modifier la soumission</string>
-    <string name="submission_details_header">Détails de la soumission</string>
+    <string name="submission_detail_title">Modifier l\'entrée</string>
+    <string name="submission_details_header">Données générales</string>
     <string name="yes_checked">Oui / Coché</string>
     <string name="no_unchecked">Non / Non coché</string>
     <string name="manage_questions">Gérer les questions</string>
@@ -241,6 +241,7 @@
     <string name="add_notes_or_picture">Remarques / Image / PDF</string>
     <string name="hide_notes_or_picture">Masquer remarques et pièces jointes</string>
     <string name="answer_notes_action">Remarques de réponse</string>
+    <string name="reset_question_answer_action">Réinitialiser la saisie</string>
     <string name="take_picture_action">Prendre une photo</string>
     <string name="upload_picture_action">Téléverser une image</string>
     <string name="pdf_document_optional">Document PDF (Optionnel)</string>
@@ -387,7 +388,7 @@ En cliquant sur « Accepter et Accepter », vous confirmez avoir lu, compris et 
     <string name="default_value_invalid">Veuillez saisir un nombre valide dans la plage min/max</string>
     <string name="display_settings_title">Affichage et couleurs</string>
     <string name="display_customize_button">Personnaliser les couleurs et le texte</string>
-    <string name="display_editing_mode">Personnaliser les couleurs pour</string>
+    <string name="display_editing_mode">Personnaliser pour</string>
     <string name="display_mode_light">Mode clair</string>
     <string name="display_mode_dark">Mode sombre</string>
     <string name="display_mode_custom">Thème personnalisé</string>
@@ -412,6 +413,10 @@ En cliquant sur « Accepter et Accepter », vous confirmez avoir lu, compris et 
     <string name="display_color_picker_hex">Couleur Hex (#RRGGBB)</string>
     <string name="display_color_picker_apply">Appliquer</string>
     <string name="display_typography_section">Typographie</string>
+    <string name="display_card_type_label">Type de carte</string>
+    <string name="display_card_type_checklist">Liste</string>
+    <string name="display_card_type_log">Journaux</string>
+    <string name="display_card_type_other">Autres</string>
     <string name="display_title_size">Taille du titre</string>
     <string name="display_title_color">Couleur du titre</string>
     <string name="display_text_size">Taille du texte</string>
@@ -462,14 +467,17 @@ En cliquant sur « Accepter et Accepter », vous confirmez avoir lu, compris et 
     <string name="msg_settings_file_not_found">Fichier de paramètres introuvable : %1$s</string>
     <string name="msg_settings_import_invalid">Le fichier de paramètres est invalide ou endommagé.</string>
     <string name="msg_settings_import_failed">Échec de l\'importation des paramètres.</string>
-    <string name="settings_menu_app_log">Journal de l\'application</string>
-    <string name="settings_menu_app_log_subtitle">Afficher le journal des imports CSV et événements</string>
-    <string name="app_log_dialog_title">Journal de l\'application</string>
+    <string name="settings_menu_app_log">Journal d\'importation CSV</string>
+    <string name="settings_menu_app_log_subtitle">Afficher le journal des imports CSV</string>
+    <string name="app_log_dialog_title">Journal d\'importation CSV</string>
     <string name="app_log_empty">Aucune entrée dans le journal pour le moment.</string>
     <string name="app_log_clear">Vider le journal</string>
-    <string name="app_log_cleared_msg">Journal vidé.</string>
+    <string name="app_log_cleared_msg">Journal d\'importation CSV vidé.</string>
+    <string name="app_log_word_wrap">Retour à la ligne</string>
+    <string name="app_log_zoom_out">Réduire la taille du texte</string>
+    <string name="app_log_zoom_in">Agrandir la taille du texte</string>
     <string name="msg_csv_import_completed">Import CSV terminé : %1$d rapport(s) importé(s) depuis %2$d fichier(s).</string>
-    <string name="msg_csv_import_completed_with_warnings">Import CSV terminé (%1$d rapport(s), %2$d fichier(s)) avec avertissements/erreurs — voir le journal.</string>
+    <string name="msg_csv_import_completed_with_warnings">Import CSV terminé (%1$d rapport(s), %2$d fichier(s)) avec avertissements/erreurs — voir le Journal d\'importation CSV.</string>
     <string name="csv_import_dialog_title">Import CSV</string>
     <string name="csv_import_progress_file">Fichier %1$d sur %2$d : %3$s</string>
     <string name="csv_import_stage_reading">Lecture et vérification du fichier CSV…</string>
@@ -484,7 +492,7 @@ En cliquant sur « Accepter et Accepter », vous confirmez avoir lu, compris et 
     <string name="csv_import_summary_answers">Réponses importées : %1$d</string>
     <string name="csv_import_summary_skipped">Lignes ignorées : %1$d</string>
     <string name="csv_import_summary_warnings_errors">Avertissements : %1$d · Erreurs : %2$d</string>
-    <string name="csv_import_open_log_button">Voir le journal</string>
+    <string name="csv_import_open_log_button">Ouvrir le Journal d\'importation CSV</string>
     <string name="required_questions_progress_label">Progrès</string>
     <string name="required_questions_progress_count">%1$d / %2$d (%3$d%%)</string>
 </resources>

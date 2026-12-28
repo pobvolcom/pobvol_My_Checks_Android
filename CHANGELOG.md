@@ -4,6 +4,47 @@ All notable changes to **pobvol My Checks** are documented in this file.
 
 ## [Unreleased]
 
+## [26.2812.2] - 2026-12-28
+
+### Added
+
+- **Per-display-mode & per-card-type typography customization** (`SettingsRepository`,
+  `SettingsRepositoryImpl`, `SettingsExporter`, `DisplaySettingsScreen`, `Theme`, `ChecklistItem`,
+  `SubmissionItem`, `StartScreen`, `SubmissionsOverviewScreen`, `FillChecklistScreen`,
+  `ChecklistQuestionsScreen`, localized in `EN`, `DE`, `ES`, `FR`): configure independent title/text
+  colors, font scales, and bold styles for **Light**, **Dark**, and **Custom** modes across
+  **Checklist**, **Logs**, and **Other** card types, with full settings export/import support.
+- **Per-question reset action (`FillChecklistScreen`, `SubmissionDetailScreen`)**: added a reset
+  icon (`RestartAlt`) to editable question cards to clear the answer value, answer notes, photo
+  attachment (resetting `pictureSize` to `medium`), and PDF attachment back to empty/null (localized
+  in `EN`, `DE`, `ES`, `FR`).
+- **CSV Import Log viewer controls (`SettingsMenuScreen`)**: added a **Line wrap** toggle and
+  persisted **Zoom Out / Zoom In** text size controls (`55%–205%`) to the CSV Import Log dialog,
+  together with a larger default font size for better legibility.
+- **Multilingual GitHub Pages landing site**: added localized landing pages with `sitemap.xml`,
+  `robots.txt`, and Google Search Console verification.
+- **Unit tests**: added `CardTypographySettingsTest` and `AppLogManagerTest` covering per-card-type
+  typography settings and CSV Import Log storage/management.
+
+### Changed
+
+- **CSV Import Log file name & location (`AppLogManager`, `AppStorageManager`)**: renamed the log
+  file to `CSV-Import-Log.log` and stored it directly in the import folder
+  (`Download/pobvolMyChecks/import/CSV-Import-Log.log` via SAF/Downloads with internal fallback),
+  updating all localized user help files (`help_de.md`, `help_en.md`, `help_es.md`, `help_fr.md`).
+- **Question & notes field layout (`FillChecklistScreen`, `SubmissionDetailScreen`)**: moved
+  question action icons to the left and the `x / 500` character counter to the right with tighter
+  vertical spacing beneath inputs, and right-aligned the `x / 500` counter below all notes fields.
+- **Unified entry & header labels (`EN`, `DE`, `ES`, `FR` & localized user help)**: renamed *Fill
+  Out Checklist* → **Add Entry** (*Eintrag hinzufügen*), *Edit Log / Edit Submission* → **Edit
+  Entry** (*Eintrag bearbeiten*), *Submission Details* → **General Data** (*Allgemeine Daten*), and
+  *Select log from checklist* → **Select entry** (*Eintrag wählen*).
+- **Updated SQLite database schema diagram (`help/images/sqlite-db-schema-pobvol-my-checks.jpg`)**:
+  regenerated the `1920×1080` ER diagram for Room Schema **v15** covering all 10 tables (including
+  localized `categories` with `UNIQUE (category, language)`), all 4 cascading foreign keys, and a
+  dedicated reference panel documenting stored option values (`displayInOverview` including CR/LF
+  modes, `sortInOverview`, type-specific `options`, answer value formats, and `pictureSize`).
+
 ## [26.2812.1] - 2026-12-28
 
 ### Added

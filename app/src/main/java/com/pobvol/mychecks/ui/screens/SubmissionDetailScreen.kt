@@ -58,6 +58,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pobvol.mychecks.R
@@ -608,7 +609,6 @@ fun SubmissionDetailScreen(
                                         notes = it
                                     }
                                 },
-                                supportingText = { Text("${notes.length} / $MAX_TEXT_INPUT_LENGTH") },
                                 trailingIcon = {
                                     TextBlockPickerTrailingIcon(
                                         textBlocks = uiState.textBlocks,
@@ -622,6 +622,15 @@ fun SubmissionDetailScreen(
                                 minLines = 2,
                                 maxLines = 4,
                                 modifier = Modifier.fillMaxWidth(),
+                            )
+                            Text(
+                                text = "${notes.length} / $MAX_TEXT_INPUT_LENGTH",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.End,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 4.dp, end = 4.dp),
                             )
                         }
                     }
@@ -785,6 +794,27 @@ fun SubmissionDetailScreen(
                                 }
                             }
                         }
+                        val onResetQuestionForQ = remember(question.id) {
+                            {
+                                selectedOtherChecklistProtocolIds.remove(question.id)
+                                if (question.type.equals("formula", ignoreCase = true)) {
+                                    val current = answersMap[question.id] ?: AnswerInput()
+                                    answersMap[question.id] = current.copy(
+                                        notes = null,
+                                        imageUri = null,
+                                        imagePath = null,
+                                        pictureSize = "medium",
+                                        documentUri = null,
+                                        documentPath = null,
+                                    )
+                                } else {
+                                    answersMap[question.id] = AnswerInput()
+                                }
+                                if (activeNfcQuestionId == question.id) {
+                                    activeNfcQuestionId = null
+                                }
+                            }
+                        }
 
                         AnswerQuestionItem(
                             question = question,
@@ -798,6 +828,7 @@ fun SubmissionDetailScreen(
                             currentDocumentUri = answersMap[question.id]?.documentUri
                                 ?: answersMap[question.id]?.documentPath,
                             onDocumentChanged = onDocumentChangedForQ,
+                            onResetQuestion = onResetQuestionForQ,
                             isActiveNfcTarget = (activeNfcQuestionId == question.id),
                             onActivateNfcScan = onActivateNfcScanForQ,
                             textBlocks = uiState.textBlocks,

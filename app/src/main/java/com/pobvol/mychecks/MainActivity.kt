@@ -406,10 +406,7 @@ class MainActivity : AppCompatActivity() {
                             onActiveButtonColorSelected = viewModel::updateActiveButtonColor,
                             onInactiveButtonColorSelected = viewModel::updateInactiveButtonColor,
                             onCustomColorSelected = viewModel::updateCustomColor,
-                            onTitleSizeScaleSelected = viewModel::updateTitleSizeScale,
-                            onTextSizeScaleSelected = viewModel::updateTextSizeScale,
-                            onTitlesBoldChanged = viewModel::updateTitlesBold,
-                            onTextsBoldChanged = viewModel::updateTextsBold,
+                            onCardTextStyleChanged = viewModel::updateCardTextStyle,
                             onResetDisplaySettings = viewModel::resetDisplaySettings,
                             modifier = Modifier.fillMaxSize(),
                         )

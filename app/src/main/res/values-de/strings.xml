@@ -74,12 +74,12 @@
     <string name="no_submissions_hint">"Tippen Sie unten auf die Schaltfläche '+', um ein Protokoll hinzuzufügen."</string>
     <string name="delete_submission_title">Protokoll löschen?</string>
     <string name="delete_submission_message">Möchten Sie dieses Protokoll wirklich löschen? Alle zugehörigen Daten werden ebenfalls entfernt.</string>
-    <string name="edit_submission">Protokoll bearbeiten</string>
+    <string name="edit_submission">Eintrag bearbeiten</string>
     <string name="pdf_report">PDF</string>
     <string name="save_changes">Speichern</string>
     <string name="check_date">Datum</string>
     <string name="no_questions_for_submission">Keine Checkpunkte/Fragen für dieses Protokoll gefunden</string>
-    <string name="fill_out_checklist">Checkliste ausfüllen</string>
+    <string name="fill_out_checklist">Eintrag hinzufügen</string>
     <string name="inspector_user_name">Prüfer</string>
     <string name="notes_optional">Notizen (Optional)</string>
     <string name="no_questions_in_checklist">Keine Checkpunkte/Fragen in dieser Checkliste</string>
@@ -188,7 +188,7 @@
     <string name="other_checklist_select_source">Checkliste auswählen…</string>
     <string name="other_checklist_source_required">Bitte wählen Sie eine Quell-Checkliste aus</string>
     <string name="other_checklist_no_other_checklists">Keine anderen Checklisten vorhanden.</string>
-    <string name="other_checklist_pick_protocol">Protokoll aus Checkliste wählen</string>
+    <string name="other_checklist_pick_protocol">Eintrag wählen</string>
     <string name="other_checklist_no_protocols">Keine Protokolle mit Übersichtsdaten vorhanden.</string>
     <string name="other_checklist_deleted">Checkliste nicht gefunden</string>
     <string name="show_in_charts_label">In Diagrammen anzeigen</string>
@@ -205,8 +205,8 @@
     <string name="msg_text_block_updated">Textbaustein erfolgreich aktualisiert</string>
     <string name="msg_text_block_deleted">Textbaustein erfolgreich gelöscht</string>
     <string name="help">Benutzerhilfe</string>
-    <string name="submission_detail_title">Protokoll bearbeiten</string>
-    <string name="submission_details_header">Protokolldetails</string>
+    <string name="submission_detail_title">Eintrag bearbeiten</string>
+    <string name="submission_details_header">Allgemeine Daten</string>
     <string name="yes_checked">Ja / Markiert</string>
     <string name="no_unchecked">Nein / Nicht markiert</string>
     <string name="manage_questions">Fragen verwalten</string>
@@ -241,6 +241,7 @@
     <string name="add_notes_or_picture">Notiz / Bild / PDF</string>
     <string name="hide_notes_or_picture">Zusatzbereich ausblenden</string>
     <string name="answer_notes_action">Antwortnotizen</string>
+    <string name="reset_question_answer_action">Eingabe zurücksetzen</string>
     <string name="take_picture_action">Bild aufnehmen</string>
     <string name="upload_picture_action">Bild hochladen</string>
     <string name="pdf_document_optional">PDF-Dokument (Optional)</string>
@@ -386,7 +387,7 @@ Durch Klicken auf [Akzeptieren &amp; Zustimmen] bestätigen Sie, dass Sie diese 
     <string name="default_value_invalid">Bitte geben Sie eine gültige Zahl innerhalb von Min/Max ein</string>
     <string name="display_settings_title">Anzeige &amp; Farben</string>
     <string name="display_customize_button">Farben &amp; Text anpassen</string>
-    <string name="display_editing_mode">Farben anpassen für</string>
+    <string name="display_editing_mode">Anpassen für</string>
     <string name="display_mode_light">Heller Modus</string>
     <string name="display_mode_dark">Dunkler Modus</string>
     <string name="display_mode_custom">Benutzerdefiniert</string>
@@ -411,6 +412,10 @@ Durch Klicken auf [Akzeptieren &amp; Zustimmen] bestätigen Sie, dass Sie diese 
     <string name="display_color_picker_hex">Hex-Farbe (#RRGGBB)</string>
     <string name="display_color_picker_apply">Übernehmen</string>
     <string name="display_typography_section">Schriftbild</string>
+    <string name="display_card_type_label">Kartenart</string>
+    <string name="display_card_type_checklist">Checkliste</string>
+    <string name="display_card_type_log">Protokolle</string>
+    <string name="display_card_type_other">Andere</string>
     <string name="display_title_size">Titelgröße</string>
     <string name="display_title_color">Titelfarbe</string>
     <string name="display_text_size">Textgröße</string>
@@ -467,6 +472,9 @@ Durch Klicken auf [Akzeptieren &amp; Zustimmen] bestätigen Sie, dass Sie diese 
     <string name="app_log_empty">Noch keine Log-Einträge vorhanden.</string>
     <string name="app_log_clear">Log leeren</string>
     <string name="app_log_cleared_msg">CSV-Import-Log geleert.</string>
+    <string name="app_log_word_wrap">Zeilenumbruch</string>
+    <string name="app_log_zoom_out">Schrift verkleinern</string>
+    <string name="app_log_zoom_in">Schrift vergrößern</string>
     <string name="msg_csv_import_completed">CSV-Import abgeschlossen: %1$d Protokoll(e) aus %2$d Datei(en) importiert.</string>
     <string name="msg_csv_import_completed_with_warnings">CSV-Import abgeschlossen (%1$d Protokoll(e), %2$d Datei(en)) mit Hinweisen/Fehlern — siehe CSV-Import-Log.</string>
     <string name="csv_import_dialog_title">CSV-Import</string>

@@ -106,10 +106,12 @@ import com.pobvol.mychecks.data.local.CategoryEntity
 import com.pobvol.mychecks.data.local.ChecklistEntity
 import com.pobvol.mychecks.data.local.ChecklistQuestionEntity
 import com.pobvol.mychecks.data.local.ChecklistSubmissionEntity
+import com.pobvol.mychecks.data.repository.CardType
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.ui.theme.AppHeaderChipContentPadding
 import com.pobvol.mychecks.ui.theme.AppInactiveButton
+import com.pobvol.mychecks.ui.theme.CardTypographyTheme
 import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
 import com.pobvol.mychecks.ui.theme.LocalAppAppearance
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
@@ -846,15 +848,17 @@ fun SubmissionItem(
     onExportSqlClick: () -> Unit = {},
 ) {
     val appearance = LocalAppAppearance.current
+    val cardStyle = appearance.logCardStyle
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val cardContainerColor = appearance.logCardColor
-    val cardContentColor = appearance.logCardContentColor
-    val cardTitleColor = appearance.resolvedTitleColor(cardContentColor)
+    val cardContentColor = cardStyle.textColor
+    val cardTitleColor = cardStyle.resolvedTitleColor(cardContentColor)
     val cardBorder = if (isDark) {
         BorderStroke(1.dp, DarkCardBorderGold)
     } else {
         BorderStroke(1.dp, Color(0xFFCBD5E1))
     }
+    CardTypographyTheme(CardType.LOG) {
     Card(
         modifier = modifier
             .fillMaxWidth()
@@ -896,7 +900,7 @@ fun SubmissionItem(
                         Text(
                             text = DateUtil.formatDateByLanguage(submission.date, preferredLang),
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = appearance.titleFontWeight,
+                            fontWeight = cardStyle.titleFontWeight,
                             color = cardTitleColor,
                             maxLines = 1,
                         )
@@ -910,7 +914,7 @@ fun SubmissionItem(
                             Text(
                                 text = checklistTitle,
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = appearance.titleFontWeight,
+                                fontWeight = cardStyle.titleFontWeight,
                                 color = cardTitleColor,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -948,7 +952,7 @@ fun SubmissionItem(
                                     preferredLang
                                 ),
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = appearance.titleFontWeight,
+                                fontWeight = cardStyle.titleFontWeight,
                                 color = cardTitleColor,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
@@ -969,7 +973,7 @@ fun SubmissionItem(
                         Text(
                             text = checklistTitle,
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = appearance.titleFontWeight,
+                            fontWeight = cardStyle.titleFontWeight,
                             color = cardTitleColor,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
@@ -986,7 +990,7 @@ fun SubmissionItem(
                         text = submission.notes,
                         style = MaterialTheme.typography.bodyMedium,
                         color = cardContentColor,
-                        fontWeight = appearance.textFontWeight,
+                        fontWeight = cardStyle.textFontWeight,
                         maxLines = 3,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(top = 0.dp),
@@ -999,7 +1003,7 @@ fun SubmissionItem(
                         text = overviewText,
                         style = MaterialTheme.typography.bodyMedium,
                         color = cardContentColor,
-                        fontWeight = appearance.textFontWeight,
+                        fontWeight = cardStyle.textFontWeight,
                         modifier = Modifier.padding(
                             top = if (!submission.notes.isNullOrBlank()) 4.dp else 0.dp
                         ),
@@ -1072,6 +1076,7 @@ fun SubmissionItem(
                 }
             }
             } // end Column
+    }
     }
 }
 

@@ -305,9 +305,9 @@ suppression.
 
 Appuyez sur la carte « Listes de contrôle » dans le tableau de bord, puis sur une carte de liste
 pour ouvrir ses journaux. Démarrez la saisie d'une inspection en appuyant sur le bouton « + » en bas
-à droite. Le formulaire « Remplir la liste » s'ouvre.
+à droite. Le formulaire « Ajouter une entrée » s'ouvre.
 
-<img src="./images/fr/fill-out-checklist.png" alt="Remplir la liste de contrôle">
+<img src="./images/fr/fill-out-checklist.png" alt="Ajouter une entrée">
 
 - **Inspecteur** : Pré-rempli automatiquement depuis vos paramètres ; modifiable.
 
@@ -436,8 +436,8 @@ en cas d'égalité, la date décroissante reste prioritaire. Lorsqu'un tri porte
 n'est pas affichée autrement dans l'aperçu, sa valeur s'affiche automatiquement sur les cartes de
 journal.
 
-**Modifier un journal** : Sur une carte, appuyez sur l'icône Modifier (✏️) pour ouvrir « Modifier la
-soumission » et adapter vos saisies. Les journaux déjà signés peuvent également être modifiés : lors
+**Modifier l'entrée** : Sur une carte, appuyez sur l'icône Modifier (✏️) pour ouvrir « Modifier
+l'entrée » et adapter vos saisies. Les journaux déjà signés peuvent également être modifiés : lors
 d'un nouvel enregistrement, le statut repasse à **Terminé** (ou **En cours** si des champs requis
 sont vides). Après vérification, le PDF peut ensuite être signé à nouveau.
 
@@ -539,11 +539,12 @@ data;Clients;A002 Import;Rue 2, 12345 Ville;B. Nom;0123-789;b@example.com;A002;I
   permettent de définir les détails du rapport par ligne. En leur absence ou si une cellule est
   vide, les valeurs par défaut de l'application s'appliquent (paramètres enregistrés, date du jour
   et statut automatique selon les questions obligatoires).
-* **Journal de l'application :** Chaque import (fichiers traités, rapports créés/mis à jour,
+* **Journal d'importation CSV :** Chaque import (fichiers traités, rapports créés/mis à jour,
   avertissements sur des listes ou colonnes introuvables et erreurs) est enregistré localement dans
-  le **Journal de l'application**. Vous pouvez l'ouvrir directement via le bouton **Voir le
-  journal** de la boîte de dialogue de fin ou à tout moment via **Paramètres → Journal de
-  l'application**, et le vider si besoin.
+  le dossier d'importation sous `Download/pobvolMyChecks/import/CSV-Import-Log.log`. Vous pouvez
+  l'ouvrir directement via le bouton **Ouvrir le Journal d'importation CSV** de la boîte de
+  dialogue de fin ou à tout moment via **Paramètres → Journal d'importation CSV**, et le vider si
+  besoin.
 
 [Haut ↑](#-pobvol-my-checks---aide-utilisateur)
 

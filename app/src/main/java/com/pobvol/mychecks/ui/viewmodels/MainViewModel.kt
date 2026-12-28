@@ -869,6 +869,14 @@ class MainViewModel(
         viewModelScope.launch { settingsRepository.updateTextsBold(bold) }
     }
 
+    fun updateCardTextStyle(
+        mode: com.pobvol.mychecks.data.repository.DisplayStyleMode,
+        cardType: com.pobvol.mychecks.data.repository.CardType,
+        style: com.pobvol.mychecks.data.repository.CardTextStyleSettings,
+    ) {
+        viewModelScope.launch { settingsRepository.updateCardTextStyle(mode, cardType, style) }
+    }
+
     fun resetDisplaySettings() {
         viewModelScope.launch { settingsRepository.resetDisplaySettings() }
     }

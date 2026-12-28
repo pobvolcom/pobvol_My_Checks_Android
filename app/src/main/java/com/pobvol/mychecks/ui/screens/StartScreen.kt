@@ -82,9 +82,11 @@ import androidx.compose.ui.window.PopupProperties
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.CategoryEntity
 import com.pobvol.mychecks.data.local.ChecklistSubmissionEntity
+import com.pobvol.mychecks.data.repository.CardType
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.ui.theme.AppInactiveButton
+import com.pobvol.mychecks.ui.theme.CardTypographyTheme
 import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
 import com.pobvol.mychecks.ui.theme.LocalAppAppearance
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
@@ -432,99 +434,106 @@ fun StartOptionBox(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     border: BorderStroke? = null,
+    cardType: CardType = CardType.CHECKLIST,
 ) {
-    Card(
-        modifier = modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick),
-        shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = containerColor),
-        border = border,
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-    ) {
-        Row(
-            modifier = Modifier
+    val appearance = LocalAppAppearance.current
+    val cardStyle = appearance.cardStyle(cardType)
+    CardTypographyTheme(cardType) {
+        Card(
+            modifier = modifier
                 .fillMaxWidth()
-                .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
+                .clickable(onClick = onClick),
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = containerColor,
+                contentColor = contentColor,
+            ),
+            border = border,
+            elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         ) {
-            // Picture on the Left
-            Surface(
-                shape = RoundedCornerShape(16.dp),
-                color = Color.White,
-                shadowElevation = 2.dp,
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
             ) {
-                Box(
-                    modifier = Modifier.padding(0.dp),
-                    contentAlignment = Alignment.Center,
+                // Picture on the Left
+                Surface(
+                    shape = RoundedCornerShape(16.dp),
+                    color = Color.White,
+                    shadowElevation = 2.dp,
                 ) {
-                    Image(
-                        painter = painterResource(id = imageResId),
-                        contentDescription = null,
-                        modifier = Modifier.size(80.dp),
-                        contentScale = ContentScale.Fit,
-                    )
-                }
-            }
-
-            // Text on the Right
-            val appearance = LocalAppAppearance.current
-            Column(
-                modifier = Modifier.weight(1f),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = appearance.titleFontWeight,
-                    color = appearance.resolvedTitleColor(contentColor),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-
-                Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = appearance.textFontWeight,
-                    color = contentColor,
-                    maxLines = 3,
-                    overflow = TextOverflow.Ellipsis,
-                )
-
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    if (badgeLabel.isNotBlank()) {
-                        val isLight = containerColor.luminance() >= 0.5f
-                        Surface(
-                            shape = RoundedCornerShape(8.dp),
-                            color = if (isLight) {
-                                Color(0xFFE2E8F0)
-                            } else {
-                                contentColor.copy(alpha = 0.2f)
-                            },
-                        ) {
-                            Text(
-                                text = "$badgeLabel: $badgeCount",
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = FontWeight.Bold,
-                                color = contentColor,
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                            )
-                        }
-                    } else {
-                        Spacer(modifier = Modifier.weight(1f))
+                    Box(
+                        modifier = Modifier.padding(0.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Image(
+                            painter = painterResource(id = imageResId),
+                            contentDescription = null,
+                            modifier = Modifier.size(80.dp),
+                            contentScale = ContentScale.Fit,
+                        )
                     }
+                }
 
-                    Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
-                        contentDescription = null,
-                        tint = contentColor,
-                        modifier = Modifier.size(18.dp),
+                // Text on the Right
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Text(
+                        text = title,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = cardStyle.titleFontWeight,
+                        color = cardStyle.resolvedTitleColor(contentColor),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
+
+                    Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = cardStyle.textFontWeight,
+                        color = contentColor,
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        if (badgeLabel.isNotBlank()) {
+                            val isLight = containerColor.luminance() >= 0.5f
+                            Surface(
+                                shape = RoundedCornerShape(8.dp),
+                                color = if (isLight) {
+                                    Color(0xFFE2E8F0)
+                                } else {
+                                    contentColor.copy(alpha = 0.2f)
+                                },
+                            ) {
+                                Text(
+                                    text = "$badgeLabel: $badgeCount",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = contentColor,
+                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                                )
+                            }
+                        } else {
+                            Spacer(modifier = Modifier.weight(1f))
+                        }
+
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowForward,
+                            contentDescription = null,
+                            tint = contentColor,
+                            modifier = Modifier.size(18.dp),
+                        )
+                    }
                 }
             }
         }
@@ -584,11 +593,13 @@ fun LogsByStatusCard(
     )
 
     val appearance = LocalAppAppearance.current
+    val cardStyle = appearance.logCardStyle
     val maxCount = items.maxOfOrNull { it.count }?.coerceAtLeast(1) ?: 1
     val maxBarHeight = 96.dp
     val containerColor = appearance.logCardColor
-    val contentColor = appearance.logCardContentColor
+    val contentColor = cardStyle.textColor
 
+    CardTypographyTheme(CardType.LOG) {
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
@@ -640,8 +651,8 @@ fun LogsByStatusCard(
                         Text(
                             text = stringResource(R.string.logs_by_status),
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = appearance.titleFontWeight,
-                            color = appearance.resolvedTitleColor(contentColor),
+                            fontWeight = cardStyle.titleFontWeight,
+                            color = cardStyle.resolvedTitleColor(contentColor),
                             modifier = Modifier.weight(1f),
                         )
                         Icon(
@@ -654,7 +665,7 @@ fun LogsByStatusCard(
                     Text(
                         text = stringResource(R.string.submissions_subtitle),
                         style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = appearance.textFontWeight,
+                        fontWeight = cardStyle.textFontWeight,
                         color = contentColor,
                         maxLines = 3,
                         overflow = TextOverflow.Ellipsis,
@@ -763,6 +774,7 @@ fun LogsByStatusCard(
             }
         }
     }
+    }
 }
 
 private data class MonthBarItem(
@@ -829,11 +841,12 @@ fun LogsByMonthCard(
         buildMonthlySubmissionItems(submissions, preferredLang)
     }
     val appearance = LocalAppAppearance.current
+    val cardStyle = appearance.logCardStyle
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
     val maxCount = monthlyItems.maxOfOrNull { it.count }?.coerceAtLeast(1) ?: 1
     val maxBarHeight = 96.dp
     val containerColor = appearance.logCardColor
-    val contentColor = appearance.logCardContentColor
+    val contentColor = cardStyle.textColor
     val barColor = MaterialTheme.colorScheme.primary
 
     val scrollState = rememberScrollState()
@@ -850,6 +863,7 @@ fun LogsByMonthCard(
         }
     }
 
+    CardTypographyTheme(CardType.LOG) {
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(20.dp),
@@ -901,8 +915,8 @@ fun LogsByMonthCard(
                         Text(
                             text = stringResource(R.string.logs_by_month),
                             style = MaterialTheme.typography.titleMedium,
-                            fontWeight = appearance.titleFontWeight,
-                            color = appearance.resolvedTitleColor(contentColor),
+                            fontWeight = cardStyle.titleFontWeight,
+                            color = cardStyle.resolvedTitleColor(contentColor),
                             modifier = Modifier.weight(1f),
                         )
                         Icon(
@@ -915,7 +929,7 @@ fun LogsByMonthCard(
                     Text(
                         text = stringResource(R.string.submissions_subtitle),
                         style = MaterialTheme.typography.bodyMedium,
-                        fontWeight = appearance.textFontWeight,
+                        fontWeight = cardStyle.textFontWeight,
                         color = contentColor,
                         maxLines = 3,
                         overflow = TextOverflow.Ellipsis,
@@ -927,6 +941,7 @@ fun LogsByMonthCard(
                 Text(
                     text = stringResource(R.string.chart_no_submissions),
                     style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = cardStyle.textFontWeight,
                     color = contentColor,
                     modifier = Modifier.padding(vertical = 12.dp),
                 )
@@ -1078,6 +1093,7 @@ fun LogsByMonthCard(
                 }
             }
         }
+    }
     }
 }
 

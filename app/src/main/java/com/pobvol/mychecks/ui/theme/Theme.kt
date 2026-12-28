@@ -35,6 +35,9 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
+import com.pobvol.mychecks.data.repository.CardTextStyleSettings
+import com.pobvol.mychecks.data.repository.CardType
+import com.pobvol.mychecks.data.repository.DisplayStyleMode
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.data.repository.UserSettings
 
@@ -87,6 +90,39 @@ fun UserSettings.isEffectiveDarkTheme(systemDark: Boolean): Boolean = when (them
     ThemeMode.CUSTOM -> isCustomThemeDark()
 }
 
+fun UserSettings.effectiveDisplayStyleMode(systemDark: Boolean): DisplayStyleMode =
+    when (themeMode) {
+        ThemeMode.LIGHT -> DisplayStyleMode.LIGHT
+        ThemeMode.DARK -> DisplayStyleMode.DARK
+        ThemeMode.CUSTOM -> DisplayStyleMode.CUSTOM
+        ThemeMode.SYSTEM -> if (systemDark) DisplayStyleMode.DARK else DisplayStyleMode.LIGHT
+    }
+
+@Immutable
+data class ResolvedCardTextStyle(
+    val titleColor: Color = Color.Black,
+    val textColor: Color = Color.Black,
+    val hasCustomTitleColor: Boolean = false,
+    val hasCustomTextColor: Boolean = false,
+    val titleSizeScale: Float = DefaultTextSizeScale,
+    val textSizeScale: Float = DefaultTextSizeScale,
+    val titlesBold: Boolean = true,
+    val textsBold: Boolean = false,
+    val typography: Typography = Typography,
+) {
+    val titleFontWeight: FontWeight
+        get() = if (titlesBold) FontWeight.Bold else FontWeight.Normal
+
+    val textFontWeight: FontWeight
+        get() = if (textsBold) FontWeight.Bold else FontWeight.Normal
+
+    fun resolvedTitleColor(fallback: Color = titleColor): Color = when {
+        hasCustomTitleColor -> titleColor
+        hasCustomTextColor -> textColor
+        else -> fallback
+    }
+}
+
 @Immutable
 data class AppAppearance(
     val isDark: Boolean = false,
@@ -109,15 +145,24 @@ data class AppAppearance(
     val textSizeScale: Float = DefaultTextSizeScale,
     val titlesBold: Boolean = true,
     val textsBold: Boolean = false,
+    val checklistCardStyle: ResolvedCardTextStyle = ResolvedCardTextStyle(),
+    val logCardStyle: ResolvedCardTextStyle = ResolvedCardTextStyle(),
+    val otherCardStyle: ResolvedCardTextStyle = ResolvedCardTextStyle(),
 ) {
     val titleFontWeight: FontWeight
-        get() = if (titlesBold) FontWeight.Bold else FontWeight.Normal
+        get() = otherCardStyle.titleFontWeight
 
     val textFontWeight: FontWeight
-        get() = if (textsBold) FontWeight.Bold else FontWeight.Normal
+        get() = otherCardStyle.textFontWeight
 
     fun resolvedTitleColor(fallback: Color): Color =
-        if (titleColor != Color.Unspecified) titleColor else fallback
+        otherCardStyle.resolvedTitleColor(fallback)
+
+    fun cardStyle(cardType: CardType): ResolvedCardTextStyle = when (cardType) {
+        CardType.CHECKLIST -> checklistCardStyle
+        CardType.LOG -> logCardStyle
+        CardType.OTHER -> otherCardStyle
+    }
 }
 
 val LocalAppAppearance = staticCompositionLocalOf { AppAppearance() }
@@ -161,6 +206,210 @@ private fun buildAppTypography(
     )
 }
 
+internal fun resolveCardTextStyle(
+    cardBgColor: Color,
+    styleSettings: CardTextStyleSettings,
+    isCustomTheme: Boolean = false,
+    legacyCustomTitleColor: Long = 0L,
+    legacyCustomCardTextColor: Long = 0L,
+    legacyCustomTextColor: Long = 0L,
+): ResolvedCardTextStyle {
+    val effectiveTextColorArgb = when {
+        styleSettings.textColor != 0L -> styleSettings.textColor
+        isCustomTheme && legacyCustomCardTextColor != 0L -> legacyCustomCardTextColor
+        isCustomTheme && legacyCustomTextColor != 0L -> legacyCustomTextColor
+        else -> 0L
+    }
+    val effectiveTitleColorArgb = when {
+        styleSettings.titleColor != 0L -> styleSettings.titleColor
+        isCustomTheme && legacyCustomTitleColor != 0L -> legacyCustomTitleColor
+        else -> 0L
+    }
+    val defaultContentColor = cardBgColor.contrastingContentColor()
+    val resolvedTextColor =
+        if (effectiveTextColorArgb != 0L) Color(effectiveTextColorArgb) else defaultContentColor
+    val resolvedTitleColor =
+        if (effectiveTitleColorArgb != 0L) Color(effectiveTitleColorArgb) else resolvedTextColor
+    val safeTitleScale = styleSettings.titleSizeScale.coerceIn(0.80f, 1.40f)
+    val safeTextScale = styleSettings.textSizeScale.coerceIn(0.80f, 1.40f)
+    val typography = buildAppTypography(
+        base = Typography,
+        titleScale = safeTitleScale,
+        textScale = safeTextScale,
+        titlesBold = styleSettings.titlesBold,
+        textsBold = styleSettings.textsBold,
+    )
+    return ResolvedCardTextStyle(
+        titleColor = resolvedTitleColor,
+        textColor = resolvedTextColor,
+        hasCustomTitleColor = effectiveTitleColorArgb != 0L,
+        hasCustomTextColor = effectiveTextColorArgb != 0L,
+        titleSizeScale = safeTitleScale,
+        textSizeScale = safeTextScale,
+        titlesBold = styleSettings.titlesBold,
+        textsBold = styleSettings.textsBold,
+        typography = typography,
+    )
+}
+
+fun resolveAppAppearance(
+    userSettings: UserSettings,
+    darkTheme: Boolean,
+    defaultSurfaceColor: Color = if (darkTheme) DarkColorScheme.surface else LightColorScheme.surface,
+    defaultOnSurfaceColor: Color = if (darkTheme) DarkColorScheme.onSurface else LightColorScheme.onSurface,
+): AppAppearance {
+    val isCustomTheme = userSettings.themeMode == ThemeMode.CUSTOM
+    val effectiveDarkTheme = if (isCustomTheme) userSettings.isCustomThemeDark() else darkTheme
+    val activeStyleMode = userSettings.effectiveDisplayStyleMode(effectiveDarkTheme)
+
+    val checklistCardArgb = when {
+        isCustomTheme -> userSettings.customChecklistCardColor
+        effectiveDarkTheme -> userSettings.darkChecklistCardColor
+        else -> userSettings.lightChecklistCardColor
+    }
+    val logCardArgb = when {
+        isCustomTheme -> userSettings.customLogCardColor
+        effectiveDarkTheme -> userSettings.darkLogCardColor
+        else -> userSettings.lightLogCardColor
+    }
+    val otherCardArgb = when {
+        isCustomTheme -> userSettings.customOtherCardColor
+        effectiveDarkTheme -> userSettings.darkOtherCardColor
+        else -> userSettings.lightOtherCardColor
+    }
+    val activeButtonArgb = when {
+        isCustomTheme -> userSettings.customActiveButtonColor
+        effectiveDarkTheme -> userSettings.darkActiveButtonColor
+        else -> userSettings.lightActiveButtonColor
+    }
+    val inactiveButtonArgb = when {
+        isCustomTheme -> userSettings.customInactiveButtonColor
+        effectiveDarkTheme -> userSettings.darkInactiveButtonColor
+        else -> userSettings.lightInactiveButtonColor
+    }
+
+    val checklistCardColor = when {
+        checklistCardArgb != 0L -> Color(checklistCardArgb)
+        effectiveDarkTheme -> DefaultDarkChecklistCardColor
+        else -> DefaultLightChecklistCardColor
+    }
+    val logCardColor = when {
+        logCardArgb != 0L -> Color(logCardArgb)
+        effectiveDarkTheme -> DefaultDarkLogCardColor
+        else -> DefaultLightLogCardColor
+    }
+    val otherCardColor = when {
+        otherCardArgb != 0L -> Color(otherCardArgb)
+        effectiveDarkTheme -> DefaultDarkOtherCardColor
+        else -> DefaultLightOtherCardColor
+    }
+
+    val checklistCardStyle = resolveCardTextStyle(
+        cardBgColor = checklistCardColor,
+        styleSettings = userSettings.cardTextStyle(activeStyleMode, CardType.CHECKLIST),
+        isCustomTheme = isCustomTheme,
+        legacyCustomTitleColor = userSettings.customTitleColor,
+        legacyCustomCardTextColor = userSettings.customChecklistCardTextColor,
+        legacyCustomTextColor = userSettings.customTextColor,
+    )
+    val logCardStyle = resolveCardTextStyle(
+        cardBgColor = logCardColor,
+        styleSettings = userSettings.cardTextStyle(activeStyleMode, CardType.LOG),
+        isCustomTheme = isCustomTheme,
+        legacyCustomTitleColor = userSettings.customTitleColor,
+        legacyCustomCardTextColor = userSettings.customLogCardTextColor,
+        legacyCustomTextColor = userSettings.customTextColor,
+    )
+    val otherCardStyle = resolveCardTextStyle(
+        cardBgColor = otherCardColor,
+        styleSettings = userSettings.cardTextStyle(activeStyleMode, CardType.OTHER),
+        isCustomTheme = isCustomTheme,
+        legacyCustomTitleColor = userSettings.customTitleColor,
+        legacyCustomCardTextColor = userSettings.customOtherCardTextColor,
+        legacyCustomTextColor = userSettings.customTextColor,
+    )
+
+    val activeButtonColor = if (activeButtonArgb != 0L) {
+        Color(activeButtonArgb)
+    } else {
+        SelectionBlue
+    }
+    val activeButtonContentColor = when {
+        isCustomTheme && userSettings.customActiveButtonTextColor != 0L ->
+            Color(userSettings.customActiveButtonTextColor)
+
+        else -> activeButtonColor.contrastingContentColor()
+    }
+
+    val inactiveButtonColor = if (inactiveButtonArgb != 0L) {
+        Color(inactiveButtonArgb)
+    } else {
+        defaultSurfaceColor
+    }
+    val inactiveButtonContentColor = when {
+        isCustomTheme && userSettings.customInactiveButtonTextColor != 0L ->
+            Color(userSettings.customInactiveButtonTextColor)
+
+        inactiveButtonArgb != 0L -> inactiveButtonColor.contrastingContentColor()
+        else -> defaultOnSurfaceColor
+    }
+
+    val inputFieldColor = if (isCustomTheme && userSettings.customInputFieldColor != 0L) {
+        Color(userSettings.customInputFieldColor)
+    } else {
+        DefaultInputFieldColor
+    }
+    val inputFieldContentColor = when {
+        isCustomTheme && userSettings.customInputFieldTextColor != 0L ->
+            Color(userSettings.customInputFieldTextColor)
+
+        isCustomTheme && userSettings.customInputFieldColor != 0L ->
+            inputFieldColor.contrastingContentColor()
+
+        else -> DefaultInputFieldTextColor
+    }
+
+    return AppAppearance(
+        isDark = effectiveDarkTheme,
+        isCustomTheme = isCustomTheme,
+        checklistCardColor = checklistCardColor,
+        checklistCardContentColor = checklistCardStyle.textColor,
+        logCardColor = logCardColor,
+        logCardContentColor = logCardStyle.textColor,
+        otherCardColor = otherCardColor,
+        otherCardContentColor = otherCardStyle.textColor,
+        activeButtonColor = activeButtonColor,
+        activeButtonContentColor = activeButtonContentColor,
+        inactiveButtonColor = inactiveButtonColor,
+        inactiveButtonContentColor = inactiveButtonContentColor,
+        inputFieldColor = inputFieldColor,
+        inputFieldContentColor = inputFieldContentColor,
+        titleColor = if (otherCardStyle.hasCustomTitleColor) otherCardStyle.titleColor else Color.Unspecified,
+        textColor = if (otherCardStyle.hasCustomTextColor) otherCardStyle.textColor else Color.Unspecified,
+        titleSizeScale = otherCardStyle.titleSizeScale,
+        textSizeScale = otherCardStyle.textSizeScale,
+        titlesBold = otherCardStyle.titlesBold,
+        textsBold = otherCardStyle.textsBold,
+        checklistCardStyle = checklistCardStyle,
+        logCardStyle = logCardStyle,
+        otherCardStyle = otherCardStyle,
+    )
+}
+
+@Composable
+fun CardTypographyTheme(
+    cardType: CardType,
+    content: @Composable () -> Unit,
+) {
+    val cardStyle = LocalAppAppearance.current.cardStyle(cardType)
+    MaterialTheme(
+        colorScheme = MaterialTheme.colorScheme,
+        typography = cardStyle.typography,
+        shapes = MaterialTheme.shapes,
+        content = content,
+    )
+}
+
 @Composable
 fun MyChecksTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -197,166 +446,28 @@ fun MyChecksTheme(
         else -> LightColorScheme
     }
 
-    val customTitleColor =
-        if (isCustomTheme && userSettings.customTitleColor != 0L) Color(userSettings.customTitleColor)
-        else Color.Unspecified
-    val customTextColor =
-        if (isCustomTheme && userSettings.customTextColor != 0L) Color(userSettings.customTextColor)
-        else Color.Unspecified
-
-    val checklistCardArgb = when {
-        isCustomTheme -> userSettings.customChecklistCardColor
-        effectiveDarkTheme -> userSettings.darkChecklistCardColor
-        else -> userSettings.lightChecklistCardColor
-    }
-    val logCardArgb = when {
-        isCustomTheme -> userSettings.customLogCardColor
-        effectiveDarkTheme -> userSettings.darkLogCardColor
-        else -> userSettings.lightLogCardColor
-    }
-    val otherCardArgb = when {
-        isCustomTheme -> userSettings.customOtherCardColor
-        effectiveDarkTheme -> userSettings.darkOtherCardColor
-        else -> userSettings.lightOtherCardColor
-    }
-    val activeButtonArgb = when {
-        isCustomTheme -> userSettings.customActiveButtonColor
-        effectiveDarkTheme -> userSettings.darkActiveButtonColor
-        else -> userSettings.lightActiveButtonColor
-    }
-    val inactiveButtonArgb = when {
-        isCustomTheme -> userSettings.customInactiveButtonColor
-        effectiveDarkTheme -> userSettings.darkInactiveButtonColor
-        else -> userSettings.lightInactiveButtonColor
-    }
-
-    val checklistCardColor = when {
-        checklistCardArgb != 0L -> Color(checklistCardArgb)
-        effectiveDarkTheme -> DefaultDarkChecklistCardColor
-        else -> DefaultLightChecklistCardColor
-    }
-    val checklistCardContentColor = when {
-        isCustomTheme && userSettings.customChecklistCardTextColor != 0L ->
-            Color(userSettings.customChecklistCardTextColor)
-
-        customTextColor != Color.Unspecified -> customTextColor
-        else -> checklistCardColor.contrastingContentColor()
-    }
-
-    val logCardColor = when {
-        logCardArgb != 0L -> Color(logCardArgb)
-        effectiveDarkTheme -> DefaultDarkLogCardColor
-        else -> DefaultLightLogCardColor
-    }
-    val logCardContentColor = when {
-        isCustomTheme && userSettings.customLogCardTextColor != 0L ->
-            Color(userSettings.customLogCardTextColor)
-
-        customTextColor != Color.Unspecified -> customTextColor
-        else -> logCardColor.contrastingContentColor()
-    }
-
-    val otherCardColor = when {
-        otherCardArgb != 0L -> Color(otherCardArgb)
-        effectiveDarkTheme -> DefaultDarkOtherCardColor
-        else -> DefaultLightOtherCardColor
-    }
-    val otherCardContentColor = when {
-        isCustomTheme && userSettings.customOtherCardTextColor != 0L ->
-            Color(userSettings.customOtherCardTextColor)
-
-        customTextColor != Color.Unspecified -> customTextColor
-        else -> otherCardColor.contrastingContentColor()
-    }
-
-    val activeButtonColor = if (activeButtonArgb != 0L) {
-        Color(activeButtonArgb)
-    } else {
-        SelectionBlue
-    }
-    val activeButtonContentColor = when {
-        isCustomTheme && userSettings.customActiveButtonTextColor != 0L ->
-            Color(userSettings.customActiveButtonTextColor)
-
-        else -> activeButtonColor.contrastingContentColor()
-    }
-
-    val inactiveButtonColor = if (inactiveButtonArgb != 0L) {
-        Color(inactiveButtonArgb)
-    } else {
-        baseColorScheme.surface
-    }
-    val inactiveButtonContentColor = when {
-        isCustomTheme && userSettings.customInactiveButtonTextColor != 0L ->
-            Color(userSettings.customInactiveButtonTextColor)
-
-        inactiveButtonArgb != 0L -> inactiveButtonColor.contrastingContentColor()
-        else -> baseColorScheme.onSurface
-    }
-
-    val inputFieldColor = if (isCustomTheme && userSettings.customInputFieldColor != 0L) {
-        Color(userSettings.customInputFieldColor)
-    } else {
-        DefaultInputFieldColor
-    }
-    val inputFieldContentColor = when {
-        isCustomTheme && userSettings.customInputFieldTextColor != 0L ->
-            Color(userSettings.customInputFieldTextColor)
-
-        isCustomTheme && userSettings.customInputFieldColor != 0L ->
-            inputFieldColor.contrastingContentColor()
-
-        else -> DefaultInputFieldTextColor
-    }
-
-    val appearance = AppAppearance(
-        isDark = effectiveDarkTheme,
-        isCustomTheme = isCustomTheme,
-        checklistCardColor = checklistCardColor,
-        checklistCardContentColor = checklistCardContentColor,
-        logCardColor = logCardColor,
-        logCardContentColor = logCardContentColor,
-        otherCardColor = otherCardColor,
-        otherCardContentColor = otherCardContentColor,
-        activeButtonColor = activeButtonColor,
-        activeButtonContentColor = activeButtonContentColor,
-        inactiveButtonColor = inactiveButtonColor,
-        inactiveButtonContentColor = inactiveButtonContentColor,
-        inputFieldColor = inputFieldColor,
-        inputFieldContentColor = inputFieldContentColor,
-        titleColor = customTitleColor,
-        textColor = customTextColor,
-        titleSizeScale = userSettings.titleSizeScale.coerceIn(0.80f, 1.40f),
-        textSizeScale = userSettings.textSizeScale.coerceIn(0.80f, 1.40f),
-        titlesBold = userSettings.titlesBold,
-        textsBold = userSettings.textsBold,
+    val appearance = resolveAppAppearance(
+        userSettings = userSettings,
+        darkTheme = effectiveDarkTheme,
+        defaultSurfaceColor = baseColorScheme.surface,
+        defaultOnSurfaceColor = baseColorScheme.onSurface,
     )
 
-    val hasCustomSurfaceText =
-        isCustomTheme && (userSettings.customOtherCardTextColor != 0L || userSettings.customTextColor != 0L)
     val colorScheme = baseColorScheme.copy(
         surfaceContainerLow = appearance.otherCardColor,
-        onSurface = if (hasCustomSurfaceText) appearance.otherCardContentColor else baseColorScheme.onSurface,
-        onSurfaceVariant = if (hasCustomSurfaceText) {
-            appearance.otherCardContentColor.copy(alpha = 0.80f)
+        onSurface = appearance.otherCardStyle.textColor,
+        onSurfaceVariant = appearance.otherCardStyle.textColor,
+        onBackground = if (appearance.otherCardStyle.hasCustomTextColor) {
+            appearance.otherCardStyle.textColor
         } else {
-            baseColorScheme.onSurfaceVariant
+            baseColorScheme.onBackground
         },
-        onBackground = if (customTextColor != Color.Unspecified) customTextColor else baseColorScheme.onBackground,
-    )
-
-    val typography = buildAppTypography(
-        base = Typography,
-        titleScale = appearance.titleSizeScale,
-        textScale = appearance.textSizeScale,
-        titlesBold = appearance.titlesBold,
-        textsBold = appearance.textsBold,
     )
 
     CompositionLocalProvider(LocalAppAppearance provides appearance) {
         MaterialTheme(
             colorScheme = colorScheme,
-            typography = typography,
+            typography = appearance.otherCardStyle.typography,
             content = content
         )
     }

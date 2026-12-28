@@ -298,9 +298,9 @@ resumen del protocolo, así como si es obligatorio u opcional.
 
 Pulse la tarjeta "Listas de verificación" en el panel y luego seleccione una tarjeta de lista para
 abrir sus registros. Inicie una nueva inspección pulsando el botón "+" en la esquina inferior
-derecha. Se abrirá el formulario "Rellenar lista".
+derecha. Se abrirá el formulario "Añadir entrada".
 
-<img src="./images/es/fill-out-checklist.png" alt="Rellenar lista de control">
+<img src="./images/es/fill-out-checklist.png" alt="Añadir entrada">
 
 - **Inspector**: Se rellena automáticamente desde la configuración y puede modificarse.
 
@@ -429,7 +429,7 @@ alfabéticamente sin distinguir mayúsculas/minúsculas); las respuestas vacías
 final y en caso de empate se ordena por fecha descendente. Si ordena por una pregunta que no se
 muestra habitualmente en el resumen, su valor aparece automáticamente en las tarjetas de registro.
 
-**Editar registro**: En una tarjeta, pulse el icono de editar (✏️) para abrir "Editar envío" y
+**Editar entrada**: En una tarjeta, pulse el icono de editar (✏️) para abrir "Editar entrada" y
 modificar sus entradas. También pueden editarse los registros ya firmados: al volver a guardarlos,
 el estado cambia de nuevo a **Completado** (o **En progreso** si faltan campos obligatorios). Tras
 una nueva revisión, el PDF podrá volver a firmarse.
@@ -530,10 +530,11 @@ data;Clientes;A002 Import;Calle 2, 12345 Ciudad;B. Nombre;0123-789;b@example.com
   definir los detalles del protocolo por fila. Si faltan o están vacías, se aplican los valores
   predeterminados de la app (configuración, fecha actual y estado automático según las preguntas
   obligatorias).
-* **Registro de la app:** Cada importación (archivos procesados, registros creados/actualizados,
-  avisos por listas o columnas no encontradas y errores) queda registrada localmente en el
-  **Registro de la app**. Puede abrirlo directamente con el botón **Ver registro** del diálogo final
-  o en cualquier momento desde **Configuración → Registro de la app** y vaciarlo si lo desea.
+* **Registro de importación CSV:** Cada importación (archivos procesados, registros
+  creados/actualizados, avisos por listas o columnas no encontradas y errores) queda registrada
+  localmente en la carpeta de importación en `Download/pobvolMyChecks/import/CSV-Import-Log.log`.
+  Puede abrirlo directamente con el botón **Abrir Registro de importación CSV** del diálogo final o
+  en cualquier momento desde **Configuración → Registro de importación CSV** y vaciarlo si lo desea.
 
 [Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
 

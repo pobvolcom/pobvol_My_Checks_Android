@@ -10,6 +10,9 @@ import android.content.Context
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
+import com.pobvol.mychecks.data.repository.CardTextStyleSettings
+import com.pobvol.mychecks.data.repository.CardType
+import com.pobvol.mychecks.data.repository.DisplayStyleMode
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.data.repository.UserSettings
 import org.json.JSONObject
@@ -19,7 +22,7 @@ import java.nio.charset.StandardCharsets
 object SettingsExporter {
 
     const val SETTINGS_FILE_NAME = "mychecks_settings.json"
-    private const val FORMAT_VERSION = 1
+    private const val FORMAT_VERSION = 2
     private const val APP_IDENTIFIER = "MyChecks"
     private const val MIME_TYPE_JSON = "application/json"
 
@@ -109,6 +112,27 @@ object SettingsExporter {
             put("textSizeScale", settings.textSizeScale.toDouble())
             put("titlesBold", settings.titlesBold)
             put("textsBold", settings.textsBold)
+
+            val cardTextStylesJson = JSONObject()
+            DisplayStyleMode.entries.forEach { mode ->
+                val modeJson = JSONObject()
+                CardType.entries.forEach { cardType ->
+                    val style = settings.cardTextStyle(mode, cardType)
+                    modeJson.put(
+                        cardType.name.lowercase(),
+                        JSONObject().apply {
+                            put("titleColor", style.titleColor)
+                            put("textColor", style.textColor)
+                            put("titleSizeScale", style.titleSizeScale.toDouble())
+                            put("textSizeScale", style.textSizeScale.toDouble())
+                            put("titlesBold", style.titlesBold)
+                            put("textsBold", style.textsBold)
+                        },
+                    )
+                }
+                cardTextStylesJson.put(mode.name.lowercase(), modeJson)
+            }
+            put("cardTextStyles", cardTextStylesJson)
         }
         return root.toString(2)
     }
@@ -120,7 +144,8 @@ object SettingsExporter {
             val hasRecognizedKey = obj.has("themeMode") ||
                     obj.has("preferredLanguage") ||
                     obj.has("pdfHeaderTitle") ||
-                    obj.has("textSizeScale")
+                    obj.has("textSizeScale") ||
+                    obj.has("cardTextStyles")
             if (appTag.isNotBlank() && !appTag.equals(APP_IDENTIFIER, ignoreCase = true)) {
                 return null
             }
@@ -159,6 +184,76 @@ object SettingsExporter {
                     .coerceIn(25, 800)
             val parsedLarge = obj.optInt("pdfPictureSizeLarge", currentSettings.pdfPictureSizeLarge)
                 .coerceIn(25, 1200)
+
+            val parsedTitlesBold = obj.optBoolean("titlesBold", currentSettings.titlesBold)
+            val parsedTextsBold = obj.optBoolean("textsBold", currentSettings.textsBold)
+            val parsedCustomChecklistCardTextColor = obj.optLong(
+                "customChecklistCardTextColor",
+                currentSettings.customChecklistCardTextColor,
+            )
+            val parsedCustomLogCardTextColor = obj.optLong(
+                "customLogCardTextColor",
+                currentSettings.customLogCardTextColor,
+            )
+            val parsedCustomOtherCardTextColor = obj.optLong(
+                "customOtherCardTextColor",
+                currentSettings.customOtherCardTextColor,
+            )
+            val parsedCustomTitleColor = obj.optLong(
+                "customTitleColor",
+                currentSettings.customTitleColor,
+            )
+            val parsedCustomTextColor = obj.optLong(
+                "customTextColor",
+                currentSettings.customTextColor,
+            )
+
+            val cardTextStylesObj = obj.optJSONObject("cardTextStyles")
+            fun parseCardTextStyle(
+                mode: DisplayStyleMode,
+                cardType: CardType,
+            ): CardTextStyleSettings {
+                val currentStyle = currentSettings.cardTextStyle(mode, cardType)
+                val fallbackTitleColor =
+                    if (mode == DisplayStyleMode.CUSTOM) parsedCustomTitleColor else 0L
+                val fallbackTextColor = if (mode == DisplayStyleMode.CUSTOM) {
+                    val legacyCardText = when (cardType) {
+                        CardType.CHECKLIST -> parsedCustomChecklistCardTextColor
+                        CardType.LOG -> parsedCustomLogCardTextColor
+                        CardType.OTHER -> parsedCustomOtherCardTextColor
+                    }
+                    if (legacyCardText != 0L) legacyCardText else parsedCustomTextColor
+                } else {
+                    0L
+                }
+                val modeObj = cardTextStylesObj?.optJSONObject(mode.name.lowercase())
+                val styleObj = modeObj?.optJSONObject(cardType.name.lowercase())
+                return if (styleObj != null) {
+                    CardTextStyleSettings(
+                        titleColor = styleObj.optLong("titleColor", currentStyle.titleColor),
+                        textColor = styleObj.optLong("textColor", currentStyle.textColor),
+                        titleSizeScale = styleObj.optDouble(
+                            "titleSizeScale",
+                            currentStyle.titleSizeScale.toDouble(),
+                        ).toFloat().coerceIn(0.7f, 1.5f),
+                        textSizeScale = styleObj.optDouble(
+                            "textSizeScale",
+                            currentStyle.textSizeScale.toDouble(),
+                        ).toFloat().coerceIn(0.7f, 1.5f),
+                        titlesBold = styleObj.optBoolean("titlesBold", currentStyle.titlesBold),
+                        textsBold = styleObj.optBoolean("textsBold", currentStyle.textsBold),
+                    )
+                } else {
+                    CardTextStyleSettings(
+                        titleColor = fallbackTitleColor,
+                        textColor = fallbackTextColor,
+                        titleSizeScale = parsedTitleScale,
+                        textSizeScale = parsedTextScale,
+                        titlesBold = parsedTitlesBold,
+                        textsBold = parsedTextsBold,
+                    )
+                }
+            }
 
             currentSettings.copy(
                 themeMode = parsedThemeMode,
@@ -291,26 +386,17 @@ object SettingsExporter {
                     "customChecklistCardColor",
                     currentSettings.customChecklistCardColor,
                 ),
-                customChecklistCardTextColor = obj.optLong(
-                    "customChecklistCardTextColor",
-                    currentSettings.customChecklistCardTextColor,
-                ),
+                customChecklistCardTextColor = parsedCustomChecklistCardTextColor,
                 customLogCardColor = obj.optLong(
                     "customLogCardColor",
                     currentSettings.customLogCardColor,
                 ),
-                customLogCardTextColor = obj.optLong(
-                    "customLogCardTextColor",
-                    currentSettings.customLogCardTextColor,
-                ),
+                customLogCardTextColor = parsedCustomLogCardTextColor,
                 customOtherCardColor = obj.optLong(
                     "customOtherCardColor",
                     currentSettings.customOtherCardColor,
                 ),
-                customOtherCardTextColor = obj.optLong(
-                    "customOtherCardTextColor",
-                    currentSettings.customOtherCardTextColor,
-                ),
+                customOtherCardTextColor = parsedCustomOtherCardTextColor,
                 customActiveButtonColor = obj.optLong(
                     "customActiveButtonColor",
                     currentSettings.customActiveButtonColor,
@@ -335,18 +421,30 @@ object SettingsExporter {
                     "customInputFieldTextColor",
                     currentSettings.customInputFieldTextColor,
                 ),
-                customTitleColor = obj.optLong(
-                    "customTitleColor",
-                    currentSettings.customTitleColor,
-                ),
-                customTextColor = obj.optLong(
-                    "customTextColor",
-                    currentSettings.customTextColor,
-                ),
+                customTitleColor = parsedCustomTitleColor,
+                customTextColor = parsedCustomTextColor,
                 titleSizeScale = parsedTitleScale,
                 textSizeScale = parsedTextScale,
-                titlesBold = obj.optBoolean("titlesBold", currentSettings.titlesBold),
-                textsBold = obj.optBoolean("textsBold", currentSettings.textsBold),
+                titlesBold = parsedTitlesBold,
+                textsBold = parsedTextsBold,
+                lightChecklistTextStyle = parseCardTextStyle(
+                    DisplayStyleMode.LIGHT,
+                    CardType.CHECKLIST,
+                ),
+                lightLogTextStyle = parseCardTextStyle(DisplayStyleMode.LIGHT, CardType.LOG),
+                lightOtherTextStyle = parseCardTextStyle(DisplayStyleMode.LIGHT, CardType.OTHER),
+                darkChecklistTextStyle = parseCardTextStyle(
+                    DisplayStyleMode.DARK,
+                    CardType.CHECKLIST,
+                ),
+                darkLogTextStyle = parseCardTextStyle(DisplayStyleMode.DARK, CardType.LOG),
+                darkOtherTextStyle = parseCardTextStyle(DisplayStyleMode.DARK, CardType.OTHER),
+                customChecklistTextStyle = parseCardTextStyle(
+                    DisplayStyleMode.CUSTOM,
+                    CardType.CHECKLIST,
+                ),
+                customLogTextStyle = parseCardTextStyle(DisplayStyleMode.CUSTOM, CardType.LOG),
+                customOtherTextStyle = parseCardTextStyle(DisplayStyleMode.CUSTOM, CardType.OTHER),
                 // Always keep device-local fields intact
                 isLicenseAccepted = currentSettings.isLicenseAccepted,
                 exportFolderUri = currentSettings.exportFolderUri,

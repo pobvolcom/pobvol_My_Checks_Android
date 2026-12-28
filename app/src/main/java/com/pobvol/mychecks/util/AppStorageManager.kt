@@ -574,6 +574,32 @@ object AppStorageManager {
     }
 
     /**
+     * Reads [fileName] from [subFolder] inside the confirmed SAF export folder.
+     * Returns `null` if no confirmed SAF folder is active or the file does not exist.
+     */
+    fun readSubfolderFileBytes(
+        context: Context,
+        subFolder: String,
+        fileName: String,
+    ): ByteArray? {
+        val treeUri = getActiveTreeUri(context) ?: return null
+        val (_, entries) = querySubfolderChildren(context, treeUri, subFolder) ?: return null
+
+        return try {
+            val doc = entries.firstOrNull {
+                it.isFile && it.name.equals(fileName, ignoreCase = true)
+            } ?: return null
+
+            context.contentResolver.openInputStream(doc.uri)?.use { input ->
+                input.readBytes()
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            null
+        }
+    }
+
+    /**
      * Copies a file from the confirmed SAF subfolder into a local cache mirror so APIs
      * requiring a `java.io.File` (Coil, BitmapFactory, PdfRenderer, FileProvider) work seamlessly.
      */

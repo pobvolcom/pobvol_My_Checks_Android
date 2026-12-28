@@ -286,9 +286,9 @@ the submission overview, and whether the entry is required or optional.
 
 Tap the "My Checklists" card on the dashboard to open the checklists screen, then tap a checklist
 card to open "My Logs". Start recording an inspection by tapping the "+" button in the bottom right
-corner. The "Fill Out Checklist" form opens.
+corner. The "Add Entry" form opens.
 
-<img src="./images/en/fill-out-checklist.png" alt="Fill Out Checklist">
+<img src="./images/en/fill-out-checklist.png" alt="Add Entry">
 
 - **Inspector**: Automatically pre-filled from your settings; you can change it.
 
@@ -412,7 +412,7 @@ descending used as the tie-breaker. When sorting by a question that is not other
 overview, its answer value is automatically displayed on the log cards so the sort order is easy to
 verify.
 
-**Edit Log**: Tap the edit icon (✏️) on a card to open the "Edit Submission" window and adjust your
+**Edit Entry**: Tap the edit icon (✏️) on a card to open the "Edit Entry" window and adjust your
 entries. Logs that have already been signed can also be edited: saving them again resets the status
 to **Completed** (or **In process** if required fields are empty). After reviewing the changes, the
 PDF can be signed again.
@@ -508,10 +508,11 @@ data;Customers;A002 Import;Main St 2, 12345 City;B. Name;0123-789;b@example.com;
   `**notes**`, and `**status**` (`IN_PROGRESS`, `COMPLETED`, or `SIGNED`). If omitted or left blank,
   the app falls back to its defaults (saved settings, today's date, and automatic status based on
   required questions).
-* **App Log:** Every import run (processed files, created/updated logs, warnings for unmatched
-  checklists or columns, and errors) is recorded in the local **App Log**. You can open the log
-  directly via **Open App Log** in the completion dialog or anytime under **Settings → App Log**,
-  and clear it whenever needed.
+* **CSV Import Log:** Every import run (processed files, created/updated logs, warnings for
+  unmatched checklists or columns, and errors) is recorded locally in the import directory at
+  `Download/pobvolMyChecks/import/CSV-Import-Log.log`. You can open the log directly via **Open CSV
+  Import Log** in the completion dialog or anytime under **Settings → CSV Import Log**, and clear
+  it whenever needed.
 
 [Top ↑](#-pobvol-my-checks---user-help)
 

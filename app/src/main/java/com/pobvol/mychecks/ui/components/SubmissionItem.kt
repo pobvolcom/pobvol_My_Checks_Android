@@ -31,11 +31,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pobvol.mychecks.data.local.ChecklistEntity
+import com.pobvol.mychecks.data.repository.CardType
+import com.pobvol.mychecks.ui.theme.CardTypographyTheme
+import com.pobvol.mychecks.ui.theme.LocalAppAppearance
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -50,62 +52,67 @@ fun SubmissionItem(
     modifier: Modifier = Modifier,
     onSelectChecklist: (ChecklistEntity) -> Unit = {},
 ) {
-    Card(
-        modifier = modifier
-            .fillMaxWidth()
-            .clickable { onSelectChecklist(checklist) },
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-    ) {
-        Column(
-            modifier = Modifier
+    val appearance = LocalAppAppearance.current
+    val cardStyle = appearance.logCardStyle
+    CardTypographyTheme(CardType.LOG) {
+        Card(
+            modifier = modifier
                 .fillMaxWidth()
-                .padding(16.dp),
+                .clickable { onSelectChecklist(checklist) },
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = appearance.logCardColor,
+                contentColor = cardStyle.textColor,
+            ),
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
             ) {
-                Text(
-                    text = checklist.title,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f),
-                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = checklist.title,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = cardStyle.titleFontWeight,
+                        color = cardStyle.resolvedTitleColor(cardStyle.textColor),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f),
+                    )
 
-                AssistChip(
-                    onClick = { },
-                    label = {
-                        Text(
-                            text = checklist.category,
-                            style = MaterialTheme.typography.labelSmall,
-                        )
-                    },
-                    colors = AssistChipDefaults.assistChipColors(
-                        containerColor = MaterialTheme.colorScheme.secondaryContainer,
-                        labelColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                    ),
-                    shape = RoundedCornerShape(12.dp),
-                )
-            }
+                    AssistChip(
+                        onClick = { },
+                        label = {
+                            Text(
+                                text = checklist.category,
+                                style = MaterialTheme.typography.labelSmall,
+                            )
+                        },
+                        colors = AssistChipDefaults.assistChipColors(
+                            containerColor = MaterialTheme.colorScheme.secondaryContainer,
+                            labelColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                        ),
+                        shape = RoundedCornerShape(12.dp),
+                    )
+                }
 
-            if (checklist.description.isNotBlank()) {
-                Spacer(modifier = Modifier.height(8.dp))
-                Text(
-                    text = checklist.description,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 3,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+                if (checklist.description.isNotBlank()) {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Text(
+                        text = checklist.description,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = cardStyle.textFontWeight,
+                        color = cardStyle.textColor,
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
 
             Spacer(modifier = Modifier.height(12.dp))
 
@@ -166,6 +173,7 @@ fun SubmissionItem(
                 }
             }
         }
+    }
     }
 }
 

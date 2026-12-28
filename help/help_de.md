@@ -322,9 +322,9 @@ Klicken Sie im Dashboard auf die Karte "Meine Checklisten" und öffnen Sie damit
 Bildschirm. Mit einem Klick auf eine Checklistenkarte öffnen Sie dann den Bildschirm "Meine
 Protokolle". Hier starten Sie die Erfassung einer Prüfung mit einem Klick auf das "+"-Zeichen unten
 rechts.
-Es öffnet sich das Formular "Checkliste ausfüllen".
+Es öffnet sich das Formular "Eintrag hinzufügen".
 
-<img src="./images/de/fill-out-checklist.png" alt="Checkliste ausfüllen">
+<img src="./images/de/fill-out-checklist.png" alt="Eintrag hinzufügen">
 
 - **Prüfer**: Der Prüfer wurde automatisch aus den Einstellungen ausgefüllt. Sie können diesen
   ändern.
@@ -466,8 +466,8 @@ Kleinschreibung); leere Antworten erscheinen immer am Ende und bei Gleichstand g
 Datum absteigend. Wird nach einer Frage sortiert, die sonst nicht in der Übersicht eingeblendet ist,
 wird ihr Antwortwert automatisch auf den Protokollkarten angezeigt.
 
-**Protokoll bearbeiten**: Klicken Sie in einer Karte auf das Ändern-Symbol (✏️), öffnet sich das
-Fenster "Protokoll bearbeiten" und Sie können Ihre Eingaben anpassen. Auch bereits signierte
+**Eintrag bearbeiten**: Klicken Sie in einer Karte auf das Ändern-Symbol (✏️), öffnet sich das
+Fenster "Eintrag bearbeiten" und Sie können Ihre Eingaben anpassen. Auch bereits signierte
 Protokolle können bearbeitet werden: Beim erneuten Speichern ändert sich der Status wieder auf
 **Abgeschlossen** (bzw. **In Bearbeitung**, falls Pflichtfelder leer sind). Nach erneuter Prüfung
 kann das PDF anschließend wieder signiert werden.
@@ -484,7 +484,7 @@ es zunächst über das Ändern-Symbol (✏️) und speichern es erneut – dadur
 zeigt
 das erzeugte PDF (inkl. aller an Antworten angehängten PDF-Seiten am Dokumentende) an. Dieses können
 Sie dann drucken oder teilen. Sollten Sie eine neue Version des PDFs benötigen, klicken Sie in einer
-Karte auf das Ändern-Symbol (✏️). In dem Fenster "Protokoll bearbeiten" speichern Sie das Protokoll
+Karte auf das Ändern-Symbol (✏️). In dem Fenster "Eintrag bearbeiten" speichern Sie das Protokoll
 erneut. Wenn alle erforderlichen Fragen beantwortet wurden, wird damit eine neue PDF-Datei erstellt.
 Warten Sie, bis die App-Nachricht nicht mehr sichtbar ist, bevor Sie auf das PDF-Icon klicken.
 
@@ -572,10 +572,11 @@ data;Kunden;A002 Import;Strasse 2, D-12345 Ort;B. Name;0123-789;b@example.com;A0
   `Abgeschlossen` oder `SIGNED` / `Signiert`) lassen sich die Protokolldetails pro Zeile gezielt
   setzen. Fehlen Spalten oder sind Zellen leer, greifen die Standardwerte der App (Einstellungen,
   heutiges Datum, automatischer Status anhand der Pflichtfragen).
-* **App-Log:** Jeder Import-Vorgang (verarbeitete Dateien, neu angelegte/überschriebene Protokolle,
-  Warnungen bei nicht gefundenen Checklisten oder Spalten sowie Fehler) wird im lokalen **App-Log**
-  protokolliert. Sie können das Log direkt über den Button **App-Log anzeigen** im Abschlussdialog
-  oder jederzeit unter **Einstellungen → App-Log** einsehen und bei Bedarf leeren.
+* **CSV-Import-Log:** Jeder Import-Vorgang (verarbeitete Dateien, neu angelegte/überschriebene
+  Protokolle, Warnungen bei nicht gefundenen Checklisten oder Spalten sowie Fehler) wird lokal im
+  Importverzeichnis unter `Download/pobvolMyChecks/import/CSV-Import-Log.log` protokolliert. Sie
+  können das Log direkt über den Button **CSV-Import-Log anzeigen** im Abschlussdialog oder
+  jederzeit unter **Einstellungen → CSV-Import-Log** einsehen und bei Bedarf leeren.
 
 [Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
 

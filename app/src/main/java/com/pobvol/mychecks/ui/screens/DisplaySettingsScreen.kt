@@ -74,10 +74,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.pobvol.mychecks.R
+import com.pobvol.mychecks.data.repository.CardTextStyleSettings
+import com.pobvol.mychecks.data.repository.CardType
 import com.pobvol.mychecks.data.repository.CustomColorSlot
+import com.pobvol.mychecks.data.repository.DisplayStyleMode
 import com.pobvol.mychecks.data.repository.ThemeMode
 import com.pobvol.mychecks.data.repository.UserSettings
 import com.pobvol.mychecks.ui.theme.AppInactiveButton
+import com.pobvol.mychecks.ui.theme.CardTypographyTheme
 import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
 import com.pobvol.mychecks.ui.theme.DefaultDarkChecklistCardColor
 import com.pobvol.mychecks.ui.theme.DefaultDarkLogCardColor
@@ -98,12 +102,6 @@ import com.pobvol.mychecks.ui.theme.isEffectiveDarkTheme
 import java.util.Locale
 import kotlin.math.abs
 import android.graphics.Color as AndroidColor
-
-private enum class EditingThemePalette {
-    LIGHT,
-    DARK,
-    CUSTOM,
-}
 
 private val LightCardColorPresets = listOf(
     0xFFFFFFFFL, // Pure White
@@ -248,10 +246,7 @@ fun DisplaySettingsScreen(
     onActiveButtonColorSelected: (Boolean, Long) -> Unit,
     onInactiveButtonColorSelected: (Boolean, Long) -> Unit,
     onCustomColorSelected: (CustomColorSlot, Long) -> Unit,
-    onTitleSizeScaleSelected: (Float) -> Unit,
-    onTextSizeScaleSelected: (Float) -> Unit,
-    onTitlesBoldChanged: (Boolean) -> Unit,
-    onTextsBoldChanged: (Boolean) -> Unit,
+    onCardTextStyleChanged: (DisplayStyleMode, CardType, CardTextStyleSettings) -> Unit,
     onResetDisplaySettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -259,16 +254,17 @@ fun DisplaySettingsScreen(
 
     val appearance = LocalAppAppearance.current
     val isCurrentScreenDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
-    var editingPalette by rememberSaveable {
+    var editingMode by rememberSaveable {
         mutableStateOf(
             when (userSettings.themeMode) {
-                ThemeMode.CUSTOM -> EditingThemePalette.CUSTOM
-                ThemeMode.DARK -> EditingThemePalette.DARK
-                ThemeMode.LIGHT -> EditingThemePalette.LIGHT
-                ThemeMode.SYSTEM -> if (isCurrentScreenDark) EditingThemePalette.DARK else EditingThemePalette.LIGHT
+                ThemeMode.CUSTOM -> DisplayStyleMode.CUSTOM
+                ThemeMode.DARK -> DisplayStyleMode.DARK
+                ThemeMode.LIGHT -> DisplayStyleMode.LIGHT
+                ThemeMode.SYSTEM -> if (isCurrentScreenDark) DisplayStyleMode.DARK else DisplayStyleMode.LIGHT
             }
         )
     }
+    var selectedTypographyCardType by rememberSaveable { mutableStateOf(CardType.CHECKLIST) }
     var showResetConfirmDialog by remember { mutableStateOf(false) }
 
     val cardBorder = if (isCurrentScreenDark) {
@@ -278,18 +274,18 @@ fun DisplaySettingsScreen(
     }
     val cardElevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
 
-    val editingDarkMode = editingPalette == EditingThemePalette.DARK
-    val editingCustomMode = editingPalette == EditingThemePalette.CUSTOM
+    val editingDarkMode = editingMode == DisplayStyleMode.DARK
+    val editingCustomMode = editingMode == DisplayStyleMode.CUSTOM
 
-    val cardPresets = when (editingPalette) {
-        EditingThemePalette.LIGHT -> LightCardColorPresets
-        EditingThemePalette.DARK -> DarkCardColorPresets
-        EditingThemePalette.CUSTOM -> AllColorPresets
+    val cardPresets = when (editingMode) {
+        DisplayStyleMode.LIGHT -> LightCardColorPresets
+        DisplayStyleMode.DARK -> DarkCardColorPresets
+        DisplayStyleMode.CUSTOM -> AllColorPresets
     }
-    val inactivePresets = when (editingPalette) {
-        EditingThemePalette.LIGHT -> LightInactiveButtonColorPresets
-        EditingThemePalette.DARK -> DarkInactiveButtonColorPresets
-        EditingThemePalette.CUSTOM -> AllColorPresets
+    val inactivePresets = when (editingMode) {
+        DisplayStyleMode.LIGHT -> LightInactiveButtonColorPresets
+        DisplayStyleMode.DARK -> DarkInactiveButtonColorPresets
+        DisplayStyleMode.CUSTOM -> AllColorPresets
     }
 
     val selectedChecklistCardColor =
@@ -311,15 +307,6 @@ fun DisplaySettingsScreen(
         if (customIsDark) DefaultDarkLogCardColor else DefaultLightLogCardColor
     val customOtherBgDefault =
         if (customIsDark) DefaultDarkOtherCardColor else DefaultLightOtherCardColor
-    val customChecklistBgResolved =
-        if (userSettings.customChecklistCardColor != 0L) Color(userSettings.customChecklistCardColor)
-        else customChecklistBgDefault
-    val customLogBgResolved =
-        if (userSettings.customLogCardColor != 0L) Color(userSettings.customLogCardColor)
-        else customLogBgDefault
-    val customOtherBgResolved =
-        if (userSettings.customOtherCardColor != 0L) Color(userSettings.customOtherCardColor)
-        else customOtherBgDefault
     val customActiveBtnBgResolved =
         if (userSettings.customActiveButtonColor != 0L) Color(userSettings.customActiveButtonColor)
         else SelectionBlue
@@ -330,6 +317,30 @@ fun DisplaySettingsScreen(
     val customInputFieldBgResolved =
         if (userSettings.customInputFieldColor != 0L) Color(userSettings.customInputFieldColor)
         else DefaultInputFieldColor
+
+    val resolvedEditingCardBg = when (editingMode) {
+        DisplayStyleMode.LIGHT -> when (selectedTypographyCardType) {
+            CardType.CHECKLIST -> if (userSettings.lightChecklistCardColor != 0L) Color(userSettings.lightChecklistCardColor) else DefaultLightChecklistCardColor
+            CardType.LOG -> if (userSettings.lightLogCardColor != 0L) Color(userSettings.lightLogCardColor) else DefaultLightLogCardColor
+            CardType.OTHER -> if (userSettings.lightOtherCardColor != 0L) Color(userSettings.lightOtherCardColor) else DefaultLightOtherCardColor
+        }
+
+        DisplayStyleMode.DARK -> when (selectedTypographyCardType) {
+            CardType.CHECKLIST -> if (userSettings.darkChecklistCardColor != 0L) Color(userSettings.darkChecklistCardColor) else DefaultDarkChecklistCardColor
+            CardType.LOG -> if (userSettings.darkLogCardColor != 0L) Color(userSettings.darkLogCardColor) else DefaultDarkLogCardColor
+            CardType.OTHER -> if (userSettings.darkOtherCardColor != 0L) Color(userSettings.darkOtherCardColor) else DefaultDarkOtherCardColor
+        }
+
+        DisplayStyleMode.CUSTOM -> when (selectedTypographyCardType) {
+            CardType.CHECKLIST -> if (userSettings.customChecklistCardColor != 0L) Color(
+                userSettings.customChecklistCardColor
+            ) else customChecklistBgDefault
+
+            CardType.LOG -> if (userSettings.customLogCardColor != 0L) Color(userSettings.customLogCardColor) else customLogBgDefault
+            CardType.OTHER -> if (userSettings.customOtherCardColor != 0L) Color(userSettings.customOtherCardColor) else customOtherBgDefault
+        }
+    }
+    val selectedCardTextStyle = userSettings.cardTextStyle(editingMode, selectedTypographyCardType)
 
     Box(modifier = modifier.fillMaxSize()) {
         Scaffold(
@@ -410,14 +421,14 @@ fun DisplaySettingsScreen(
                                         onClick = {
                                             onThemeModeSelected(mode)
                                             when (mode) {
-                                                ThemeMode.LIGHT -> editingPalette =
-                                                    EditingThemePalette.LIGHT
+                                                ThemeMode.LIGHT -> editingMode =
+                                                    DisplayStyleMode.LIGHT
 
-                                                ThemeMode.DARK -> editingPalette =
-                                                    EditingThemePalette.DARK
+                                                ThemeMode.DARK -> editingMode =
+                                                    DisplayStyleMode.DARK
 
-                                                ThemeMode.CUSTOM -> editingPalette =
-                                                    EditingThemePalette.CUSTOM
+                                                ThemeMode.CUSTOM -> editingMode =
+                                                    DisplayStyleMode.CUSTOM
                                                 ThemeMode.SYSTEM -> Unit
                                             }
                                         },
@@ -436,7 +447,7 @@ fun DisplaySettingsScreen(
                     }
                 }
 
-                // 2. Mode Color Editor Selector + Live Preview
+                // 2. Mode Editor Selector + Live Preview
                 item(key = "mode_preview") {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
@@ -460,8 +471,8 @@ fun DisplaySettingsScreen(
                                 verticalArrangement = Arrangement.spacedBy(4.dp),
                             ) {
                                 FilterChip(
-                                    selected = editingPalette == EditingThemePalette.LIGHT,
-                                    onClick = { editingPalette = EditingThemePalette.LIGHT },
+                                    selected = editingMode == DisplayStyleMode.LIGHT,
+                                    onClick = { editingMode = DisplayStyleMode.LIGHT },
                                     colors = appFilterChipColors(),
                                     leadingIcon = {
                                         Icon(
@@ -479,8 +490,8 @@ fun DisplaySettingsScreen(
                                     },
                                 )
                                 FilterChip(
-                                    selected = editingPalette == EditingThemePalette.DARK,
-                                    onClick = { editingPalette = EditingThemePalette.DARK },
+                                    selected = editingMode == DisplayStyleMode.DARK,
+                                    onClick = { editingMode = DisplayStyleMode.DARK },
                                     colors = appFilterChipColors(),
                                     leadingIcon = {
                                         Icon(
@@ -498,8 +509,8 @@ fun DisplaySettingsScreen(
                                     },
                                 )
                                 FilterChip(
-                                    selected = editingPalette == EditingThemePalette.CUSTOM,
-                                    onClick = { editingPalette = EditingThemePalette.CUSTOM },
+                                    selected = editingMode == DisplayStyleMode.CUSTOM,
+                                    onClick = { editingMode = DisplayStyleMode.CUSTOM },
                                     colors = appFilterChipColors(),
                                     leadingIcon = {
                                         Icon(
@@ -526,14 +537,275 @@ fun DisplaySettingsScreen(
                             )
 
                             DisplayLivePreviewPanel(
-                                previewPalette = editingPalette,
+                                previewMode = editingMode,
                                 userSettings = userSettings,
                             )
                         }
                     }
                 }
 
-                // 3. Card Colors
+                // 3. Typography (Per Display Mode & Per Card Type: Title/Text Color, Size, Normal/Bold)
+                item(key = "typography") {
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                        ),
+                        border = cardBorder,
+                        elevation = cardElevation,
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp),
+                        ) {
+                            DisplaySectionTitle(stringResource(R.string.display_typography_section))
+
+                            Text(
+                                text = stringResource(R.string.display_card_type_label),
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = appearance.titleFontWeight,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            FlowRow(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                val cardTypeOptions = listOf(
+                                    CardType.CHECKLIST to stringResource(R.string.display_card_type_checklist),
+                                    CardType.LOG to stringResource(R.string.display_card_type_log),
+                                    CardType.OTHER to stringResource(R.string.display_card_type_other),
+                                )
+                                cardTypeOptions.forEach { (cardType, label) ->
+                                    FilterChip(
+                                        selected = selectedTypographyCardType == cardType,
+                                        onClick = { selectedTypographyCardType = cardType },
+                                        colors = appFilterChipColors(),
+                                        label = {
+                                            Text(
+                                                text = label,
+                                                maxLines = 1,
+                                                fontWeight = appearance.textFontWeight,
+                                            )
+                                        },
+                                    )
+                                }
+                            }
+
+                            val sizeOptions = listOf(
+                                0.85f to stringResource(R.string.display_text_size_small),
+                                1.00f to stringResource(R.string.display_text_size_normal),
+                                1.15f to stringResource(R.string.display_text_size_large),
+                                1.30f to stringResource(R.string.display_text_size_extra_large),
+                            )
+                            val defaultTextPreviewColor =
+                                resolvedEditingCardBg.contrastingContentColor()
+                            val defaultTitlePreviewColor =
+                                if (selectedCardTextStyle.textColor != 0L) {
+                                    Color(selectedCardTextStyle.textColor)
+                                } else {
+                                    defaultTextPreviewColor
+                                }
+
+                            HorizontalDivider()
+
+                            // --- Titles ---
+                            DisplaySubgroupTitle(stringResource(R.string.display_titles_style))
+
+                            ColorPalettePickerRow(
+                                label = stringResource(R.string.display_title_color),
+                                selectedColorArgb = selectedCardTextStyle.titleColor,
+                                defaultPreviewColor = defaultTitlePreviewColor,
+                                presets = AllColorPresets,
+                                allowCustomPicker = true,
+                                onColorSelected = { colorArgb ->
+                                    onCardTextStyleChanged(
+                                        editingMode,
+                                        selectedTypographyCardType,
+                                        selectedCardTextStyle.copy(titleColor = colorArgb),
+                                    )
+                                },
+                            )
+
+                            Text(
+                                text = stringResource(R.string.display_title_size),
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = appearance.titleFontWeight,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            FlowRow(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                sizeOptions.forEach { (scale, label) ->
+                                    val isSelected =
+                                        abs(selectedCardTextStyle.titleSizeScale - scale) < 0.03f
+                                    FilterChip(
+                                        selected = isSelected,
+                                        onClick = {
+                                            onCardTextStyleChanged(
+                                                editingMode,
+                                                selectedTypographyCardType,
+                                                selectedCardTextStyle.copy(titleSizeScale = scale),
+                                            )
+                                        },
+                                        colors = appFilterChipColors(),
+                                        label = {
+                                            Text(
+                                                text = label,
+                                                fontWeight = appearance.textFontWeight,
+                                            )
+                                        },
+                                    )
+                                }
+                            }
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                FilterChip(
+                                    selected = !selectedCardTextStyle.titlesBold,
+                                    onClick = {
+                                        onCardTextStyleChanged(
+                                            editingMode,
+                                            selectedTypographyCardType,
+                                            selectedCardTextStyle.copy(titlesBold = false),
+                                        )
+                                    },
+                                    colors = appFilterChipColors(),
+                                    label = {
+                                        Text(
+                                            text = stringResource(R.string.display_font_normal),
+                                            fontWeight = FontWeight.Normal,
+                                        )
+                                    },
+                                    modifier = Modifier.weight(1f),
+                                )
+                                FilterChip(
+                                    selected = selectedCardTextStyle.titlesBold,
+                                    onClick = {
+                                        onCardTextStyleChanged(
+                                            editingMode,
+                                            selectedTypographyCardType,
+                                            selectedCardTextStyle.copy(titlesBold = true),
+                                        )
+                                    },
+                                    colors = appFilterChipColors(),
+                                    label = {
+                                        Text(
+                                            text = stringResource(R.string.display_font_bold),
+                                            fontWeight = FontWeight.Bold,
+                                        )
+                                    },
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
+
+                            HorizontalDivider()
+
+                            // --- Texts ---
+                            DisplaySubgroupTitle(stringResource(R.string.display_texts_style))
+
+                            ColorPalettePickerRow(
+                                label = stringResource(R.string.display_text_color),
+                                selectedColorArgb = selectedCardTextStyle.textColor,
+                                defaultPreviewColor = defaultTextPreviewColor,
+                                presets = AllColorPresets,
+                                allowCustomPicker = true,
+                                onColorSelected = { colorArgb ->
+                                    onCardTextStyleChanged(
+                                        editingMode,
+                                        selectedTypographyCardType,
+                                        selectedCardTextStyle.copy(textColor = colorArgb),
+                                    )
+                                },
+                            )
+
+                            Text(
+                                text = stringResource(R.string.display_text_size),
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = appearance.titleFontWeight,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            FlowRow(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(4.dp),
+                            ) {
+                                sizeOptions.forEach { (scale, label) ->
+                                    val isSelected =
+                                        abs(selectedCardTextStyle.textSizeScale - scale) < 0.03f
+                                    FilterChip(
+                                        selected = isSelected,
+                                        onClick = {
+                                            onCardTextStyleChanged(
+                                                editingMode,
+                                                selectedTypographyCardType,
+                                                selectedCardTextStyle.copy(textSizeScale = scale),
+                                            )
+                                        },
+                                        colors = appFilterChipColors(),
+                                        label = {
+                                            Text(
+                                                text = label,
+                                                fontWeight = appearance.textFontWeight,
+                                            )
+                                        },
+                                    )
+                                }
+                            }
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                FilterChip(
+                                    selected = !selectedCardTextStyle.textsBold,
+                                    onClick = {
+                                        onCardTextStyleChanged(
+                                            editingMode,
+                                            selectedTypographyCardType,
+                                            selectedCardTextStyle.copy(textsBold = false),
+                                        )
+                                    },
+                                    colors = appFilterChipColors(),
+                                    label = {
+                                        Text(
+                                            text = stringResource(R.string.display_font_normal),
+                                            fontWeight = FontWeight.Normal,
+                                        )
+                                    },
+                                    modifier = Modifier.weight(1f),
+                                )
+                                FilterChip(
+                                    selected = selectedCardTextStyle.textsBold,
+                                    onClick = {
+                                        onCardTextStyleChanged(
+                                            editingMode,
+                                            selectedTypographyCardType,
+                                            selectedCardTextStyle.copy(textsBold = true),
+                                        )
+                                    },
+                                    colors = appFilterChipColors(),
+                                    label = {
+                                        Text(
+                                            text = stringResource(R.string.display_font_bold),
+                                            fontWeight = FontWeight.Bold,
+                                        )
+                                    },
+                                    modifier = Modifier.weight(1f),
+                                )
+                            }
+                        }
+                    }
+                }
+
+                // 4. Card Background Colors
                 item(key = "card_colors") {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
@@ -553,10 +825,8 @@ fun DisplaySettingsScreen(
                             DisplaySectionTitle(stringResource(R.string.display_card_colors))
 
                             if (editingCustomMode) {
-                                // Checklist Cards (Background + Text)
-                                DisplaySubgroupTitle(stringResource(R.string.display_checklist_cards_color))
                                 ColorPalettePickerRow(
-                                    label = stringResource(R.string.display_background_color),
+                                    label = stringResource(R.string.display_checklist_cards_color),
                                     selectedColorArgb = userSettings.customChecklistCardColor,
                                     defaultPreviewColor = customChecklistBgDefault,
                                     presets = AllColorPresets,
@@ -565,26 +835,11 @@ fun DisplaySettingsScreen(
                                         onCustomColorSelected(CustomColorSlot.CHECKLIST_CARD_BG, it)
                                     },
                                 )
-                                ColorPalettePickerRow(
-                                    label = stringResource(R.string.display_text_color),
-                                    selectedColorArgb = userSettings.customChecklistCardTextColor,
-                                    defaultPreviewColor = customChecklistBgResolved.contrastingContentColor(),
-                                    presets = AllColorPresets,
-                                    allowCustomPicker = true,
-                                    onColorSelected = {
-                                        onCustomColorSelected(
-                                            CustomColorSlot.CHECKLIST_CARD_TEXT,
-                                            it
-                                        )
-                                    },
-                                )
 
                                 HorizontalDivider()
 
-                                // Submission / Log Cards (Background + Text)
-                                DisplaySubgroupTitle(stringResource(R.string.display_log_cards_color))
                                 ColorPalettePickerRow(
-                                    label = stringResource(R.string.display_background_color),
+                                    label = stringResource(R.string.display_log_cards_color),
                                     selectedColorArgb = userSettings.customLogCardColor,
                                     defaultPreviewColor = customLogBgDefault,
                                     presets = AllColorPresets,
@@ -593,39 +848,17 @@ fun DisplaySettingsScreen(
                                         onCustomColorSelected(CustomColorSlot.LOG_CARD_BG, it)
                                     },
                                 )
-                                ColorPalettePickerRow(
-                                    label = stringResource(R.string.display_text_color),
-                                    selectedColorArgb = userSettings.customLogCardTextColor,
-                                    defaultPreviewColor = customLogBgResolved.contrastingContentColor(),
-                                    presets = AllColorPresets,
-                                    allowCustomPicker = true,
-                                    onColorSelected = {
-                                        onCustomColorSelected(CustomColorSlot.LOG_CARD_TEXT, it)
-                                    },
-                                )
 
                                 HorizontalDivider()
 
-                                // All Other Cards (Background + Text)
-                                DisplaySubgroupTitle(stringResource(R.string.display_other_cards_color))
                                 ColorPalettePickerRow(
-                                    label = stringResource(R.string.display_background_color),
+                                    label = stringResource(R.string.display_other_cards_color),
                                     selectedColorArgb = userSettings.customOtherCardColor,
                                     defaultPreviewColor = customOtherBgDefault,
                                     presets = AllColorPresets,
                                     allowCustomPicker = true,
                                     onColorSelected = {
                                         onCustomColorSelected(CustomColorSlot.OTHER_CARD_BG, it)
-                                    },
-                                )
-                                ColorPalettePickerRow(
-                                    label = stringResource(R.string.display_text_color),
-                                    selectedColorArgb = userSettings.customOtherCardTextColor,
-                                    defaultPreviewColor = customOtherBgResolved.contrastingContentColor(),
-                                    presets = AllColorPresets,
-                                    allowCustomPicker = true,
-                                    onColorSelected = {
-                                        onCustomColorSelected(CustomColorSlot.OTHER_CARD_TEXT, it)
                                     },
                                 )
                             } else {
@@ -673,7 +906,7 @@ fun DisplaySettingsScreen(
                     }
                 }
 
-                // 4. Button & Option Colors
+                // 5. Button & Option Colors
                 item(key = "button_colors") {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
@@ -776,7 +1009,7 @@ fun DisplaySettingsScreen(
                     }
                 }
 
-                // 4b. Input Fields Colors (Custom Theme)
+                // 5b. Input Fields Colors (Custom Theme)
                 if (editingCustomMode) {
                     item(key = "input_field_colors") {
                         Card(
@@ -814,184 +1047,6 @@ fun DisplaySettingsScreen(
                                     allowCustomPicker = true,
                                     onColorSelected = {
                                         onCustomColorSelected(CustomColorSlot.INPUT_FIELD_TEXT, it)
-                                    },
-                                )
-                            }
-                        }
-                    }
-                }
-
-                // 5. Typography (Titles & Texts: Size, Normal/Bold, and Color in Custom Theme)
-                item(key = "typography") {
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(16.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
-                        ),
-                        border = cardBorder,
-                        elevation = cardElevation,
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(12.dp),
-                        ) {
-                            DisplaySectionTitle(stringResource(R.string.display_typography_section))
-
-                            val sizeOptions = listOf(
-                                0.85f to stringResource(R.string.display_text_size_small),
-                                1.00f to stringResource(R.string.display_text_size_normal),
-                                1.15f to stringResource(R.string.display_text_size_large),
-                                1.30f to stringResource(R.string.display_text_size_extra_large),
-                            )
-
-                            // --- Titles ---
-                            DisplaySubgroupTitle(stringResource(R.string.display_titles_style))
-
-                            Text(
-                                text = stringResource(R.string.display_title_size),
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = appearance.titleFontWeight,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
-                            FlowRow(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                verticalArrangement = Arrangement.spacedBy(4.dp),
-                            ) {
-                                sizeOptions.forEach { (scale, label) ->
-                                    val isSelected =
-                                        abs(userSettings.titleSizeScale - scale) < 0.03f
-                                    FilterChip(
-                                        selected = isSelected,
-                                        onClick = { onTitleSizeScaleSelected(scale) },
-                                        colors = appFilterChipColors(),
-                                        label = {
-                                            Text(
-                                                text = label,
-                                                fontWeight = appearance.textFontWeight,
-                                            )
-                                        },
-                                    )
-                                }
-                            }
-
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                FilterChip(
-                                    selected = !userSettings.titlesBold,
-                                    onClick = { onTitlesBoldChanged(false) },
-                                    colors = appFilterChipColors(),
-                                    label = {
-                                        Text(
-                                            text = stringResource(R.string.display_font_normal),
-                                            fontWeight = FontWeight.Normal,
-                                        )
-                                    },
-                                    modifier = Modifier.weight(1f),
-                                )
-                                FilterChip(
-                                    selected = userSettings.titlesBold,
-                                    onClick = { onTitlesBoldChanged(true) },
-                                    colors = appFilterChipColors(),
-                                    label = {
-                                        Text(
-                                            text = stringResource(R.string.display_font_bold),
-                                            fontWeight = FontWeight.Bold,
-                                        )
-                                    },
-                                    modifier = Modifier.weight(1f),
-                                )
-                            }
-
-                            if (editingCustomMode) {
-                                ColorPalettePickerRow(
-                                    label = stringResource(R.string.display_title_color),
-                                    selectedColorArgb = userSettings.customTitleColor,
-                                    defaultPreviewColor = customOtherBgResolved.contrastingContentColor(),
-                                    presets = AllColorPresets,
-                                    allowCustomPicker = true,
-                                    onColorSelected = {
-                                        onCustomColorSelected(CustomColorSlot.TITLE_COLOR, it)
-                                    },
-                                )
-                            }
-
-                            HorizontalDivider()
-
-                            // --- Texts ---
-                            DisplaySubgroupTitle(stringResource(R.string.display_texts_style))
-
-                            Text(
-                                text = stringResource(R.string.display_text_size),
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = appearance.titleFontWeight,
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
-                            FlowRow(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                verticalArrangement = Arrangement.spacedBy(4.dp),
-                            ) {
-                                sizeOptions.forEach { (scale, label) ->
-                                    val isSelected = abs(userSettings.textSizeScale - scale) < 0.03f
-                                    FilterChip(
-                                        selected = isSelected,
-                                        onClick = { onTextSizeScaleSelected(scale) },
-                                        colors = appFilterChipColors(),
-                                        label = {
-                                            Text(
-                                                text = label,
-                                                fontWeight = appearance.textFontWeight,
-                                            )
-                                        },
-                                    )
-                                }
-                            }
-
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            ) {
-                                FilterChip(
-                                    selected = !userSettings.textsBold,
-                                    onClick = { onTextsBoldChanged(false) },
-                                    colors = appFilterChipColors(),
-                                    label = {
-                                        Text(
-                                            text = stringResource(R.string.display_font_normal),
-                                            fontWeight = FontWeight.Normal,
-                                        )
-                                    },
-                                    modifier = Modifier.weight(1f),
-                                )
-                                FilterChip(
-                                    selected = userSettings.textsBold,
-                                    onClick = { onTextsBoldChanged(true) },
-                                    colors = appFilterChipColors(),
-                                    label = {
-                                        Text(
-                                            text = stringResource(R.string.display_font_bold),
-                                            fontWeight = FontWeight.Bold,
-                                        )
-                                    },
-                                    modifier = Modifier.weight(1f),
-                                )
-                            }
-
-                            if (editingCustomMode) {
-                                ColorPalettePickerRow(
-                                    label = stringResource(R.string.display_text_color),
-                                    selectedColorArgb = userSettings.customTextColor,
-                                    defaultPreviewColor = customOtherBgResolved.contrastingContentColor(),
-                                    presets = AllColorPresets,
-                                    allowCustomPicker = true,
-                                    onColorSelected = {
-                                        onCustomColorSelected(CustomColorSlot.TEXT_COLOR, it)
                                     },
                                 )
                             }
@@ -1462,13 +1517,13 @@ private fun ColorSwatchCircle(
 
 @Composable
 private fun DisplayLivePreviewPanel(
-    previewPalette: EditingThemePalette,
+    previewMode: DisplayStyleMode,
     userSettings: UserSettings,
 ) {
-    val previewThemeMode = when (previewPalette) {
-        EditingThemePalette.LIGHT -> ThemeMode.LIGHT
-        EditingThemePalette.DARK -> ThemeMode.DARK
-        EditingThemePalette.CUSTOM -> ThemeMode.CUSTOM
+    val previewThemeMode = when (previewMode) {
+        DisplayStyleMode.LIGHT -> ThemeMode.LIGHT
+        DisplayStyleMode.DARK -> ThemeMode.DARK
+        DisplayStyleMode.CUSTOM -> ThemeMode.CUSTOM
     }
     val previewSettings = userSettings.copy(themeMode = previewThemeMode)
     val previewDarkMode = previewSettings.isEffectiveDarkTheme(false)
@@ -1502,80 +1557,89 @@ private fun DisplayLivePreviewPanel(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             // Checklist Card preview
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = previewAppearance.checklistCardColor,
-                    contentColor = previewAppearance.checklistCardContentColor,
-                ),
-                border = previewBorder,
-            ) {
-                Column(modifier = Modifier.padding(10.dp)) {
-                    Text(
-                        text = stringResource(R.string.display_preview_checklist_title),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = previewAppearance.titleFontWeight,
-                        color = previewAppearance.resolvedTitleColor(previewAppearance.checklistCardContentColor),
-                    )
-                    Text(
-                        text = stringResource(R.string.display_preview_sample_text),
-                        style = MaterialTheme.typography.bodySmall,
-                        fontWeight = previewAppearance.textFontWeight,
-                        color = previewAppearance.checklistCardContentColor,
-                    )
+            CardTypographyTheme(CardType.CHECKLIST) {
+                val checklistStyle = previewAppearance.checklistCardStyle
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = previewAppearance.checklistCardColor,
+                        contentColor = checklistStyle.textColor,
+                    ),
+                    border = previewBorder,
+                ) {
+                    Column(modifier = Modifier.padding(10.dp)) {
+                        Text(
+                            text = stringResource(R.string.display_preview_checklist_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = checklistStyle.titleFontWeight,
+                            color = checklistStyle.resolvedTitleColor(checklistStyle.textColor),
+                        )
+                        Text(
+                            text = stringResource(R.string.display_preview_sample_text),
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = checklistStyle.textFontWeight,
+                            color = checklistStyle.textColor,
+                        )
+                    }
                 }
             }
 
             // Log / Submission Card preview
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = previewAppearance.logCardColor,
-                    contentColor = previewAppearance.logCardContentColor,
-                ),
-                border = previewBorder,
-            ) {
-                Column(modifier = Modifier.padding(10.dp)) {
-                    Text(
-                        text = stringResource(R.string.display_preview_log_title),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = previewAppearance.titleFontWeight,
-                        color = previewAppearance.resolvedTitleColor(previewAppearance.logCardContentColor),
-                    )
-                    Text(
-                        text = stringResource(R.string.display_preview_sample_text),
-                        style = MaterialTheme.typography.bodySmall,
-                        fontWeight = previewAppearance.textFontWeight,
-                        color = previewAppearance.logCardContentColor,
-                    )
+            CardTypographyTheme(CardType.LOG) {
+                val logStyle = previewAppearance.logCardStyle
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = previewAppearance.logCardColor,
+                        contentColor = logStyle.textColor,
+                    ),
+                    border = previewBorder,
+                ) {
+                    Column(modifier = Modifier.padding(10.dp)) {
+                        Text(
+                            text = stringResource(R.string.display_preview_log_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = logStyle.titleFontWeight,
+                            color = logStyle.resolvedTitleColor(logStyle.textColor),
+                        )
+                        Text(
+                            text = stringResource(R.string.display_preview_sample_text),
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = logStyle.textFontWeight,
+                            color = logStyle.textColor,
+                        )
+                    }
                 }
             }
 
             // Other Card preview
-            Card(
-                modifier = Modifier.fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = previewAppearance.otherCardColor,
-                    contentColor = previewAppearance.otherCardContentColor,
-                ),
-                border = previewBorder,
-            ) {
-                Column(modifier = Modifier.padding(10.dp)) {
-                    Text(
-                        text = stringResource(R.string.display_preview_other_title),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = previewAppearance.titleFontWeight,
-                        color = previewAppearance.resolvedTitleColor(previewAppearance.otherCardContentColor),
-                    )
-                    Text(
-                        text = stringResource(R.string.display_preview_sample_text),
-                        style = MaterialTheme.typography.bodySmall,
-                        fontWeight = previewAppearance.textFontWeight,
-                        color = previewAppearance.otherCardContentColor,
-                    )
+            CardTypographyTheme(CardType.OTHER) {
+                val otherStyle = previewAppearance.otherCardStyle
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = previewAppearance.otherCardColor,
+                        contentColor = otherStyle.textColor,
+                    ),
+                    border = previewBorder,
+                ) {
+                    Column(modifier = Modifier.padding(10.dp)) {
+                        Text(
+                            text = stringResource(R.string.display_preview_other_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = otherStyle.titleFontWeight,
+                            color = otherStyle.resolvedTitleColor(otherStyle.textColor),
+                        )
+                        Text(
+                            text = stringResource(R.string.display_preview_sample_text),
+                            style = MaterialTheme.typography.bodySmall,
+                            fontWeight = otherStyle.textFontWeight,
+                            color = otherStyle.textColor,
+                        )
+                    }
                 }
             }
 
@@ -1661,10 +1725,7 @@ private fun DisplaySettingsScreenLightPreview() {
             onActiveButtonColorSelected = { _, _ -> },
             onInactiveButtonColorSelected = { _, _ -> },
             onCustomColorSelected = { _, _ -> },
-            onTitleSizeScaleSelected = {},
-            onTextSizeScaleSelected = {},
-            onTitlesBoldChanged = {},
-            onTextsBoldChanged = {},
+            onCardTextStyleChanged = { _, _, _ -> },
             onResetDisplaySettings = {},
         )
     }
@@ -1684,10 +1745,7 @@ private fun DisplaySettingsScreenDarkPreview() {
             onActiveButtonColorSelected = { _, _ -> },
             onInactiveButtonColorSelected = { _, _ -> },
             onCustomColorSelected = { _, _ -> },
-            onTitleSizeScaleSelected = {},
-            onTextSizeScaleSelected = {},
-            onTitlesBoldChanged = {},
-            onTextsBoldChanged = {},
+            onCardTextStyleChanged = { _, _, _ -> },
             onResetDisplaySettings = {},
         )
     }
@@ -1699,17 +1757,24 @@ private fun DisplaySettingsScreenCustomPreview() {
     val customSettings = UserSettings(
         themeMode = ThemeMode.CUSTOM,
         customChecklistCardColor = 0xFF162C46L,
-        customChecklistCardTextColor = 0xFFE3F2FDL,
         customLogCardColor = 0xFF1B3328L,
-        customLogCardTextColor = 0xFFE8F5E9L,
         customOtherCardColor = 0xFF1E1E1EL,
-        customOtherCardTextColor = 0xFFFFFFFFL,
         customActiveButtonColor = 0xFFD4AF37L,
         customActiveButtonTextColor = 0xFF000000L,
         customInactiveButtonColor = 0xFF2B2930L,
         customInactiveButtonTextColor = 0xFFD9E1E8L,
-        customTitleColor = 0xFFD4AF37L,
-        customTextColor = 0xFFF4F6F8L,
+        customChecklistTextStyle = CardTextStyleSettings(
+            titleColor = 0xFFD4AF37L,
+            textColor = 0xFFE3F2FDL,
+        ),
+        customLogTextStyle = CardTextStyleSettings(
+            titleColor = 0xFFD4AF37L,
+            textColor = 0xFFE8F5E9L,
+        ),
+        customOtherTextStyle = CardTextStyleSettings(
+            titleColor = 0xFFD4AF37L,
+            textColor = 0xFFFFFFFFL,
+        ),
     )
     MyChecksTheme(
         darkTheme = customSettings.isEffectiveDarkTheme(false),
@@ -1726,10 +1791,7 @@ private fun DisplaySettingsScreenCustomPreview() {
             onActiveButtonColorSelected = { _, _ -> },
             onInactiveButtonColorSelected = { _, _ -> },
             onCustomColorSelected = { _, _ -> },
-            onTitleSizeScaleSelected = {},
-            onTextSizeScaleSelected = {},
-            onTitlesBoldChanged = {},
-            onTextsBoldChanged = {},
+            onCardTextStyleChanged = { _, _, _ -> },
             onResetDisplaySettings = {},
         )
     }

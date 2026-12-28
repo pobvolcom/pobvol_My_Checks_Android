@@ -269,11 +269,13 @@ fun QuestionItem(
     allDatabaseQuestions: List<ChecklistQuestionEntity> = emptyList(),
     allChecklists: List<ChecklistEntity> = emptyList(),
 ) {
+    val otherStyle = com.pobvol.mychecks.ui.theme.LocalAppAppearance.current.otherCardStyle
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            contentColor = otherStyle.textColor,
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
     ) {
@@ -291,7 +293,8 @@ fun QuestionItem(
                 Text(
                     text = titleDisplay,
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = com.pobvol.mychecks.ui.theme.LocalAppAppearance.current.titleFontWeight,
+                    fontWeight = otherStyle.titleFontWeight,
+                    color = otherStyle.resolvedTitleColor(otherStyle.textColor),
                     modifier = Modifier.weight(1f),
                 )
             }
@@ -361,7 +364,8 @@ fun QuestionItem(
                 Text(
                     text = question.description,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = otherStyle.textFontWeight,
+                    color = otherStyle.textColor,
                 )
             }
 

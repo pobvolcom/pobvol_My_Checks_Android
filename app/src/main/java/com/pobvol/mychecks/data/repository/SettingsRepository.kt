@@ -13,6 +13,27 @@ enum class ThemeMode {
     CUSTOM,
 }
 
+enum class DisplayStyleMode {
+    LIGHT,
+    DARK,
+    CUSTOM,
+}
+
+enum class CardType {
+    CHECKLIST,
+    LOG,
+    OTHER,
+}
+
+data class CardTextStyleSettings(
+    val titleColor: Long = 0L,
+    val textColor: Long = 0L,
+    val titleSizeScale: Float = 1.15f,
+    val textSizeScale: Float = 1.15f,
+    val titlesBold: Boolean = true,
+    val textsBold: Boolean = false,
+)
+
 enum class CustomColorSlot {
     CHECKLIST_CARD_BG,
     CHECKLIST_CARD_TEXT,
@@ -94,8 +115,63 @@ data class UserSettings(
     val textSizeScale: Float = 1.15f,
     val titlesBold: Boolean = true,
     val textsBold: Boolean = false,
+    // Per-display-mode & per-card-type typography customization
+    val lightChecklistTextStyle: CardTextStyleSettings = CardTextStyleSettings(),
+    val lightLogTextStyle: CardTextStyleSettings = CardTextStyleSettings(),
+    val lightOtherTextStyle: CardTextStyleSettings = CardTextStyleSettings(),
+    val darkChecklistTextStyle: CardTextStyleSettings = CardTextStyleSettings(),
+    val darkLogTextStyle: CardTextStyleSettings = CardTextStyleSettings(),
+    val darkOtherTextStyle: CardTextStyleSettings = CardTextStyleSettings(),
+    val customChecklistTextStyle: CardTextStyleSettings = CardTextStyleSettings(),
+    val customLogTextStyle: CardTextStyleSettings = CardTextStyleSettings(),
+    val customOtherTextStyle: CardTextStyleSettings = CardTextStyleSettings(),
     val exportFolderUri: String = "",
-)
+) {
+    fun cardTextStyle(mode: DisplayStyleMode, cardType: CardType): CardTextStyleSettings =
+        when (mode) {
+            DisplayStyleMode.LIGHT -> when (cardType) {
+                CardType.CHECKLIST -> lightChecklistTextStyle
+                CardType.LOG -> lightLogTextStyle
+                CardType.OTHER -> lightOtherTextStyle
+            }
+
+            DisplayStyleMode.DARK -> when (cardType) {
+                CardType.CHECKLIST -> darkChecklistTextStyle
+                CardType.LOG -> darkLogTextStyle
+                CardType.OTHER -> darkOtherTextStyle
+            }
+
+            DisplayStyleMode.CUSTOM -> when (cardType) {
+                CardType.CHECKLIST -> customChecklistTextStyle
+                CardType.LOG -> customLogTextStyle
+                CardType.OTHER -> customOtherTextStyle
+            }
+        }
+
+    fun withCardTextStyle(
+        mode: DisplayStyleMode,
+        cardType: CardType,
+        style: CardTextStyleSettings,
+    ): UserSettings = when (mode) {
+        DisplayStyleMode.LIGHT -> when (cardType) {
+            CardType.CHECKLIST -> copy(lightChecklistTextStyle = style)
+            CardType.LOG -> copy(lightLogTextStyle = style)
+            CardType.OTHER -> copy(lightOtherTextStyle = style)
+        }
+
+        DisplayStyleMode.DARK -> when (cardType) {
+            CardType.CHECKLIST -> copy(darkChecklistTextStyle = style)
+            CardType.LOG -> copy(darkLogTextStyle = style)
+            CardType.OTHER -> copy(darkOtherTextStyle = style)
+        }
+
+        DisplayStyleMode.CUSTOM -> when (cardType) {
+            CardType.CHECKLIST -> copy(customChecklistTextStyle = style)
+            CardType.LOG -> copy(customLogTextStyle = style)
+            CardType.OTHER -> copy(customOtherTextStyle = style)
+        }
+    }
+}
 
 interface SettingsRepository {
     val userSettings: Flow<UserSettings>
@@ -142,6 +218,11 @@ interface SettingsRepository {
     suspend fun updateTextSizeScale(scale: Float)
     suspend fun updateTitlesBold(bold: Boolean)
     suspend fun updateTextsBold(bold: Boolean)
+    suspend fun updateCardTextStyle(
+        mode: DisplayStyleMode,
+        cardType: CardType,
+        style: CardTextStyleSettings,
+    )
     suspend fun resetDisplaySettings()
     suspend fun updateExportFolderUri(uri: String)
     suspend fun importSettings(settings: UserSettings)

@@ -62,6 +62,7 @@ import androidx.compose.material.icons.rounded.Map
 import androidx.compose.material.icons.rounded.MyLocation
 import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material.icons.rounded.QrCodeScanner
+import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material.icons.rounded.Schedule
 import androidx.compose.material.icons.rounded.Search
@@ -359,10 +360,12 @@ internal fun EditableFieldHeaderLabel(
     text: String,
     modifier: Modifier = Modifier,
 ) {
+    val otherStyle = LocalAppAppearance.current.otherCardStyle
     Text(
         text = text,
         style = MaterialTheme.typography.labelMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        fontWeight = otherStyle.textFontWeight,
+        color = otherStyle.textColor,
         modifier = modifier.padding(bottom = 1.dp),
     )
 }
@@ -1404,7 +1407,6 @@ fun FillChecklistScreen(
                                         notes = it
                                     }
                                 },
-                                supportingText = { Text("${notes.length} / $MAX_TEXT_INPUT_LENGTH") },
                                 trailingIcon = {
                                     TextBlockPickerTrailingIcon(
                                         textBlocks = uiState.textBlocks,
@@ -1418,6 +1420,15 @@ fun FillChecklistScreen(
                                 minLines = 3,
                                 maxLines = 4,
                                 modifier = Modifier.fillMaxWidth(),
+                            )
+                            Text(
+                                text = "${notes.length} / $MAX_TEXT_INPUT_LENGTH",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.End,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 4.dp, end = 4.dp),
                             )
                         }
                     }
@@ -1588,6 +1599,27 @@ fun FillChecklistScreen(
                                 }
                             }
                         }
+                        val onResetQuestionForQ = remember(question.id) {
+                            {
+                                selectedOtherChecklistProtocolIds.remove(question.id)
+                                if (question.type.equals("formula", ignoreCase = true)) {
+                                    val current = answersMap[question.id] ?: AnswerInput()
+                                    answersMap[question.id] = current.copy(
+                                        notes = null,
+                                        imageUri = null,
+                                        imagePath = null,
+                                        pictureSize = "medium",
+                                        documentUri = null,
+                                        documentPath = null,
+                                    )
+                                } else {
+                                    answersMap[question.id] = AnswerInput()
+                                }
+                                if (activeNfcQuestionId == question.id) {
+                                    activeNfcQuestionId = null
+                                }
+                            }
+                        }
 
                         AnswerQuestionItem(
                             question = question,
@@ -1601,6 +1633,7 @@ fun FillChecklistScreen(
                             currentDocumentUri = answersMap[question.id]?.documentUri
                                 ?: answersMap[question.id]?.documentPath,
                             onDocumentChanged = onDocumentChangedForQ,
+                            onResetQuestion = onResetQuestionForQ,
                             isActiveNfcTarget = (activeNfcQuestionId == question.id),
                             onActivateNfcScan = onActivateNfcScanForQ,
                             textBlocks = uiState.textBlocks,
@@ -1690,6 +1723,7 @@ fun AnswerQuestionItem(
     onImageChanged: (String?) -> Unit = {},
     currentDocumentUri: String? = null,
     onDocumentChanged: (String?) -> Unit = {},
+    onResetQuestion: () -> Unit = {},
     isActiveNfcTarget: Boolean = false,
     onActivateNfcScan: () -> Unit = {},
     textBlocks: List<TextBlockEntity> = emptyList(),
@@ -1707,13 +1741,24 @@ fun AnswerQuestionItem(
         BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.6f))
     }
     val appearance = LocalAppAppearance.current
-    val questionTitleColor = appearance.resolvedTitleColor(
+    val cardStyle = appearance.otherCardStyle
+    val questionTitleColor = cardStyle.resolvedTitleColor(
         if (isDark) Color.White else Color(0xFF5E35B1)
     )
     var isNotesExpanded by rememberSaveable(question.id) { mutableStateOf(false) }
     val showNotesField = currentNotes.isNotBlank() || isNotesExpanded
     val hasPicture = !currentImageUri.isNullOrBlank()
     val hasDocument = !currentDocumentUri.isNullOrBlank()
+    val isFormulaQuestion = question.type.equals("formula", ignoreCase = true)
+    val canResetQuestion =
+        (!isFormulaQuestion && currentAnswer.isNotBlank()) ||
+                currentNotes.isNotBlank() ||
+                hasPicture ||
+                hasDocument
+    val handleResetQuestion: () -> Unit = {
+        isNotesExpanded = false
+        onResetQuestion()
+    }
     val showsInlineCharCounter = when (question.type.lowercase()) {
         "checkbox", "number", "date", "date_time", "datetime",
         "combobox", "multiselect", "nfc", "qr-code", "qrcode",
@@ -1813,7 +1858,7 @@ fun AnswerQuestionItem(
                 Text(
                     text = titleDisplay,
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = cardStyle.titleFontWeight,
                     color = questionTitleColor,
                     modifier = Modifier
                         .weight(1f)
@@ -1853,7 +1898,8 @@ fun AnswerQuestionItem(
                 Text(
                     text = question.description,
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    fontWeight = cardStyle.textFontWeight,
+                    color = cardStyle.textColor,
                 )
             }
 
@@ -2597,26 +2643,27 @@ fun AnswerQuestionItem(
                         maxLines = 5,
                         modifier = Modifier.fillMaxWidth(),
                     )
-                    Spacer(modifier = Modifier.height(4.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(
-                            text = "${currentAnswer.length} / $MAX_TEXT_INPUT_LENGTH",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(start = 16.dp),
-                        )
                         AnswerExtrasActionIconsRow(
                             isNotesActive = showNotesField,
                             hasPicture = hasPicture,
                             hasDocument = hasDocument,
+                            canReset = canResetQuestion,
                             onToggleNotes = onToggleNotes,
                             onTakePicture = { launchCamera() },
                             onUploadPicture = onUploadPicture,
                             onUploadPdf = onUploadPdf,
+                            onReset = handleResetQuestion,
+                        )
+                        Text(
+                            text = "${currentAnswer.length} / $MAX_TEXT_INPUT_LENGTH",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(end = 4.dp),
                         )
                     }
                 }
@@ -2645,26 +2692,27 @@ fun AnswerQuestionItem(
                         maxLines = 8,
                         modifier = Modifier.fillMaxWidth(),
                     )
-                    Spacer(modifier = Modifier.height(4.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(
-                            text = "${currentAnswer.length} / $MAX_TEXT_INPUT_LENGTH",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(start = 16.dp),
-                        )
                         AnswerExtrasActionIconsRow(
                             isNotesActive = showNotesField,
                             hasPicture = hasPicture,
                             hasDocument = hasDocument,
+                            canReset = canResetQuestion,
                             onToggleNotes = onToggleNotes,
                             onTakePicture = { launchCamera() },
                             onUploadPicture = onUploadPicture,
                             onUploadPdf = onUploadPdf,
+                            onReset = handleResetQuestion,
+                        )
+                        Text(
+                            text = "${currentAnswer.length} / $MAX_TEXT_INPUT_LENGTH",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(end = 4.dp),
                         )
                     }
 
@@ -2690,20 +2738,21 @@ fun AnswerQuestionItem(
             }
 
             if (!showsInlineCharCounter) {
-                Spacer(modifier = Modifier.height(4.dp))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.End,
+                    horizontalArrangement = Arrangement.Start,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     AnswerExtrasActionIconsRow(
                         isNotesActive = showNotesField,
                         hasPicture = hasPicture,
                         hasDocument = hasDocument,
+                        canReset = canResetQuestion,
                         onToggleNotes = onToggleNotes,
                         onTakePicture = { launchCamera() },
                         onUploadPicture = onUploadPicture,
                         onUploadPdf = onUploadPdf,
+                        onReset = handleResetQuestion,
                     )
                 }
             }
@@ -2719,7 +2768,6 @@ fun AnswerQuestionItem(
                                 onNotesChanged(it)
                             }
                         },
-                        supportingText = { Text("${currentNotes.length} / $MAX_TEXT_INPUT_LENGTH") },
                         singleLine = false,
                         minLines = 2,
                         maxLines = 6,
@@ -2734,6 +2782,15 @@ fun AnswerQuestionItem(
                             )
                         },
                         modifier = Modifier.fillMaxWidth(),
+                    )
+                    Text(
+                        text = "${currentNotes.length} / $MAX_TEXT_INPUT_LENGTH",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.End,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(top = 4.dp, end = 4.dp),
                     )
                 }
             }
@@ -2766,10 +2823,12 @@ private fun AnswerExtrasActionIconsRow(
     isNotesActive: Boolean,
     hasPicture: Boolean,
     hasDocument: Boolean,
+    canReset: Boolean,
     onToggleNotes: () -> Unit,
     onTakePicture: () -> Unit,
     onUploadPicture: () -> Unit,
     onUploadPdf: () -> Unit,
+    onReset: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val defaultTint = MaterialTheme.colorScheme.onSurface
@@ -2777,7 +2836,7 @@ private fun AnswerExtrasActionIconsRow(
     val pdfActiveTint = Color(0xFFD32F2F)
     val activeContainerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
 
-    CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 44.dp) {
+    CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides 36.dp) {
         Row(
             modifier = modifier,
             horizontalArrangement = Arrangement.spacedBy(2.dp),
@@ -2811,6 +2870,18 @@ private fun AnswerExtrasActionIconsRow(
                 containerColor = Color.Transparent,
                 onClick = onUploadPdf,
             )
+            AnswerExtraActionIconButton(
+                imageVector = Icons.Rounded.RestartAlt,
+                tooltipText = stringResource(R.string.reset_question_answer_action),
+                tint = if (canReset) {
+                    MaterialTheme.colorScheme.error
+                } else {
+                    defaultTint.copy(alpha = 0.32f)
+                },
+                containerColor = Color.Transparent,
+                enabled = canReset,
+                onClick = onReset,
+            )
         }
     }
 }
@@ -2823,6 +2894,7 @@ private fun AnswerExtraActionIconButton(
     tint: Color,
     containerColor: Color,
     onClick: () -> Unit,
+    enabled: Boolean = true,
 ) {
     TooltipBox(
         positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
@@ -2837,8 +2909,9 @@ private fun AnswerExtraActionIconButton(
     ) {
         IconButton(
             onClick = onClick,
+            enabled = enabled,
             modifier = Modifier
-                .size(44.dp)
+                .size(width = 40.dp, height = 36.dp)
                 .clip(RoundedCornerShape(10.dp))
                 .background(containerColor),
         ) {
