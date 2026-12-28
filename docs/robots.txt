@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pobvolcom.github.io/pobvol_My_Checks_Android/sitemap.xml
