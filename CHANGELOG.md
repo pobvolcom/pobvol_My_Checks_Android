@@ -4,6 +4,29 @@ All notable changes to **pobvol My Checks** are documented in this file.
 
 ## [Unreleased]
 
+## [26.2812.1] - 2026-12-28
+
+### Added
+
+- **Required-questions progress bar (`FillChecklistScreen`, `SubmissionDetailScreen`)**: added a
+  live, animated progress bar (`RequiredQuestionsProgressSection`) directly inside the checklist
+  title header card (below the title and status) showing how many required questions have already
+  been answered (`answered / total (percent%)`, localized in `EN`, `DE`, `ES`, `FR`). Switches to
+  green with a check icon once all required questions are answered and hides automatically if a
+  checklist has no required questions.
+- **Unit tests**: added `RequiredQuestionsProgressTest` covering required-question progress
+  calculation (ignoring section headers and optional questions, full completion, and zero-required
+  edge cases).
+
+### Changed
+
+- **Clarified CSV Import Log labels (`EN`, `DE`)**: renamed the *App Log* settings entry, dialog
+  title, button, and messages to **CSV Import Log** / **CSV-Import-Log**.
+- **Updated documentation & banner**: restructured and aligned the *Key Features* overview across
+  all localized help files (`help_de.md`, `help_en.md`, `help_es.md`, `help_fr.md`) and READMEs
+  (`README.md`, `README.de.md`, `README.es.md`, `README.fr.md`), and updated the social preview
+  banner image to `help/images/pobvolMyChecksSocialMedia.jpg`.
+
 ## [26.2712.2] - 2026-12-27
 
 ### Added

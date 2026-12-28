@@ -461,14 +461,14 @@ By clicking [Accept &amp; Agree], you confirm that you have read, understood and
     <string name="msg_settings_file_not_found">Settings file not found: %1$s</string>
     <string name="msg_settings_import_invalid">The settings file is invalid or corrupted.</string>
     <string name="msg_settings_import_failed">Failed to import settings.</string>
-    <string name="settings_menu_app_log">App Log</string>
-    <string name="settings_menu_app_log_subtitle">View CSV import log and app events</string>
-    <string name="app_log_dialog_title">App Log</string>
+    <string name="settings_menu_app_log">CSV Import Log</string>
+    <string name="settings_menu_app_log_subtitle">View CSV import log</string>
+    <string name="app_log_dialog_title">CSV Import Log</string>
     <string name="app_log_empty">No log entries yet.</string>
     <string name="app_log_clear">Clear Log</string>
-    <string name="app_log_cleared_msg">App log cleared.</string>
+    <string name="app_log_cleared_msg">CSV Import Log cleared.</string>
     <string name="msg_csv_import_completed">CSV import completed: %1$d submission(s) imported from %2$d file(s).</string>
-    <string name="msg_csv_import_completed_with_warnings">CSV import completed (%1$d submission(s), %2$d file(s)) with warnings/errors — see App Log.</string>
+    <string name="msg_csv_import_completed_with_warnings">CSV import completed (%1$d submission(s), %2$d file(s)) with warnings/errors — see CSV Import Log.</string>
     <string name="csv_import_dialog_title">CSV Import</string>
     <string name="csv_import_progress_file">File %1$d of %2$d: %3$s</string>
     <string name="csv_import_stage_reading">Reading and validating CSV file…</string>
@@ -483,5 +483,7 @@ By clicking [Accept &amp; Agree], you confirm that you have read, understood and
     <string name="csv_import_summary_answers">Imported answers: %1$d</string>
     <string name="csv_import_summary_skipped">Skipped rows: %1$d</string>
     <string name="csv_import_summary_warnings_errors">Warnings: %1$d · Errors: %2$d</string>
-    <string name="csv_import_open_log_button">Open App Log</string>
+    <string name="csv_import_open_log_button">Open CSV Import Log</string>
+    <string name="required_questions_progress_label">Progress</string>
+    <string name="required_questions_progress_count">%1$d / %2$d (%3$d%%)</string>
 </resources>

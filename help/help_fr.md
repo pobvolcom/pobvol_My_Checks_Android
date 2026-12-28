@@ -1,7 +1,7 @@
 🌐
 **Langue :** [English](help_en.md) | [Deutsch](help_de.md) | [Español](help_es.md) | [Français](help_fr.md)
 
-<img src="./images/social-preview.png" width="100%" alt="pobvol My Checks Banner">
+<img src="./images/pobvolMyChecksSocialMedia.jpg" width="100%" alt="pobvol My Checks Banner">
 
 # ✅ pobvol My Checks - Aide utilisateur
 
@@ -20,63 +20,88 @@ L'application a été développée avec Google Android Studio ainsi que Gemini.
 ## ✨ Fonctionnalités principales
 
 * 📋 **[Tableau de bord](#tableau-de-bord)**
-    * Page d'accueil permettant d'accéder aux listes de contrôle et aux journaux, avec graphiques en
-      barres par statut et par mois
-    * Menu permettant d'accéder aux principales fonctionnalités de l'application
+  * Page d'accueil pour accéder à vos listes et données (journaux)
+  * Des graphiques en barres indiquent le nombre de vos journaux par statut et par mois
 
 * 📋 **[Mes listes de contrôle](#mes-listes-de-contrôle)**
-    * Créer, dupliquer et filtrer ses propres listes de contrôle par catégorie (p. ex. UVV, Health,
-      Personal)
+  * Créez rapidement et facilement vos propres listes (clients, échelles, machines, contrôles UVV,
+    etc.)
+  * Accès rapide à vos listes par catégorie (Données de référence, UVV, Santé, etc.)
+  * Filtrez vos listes par titre et description
 
 * 📋 **[Points de contrôle / Questions](#points-de-contrôle--questions)**
-    * Types de saisie flexibles : Texte libre, Nombre, Date, Date et heure, Case à cocher, Liste de
-      sélection (Combobox), Sélection multiple, balises NFC, codes QR, coordonnées GPS, Calculs et
-      Autre liste (protocoles réutilisables).
-    * Configurer des champs obligatoires ou facultatifs
-    * Définir un ordre de tri personnalisé avec réindexation automatique
-  * Options pour « Afficher dans l'aperçu des protocoles », « Trier l'aperçu des protocoles par
-    cette question » et « Afficher dans les graphiques »
+  * Structurez votre liste à l'aide de points de contrôle (sections thématiques)
+  * Ajoutez des questions (champs) avec les types de saisie suivants : texte libre, nombre, date,
+    date et heure, case Oui/Non, sélection unique et multiple parmi des options librement
+    définissables, balises NFC, codes QR, coordonnées GPS, calculs simples et reprise de données
+    depuis une autre liste
+  * Définissez si les saisies sont obligatoires ou facultatives et si elles doivent apparaître dans
+    l'aperçu et dans les graphiques
+  * Configurez le mode de tri des aperçus
+  * Ajustez l'ordre des points de contrôle et des questions de manière simple et flexible
 
 * 🔍 **[Effectuer une inspection](#effectuer-une-inspection)**
-    * Saisir directement sur place les données d'inspection, les remarques client et appareil, les
-      données de référence réutilisables issues d'autres listes, l'horodatage en un geste
-      (« Maintenant »), les positions GPS, les calculs automatiques, les scans NFC/QR, la
-      documentation photo ainsi que des documents PDF facultatifs (p. ex. justificatifs).
+  * Saisissez les résultats d'inspections et d'autres activités (ajout et mise à jour de données de
+    référence, etc.)
+  * Une barre de progression dans l'en-tête indique à tout moment combien de questions obligatoires
+    ont déjà été remplies
+  * Ajoutez des remarques par question/champ, insérez des blocs de texte prédéfinis ou joignez un
+    document PDF (p. ex. justificatifs)
+  * Prenez une photo par question/champ ou importez une image depuis votre galerie
+  * Scannez des codes QR et des balises NFC ou capturez des coordonnées GPS
+  * Dès que toutes les questions/champs obligatoires sont remplis, l'application génère
+    automatiquement un document PDF et sauvegarde les données dans un fichier SQL
 
 * 🔍 **[Mes journaux](#mes-journaux)**
-  * Filtrer, rechercher et trier librement les journaux d'inspection par date ou par n'importe
-    quelle question/réponse (croissant/décroissant)
-    * Afficher des résumés complets mis en évidence directement sur les cartes de journal
-  * **Rapports d'inspection PDF** prêts à être envoyés, avec images, documents PDF joints et
+  * Consultez les données saisies dans des documents PDF avec images, justificatifs PDF joints et
     vignettes de contrôle numériques
+  * Signez numériquement les journaux terminés et analysez les valeurs numériques enregistrées sous
+    forme de graphiques
+  * Filtrez les aperçus par statut de traitement (En cours, Terminé, Signé)
+  * Recherchez dans les aperçus par inspecteur, lieu, date et questions/réponses mises en évidence
+  * Modifiez le tri des aperçus – selon vos besoins
 
-* 🔗 **[Deep Links](#deep-links)**
-    * Ouvrir directement des listes de contrôle via `pobvolmychecks://fill?...` (ou
-      `mychecks://fill?...`) et pré-remplir automatiquement l'inspecteur, le lieu, la date, les
-      remarques ainsi que les points de contrôle correspondants.
+* 🔗 **[Import de données via Deep Links](#deep-links)**
+  * Lancez l'application via `pobvolmychecks://fill?...` (ou `mychecks://fill?...`)
+  * Démarrez directement la saisie dans une liste sélectionnée
+  * Transmettez les données d'inspecteur, de lieu, de date, de remarques et d'autres
+    questions/champs
 
-* 📥 **[Import depuis des fichiers CSV](#import-depuis-des-fichiers-csv)**
-    * Importer automatiquement des rapports au démarrage depuis `Download/pobvolMyChecks/import/`,
-      écraser en option des entrées existantes via la colonne `**key**` et consulter les détails
-      dans
-      le **Journal de l'application**.
+* 📥 **[Import de données depuis des fichiers CSV](#import-depuis-des-fichiers-csv)**
+  * Importez des données de référence telles que clients, machines et échelles dans vos listes afin
+    de les réutiliser dans des listes d'inspection
+  * Importez des données d'inspection pour pré-créer des rapports dans lesquels il ne vous reste
+    plus qu'à saisir les résultats de contrôle
+  * Enregistrez vos fichiers CSV dans un format défini dans le dossier d'import
+    `Download/pobvolMyChecks/import/`
+  * Lancez l'application pour déclencher l'import automatique des données depuis les fichiers CSV
 
 * 💾 **[Gestion des données](#gestion-des-données)**
-    * Fonctionnement 100 % hors ligne avec export/import local de copies de sauvegarde,
-      réinitialisation de la base de données et données de démonstration intégrées.
+  * Fonctionnement 100 % hors ligne – aucune connexion Internet requise
+  * L'application ne transmet aucune donnée à des serveurs externes ou à des prestataires tiers
+  * Créez des copies de sauvegarde locales de votre base de données SQLite et importez-les au besoin
+  * Utilisez la base de données de démonstration incluse avec des exemples intégrés pour découvrir
+    l'application
 
 * ⚙️ **[Paramètres](#vos-paramètres)**
-    * Interface utilisateur multilingue (anglais, allemand, espagnol, français) et prise en charge
-      des thèmes (Système, Clair, Sombre).
-    * Nom d'inspecteur par défaut configurable, synthèse vocale (TTS) et catégories personnalisées.
-
-* ⚙️ **[Concepteur PDF](#concepteur-pdf)**
-    * Personnaliser la mise en page des en-têtes, réponses, images et pieds de page
-
-* 📝 **[Blocs de texte](#blocs-de-texte)**
-    * Créer, organiser et insérer facilement des textes standards réutilisables pour les défauts
-      récurrents ou les confirmations d'inspections sans défaut, sans interrompre la saisie au
-      clavier.
+  * Mode d'affichage : Choisissez le mode d'affichage qui vous convient – Système / Clair / Sombre
+    ou personnalisé
+  * Affichage / Couleurs : Personnalisez l'affichage – vos couleurs et tailles de police
+  * Journal d'import CSV : Consultez le journal des imports CSV effectués, y compris les
+    avertissements et erreurs
+  * Base de données : Gérez la base de données (export, import, données de démonstration,
+    réinitialisation)
+  * Exporter/importer les paramètres : Sauvegardez vos paramètres personnels et importez-les au
+    besoin
+  * Dossier d'export/import : Définissez le dossier d'export/import souhaité
+  * Gérer les catégories : Adaptez les catégories de listes de contrôle à vos besoins
+  * Concepteur PDF : Personnalisez vos documents PDF dans le [Concepteur PDF](#concepteur-pdf)
+  * Inspecteur et signature : Enregistrez votre nom et votre signature afin de signer vos documents
+    PDF
+  * Synthèse vocale : Activez ou désactivez la synthèse vocale (TTS)
+  * Langue : Choisissez la langue souhaitée (anglais, allemand, espagnol, français)
+  * Blocs de texte : Enregistrez des [Blocs de texte](#blocs-de-texte) pour créer et réutiliser des
+    textes standards
 
 ---
 

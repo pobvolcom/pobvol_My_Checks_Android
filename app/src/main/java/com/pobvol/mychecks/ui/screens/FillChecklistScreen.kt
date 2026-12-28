@@ -11,6 +11,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -51,6 +52,7 @@ import androidx.compose.material.icons.rounded.CalendarToday
 import androidx.compose.material.icons.rounded.CameraAlt
 import androidx.compose.material.icons.rounded.Cancel
 import androidx.compose.material.icons.rounded.Check
+import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Checklist
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Delete
@@ -78,6 +80,7 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -120,6 +123,7 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.takeOrElse
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -176,6 +180,120 @@ private val EditableFieldIconBackground = SelectionBlue
 private val EditableFieldIconContent = Color.White
 internal val EditableFieldShape = RoundedCornerShape(4.dp)
 internal const val MAX_TEXT_INPUT_LENGTH = 500
+
+internal data class RequiredQuestionsProgress(
+    val answeredCount: Int,
+    val totalCount: Int,
+) {
+    val fraction: Float
+        get() = if (totalCount <= 0) 0f else (answeredCount.toFloat() / totalCount.toFloat()).coerceIn(
+            0f,
+            1f
+        )
+
+    val percent: Int
+        get() = if (totalCount <= 0) 0 else ((answeredCount * 100f) / totalCount).toInt()
+            .coerceIn(0, 100)
+
+    val isComplete: Boolean
+        get() = totalCount > 0 && answeredCount >= totalCount
+}
+
+internal fun calculateRequiredQuestionsProgress(
+    questions: List<ChecklistQuestionEntity>,
+    answers: Map<String, AnswerInput>,
+): RequiredQuestionsProgress {
+    var total = 0
+    var answered = 0
+    for (question in questions) {
+        if (question.type.equals("header", ignoreCase = true) || !question.required) continue
+        total++
+        if (answers[question.id]?.value?.isNotBlank() == true) {
+            answered++
+        }
+    }
+    return RequiredQuestionsProgress(
+        answeredCount = answered,
+        totalCount = total,
+    )
+}
+
+@Composable
+internal fun RequiredQuestionsProgressSection(
+    progress: RequiredQuestionsProgress,
+    modifier: Modifier = Modifier,
+) {
+    if (progress.totalCount <= 0) return
+
+    val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    val indicatorColor = when {
+        progress.isComplete -> if (isDark) Color(0xFF66BB6A) else Color(0xFF2E7D32)
+        else -> if (isDark) Color(0xFF42A5F5) else SelectionBlue
+    }
+    val trackColor = if (isDark) {
+        Color.White.copy(alpha = 0.16f)
+    } else {
+        MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)
+    }
+    val animatedProgress by animateFloatAsState(
+        targetValue = progress.fraction,
+        label = "required_questions_progress",
+    )
+
+    Column(
+        modifier = modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = stringResource(R.string.required_questions_progress_label),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                fontWeight = FontWeight.Medium,
+            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                if (progress.isComplete) {
+                    Icon(
+                        imageVector = Icons.Rounded.CheckCircle,
+                        contentDescription = null,
+                        tint = indicatorColor,
+                        modifier = Modifier.size(16.dp),
+                    )
+                }
+                Text(
+                    text = stringResource(
+                        R.string.required_questions_progress_count,
+                        progress.answeredCount,
+                        progress.totalCount,
+                        progress.percent,
+                    ),
+                    style = MaterialTheme.typography.labelMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = if (progress.isComplete) indicatorColor else MaterialTheme.colorScheme.onSurface,
+                )
+            }
+        }
+        LinearProgressIndicator(
+            progress = { animatedProgress },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(8.dp)
+                .clip(RoundedCornerShape(4.dp)),
+            color = indicatorColor,
+            trackColor = trackColor,
+            strokeCap = StrokeCap.Round,
+            gapSize = 0.dp,
+            drawStopIndicator = {},
+        )
+    }
+}
 
 @Composable
 internal fun appPrimaryButtonColors(): ButtonColors =
@@ -1010,6 +1128,11 @@ fun FillChecklistScreen(
         }
     }
 
+    val requiredProgress = calculateRequiredQuestionsProgress(
+        questions = uiState.questionsForSelectedChecklist.filter { it.checklistid == checklist.id },
+        answers = answersMap,
+    )
+
     Box(modifier = modifier.fillMaxSize()) {
         Scaffold(
             modifier = Modifier.fillMaxSize(),
@@ -1037,10 +1160,10 @@ fun FillChecklistScreen(
                         Button(
                             onClick = handleSubmit,
                             enabled = !isSubmitting,
-                        colors = appPrimaryButtonColors(),
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.padding(end = 8.dp),
-                    ) {
+                            colors = appPrimaryButtonColors(),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.padding(end = 8.dp),
+                        ) {
                             if (isSubmitting) {
                                 CircularProgressIndicator(
                                     modifier = Modifier
@@ -1055,14 +1178,14 @@ fun FillChecklistScreen(
                                     modifier = Modifier.padding(end = 4.dp),
                                 )
                             }
-                        Text(stringResource(R.string.save))
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
-                ),
-            )
-        },
+                            Text(stringResource(R.string.save))
+                        }
+                    },
+                    colors = TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+                    ),
+                )
+            },
         snackbarHost = { com.pobvol.mychecks.ui.components.CustomSnackbarHost(hostState = snackbarHostState) },
     ) { innerPadding ->
         LazyColumn(
@@ -1087,7 +1210,7 @@ fun FillChecklistScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         CardSectionTitle(
                             //text = stringResource(R.string.fill_out_checklist),
@@ -1101,8 +1224,8 @@ fun FillChecklistScreen(
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )*/
+                        RequiredQuestionsProgressSection(progress = requiredProgress)
                         if (validationError != null) {
-                            Spacer(modifier = Modifier.height(4.dp))
                             Text(
                                 text = validationError!!,
                                 color = MaterialTheme.colorScheme.error,

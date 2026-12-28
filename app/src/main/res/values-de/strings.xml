@@ -461,14 +461,14 @@ Durch Klicken auf [Akzeptieren &amp; Zustimmen] bestätigen Sie, dass Sie diese 
     <string name="msg_settings_file_not_found">Einstellungsdatei nicht gefunden: %1$s</string>
     <string name="msg_settings_import_invalid">Die Einstellungsdatei ist ungültig oder beschädigt.</string>
     <string name="msg_settings_import_failed">Einstellungen konnten nicht importiert werden.</string>
-    <string name="settings_menu_app_log">App-Log</string>
-    <string name="settings_menu_app_log_subtitle">Protokoll der CSV-Importe und App-Ereignisse anzeigen</string>
-    <string name="app_log_dialog_title">App-Log</string>
+    <string name="settings_menu_app_log">CSV-Import-Log</string>
+    <string name="settings_menu_app_log_subtitle">Protokoll der CSV-Importe anzeigen</string>
+    <string name="app_log_dialog_title">CSV-Import-Log</string>
     <string name="app_log_empty">Noch keine Log-Einträge vorhanden.</string>
     <string name="app_log_clear">Log leeren</string>
-    <string name="app_log_cleared_msg">App-Log geleert.</string>
+    <string name="app_log_cleared_msg">CSV-Import-Log geleert.</string>
     <string name="msg_csv_import_completed">CSV-Import abgeschlossen: %1$d Protokoll(e) aus %2$d Datei(en) importiert.</string>
-    <string name="msg_csv_import_completed_with_warnings">CSV-Import abgeschlossen (%1$d Protokoll(e), %2$d Datei(en)) mit Hinweisen/Fehlern — siehe App-Log.</string>
+    <string name="msg_csv_import_completed_with_warnings">CSV-Import abgeschlossen (%1$d Protokoll(e), %2$d Datei(en)) mit Hinweisen/Fehlern — siehe CSV-Import-Log.</string>
     <string name="csv_import_dialog_title">CSV-Import</string>
     <string name="csv_import_progress_file">Datei %1$d von %2$d: %3$s</string>
     <string name="csv_import_stage_reading">CSV-Datei wird gelesen und geprüft…</string>
@@ -483,5 +483,7 @@ Durch Klicken auf [Akzeptieren &amp; Zustimmen] bestätigen Sie, dass Sie diese 
     <string name="csv_import_summary_answers">Importierte Antworten: %1$d</string>
     <string name="csv_import_summary_skipped">Übersprungene Zeilen: %1$d</string>
     <string name="csv_import_summary_warnings_errors">Hinweise: %1$d · Fehler: %2$d</string>
-    <string name="csv_import_open_log_button">App-Log anzeigen</string>
+    <string name="csv_import_open_log_button">CSV-Import-Log anzeigen</string>
+    <string name="required_questions_progress_label">Fortschritt</string>
+    <string name="required_questions_progress_count">%1$d / %2$d (%3$d%%)</string>
 </resources>

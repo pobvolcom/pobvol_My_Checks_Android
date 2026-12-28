@@ -485,4 +485,6 @@ Al hacer clic en [Aceptar y Aceptar], confirmas que has leído, entendido y acep
     <string name="csv_import_summary_skipped">Filas omitidas: %1$d</string>
     <string name="csv_import_summary_warnings_errors">Avisos: %1$d · Errores: %2$d</string>
     <string name="csv_import_open_log_button">Ver registro</string>
+    <string name="required_questions_progress_label">Progreso</string>
+    <string name="required_questions_progress_count">%1$d / %2$d (%3$d%%)</string>
 </resources>

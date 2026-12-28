@@ -5,7 +5,7 @@
 ---
 
 <p align="center">
-  <img src=".github/social-preview.png" width="100%" alt="pobvol My Checks Banner">
+  <img src="help/images/pobvolMyChecksSocialMedia.jpg" width="100%" alt="pobvol My Checks Banner">
 </p>
 
 # ✅ pobvol My Checks
@@ -31,33 +31,92 @@
 
 ## ✨ Fonctionnalités principales
 
-* 📋 **Gestion des listes de contrôle (*Mes listes de contrôle*) :**
-    * Créez, modifiez, dupliquez et filtrez des modèles d'inspection personnalisés par catégorie (par ex. UVV, Santé, Personnel).
-    * Types de saisie flexibles par point de contrôle : en-tête de section, texte libre, valeur numérique (avec limites min/max optionnelles), date, date et heure, case à cocher, liste déroulante (combobox), sélection multiple, lecture de tags NFC et de codes QR, coordonnées GPS à la demande, champs de **formule** calculés et **autre liste** (sélection de protocoles).
-    * Configurez des champs obligatoires ou facultatifs, un ordre de tri personnalisé avec réindexation séquentielle automatique, les options **« Afficher dans l'aperçu des protocoles »** (*Non*, *Oui (valeur seule)*, *Oui (Titre : Valeur)*), le tri dans l'aperçu et la visibilité dans les graphiques.
-* 🔍 **Exécution des inspections et journaux (*Mes protocoles*) :**
-    * Filtrez, triez et recherchez les journaux d'inspection par statut (*Tous*, *Signé*, *Terminé*, *En cours*), modèle, mois, client ou réponses clés.
-    * Enregistrez sur place les informations de l'inspecteur, les notes client/équipement, les positions GPS, les scans NFC/QR, les photos, les pièces jointes PDF et les signatures numériques.
-    * Affichez les résumés clés directement sur les cartes de protocole (jusqu'à 2 lignes concaténées).
-* 📄 **Concepteur de rapports PDF :**
-    * Générez des **rapports d'inspection PDF A4** prêts à être partagés avec en-tête/pied de page personnalisables, sections sélectionnables, vignettes de contrôle numériques, signature capturée, tailles de photo configurables (*Petite*, *Moyenne*, *Grande*) et ajout automatique des pages PDF jointes.
-* 📊 **Tableau de bord et graphiques :**
-    * Tableau de bord interactif avec résumés des protocoles par statut et par mois.
-    * Graphiques d'évolution pour les protocoles et les champs numériques/formules avec filtres de période (*Tous*, *1M*, *6M*), sélection des séries et **exportation des graphiques en PDF**.
-* 📝 **Blocs de texte (*Blocs de texte*) :**
-    * Créez, organisez et insérez des textes standard réutilisables pour les défauts récurrents ou les validations sans anomalie de manière fluide et sans interruption du clavier.
-* 🔗 **Données de référence réutilisables entre listes (*Autre liste*) :**
-    * Saisissez une seule fois vos données récurrentes — telles que **clients, équipements, sites ou appareils de mesure** — dans une liste dédiée, puis sélectionnez d'un simple geste la chaîne de résumé d'un protocole comme réponse dans une autre liste (par ex. associer un client à un contrôle UVV sans tout ressaisir).
-    * Respecte l'ordre de tri configuré dans la liste source (date décroissante par défaut ou question de tri configurée) et enregistre le texte directement dans le protocole pour des recherches et exports PDF/SQL fiables.
-* ⚙️ **Affichage, couleurs et localisation :**
-    * Interface multilingue (français, anglais, allemand, espagnol) et prise en charge des thèmes (Système, Clair, Sombre).
-    * Personnalisez les couleurs des cartes et boutons, la taille du texte et le gras, avec **exportation/importation des paramètres en JSON**.
-    * Nom de l'inspecteur par défaut configurable, synthèse vocale (TTS) et catégories personnalisées.
-* 💾 **Base de données, sauvegarde et middleware :**
-    * Stockage 100 % hors ligne avec Room/SQLite, sélection du dossier d'exportation via Storage Access Framework (SAF), sauvegarde/importation locale de la base de données, réinitialisation, données de démonstration intégrées et exportation SQL avec somme de contrôle SHA-256.
-    * Scripts utilitaires pour l'importation SQL et les plans de test de Deep Links dans [`middleware/`](middleware/).
-* 🔗 **Deep Links :**
-    * Ouvrez directement une liste de contrôle via `pobvolmychecks://fill?...` (ou `mychecks://fill?...`) avec l'inspecteur, le lieu, la date, les notes et les réponses correspondantes pré-remplies.
+* 📋 **[Tableau de bord](help/help_fr.md#tableau-de-bord)**
+  * Page d'accueil pour accéder à vos listes et données (journaux)
+  * Des graphiques en barres indiquent le nombre de vos journaux par statut et par mois
+
+* 📋 **[Mes listes de contrôle](help/help_fr.md#mes-listes-de-contrôle)**
+  * Créez rapidement et facilement vos propres listes (clients, échelles, machines, contrôles UVV,
+    etc.)
+  * Accès rapide à vos listes par catégorie (Données de référence, UVV, Santé, etc.)
+  * Filtrez vos listes par titre et description
+
+* 📋 **[Points de contrôle / Questions](help/help_fr.md#points-de-contrôle--questions)**
+  * Structurez votre liste à l'aide de points de contrôle (sections thématiques)
+  * Ajoutez des questions (champs) avec les types de saisie suivants : texte libre, nombre, date,
+    date et heure, case Oui/Non, sélection unique et multiple parmi des options librement
+    définissables, balises NFC, codes QR, coordonnées GPS, calculs simples et reprise de données
+    depuis une autre liste
+  * Définissez si les saisies sont obligatoires ou facultatives et si elles doivent apparaître dans
+    l'aperçu et dans les graphiques
+  * Configurez le mode de tri des aperçus
+  * Ajustez l'ordre des points de contrôle et des questions de manière simple et flexible
+
+* 🔍 **[Effectuer une inspection](help/help_fr.md#effectuer-une-inspection)**
+  * Saisissez les résultats d'inspections et d'autres activités (ajout et mise à jour de données de
+    référence, etc.)
+  * Une barre de progression dans l'en-tête indique à tout moment combien de questions obligatoires
+    ont déjà été remplies
+  * Ajoutez des remarques par question/champ, insérez des blocs de texte prédéfinis ou joignez un
+    document PDF (p. ex. justificatifs)
+  * Prenez une photo par question/champ ou importez une image depuis votre galerie
+  * Scannez des codes QR et des balises NFC ou capturez des coordonnées GPS
+  * Dès que toutes les questions/champs obligatoires sont remplis, l'application génère
+    automatiquement un document PDF et sauvegarde les données dans un fichier SQL
+
+* 🔍 **[Mes journaux](help/help_fr.md#mes-journaux)**
+  * Consultez les données saisies dans des documents PDF avec images, justificatifs PDF joints et
+    vignettes de contrôle numériques
+  * Signez numériquement les journaux terminés et analysez les valeurs numériques enregistrées sous
+    forme de graphiques
+  * Filtrez les aperçus par statut de traitement (En cours, Terminé, Signé)
+  * Recherchez dans les aperçus par inspecteur, lieu, date et questions/réponses mises en évidence
+  * Modifiez le tri des aperçus – selon vos besoins
+
+* 🔗 **[Import de données via Deep Links](help/help_fr.md#deep-links)**
+  * Lancez l'application via `pobvolmychecks://fill?...` (ou `mychecks://fill?...`)
+  * Démarrez directement la saisie dans une liste sélectionnée
+  * Transmettez les données d'inspecteur, de lieu, de date, de remarques et d'autres
+    questions/champs
+
+* 📥 **[Import de données depuis des fichiers CSV](help/help_fr.md#import-depuis-des-fichiers-csv)**
+  * Importez des données de référence telles que clients, machines et échelles dans vos listes afin
+    de les réutiliser dans des listes d'inspection
+  * Importez des données d'inspection pour pré-créer des rapports dans lesquels il ne vous reste
+    plus qu'à saisir les résultats de contrôle
+  * Enregistrez vos fichiers CSV dans un format défini dans le dossier d'import
+    `Download/pobvolMyChecks/import/`
+  * Lancez l'application pour déclencher l'import automatique des données depuis les fichiers CSV
+
+* 💾 **[Gestion des données](help/help_fr.md#gestion-des-données)**
+  * Fonctionnement 100 % hors ligne – aucune connexion Internet requise
+  * L'application ne transmet aucune donnée à des serveurs externes ou à des prestataires tiers
+  * Créez des copies de sauvegarde locales de votre base de données SQLite et importez-les au besoin
+  * Utilisez la base de données de démonstration incluse avec des exemples intégrés pour découvrir
+    l'application
+  * Scripts utilitaires pour l'import SQL, l'import CSV et les plans de test de Deep Links dans [
+    `middleware/`](middleware/)
+
+* ⚙️ **[Paramètres](help/help_fr.md#vos-paramètres)**
+  * Mode d'affichage : Choisissez le mode d'affichage qui vous convient – Système / Clair / Sombre
+    ou personnalisé
+  * Affichage / Couleurs : Personnalisez l'affichage – vos couleurs et tailles de police
+  * Journal d'import CSV : Consultez le journal des imports CSV effectués, y compris les
+    avertissements et erreurs
+  * Base de données : Gérez la base de données (export, import, données de démonstration,
+    réinitialisation)
+  * Exporter/importer les paramètres : Sauvegardez vos paramètres personnels et importez-les au
+    besoin
+  * Dossier d'export/import : Définissez le dossier d'export/import souhaité
+  * Gérer les catégories : Adaptez les catégories de listes de contrôle à vos besoins
+  * Concepteur PDF : Personnalisez vos documents PDF dans
+    le [Concepteur PDF](help/help_fr.md#concepteur-pdf)
+  * Inspecteur et signature : Enregistrez votre nom et votre signature afin de signer vos documents
+    PDF
+  * Synthèse vocale : Activez ou désactivez la synthèse vocale (TTS)
+  * Langue : Choisissez la langue souhaitée (anglais, allemand, espagnol, français)
+  * Blocs de texte : Enregistrez des [Blocs de texte](help/help_fr.md#blocs-de-texte) pour créer et
+    réutiliser des textes standards
 
 ---
 

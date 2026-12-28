@@ -5,7 +5,7 @@
 ---
 
 <p align="center">
-  <img src=".github/social-preview.png" width="100%" alt="pobvol My Checks Banner">
+  <img src="help/images/pobvolMyChecksSocialMedia.jpg" width="100%" alt="pobvol My Checks Banner">
 </p>
 
 # ✅ pobvol My Checks
@@ -31,33 +31,87 @@
 
 ## ✨ Características principales
 
-* 📋 **Gestión de listas de verificación (*Mis listas de verificación*):**
-    * Cree, edite, duplique y filtre plantillas de inspección personalizadas por categoría (p. ej., UVV, Salud, Personal).
-    * Tipos de entrada flexibles por punto de control: encabezado de sección, texto libre, valor numérico (con límites mín./máx. opcionales), fecha, fecha y hora, casilla de verificación, lista desplegable (combobox), selección múltiple, escaneo de etiquetas NFC y códigos QR, coordenadas GPS bajo demanda, campos de **fórmula** calculados y **otra lista** (selección de registros).
-    * Configure campos obligatorios u opcionales, orden personalizado con reindexación secuencial automática, opciones de visualización en el resumen (*No*, *Sí (solo valor)*, *Sí (Título: Valor)*), ordenación en el resumen y visibilidad en gráficos.
-* 🔍 **Ejecución de inspecciones y registros (*Mis protocolos*):**
-    * Filtre, ordene y busque protocolos por estado (*Todos*, *Firmado*, *Completado*, *En progreso*), plantilla, mes, cliente o respuestas destacadas.
-    * Registre datos del inspector, notas del cliente/equipo, posiciones GPS, escaneos NFC/QR, fotos, archivos PDF adjuntos y firmas digitales directamente en el lugar.
-    * Muestre resúmenes destacados directamente en las tarjetas de protocolo (hasta 2 líneas concatenadas).
-* 📄 **Diseñador de informes PDF:**
-    * Genere **informes de inspección PDF A4** listos para compartir con encabezado/pie personalizables, secciones seleccionables, distintivos digitales de inspección, firma capturada, tamaños de foto configurables (*Pequeño*, *Mediano*, *Grande*) e incorporación automática de páginas PDF adjuntas.
-* 📊 **Panel y gráficos:**
-    * Panel interactivo con resúmenes de protocolos por estado y por mes.
-    * Gráficos de evolución para protocolos y campos numéricos/fórmula con filtros de período (*Todos*, *1M*, *6M*), selección de series y **exportación de gráficos a PDF**.
-* 📝 **Bloques de texto (*Bloques de texto*):**
-    * Cree, organice e inserte textos estándar reutilizables para defectos recurrentes o confirmaciones sin fallos de forma fluida y sin interrupciones de teclado.
-* 🔗 **Datos maestros reutilizables entre listas (*Otra lista*):**
-    * Registre datos maestros recurrentes —como **clientes, equipos, ubicaciones o instrumentos de medición**— una sola vez en una lista dedicada y seleccione con un solo toque el texto de resumen de cualquier registro como respuesta en otra lista (p. ej., asignar un cliente a una inspección UVV sin volver a escribirlo).
-    * Respeta el orden configurado en la lista de origen (fecha descendente por defecto o su pregunta de ordenación) y guarda el texto directamente en el protocolo para búsquedas y exportaciones PDF/SQL consistentes.
-* ⚙️ **Pantalla, colores y localización:**
-    * Interfaz multilingüe (inglés, alemán, español, francés) y soporte de temas (Sistema, Claro, Oscuro).
-    * Personalice colores de tarjetas y botones, escala de texto y negrita, con **exportación/importación de ajustes en JSON**.
-    * Nombre predeterminado del inspector configurable, síntesis de voz (TTS) y categorías personalizadas.
-* 💾 **Base de datos, copias de seguridad y middleware:**
-    * Almacenamiento 100 % sin conexión con Room/SQLite, selección de carpeta de exportación mediante Storage Access Framework (SAF), copia de seguridad/importación local, restablecimiento de base de datos, datos de demostración integrados y exportación SQL con suma de verificación SHA-256.
-    * Scripts auxiliares para importar archivos SQL y generar planes de prueba de Deep Links en [`middleware/`](middleware/).
-* 🔗 **Deep Links:**
-    * Abra listas de verificación directamente mediante `pobvolmychecks://fill?...` (o `mychecks://fill?...`) con inspector, ubicación, fecha, notas y respuestas coincidentes precompletadas.
+* 📋 **[Panel](help/help_es.md#panel)**
+  * Pantalla de inicio para acceder a sus listas y datos (registros)
+  * Los gráficos de barras muestran el número de sus registros por estado y por mes
+
+* 📋 **[Mis listas de control](help/help_es.md#mis-listas-de-control)**
+  * Cree rápida y fácilmente sus propias listas (clientes, escaleras, máquinas, inspecciones UVV,
+    etc.)
+  * Acceso rápido a sus listas mediante categorías (Datos maestros, UVV, Salud, etc.)
+  * Filtre sus listas por título y descripción
+
+* 📋 **[Puntos de control / Preguntas](help/help_es.md#puntos-de-control--preguntas)**
+  * Estructure su lista con ayuda de puntos de control (secciones temáticas)
+  * Añada preguntas (campos) con los siguientes tipos de entrada: texto libre, número, fecha, fecha
+    y hora, casilla Sí/No, selección única y múltiple de opciones libremente definibles, etiquetas
+    NFC, códigos QR, coordenadas GPS, cálculos sencillos y transferencia de datos desde otra lista
+  * Defina si las entradas son obligatorias u opcionales y si deben mostrarse en el resumen y en los
+    gráficos
+  * Configure cómo deben ordenarse los resúmenes
+  * Ajuste el orden de los puntos de control y preguntas de forma flexible y sencilla
+
+* 🔍 **[Realizar inspección](help/help_es.md#realizar-inspección)**
+  * Registre los resultados de inspecciones y otras actividades (añadir y actualizar datos maestros,
+    etc.)
+  * Una barra de progreso en el encabezado muestra en todo momento cuántas preguntas obligatorias ya
+    se han respondido
+  * Añada notas por pregunta/campo, inserte bloques de texto predefinidos o adjunte un documento PDF
+    (p. ej. recibos)
+  * Tome una foto por pregunta/campo o cargue una imagen desde su galería
+  * Escanee códigos QR y etiquetas NFC o registre coordenadas GPS
+  * Cuando se hayan introducido los datos de todas las preguntas/campos obligatorios, la app crea
+    automáticamente un documento PDF y guarda los datos en un archivo SQL
+
+* 🔍 **[Mis registros](help/help_es.md#mis-registros)**
+  * Revise los datos registrados en documentos PDF con imágenes, comprobantes PDF adjuntos y sellos
+    de inspección digitales
+  * Firme digitalmente los registros completados y analice los valores numéricos registrados en
+    gráficos
+  * Filtre los resúmenes por estado de tramitación (En progreso, Completado, Firmado)
+  * Busque en los resúmenes por inspector, ubicación, fecha y preguntas/respuestas destacadas
+  * Cambie la ordenación de los resúmenes – cuando sea necesario
+
+* 🔗 **[Importación de datos mediante Deep Links](help/help_es.md#deep-links)**
+  * Inicie la app mediante `pobvolmychecks://fill?...` (o `mychecks://fill?...`)
+  * Comience directamente el registro de datos en una lista seleccionada
+  * Transfiera datos de inspector, ubicación, fecha, notas y otras preguntas/campos
+
+* 📥 **[Importación de datos desde archivos CSV](help/help_es.md#importar-desde-archivos-csv)**
+  * Importe datos maestros como clientes, máquinas y escaleras en sus listas para reutilizarlos en
+    listas de inspección
+  * Importe datos de inspección para crear registros en los que solo tenga que completar los
+    resultados de la inspección
+  * Guarde archivos CSV en un formato definido en la carpeta de importación
+    `Download/pobvolMyChecks/import/`
+  * Inicie la app para ejecutar la importación automática de los datos desde los archivos CSV
+
+* 💾 **[Gestión de datos](help/help_es.md#gestión-de-datos)**
+  * Funcionalidad 100 % sin conexión – no se requiere conexión a Internet
+  * La app no transmite datos a servidores externos ni a terceros
+  * Cree copias de seguridad locales de su base de datos SQLite e impórtelas cuando sea necesario
+  * Utilice la base de datos de demostración incluida con datos de ejemplo para conocer la app
+  * Scripts auxiliares para importación SQL, importación CSV y planes de prueba de Deep Links en [
+    `middleware/`](middleware/)
+
+* ⚙️ **[Configuración](help/help_es.md#configuración)**
+  * Modo de visualización: Elija el modo que mejor se adapte a usted – Sistema / Claro / Oscuro o
+    personalizado
+  * Pantalla / Colores: Personalice la apariencia – sus colores y tamaños de fuente
+  * Registro de importación CSV: Revise el registro de las importaciones CSV realizadas, incluidos
+    avisos y errores
+  * Base de datos: Gestione la base de datos (exportación, importación, datos de demostración,
+    restablecimiento)
+  * Exportar/importar ajustes: Guarde sus ajustes personales e impórtelos cuando sea necesario
+  * Carpeta de exportación/importación: Defina la carpeta de exportación/importación deseada
+  * Gestionar categorías: Adapte las categorías de listas de control a sus necesidades
+  * Diseñador PDF: Personalice sus documentos PDF en
+    el [Diseñador PDF](help/help_es.md#diseñador-pdf)
+  * Inspector y firma: Guarde su nombre y firma para poder firmar sus documentos PDF
+  * Síntesis de voz: Active o desactive la lectura en voz alta (TTS)
+  * Idioma: Seleccione el idioma deseado (inglés, alemán, español, francés)
+  * Bloques de texto: Guarde [Bloques de texto](help/help_es.md#bloques-de-texto) para crear y
+    reutilizar textos estándar
 
 ---
 

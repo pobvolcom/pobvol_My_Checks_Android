@@ -1,7 +1,7 @@
 🌐
 **Idioma:** [English](help_en.md) | [Deutsch](help_de.md) | [Español](help_es.md) | [Français](help_fr.md)
 
-<img src="./images/social-preview.png" width="100%" alt="pobvol My Checks Banner">
+<img src="./images/pobvolMyChecksSocialMedia.jpg" width="100%" alt="pobvol My Checks Banner">
 
 # ✅ pobvol My Checks - Ayuda del usuario
 
@@ -19,61 +19,83 @@ La aplicación fue desarrollada con Google Android Studio y Gemini.
 ## ✨ Funciones principales
 
 * 📋 **[Panel](#panel)**
-    * Pantalla de inicio para acceder a las listas de control y registros, incluidos gráficos de
-      barras por estado y por mes
-    * Menú para acceder a las principales funciones de la aplicación
+  * Pantalla de inicio para acceder a sus listas y datos (registros)
+  * Los gráficos de barras muestran el número de sus registros por estado y por mes
 
 * 📋 **[Mis listas de control](#mis-listas-de-control)**
-    * Crear, duplicar y filtrar listas de control propias por categoría (p. ej., UVV, Health,
-      Personal)
+  * Cree rápida y fácilmente sus propias listas (clientes, escaleras, máquinas, inspecciones UVV,
+    etc.)
+  * Acceso rápido a sus listas mediante categorías (Datos maestros, UVV, Salud, etc.)
+  * Filtre sus listas por título y descripción
 
 * 📋 **[Puntos de control / Preguntas](#puntos-de-control--preguntas)**
-    * Tipos de entrada flexibles: Texto libre, Número, Fecha, Fecha y hora, Casilla de verificación,
-      Lista de selección (Combobox), Selección múltiple, etiquetas NFC, códigos QR, coordenadas
-      GPS, Cálculos y Otra lista (registros reutilizables).
-    * Configurar campos obligatorios u opcionales
-    * Definir un orden personalizado con reindexación automática
-  * Opciones para «Mostrar en el resumen del protocolo», «Ordenar resumen del protocolo por esta
-    pregunta» y «Mostrar en gráficos»
+  * Estructure su lista con ayuda de puntos de control (secciones temáticas)
+  * Añada preguntas (campos) con los siguientes tipos de entrada: texto libre, número, fecha, fecha
+    y hora, casilla Sí/No, selección única y múltiple de opciones libremente definibles, etiquetas
+    NFC, códigos QR, coordenadas GPS, cálculos sencillos y transferencia de datos desde otra lista
+  * Defina si las entradas son obligatorias u opcionales y si deben mostrarse en el resumen y en los
+    gráficos
+  * Configure cómo deben ordenarse los resúmenes
+  * Ajuste el orden de los puntos de control y preguntas de forma flexible y sencilla
 
 * 🔍 **[Realizar inspección](#realizar-inspección)**
-    * Registrar datos de inspección, notas del cliente y del dispositivo, datos maestros
-      reutilizables de otras listas, marcas de tiempo en un toque («Ahora»), posiciones GPS,
-      cálculos automáticos, escaneos NFC/QR, documentación fotográfica y documentos PDF opcionales
-      (p. ej., recibos) directamente in situ.
+  * Registre los resultados de inspecciones y otras actividades (añadir y actualizar datos maestros,
+    etc.)
+  * Una barra de progreso en el encabezado muestra en todo momento cuántas preguntas obligatorias ya
+    se han respondido
+  * Añada notas por pregunta/campo, inserte bloques de texto predefinidos o adjunte un documento PDF
+    (p. ej. recibos)
+  * Tome una foto por pregunta/campo o cargue una imagen desde su galería
+  * Escanee códigos QR y etiquetas NFC o registre coordenadas GPS
+  * Cuando se hayan introducido los datos de todas las preguntas/campos obligatorios, la app crea
+    automáticamente un documento PDF y guarda los datos en un archivo SQL
 
 * 🔍 **[Mis registros](#mis-registros)**
-  * Filtrar, buscar y ordenar de forma flexible los registros de inspección por fecha o por
-    cualquier pregunta/respuesta (ascendente/descendente)
-    * Mostrar resúmenes completos destacados directamente en las tarjetas de registro
-  * **Informes PDF de inspección** listos para enviar con imágenes, documentos PDF adjuntos y
-    sellos de inspección digitales
+  * Revise los datos registrados en documentos PDF con imágenes, comprobantes PDF adjuntos y sellos
+    de inspección digitales
+  * Firme digitalmente los registros completados y analice los valores numéricos registrados en
+    gráficos
+  * Filtre los resúmenes por estado de tramitación (En progreso, Completado, Firmado)
+  * Busque en los resúmenes por inspector, ubicación, fecha y preguntas/respuestas destacadas
+  * Cambie la ordenación de los resúmenes – cuando sea necesario
 
-* 🔗 **[Deep Links](#deep-links)**
-    * Abrir listas de control directamente mediante `pobvolmychecks://fill?...` (o
-      `mychecks://fill?...`) y precompletar automáticamente inspector, ubicación, fecha, notas y
-      puntos de control coincidentes.
+* 🔗 **[Importación de datos mediante Deep Links](#deep-links)**
+  * Inicie la app mediante `pobvolmychecks://fill?...` (o `mychecks://fill?...`)
+  * Comience directamente el registro de datos en una lista seleccionada
+  * Transfiera datos de inspector, ubicación, fecha, notas y otras preguntas/campos
 
-* 📥 **[Importar desde archivos CSV](#importar-desde-archivos-csv)**
-    * Importar registros automáticamente al iniciar la app desde `Download/pobvolMyChecks/import/`,
-      sobrescribir opcionalmente entradas existentes mediante la columna `**key**` y consultar el
-      detalle en el **Registro de la app**.
+* 📥 **[Importación de datos desde archivos CSV](#importar-desde-archivos-csv)**
+  * Importe datos maestros como clientes, máquinas y escaleras en sus listas para reutilizarlos en
+    listas de inspección
+  * Importe datos de inspección para crear registros en los que solo tenga que completar los
+    resultados de la inspección
+  * Guarde archivos CSV en un formato definido en la carpeta de importación
+    `Download/pobvolMyChecks/import/`
+  * Inicie la app para ejecutar la importación automática de los datos desde los archivos CSV
 
 * 💾 **[Gestión de datos](#gestión-de-datos)**
-    * Funcionalidad 100 % sin conexión con exportación/importación local de copias de seguridad,
-      restablecimiento de la base de datos y datos de demostración integrados.
+  * Funcionalidad 100 % sin conexión – no se requiere conexión a Internet
+  * La app no transmite datos a servidores externos ni a terceros
+  * Cree copias de seguridad locales de su base de datos SQLite e impórtelas cuando sea necesario
+  * Utilice la base de datos de demostración incluida con datos de ejemplo para conocer la app
 
 * ⚙️ **[Configuración](#configuración)**
-    * Interfaz multilingüe (inglés, alemán, español, francés) y compatibilidad con temas (Sistema,
-      Claro, Oscuro).
-    * Nombre predeterminado del inspector configurable, síntesis de voz (TTS) y categorías propias.
-
-* ⚙️ **[Diseñador PDF](#diseñador-pdf)**
-    * Configurar el diseño de encabezados, respuestas, imágenes y pies de página
-
-* 📝 **[Bloques de texto](#bloques-de-texto)**
-    * Crear, organizar e insertar textos estándar reutilizables para defectos recurrentes o
-      confirmaciones de inspecciones sin defectos sin interrumpir el teclado.
+  * Modo de visualización: Elija el modo que mejor se adapte a usted – Sistema / Claro / Oscuro o
+    personalizado
+  * Pantalla / Colores: Personalice la apariencia – sus colores y tamaños de fuente
+  * Registro de importación CSV: Revise el registro de las importaciones CSV realizadas, incluidos
+    avisos y errores
+  * Base de datos: Gestione la base de datos (exportación, importación, datos de demostración,
+    restablecimiento)
+  * Exportar/importar ajustes: Guarde sus ajustes personales e impórtelos cuando sea necesario
+  * Carpeta de exportación/importación: Defina la carpeta de exportación/importación deseada
+  * Gestionar categorías: Adapte las categorías de listas de control a sus necesidades
+  * Diseñador PDF: Personalice sus documentos PDF en el [Diseñador PDF](#diseñador-pdf)
+  * Inspector y firma: Guarde su nombre y firma para poder firmar sus documentos PDF
+  * Síntesis de voz: Active o desactive la lectura en voz alta (TTS)
+  * Idioma: Seleccione el idioma deseado (inglés, alemán, español, francés)
+  * Bloques de texto: Guarde [Bloques de texto](#bloques-de-texto) para crear y reutilizar textos
+    estándar
 
 ---
 

@@ -311,6 +311,11 @@ fun SubmissionDetailScreen(
     }
     val cardElevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
 
+    val requiredProgress = calculateRequiredQuestionsProgress(
+        questions = uiState.questionsForSelectedChecklist.filter { it.checklistid == submission.checklistid },
+        answers = answersMap,
+    )
+
     Box(modifier = modifier.fillMaxSize()) {
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -417,7 +422,7 @@ fun SubmissionDetailScreen(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         CardSectionTitle(
                             text = titleWithStatus,
@@ -430,6 +435,7 @@ fun SubmissionDetailScreen(
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )*/
+                        RequiredQuestionsProgressSection(progress = requiredProgress)
                     }
                 }
             }

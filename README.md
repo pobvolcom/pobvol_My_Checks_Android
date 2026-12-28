@@ -5,7 +5,7 @@
 ---
 
 <p align="center">
-  <img src=".github/social-preview.png" width="100%" alt="pobvol My Checks Banner">
+  <img src="help/images/pobvolMyChecksSocialMedia.jpg" width="100%" alt="pobvol My Checks Banner">
 </p>
 
 # ✅ pobvol My Checks
@@ -31,33 +31,78 @@
 
 ## ✨ Key Features
 
-* 📋 **Checklist Management (*My Checklists*):**
-    * Create, edit, duplicate, and filter checklists by category (e.g., UVV, Health, Personal).
-    * Flexible checkpoint / input types: section header, free text, numeric value (with optional min/max limits), date, date & time, checkbox, combobox, multi-select, NFC tag scanning, QR code scanning, on-demand GPS coordinates, calculated **formula** fields, and **other checklist** lookups.
-    * Configure required or optional fields, custom sort orders with automatic sequential re-indexing, overview display options (*No*, *Yes (Value only)*, *Yes (Title: Value)*), overview sorting, and chart visibility.
-* 🔍 **Inspection Execution & Logs (*My Logs*):**
-    * Filter, sort, and search inspection logs by status (*All*, *Signed*, *Completed*, *In progress*), checklist template, month, customer, or highlighted answers.
-    * Record inspector details, customer/device notes, GPS positions, NFC/QR scans, photos, external PDF attachments, and digital signatures on-site.
-    * View highlighted 2-line summary responses directly on log cards.
-* 📄 **PDF Report Designer:**
-    * Generate ready-to-share **A4 PDF inspection reports** with customizable header/footer, selectable sections, digital inspection badges, captured signature, configurable photo sizes (*Small*, *Medium*, *Large*), and automatic appending of attached PDF pages.
-* 📊 **Dashboard & Charts:**
-    * Interactive dashboard with log summaries by status and by month.
-    * Trend charts for submissions and numeric/formula checkpoints with time-range filters (*All*, *1M*, *6M*), series selection, and **PDF chart export**.
-* 📝 **Text Blocks (*Text Blocks*):**
-    * Create, organize, and insert reusable standard texts for recurring defects or pass confirmations without UI interruption.
-* 🔗 **Reusable Master Data Across Checklists (*Other Checklist*):**
-    * Capture recurring master data—such as **customers, machines, sites, or test equipment**—once in a dedicated checklist, then select any log's overview summary string with a single tap as an answer in another checklist (e.g., assigning a customer to a UVV inspection without retyping).
-    * Follows the source checklist's configured sort order (date descending by default, or its configured sort question) and stores the selected text directly in the log for audit-safe PDF/SQL exports and search.
-* ⚙️ **Display, Colors & Localization:**
-    * Multi-language interface (English, German, Spanish, French) and theme support (System, Light, Dark).
-    * Customize card & button colors, text scale, and bold typography, with **Settings JSON export/import**.
-    * Configurable default inspector name, Text-to-Speech (TTS) voice feedback, and custom categories.
-* 💾 **Database, Backup & Middleware:**
-    * 100% offline Room/SQLite storage with Storage Access Framework (SAF) export folder selection, local database backup/import, database reset, built-in demo data, and SQL export with SHA-256 checksums.
-    * Helper scripts for importing SQL exports and generating deep-link test plans in [`middleware/`](middleware/).
-* 🔗 **Deep Links:**
-    * Launch specific checklists directly via `pobvolmychecks://fill?...` (or `mychecks://fill?...`) with pre-filled inspector, location, date, notes, and matching checkpoint answers.
+* 📋 **[Dashboard](help/help_en.md#dashboard)**
+  * Start screen for accessing your lists and data (logs)
+  * Bar charts show the number of your logs by status and by month
+
+* 📋 **[My Checklists](help/help_en.md#my-checklists)**
+  * Quickly and easily create your own lists (customers, ladders, machines, UVV inspections, etc.)
+  * Quick access to your lists by category (Master Data, UVV, Health, etc.)
+  * Filter your lists by title and description
+
+* 📋 **[Checkpoints / Questions](help/help_en.md#checkpoints--questions)**
+  * Structure your list using checkpoints (thematic sections)
+  * Add questions (fields) with the following input types: free text, number, date, date & time,
+    yes/no checkbox, single and multiple choice from freely definable options, NFC tags, QR codes,
+    GPS coordinates, simple calculations, and reusing data from another list
+  * Define whether inputs are required or optional and whether they should be displayed in the
+    overview and in charts
+  * Configure how the overviews should be sorted
+  * Flexibly and easily adjust the order of checkpoints and questions
+
+* 🔍 **[Perform Inspection](help/help_en.md#perform-inspection)**
+  * Record the results of inspections and other activities (adding and updating master data, etc.)
+  * A progress bar in the header area shows at any time how many required questions have already
+    been answered
+  * Add notes per question/field, insert predefined text blocks, or attach a PDF document (e.g.
+    receipts)
+  * Take a photo per question/field or upload an image from your gallery
+  * Scan QR codes and NFC tags or capture GPS coordinates
+  * Once data has been entered for all required questions/fields, the app automatically creates a
+    PDF document and backs up the data in an SQL file
+
+* 🔍 **[My Logs](help/help_en.md#my-logs)**
+  * Review captured data in PDF documents with images, attached PDF receipts, and digital inspection
+    badges
+  * Digitally sign completed logs and evaluate recorded numeric values in charts
+  * Filter the overviews by processing status (In process, Completed, Signed)
+  * Search the overviews by inspector, location, date, and highlighted questions/answers
+  * Change the sorting of the overviews – whenever needed
+
+* 🔗 **[Data Import via Deep Links](help/help_en.md#deep-links)**
+  * Launch the app via `pobvolmychecks://fill?...` (or `mychecks://fill?...`)
+  * Start data capture directly in a selected list
+  * Pass data for inspector, location, date, notes, and other questions/fields
+
+* 📥 **[Data Import from CSV Files](help/help_en.md#import-from-csv-files)**
+  * Import master data such as customers, machines, and ladders into your lists so you can reuse
+    them in inspection checklists
+  * Import inspection data to pre-create inspection logs where you only need to fill in the
+    inspection results
+  * Save CSV files in a defined format in the import folder `Download/pobvolMyChecks/import/`
+  * Start the app to trigger automatic import of the data from the CSV files
+
+* 💾 **[Data Management](help/help_en.md#data-management)**
+  * Full offline functionality – no internet connection required
+  * The app does not transmit any data to external servers or service providers
+  * Create local backup copies of your SQLite database and import them whenever needed
+  * Use the included demo database with built-in sample data to get to know the app
+  * Helper scripts for SQL import, CSV import, and deep-link test plans in [
+    `middleware/`](middleware/)
+
+* ⚙️ **[Settings](help/help_en.md#your-settings)**
+  * Display mode: Choose the display mode that suits you – System / Light / Dark or custom
+  * Display / Colors: Customize the appearance – your colors and font sizes
+  * CSV Import Log: Review the log of completed CSV imports including warnings and error messages
+  * Database: Manage the database (export, import, demo data, reset)
+  * Export/import settings: Back up your personal settings and import them whenever needed
+  * Export/import folder: Choose your preferred export/import folder
+  * Manage categories: Adapt checklist categories to your needs
+  * PDF Designer: Customize your PDF documents in the [PDF Designer](help/help_en.md#pdf-designer)
+  * Inspector and signature: Store your name and signature so you can sign your PDF documents
+  * Voice feedback: Turn Text-to-Speech (TTS) on or off
+  * Language: Choose your preferred language (English, German, Spanish, French)
+  * Text blocks: Store [Text Blocks](help/help_en.md#text-blocks) to create and reuse standard texts
 
 ---
 
