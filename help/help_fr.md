@@ -5,7 +5,7 @@
 
 # ✅ pobvol My Checks - Aide utilisateur
 
-<img src="./images/pobvol_my_checks.png" width="100" alt="Logo">Avec l'application Android **pobvol
+<img src="./images/pobvol_my_checks.png" width="100" alt="Logo"> Avec l'application Android **pobvol
 My Checks**, vous pouvez créer facilement et rapidement vos
 propres listes de contrôle avec des points de contrôle et des questions, puis consigner les
 résultats d'inspections et d'autres activités et les éditer sous forme de rapports PDF. Toutes les
@@ -13,7 +13,7 @@ données saisies sont automatiquement sauvegardées dans des fichiers SQL. Aucun
 complexe de structures de base de données n'est nécessaire. L'allemand, l'anglais, l'espagnol et le
 français sont pris en charge.
 L'application est un Logiciel Libre publié et distribué en open source sur GitHub.
-L'application a été développée avec Google Android Studio ainsi que Gemini.
+L'application a été développée avec Google Android Studio, Gemini et Antigravity.
 
 ---
 
@@ -84,24 +84,8 @@ L'application a été développée avec Google Android Studio ainsi que Gemini.
     l'application
 
 * ⚙️ **[Paramètres](#vos-paramètres)**
-  * Mode d'affichage : Choisissez le mode d'affichage qui vous convient – Système / Clair / Sombre
-    ou personnalisé
-  * Affichage / Couleurs : Personnalisez l'affichage – vos couleurs et tailles de police
-  * Journal d'import CSV : Consultez le journal des imports CSV effectués, y compris les
-    avertissements et erreurs
-  * Base de données : Gérez la base de données (export, import, données de démonstration,
-    réinitialisation)
-  * Exporter/importer les paramètres : Sauvegardez vos paramètres personnels et importez-les au
-    besoin
-  * Dossier d'export/import : Définissez le dossier d'export/import souhaité
-  * Gérer les catégories : Adaptez les catégories de listes de contrôle à vos besoins
-  * Concepteur PDF : Personnalisez vos documents PDF dans le [Concepteur PDF](#concepteur-pdf)
-  * Inspecteur et signature : Enregistrez votre nom et votre signature afin de signer vos documents
-    PDF
-  * Synthèse vocale : Activez ou désactivez la synthèse vocale (TTS)
-  * Langue : Choisissez la langue souhaitée (anglais, allemand, espagnol, français)
-  * Blocs de texte : Enregistrez des [Blocs de texte](#blocs-de-texte) pour créer et réutiliser des
-    textes standards
+  * Appuyez sur l'icône de menu dans le tableau de bord et sélectionnez « Paramètres ». Le menu des
+    paramètres s'ouvre et vous donne accès à toutes les options de configuration.
 
 ---
 
@@ -116,11 +100,13 @@ Utilisez les cartes du tableau de bord pour accéder à vos
 
 - **Listes de contrôle** : Affiche le nombre de listes de contrôle et ouvre l'écran
   [Mes listes de contrôle](#mes-listes-de-contrôle).
+
 - **Mes journaux par statut** : Affiche le nombre de journaux par statut (**Tous**, **Signé**,
   **Terminé**, **En cours**) sous forme de graphique en barres, chaque valeur étant affichée
   directement au-dessus de sa barre. Appuyer sur une barre ouvre [Mes journaux](#mes-journaux)
   directement filtré sur le statut choisi ; appuyer sur l'en-tête de la carte ouvre tous les
   journaux.
+
 - **Mes journaux par mois** : Affiche le nombre de journaux par mois sous forme de graphique en
   barres (avec chaque valeur directement au-dessus de sa barre) pour les 6 derniers mois contenant
   des données. Si plus de 6 mois contiennent des valeurs, vous pouvez faire défiler vers la gauche
@@ -129,14 +115,10 @@ Utilisez les cartes du tableau de bord pour accéder à vos
   de la carte ouvre tous les journaux.
 
 L'icône du menu en haut à gauche ouvre un menu donnant accès à
-
 - le contrat de licence,
-- la [Gestion des données](#gestion-des-données),
 - vos [Paramètres](#vos-paramètres),
-- le [Concepteur PDF](#concepteur-pdf),
-- vos [Blocs de texte](#blocs-de-texte),
-- cette aide utilisateur (utilisez les icônes de loupe en haut à droite pour ajuster la taille du
-  texte ; appuyez sur une capture d'écran pour l'agrandir en plein écran),
+- cette aide utilisateur (dans l'application, utilisez les icônes de loupe en haut à droite pour
+  ajuster la taille du texte et appuyez sur une capture d'écran pour l'agrandir en plein écran),
 - et vous pouvez également fermer l'application.
 
 [Haut ↑](#-pobvol-my-checks---aide-utilisateur)
@@ -150,45 +132,76 @@ correspondant.
 
 <img src="./images/fr/my-checklists.png" alt="Mes listes de contrôle">
 
+---
+
 **Ajouter une liste de contrôle** : Créez de nouvelles listes très rapidement. Appuyez sur le bouton
-**`+`** en bas à droite pour ouvrir « Ajouter une liste de contrôle ». Saisissez un titre, attribuez
-une catégorie et, si vous le souhaitez, ajoutez une courte description. En option, sous *Copier les
-questions d'une liste existante*, vous pouvez reprendre directement les points de contrôle d'une
-autre liste comme modèle. Appuyez sur « Ajouter » pour enregistrer et afficher la nouvelle liste.
+**`+`** en bas à droite pour ouvrir « Ajouter une liste de contrôle ».
+
+<img src="./images/fr/add-checklist.png" width="400" alt="Ajouter une liste de contrôle">
+
+Saisissez un titre, attribuez une catégorie et, si vous le souhaitez, ajoutez une courte
+description.
+
+En option, sous *Copier les questions d'une liste existante*, vous pouvez reprendre directement les
+points de contrôle d'une autre liste comme modèle.
+
+Appuyez sur « Ajouter » pour enregistrer et afficher la nouvelle liste.
+
+---
 
 **Rechercher des listes** : Appuyez sur l'icône de recherche (🔍) dans la barre supérieure pour
 rechercher par titre, description ou catégorie.
 
+---
+
 **Filtrer par catégorie** : Filtrez la liste en appuyant sur une catégorie (Santé, UVV, etc.).
-Appuyer sur Tous annule le filtre.
+Appuyer sur **Tous** annule le filtre.
+
+---
 
 **Modifier une liste** : Sur une carte, appuyez sur l'icône Modifier (✏️) pour ouvrir « Modifier la
 liste » et ajuster le titre, la catégorie et la description.
 
+<img src="./images/fr/edit-checklist.png" width="400" alt="Modifier la liste">
+
+---
+
 **Dupliquer une liste** : Sur une carte, appuyez sur l'icône Copier (📄) pour ouvrir « Dupliquer la
-liste de contrôle ». Ajustez le titre puis sélectionnez **[Dupliquer]**. La nouvelle liste est créée
-comme copie de la liste choisie.
+liste de contrôle ».
+
+<img src="./images/fr/copy-checklist.png" width="400" alt="Dupliquer la liste de contrôle">
+
+Ajustez le titre puis sélectionnez **[Dupliquer]**.
+La nouvelle liste est créée comme copie de la liste choisie.
+
+---
 
 **Points de contrôle / Questions** : Sur une carte, appuyez sur l'icône Question (💬) pour ouvrir
 l'écran « Questions de la liste » et gérer les points de contrôle de cette liste. Plus de détails
 dans le chapitre [Points de contrôle / Questions](#points-de-contrôle--questions).
 
+---
+
 **Supprimer une liste** : Sur une carte, appuyez sur l'icône Supprimer (🗑️) et confirmez. La
 suppression d'une liste supprime automatiquement les questions associées. Remarque : une liste qui
 possède déjà un journal enregistré ne peut pas être supprimée.
+
+---
 
 **Consulter les journaux et ajouter une inspection** : Appuyez sur une liste de contrôle pour ouvrir
 les journaux enregistrés pour cette liste. Appuyez sur le bouton **`+`** en bas à droite pour
 ajouter un journal. Voir le chapitre [Effectuer une inspection](#effectuer-une-inspection).
 
-**Afficher le graphique** : Dès qu'au moins 3 journaux ont été enregistrés pour une liste, l'icône
-de graphique (📈) apparaît. Elle ouvre l'écran d'analyse : un premier graphique indique le nombre de
-rapports par jour. Grâce aux puces de sélection sous les filtres de période (**Sélectionner les
-séries**), vous pouvez choisir librement quelles questions numériques et calculées (type *Nombre* ou
-*Calcul*) apparaissent dans les graphiques. La sélection initiale reprend le réglage **Afficher dans
-les graphiques** de chaque question. Les filtres de période (**Tous**, **1 mois**, **6 mois**)
-permettent de restreindre la plage affichée, et l'icône PDF permet d'exporter et de partager
-directement les graphiques sélectionnés en PDF.
+---
+
+**Afficher le(s) graphique(s)** : Dès qu'au moins 3 journaux ont été enregistrés pour une liste,
+l'icône de graphique (📈) apparaît. Elle ouvre l'écran d'analyse : un premier graphique indique le
+nombre de rapports par jour. Grâce aux puces de sélection sous les filtres de période
+(**Sélectionner les séries**), vous pouvez choisir librement quelles questions numériques et
+calculées (type *Nombre* ou *Calcul*) apparaissent dans les graphiques. La sélection initiale
+reprend le réglage **Afficher dans les graphiques** de chaque question. Les filtres de période
+(**Tous**, **1 mois**, **6 mois**) permettent de restreindre la plage affichée, et l'icône PDF
+permet d'exporter et de partager directement les graphiques sélectionnés en PDF.
 
 <img src="./images/fr/charts.png" alt="Graphiques">
 
@@ -201,6 +214,8 @@ directement les graphiques sélectionnés en PDF.
 Sur cet écran, vous gérez les points de contrôle et les questions d'une liste de contrôle.
 
 <img src="./images/fr/checkpoints-questions.png" alt="Points de contrôle / Questions">
+
+---
 
 Les types de réponse suivants sont pris en charge : En-tête de section, Texte, Nombre, Date, Date et
 heure, Case à cocher, Boîte combinée (liste de sélection simple), Sélection multiple, NFC, Code QR,
@@ -273,26 +288,37 @@ Coordonnées GPS, Calcul et Autre liste.
   historiquement intacts même si les données de référence sont modifiées ultérieurement, et
   fonctionnent immédiatement dans l'aperçu, la recherche, les rapports PDF et les exports SQL.
 
+---
+
 **Ajouter un point de contrôle/question** : Appuyez sur le bouton **`+`** en bas à droite pour
 ouvrir « Ajouter une question ». Saisissez un titre et choisissez un type de réponse. Selon le type,
 d'autres informations sont requises ou facultatives. Vous pouvez saisir une courte description et un
 numéro de tri (attribué automatiquement sinon). Les nouvelles questions sont marquées comme requises
 par défaut ; modifiez ce réglage si la réponse est facultative. L'option **Afficher dans l'aperçu
 des protocoles** (*Non*, *Oui (valeur seule)*, *Oui (Titre : Valeur)*, *Oui – nouvelle ligne (valeur
-seule)* ou *Oui – nouvelle ligne (Titre : Valeur)*) détermine si la réponse
-s'affiche directement sur les cartes des journaux. L'option **Trier l'aperçu des protocoles par
-cette question** (*Non (Par défaut : Date ↓)*, *Croissant (↑)* ou *Décroissant (↓)*) permet en
-outre de définir cette question comme critère de tri par défaut pour les journaux de la liste (une
-seule question par liste au maximum fait office de tri par défaut ; elle est signalée dans la liste
-des questions par le badge **Tri ↑** ou **Tri ↓**). Appuyez sur « Enregistrer » pour valider.
+seule)* ou *Oui – nouvelle ligne (Titre : Valeur)*) détermine si la réponse s'affiche directement
+sur les cartes des journaux et si elle commence sur une nouvelle ligne. L'option **Trier l'aperçu
+des protocoles par cette question** (*Non (Par défaut : Date ↓)*, *Croissant (↑)* ou *Décroissant
+(↓)*) permet en outre de définir cette question comme critère de tri par défaut pour les journaux de
+la liste (une seule question par liste au maximum fait office de tri par défaut ; elle est signalée
+dans la liste des questions par le badge **Tri ↑** ou **Tri ↓**). Appuyez sur « Enregistrer » pour
+valider.
+
+---
 
 **Ajuster l'ordre** : Un numéro de tri s'affiche pour chaque entrée (par exemple `#1`, `#2`).
 Utilisez les flèches haut (↑) / bas (↓) pour réorganiser les questions ; les numéros des autres
 entrées sont mis à jour automatiquement.
 
+---
+
 **Modifier un point de contrôle/question** : Appuyez sur l'icône Modifier (✏️) pour ajuster le
 titre, la description, l'ordre de tri, le type de réponse, l'affichage et le tri par défaut dans
 l'aperçu des protocoles ainsi que le caractère requis ou optionnel.
+
+<img src="./images/fr/edit-checkpoint-question.png" width="400" alt="Modifier la question">
+
+---
 
 **Supprimer un point de contrôle/question** : Appuyez sur l'icône Supprimer (🗑️) et confirmez la
 suppression.
@@ -309,14 +335,24 @@ pour ouvrir ses journaux. Démarrez la saisie d'une inspection en appuyant sur l
 
 <img src="./images/fr/fill-out-checklist.png" alt="Ajouter une entrée">
 
-- **Inspecteur** : Pré-rempli automatiquement depuis vos paramètres ; modifiable.
+---
 
-- **Date du contrôle** : Pré-remplie avec la date du jour ; modifiable.
+- **Barre de progression dans l'en-tête** : Juste sous le titre et le statut de la liste, une barre
+  de progression indique en direct combien de questions obligatoires ont déjà été remplies (p. ex.
+  `3 / 5 (60 %)`). Dès que toutes les questions obligatoires sont complétées, l'indicateur passe au
+  vert.
 
-- **Lieu** : Pré-rempli automatiquement depuis le Concepteur PDF ; modifiable.
+---
 
-- **Remarques** : Ajoutez si vous le souhaitez des informations complémentaires sur l'inspection.
-  Elles s'affichent dans l'aperçu des journaux pour retrouver facilement une inspection.
+- **Données générales (Inspecteur, Date du contrôle, Lieu, Remarques)** :
+  - **Inspecteur** : Pré-rempli automatiquement depuis vos paramètres ; modifiable.
+  - **Date du contrôle** : Pré-remplie avec la date du jour ; modifiable.
+  - **Lieu** : Pré-rempli automatiquement depuis le Concepteur PDF ; modifiable.
+  - **Remarques** : Ajoutez si vous le souhaitez des informations complémentaires sur l'inspection
+    (jusqu'à 500 caractères, compteur aligné à droite sous le champ). Elles s'affichent dans
+    l'aperçu des journaux pour retrouver facilement une inspection.
+
+---
 
 - **Points de contrôle / Questions** : Répondez à toutes les questions requises. Les champs
   numériques dotés d'une **Valeur par défaut** configurée sont pré-remplis automatiquement lors
@@ -326,20 +362,31 @@ pour ouvrir ses journaux. Démarrez la saisie d'une inspection en appuyant sur l
   cours » ; dès qu'elles sont toutes complétées, le statut passe automatiquement à « Terminé » lors
   de l'enregistrement.
 
-- **Remarques de réponse & blocs de texte** : Pour chaque point de contrôle / question, vous pouvez
-  ajouter des **Remarques de réponse** facultatives (jusqu'à 500 caractères), imprimées dans le
-  PDF si l'option est activée. Pour un formulaire plus clair et plus compact, les remarques de
-  réponse et les commandes photo et PDF sont repliées par défaut tant qu'aucun élément n'a été
-  ajouté : appuyez sur **`+ Remarques / Image / PDF`** sous le champ de réponse pour les afficher
-  (tant que tous sont vides, vous pouvez les replier à nouveau via **`−`**). Dès qu'une remarque,
-  une image ou un document PDF existe, cette section s'affiche automatiquement dépliée. Pour les
-  réponses texte comme pour les remarques de réponse, appuyez sur l'icône de blocs de texte à droite
-  du champ pour insérer directement un texte standard issu de vos [Blocs de texte](#blocs-de-texte).
+---
+
+- **Remarques de réponse & blocs de texte** : Directement sous chaque champ de saisie, à gauche, se
+  trouve une barre d'icônes compacte pour les fonctions supplémentaires (pour les champs texte, le
+  compteur `x / 500` s'affiche à droite). Appuyez sur l'icône de remarque pour afficher ou masquer
+  le champ facultatif **Remarques de réponse** (jusqu'à 500 caractères), imprimé dans le PDF si
+  l'option est activée. Pour les réponses texte comme pour les remarques de réponse, appuyez sur
+  l'icône de blocs de texte à droite du champ pour insérer directement un texte standard issu de vos
+  [Blocs de texte](#blocs-de-texte).
+
+---
+
+- **Réinitialiser la saisie** : Appuyez sur l'icône de réinitialisation (↺) dans la barre d'icônes
+  sous une question pour remettre à vide (`NULL`) toutes les saisies de cette question : valeur de
+  réponse, remarque de réponse, photo (avec réinitialisation de la taille d'image) et document PDF
+  joint.
+
+---
 
 - **Date et heure (« Maintenant »)** : Pour les questions de type *Date et heure*, appuyez sur le
   bouton **Maintenant** pour insérer la date et l'heure actuelles en un seul geste (idéal par
   exemple pour les heures de départ et d'arrivée). Appuyez sur le champ ou l'icône d'horloge à tout
   moment pour modifier la valeur via les sélecteurs de calendrier et d'heure.
+
+---
 
 - **Coordonnées GPS** : Pour les questions GPS, appuyez sur **Obtenir la position GPS** afin de
   relever votre position actuelle directement via les services de localisation natifs d'Android
@@ -349,10 +396,14 @@ pour ouvrir ses journaux. Démarrez la saisie d'une inspection en appuyant sur l
   tout moment ; dès que des coordonnées valides sont saisies, le bouton **Ouvrir sur la carte** les
   affiche dans n'importe quelle application cartographique installée sur votre appareil.
 
+---
+
 - **Calculs** : Les champs de type *Calcul* sont évalués automatiquement en temps réel lors du
   remplissage d'une liste ainsi que lors de la modification ultérieure d'un journal enregistré, dès
   que les valeurs sources sont renseignées. Le résultat calculé est enregistré avec le journal et
   disponible dans l'aperçu des journaux, dans les rapports PDF et dans les graphiques statistiques.
+
+---
 
 - **Autre liste (Données de référence réutilisables)** : Pour les questions de type *Autre liste*,
   appuyez sur l'icône de liste à droite du champ de saisie (comme pour les blocs de texte) afin
@@ -363,29 +414,42 @@ pour ouvrir ses journaux. Démarrez la saisie d'une inspection en appuyant sur l
   les champs **Calcul (Valeur d'une liste liée)** en lecture seule — ce qui évite toute saisie
   répétitive tout en permettant de modifier les champs éditables manuellement si besoin.
 
+---
+
 - **Balises NFC** : Pour les questions NFC, appuyez sur le bouton NFC et approchez une balise NFC de
   l'arrière de votre appareil pour la lire. Assurez-vous que le NFC est activé sur votre appareil.
 
+---
+
 - **Codes QR** : Pour les questions Code QR, appuyez sur « Scanner le code QR » pour ouvrir la
   caméra et capturer le code. L'autorisation d'accès à la caméra est requise.
+
+---
 
 - **Ouvrir le lien dans le navigateur** : Si une réponse texte, NFC ou Code QR contient une adresse
   web (URL), le bouton **Ouvrir le lien dans le navigateur** s'affiche automatiquement pour ouvrir
   la page directement.
 
-- **Ajouter une image** : Si aucune remarque, image ni PDF n'a encore été ajouté, appuyez d'abord
-  sur **`+ Remarques / Image / PDF`**, puis sur « Caméra » ou « Télécharger » pour joindre une photo
-  à une réponse. Les images sont enregistrées dans le dossier `/Download/pobvolMyChecks/pictures`.
-  Choisissez via « S », « M » et « L » la taille d'affichage dans le PDF (par défaut : S = 75px, M =
-  150px, L = 300px) individuellement pour chaque image/réponse.
+---
 
-- **Joindre un document PDF** : Dans **`+ Remarques / Image / PDF`**, vous pouvez également joindre
-  un **document PDF** facultatif à n'importe quelle réponse (par exemple des reçus, factures ou
-  justificatifs ; plusieurs pièces peuvent être regroupées au préalable dans un seul PDF). Le PDF
-  joint peut être ouvert directement dans une visionneuse PDF, remplacé par un autre ou supprimé
-  depuis la carte de réponse. Le fichier est enregistré dans `/Download/pobvolMyChecks/documents`.
-  Lors de la génération du rapport PDF, une mention apparaît sous la réponse et toutes les pages des
-  PDF joints sont ajoutées automatiquement en annexe à la fin du rapport.
+- **Ajouter une image** : Appuyez sur l'icône d'appareil photo (*Prendre une photo*) ou de galerie
+  (*Importer une image*) dans la barre d'icônes sous le champ de réponse pour joindre une photo. Les
+  images sont enregistrées dans le dossier `/Download/pobvolMyChecks/pictures`. Choisissez via les
+  puces « S », « M » et « L » la taille d'affichage dans le PDF (par défaut : S = 75px, M = 150px,
+  L = 300px) individuellement pour chaque image/réponse.
+
+---
+
+- **Joindre un document PDF** : Appuyez sur l'icône PDF dans la barre d'icônes sous le champ de
+  réponse pour joindre un **document PDF** facultatif à n'importe quelle réponse (par exemple des
+  reçus, factures ou justificatifs ; plusieurs pièces peuvent être regroupées au préalable dans un
+  seul PDF). Le PDF joint peut être ouvert directement dans une visionneuse PDF, remplacé par un
+  autre ou supprimé depuis la carte de réponse. Le fichier est enregistré dans
+  `/Download/pobvolMyChecks/documents`. Lors de la génération du rapport PDF, une mention apparaît
+  sous la réponse et toutes les pages des PDF joints sont ajoutées automatiquement en annexe à la
+  fin du rapport.
+
+---
 
 - **Fichiers PDF et SQL** : Les fichiers PDF et SQL sont créés automatiquement pour les listes
   entièrement remplies dès que toutes les données requises sont enregistrées, et le statut passe à
@@ -405,24 +469,37 @@ directement sur une barre de mois pour filtrer sur ce mois) pour ouvrir l'écran
 
 <img src="./images/fr/my-logs.png" alt="Mes journaux">
 
+---
+
 Consultez les journaux enregistrés, filtrez la liste, modifiez vos réponses et créez immédiatement
 votre rapport PDF au format A4.
 
-**Paramètres** : Appuyez sur l'icône d'engrenage (⚙) pour ouvrir le « Concepteur de Rapport PDF ».
-Personnalisez la mise en page des rapports PDF (en-tête, pied de page, sauts de page, date et
-statut). Pour les images, ajustez les valeurs S, M et L selon vos souhaits (par défaut : 75px pour
-S, 150px pour M et 300px pour L).
+---
+
+**Paramètres** : Appuyez sur l'icône d'engrenage (⚙) pour ouvrir le menu des
+[Paramètres](#vos-paramètres). De là, vous pouvez accéder notamment au
+[Concepteur PDF](#concepteur-pdf) pour personnaliser la mise en page des rapports PDF (en-tête, pied
+de page, sauts de page, date et statut) ainsi que les tailles d'image S, M et L (par défaut : 75px,
+150px et 300px).
+
+---
 
 **Ajouter un journal** : Appuyez sur le bouton **`+`** en bas à droite. Pour plus d'informations,
 voir le chapitre [Effectuer une inspection](#effectuer-une-inspection).
 
+---
+
 **Rechercher des journaux** : Appuyez sur l'icône de recherche (🔍) dans la barre supérieure pour
 rechercher par date, titre de la liste, inspecteur, remarques, ainsi que dans toutes les réponses
-affichées dans l'aperçu des protocoles (y compris le titre de la question lorsque l'option *Oui (
-Titre : Valeur)* est sélectionnée).
+affichées dans l'aperçu des protocoles (y compris le titre de la question lorsque l'option *Oui
+(Titre : Valeur)* est sélectionnée).
+
+---
 
 **Filtrer par statut** : Filtrez la liste en appuyant sur un statut (Signé, Terminé, En cours).
-Appuyer sur Tous annule le filtre.
+Appuyer sur **Tous** annule le filtre.
+
+---
 
 **Trier les journaux** : Par défaut, les journaux sont triés par date décroissante — ou selon la
 question définie comme critère de tri par défaut pour la liste sous
@@ -436,10 +513,14 @@ en cas d'égalité, la date décroissante reste prioritaire. Lorsqu'un tri porte
 n'est pas affichée autrement dans l'aperçu, sa valeur s'affiche automatiquement sur les cartes de
 journal.
 
+---
+
 **Modifier l'entrée** : Sur une carte, appuyez sur l'icône Modifier (✏️) pour ouvrir « Modifier
 l'entrée » et adapter vos saisies. Les journaux déjà signés peuvent également être modifiés : lors
 d'un nouvel enregistrement, le statut repasse à **Terminé** (ou **En cours** si des champs requis
 sont vides). Après vérification, le PDF peut ensuite être signé à nouveau.
+
+---
 
 **Supprimer un journal** : Sur une carte, appuyez sur l'icône Supprimer (🗑️) et confirmez la
 suppression. Supprimer un journal efface toutes les réponses associées. Remarque : au statut
@@ -448,13 +529,17 @@ tout supprimer un journal signé, ouvrez-le via l'icône Modifier (✏️) et en
 le statut repassera alors à **Terminé** (ou **En cours**) et le journal pourra ensuite être
 supprimé.
 
+---
+
 **Voir le PDF** : Sur une carte, appuyez sur l'icône PDF pour ouvrir le document généré (y compris
 toutes les pages des PDF joints annexées à la fin) dans une visionneuse PDF afin de l'imprimer ou
 de le partager. Pour générer une nouvelle version du PDF, modifiez le journal (✏️) et enregistrez-le
 à nouveau. Lorsque toutes les questions requises sont remplies, un nouveau PDF est créé. Attendez
 la disparition du message de l'application avant d'appuyer sur l'icône PDF.
 
-<img src="./images/fr/pdf-report-fr.png" alt="Rapport PDF">
+<img src="./images/fr/pdf.png" alt="Rapport PDF">
+
+---
 
 **Signer PDF** : Pour les journaux terminés, l'icône de signature (✍️) est affichée. Appuyez dessus
 pour apposer sur le rapport PDF la signature enregistrée dans le [Concepteur PDF](#concepteur-pdf).
@@ -536,15 +621,15 @@ data;Clients;A002 Import;Rue 2, 12345 Ville;B. Nom;0123-789;b@example.com;A002;I
 * **Champs d'en-tête du rapport (optionnels) :** Les colonnes de contrôle optionnelles
   `**inspector**` (inspecteur), `**location**` (lieu), `**date**` (date, p. ex. `27/12/2026` ou
   `2026-12-27`), `**notes**` (notes) et `**status**` (`IN_PROGRESS`, `COMPLETED` ou `SIGNED`)
-  permettent de définir les détails du rapport par ligne. En leur absence ou si une cellule est
+  permettent de définir les Données générales par ligne. En leur absence ou si une cellule est
   vide, les valeurs par défaut de l'application s'appliquent (paramètres enregistrés, date du jour
   et statut automatique selon les questions obligatoires).
 * **Journal d'importation CSV :** Chaque import (fichiers traités, rapports créés/mis à jour,
   avertissements sur des listes ou colonnes introuvables et erreurs) est enregistré localement dans
   le dossier d'importation sous `Download/pobvolMyChecks/import/CSV-Import-Log.log`. Vous pouvez
   l'ouvrir directement via le bouton **Ouvrir le Journal d'importation CSV** de la boîte de
-  dialogue de fin ou à tout moment via **Paramètres → Journal d'importation CSV**, et le vider si
-  besoin.
+  dialogue de fin ou à tout moment via **Paramètres → Journal d'importation CSV** (avec **Retour à
+  la ligne** et commandes de **zoom** pour la taille du texte), et le vider si besoin.
 
 [Haut ↑](#-pobvol-my-checks---aide-utilisateur)
 
@@ -561,38 +646,13 @@ data;Clients;A002 Import;Rue 2, 12345 Ville;B. Nom;0123-789;b@example.com;A002;I
 l'application (`/data/data/com.pobvol.mychecks/shared_prefs`).
 
 **Base de données SQLite :** Les listes de contrôle, les journaux et les blocs de texte sont stockés
-dans une base de données locale Android SQLite.
-Celle-ci se trouve également dans la zone protégée de l'application
-(`/data/data/com.pobvol.mychecks/databases`).
+dans une base de données locale Android SQLite. Celle-ci se trouve également dans la zone protégée
+de l'application (`/data/data/com.pobvol.mychecks/databases`).
 L'image suivante illustre précisément les relations et la structure de la base de données SQLite –
 des listes de contrôle aux points de contrôle / questions, journaux, réponses, photos, jusqu'aux
 blocs de texte et tables de référence.
 
 <img src="./images/sqlite-db-schema-pobvol-my-checks.jpg" alt="DB Schema">
-
-Appuyez sur l'icône du menu dans le tableau de bord et sélectionnez « Gérer la base de données ».
-La boîte de dialogue « Gérer la Base de Données » s'ouvre.
-
-- **Créer une copie de la base de données** : Enregistrez une copie de la base de données dans le
-  dossier `/Download/pobvolMyChecks/dbbackup` sous le nom
-  `'yyyy-mm-dd-time-mychecks-dbbackup.sqlite3'`.
-
-- **Importer la base de données** : Importez une copie de la base de données depuis le dossier
-  `/Download/pobvolMyChecks/dbbackup` portant le nom `'yyyy-mm-dd-time-mychecks-dbbackup.sqlite3'`.
-  Attention ! Cette opération écrase vos données. Si vous en avez encore besoin, créez d'abord une
-  copie de la base de données.
-
-- **Charger les données de démo** : Pour découvrir l'application, vous pouvez charger une base de
-  données de démonstration intégrée contenant des listes de contrôle et des journaux d'exemple.
-  Attention ! Cette opération écrase vos données. Si vous en avez encore besoin, créez d'abord une
-  copie de la base de données.
-
-- **Réinitialiser la base de données** : Réinitialise la base de données à son état d'origine.
-  Attention ! Cette opération écrase vos données. Si vous en avez encore besoin, créez d'abord une
-  copie de la base de données.
-
-- **Vider le cache de l'application** : Supprime le cache de l'application. Aucun paramètre ni
-  aucune donnée importante n'est supprimé.
 
 **Fichiers PDF :** L'application crée automatiquement des fichiers PDF dès qu'une inspection est
 terminée et enregistrée, dans votre dossier **Download**, sous-dossier `pobvolMyChecks/pdf`. Vous
@@ -624,71 +684,163 @@ aucune donnée.**
 ## Vos paramètres
 
 Appuyez sur l'icône du menu dans le tableau de bord et sélectionnez « Paramètres ».
-La boîte de dialogue « Paramètres généraux » s'ouvre.
+Le menu des paramètres s'ouvre et vous donne accès à toutes les options de configuration.
 
-Personnalisez l'apparence, la langue préférée et les catégories selon vos besoins.
-
-Saisissez votre nom dans le champ Inspecteur / Nom d'utilisateur. Votre nom sera automatiquement
-repris dans les journaux et imprimé dans le PDF.
-
-Si vous le souhaitez, activez la synthèse vocale (TTS). Les messages de l'application vous seront
-alors lus à voix haute.
-
-[Haut ↑](#-pobvol-my-checks---aide-utilisateur)
+<img src="./images/fr/settings.png" width="400" alt="Menu des paramètres">
 
 ---
 
-## Concepteur PDF
+### Mode d'affichage
 
-Appuyez sur l'icône du menu dans le tableau de bord et sélectionnez « Concepteur PDF ».
-La boîte de dialogue « Concepteur de Rapport PDF » s'ouvre. Vous pouvez également y accéder via
-l'icône d'engrenage (⚙) sur l'écran [Mes journaux](#mes-journaux).
+Choisissez le mode d'affichage qui vous convient : Système / Clair / Sombre ou Thème personnalisé.
+
+<img src="./images/fr/settings-display-mode.png" width="400" alt="Mode d'affichage">
+
+---
+
+### Affichage et couleurs
+
+Personnalisez l'apparence selon vos besoins : les couleurs ainsi que la typographie (couleurs des
+titres/textes, tailles de police et mise en gras) peuvent être configurées indépendamment par
+**Mode** (*Mode clair*, *Mode sombre*, *Thème personnalisé*) et par **Type de carte** (*Liste*,
+*Journaux*, *Autres*).
+
+<img src="./images/fr/settings-design-and-colors.png" width="400" alt="Affichage et couleurs">
+
+---
+
+### Journal d'importation CSV
+
+Consultez le journal des imports CSV effectués, y compris les avertissements et les erreurs. Dans la
+boîte de dialogue du journal, vous pouvez activer **Retour à la ligne**, ajuster la taille du texte
+à l'aide des icônes de loupe (**Réduire / Agrandir la taille du texte**) et vider le journal si
+besoin.
+
+<img src="./images/fr/settings-csv-import-log.png" width="400" alt="Journal d'importation CSV">
+
+---
+
+### Base de données
+
+Gérez la base de données locale SQLite (export, import, données de démonstration, réinitialisation
+et cache de l'application).
+
+<img src="./images/fr/database.png" width="400" alt="Base de données">
+
+- **Créer une copie de la base de données** : Enregistrez une copie de la base de données dans le
+  dossier `/Download/pobvolMyChecks/dbbackup` sous le nom
+  `yyyy-mm-dd-time-mychecks-dbbackup.sqlite3`.
+- **Importer la base de données** : Importez une copie de la base de données depuis le dossier
+  `/Download/pobvolMyChecks/dbbackup`. Attention ! Cette opération écrase vos données. Si vous en
+  avez encore besoin, créez d'abord une copie de la base de données.
+- **Charger les données de démo** : Pour découvrir l'application, vous pouvez charger une base de
+  données de démonstration intégrée contenant des listes de contrôle et des journaux d'exemple.
+  Attention ! Cette opération écrase vos données. Si vous en avez encore besoin, créez d'abord une
+  copie de la base de données.
+- **Réinitialiser la base de données** : Réinitialise la base de données à son état d'origine.
+  Attention ! Cette opération écrase vos données. Si vous en avez encore besoin, créez d'abord une
+  copie de la base de données.
+- **Vider le cache de l'application** : Supprime le cache de l'application. Aucun paramètre ni
+  aucune donnée importante n'est supprimé.
+
+---
+
+### Exporter les paramètres
+
+Sauvegardez vos paramètres personnels dans un fichier.
+
+<img src="./images/fr/settings-export-settings.png" width="400" alt="Exporter les paramètres">
+
+---
+
+### Importer les paramètres
+
+Importez à nouveau dans l'application des paramètres sauvegardés précédemment.
+
+<img src="./images/fr/settings-import-settings.png" width="400" alt="Importer les paramètres">
+
+---
+
+### Dossier d'exportation
+
+Définissez le dossier d'exportation souhaité.
+
+<img src="./images/fr/settings-export-folder.png" width="400" alt="Dossier d'exportation">
+
+---
+
+### Gérer les catégories
+
+Adaptez les catégories de listes de contrôle (titre, icône et couleur) à vos besoins.
+
+<img src="./images/fr/settings-categories.png" width="400" alt="Gérer les catégories">
+
+---
+
+### Concepteur PDF
+
+Personnalisez la mise en page et le contenu de vos documents PDF.
+
+<img src="./images/fr/pdf-designer.png" width="400" alt="Concepteur PDF">
 
 - **Design d'En-tête** : Définissez le titre d'en-tête PDF ainsi que votre **Lieu d'inspection par
   défaut** (pré-rempli automatiquement lors de nouvelles inspections). Des interrupteurs permettent
   d'afficher ou masquer le titre de la liste, la description, le statut et les notes de soumission
   (éventuellement imprimées en gras).
-
 - **Design des Réponses** : Choisissez via des interrupteurs d'inclure ou non les questions sans
   réponse, les titres de questions, les descriptions de questions, les valeurs de réponse, les notes
   de réponse et les images de réponse dans le rapport PDF.
-
 - **Taille d'image dans le PDF** : Ajustez les tailles en pixels pour **S**, **M** et **L** selon
   vos préférences (par défaut : S = 75px, M = 150px, L = 300px).
-
 - **Design de Pied de Page** : Saisissez un texte de pied de page / avertissement et choisissez
   d'imprimer ou non l'horodatage, les numéros de page, la date d'inspection et le nom de
   l'inspecteur.
 
-- **Signature** : Dans une section dédiée, le bouton **Capturer la signature** vous permet de
-  dessiner et d'enregistrer votre signature personnelle pour signer ultérieurement vos rapports PDF
-  terminés.
+---
 
-[Haut ↑](#-pobvol-my-checks---aide-utilisateur)
+### Inspecteur et signature
+
+Saisissez votre nom dans le champ Inspecteur. Votre nom sera automatiquement repris dans les
+journaux et imprimé dans le PDF. Enregistrez votre signature personnelle afin de pouvoir signer vos
+rapports PDF terminés.
+
+<img src="./images/fr/settings-inspector.png" width="400" alt="Inspecteur et signature">
 
 ---
 
-## Blocs de texte
+### Synthèse vocale
 
-Appuyez sur l'icône du menu dans le tableau de bord et sélectionnez « Mes blocs de texte ».
-L'écran « Blocs de texte » s'ouvre.
+Si vous le souhaitez, activez la synthèse vocale (TTS). Les messages de l'application vous seront
+alors lus à voix haute.
 
-<img src="./images/fr/text-blocks.png" alt="Blocs de texte">
+<img src="./images/fr/settings-tts-on-off.png" width="400" alt="Synthèse vocale">
 
-Vous gérez ici des textes standards réutilisables pour vos inspections.
+---
 
-**Ajouter un bloc de texte** : Appuyez sur le bouton **`+`** en bas à droite. La boîte de dialogue
-« Ajouter un bloc de texte » s'ouvre. Saisissez le texte puis appuyez sur « Enregistrer » pour le
-sauvegarder et l'afficher dans la liste.
+### Langue
 
-**Ajuster l'ordre** : Un numéro de tri s'affiche pour chaque entrée (par exemple `#1`, `#2`) et
-détermine sa position dans la liste. Utilisez les flèches haut (↑) / bas (↓) pour réorganiser les
-textes ; les numéros de tri des autres entrées sont automatiquement mis à jour.
+Choisissez la langue souhaitée pour l'application (anglais, allemand, espagnol, français).
 
-**Modifier un bloc de texte** : Appuyez sur l'icône Modifier (✏️) pour ouvrir « Modifier le bloc de
-texte » et adapter son contenu.
+<img src="./images/fr/settings-language.png" width="400" alt="Langue">
 
-**Supprimer un bloc de texte** : Appuyez sur l'icône Supprimer (🗑️) et confirmez la suppression.
+---
+
+### Blocs de texte
+
+Enregistrez des blocs de texte réutilisables pour les insérer rapidement lors du remplissage de vos
+listes de contrôle.
+
+<img src="./images/fr/text-blocks.png" width="400" alt="Blocs de texte">
+
+- **Ajouter un bloc de texte** : Appuyez sur le bouton **`+`** en bas à droite. La boîte de dialogue
+  « Ajouter un bloc de texte » s'ouvre. Saisissez le texte puis appuyez sur « Enregistrer » pour le
+  sauvegarder et l'afficher dans la liste.
+- **Ajuster l'ordre** : Un numéro de tri s'affiche pour chaque entrée (par exemple `#1`, `#2`) et
+  détermine sa position dans la liste. Utilisez les flèches haut (↑) / bas (↓) pour réorganiser les
+  textes ; les numéros de tri des autres entrées sont automatiquement mis à jour.
+- **Modifier un bloc de texte** : Appuyez sur l'icône Modifier (✏️) pour ouvrir « Modifier le bloc
+  de texte » et adapter son contenu.
+- **Supprimer un bloc de texte** : Appuyez sur l'icône Supprimer (🗑️) et confirmez la suppression.
 
 [Haut ↑](#-pobvol-my-checks---aide-utilisateur)
 
@@ -711,7 +863,7 @@ texte » et adapter son contenu.
 - **Autorisations & Matériel** : Camera Contracts, NFC Foreground Dispatch, services de
   localisation natifs d'Android (`LocationManager`) et APIs Scoped Storage MediaStore
 
-- **Appareils pris en charge** : Smartphones et tablettes Android
+- **Appareils pris en charge** : Smartphones, tablettes et appareils Android de bureau / ChromeOS
 
 - **Langues prises en charge** : Allemand, anglais, espagnol et français
 
@@ -719,8 +871,6 @@ texte » et adapter son contenu.
 
 - **Système d'exploitation** : Android 7.0 (Nougat, niveau d'API 24) ou supérieur (optimisé
   jusqu'au niveau d'API 37 d'Android)
-
-- **Appareils** : Smartphones, tablettes et appareils Android de bureau / ChromeOS
 
 - **Espace de stockage** : Env. 20 à 30 Mo pour l'application, plus de l'espace libre
   supplémentaire pour les bases de données locales, photos, rapports PDF et sauvegardes (selon
@@ -730,13 +880,13 @@ texte » et adapter son contenu.
   aucune autorisation Internet)
 
 - **Matériel et autorisations optionnels** :
-    - **Appareil photo** : Optionnel – uniquement requis pour les photos dans les rapports et le
-      scanner de codes QR
-    - **NFC** : Optionnel – uniquement requis pour la lecture de tags NFC
-    - **GPS / Localisation** : Optionnel – uniquement requis pour l'enregistrement des coordonnées
-      GPS
-    - **Synthèse vocale (TTS)** : Optionnelle – utilise le moteur Text-to-Speech installé sur le
-      système
+  - **Appareil photo** : Optionnel – uniquement requis pour les photos dans les rapports et le
+    scanner de codes QR
+  - **NFC** : Optionnel – uniquement requis pour la lecture de tags NFC
+  - **GPS / Localisation** : Optionnel – uniquement requis pour l'enregistrement des coordonnées
+    GPS
+  - **Synthèse vocale (TTS)** : Optionnelle – utilise le moteur Text-to-Speech installé sur le
+    système
 
 [Haut ↑](#-pobvol-my-checks---aide-utilisateur)
 
