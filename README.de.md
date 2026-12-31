@@ -62,13 +62,14 @@
 
 ### 🔍 [Meine Einträge/Protokolle](help/help_de.md#meine-einträge--pdf-protokolle)
 
-* Prüfen Sie die erfassten Daten in den PDF-Dokumenten mit Bildern, angehängten PDF-Belegen und
-  digitalen Prüfplaketten
-* Signieren Sie abgeschlossene Protokolle digital
 * Filtern Sie die Übersichten nach Bearbeitungsstatus (in Bearbeitung, Abgeschlossen, Signiert)
 * Durchsuchen Sie die Übersichten nach Prüfer, Ort, Datum und markierten Fragen/Antworten
 * Ändern Sie die Sortierung der Übersichten – wenn erforderlich<br><br>
-  <img src="help/images/de/my-logs.png" width="40%" alt="Meine Protokolle">&nbsp;&nbsp;<img src="help/images/de/pdf.png" width="40%" alt="PDF-Bericht">
+  <img src="help/images/de/my-logs.png" width="40%" alt="Meine Protokolle">
+* Prüfen Sie die erfassten Daten in den PDF-Dokumenten mit Bildern, angehängten PDF-Belegen und
+  digitalen Prüfplaketten
+* Signieren Sie abgeschlossene Protokolle digital<br><br>
+  <img src="help/images/de/pdf.png" width="40%" alt="PDF-Bericht">
 
 ### 🔗 [Datenimport über Deeplinks](help/help_de.md#deeplinks)
 
