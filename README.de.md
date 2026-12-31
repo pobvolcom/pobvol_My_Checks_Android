@@ -21,99 +21,115 @@
 
 ## ✨ Hauptfunktionen
 
-* 📋 **[Dashboard](help/help_de.md#dashboard)**
-  * Startseite für den Zugriff auf Ihre Listen und Daten (Protokolle)
-  * Balkendiagramme zeigen die Anzahl Ihrer Protokolle pro Status und Monat
-  
+### 📋 [Dashboard](help/help_de.md#dashboard)
+
+* Startseite für den Zugriff auf Ihre Listen und Daten (Protokolle)
+* Balkendiagramme zeigen die Anzahl Ihrer Protokolle pro Status und Monat
+
+<p>
   <img src="help/images/de/dashboard.png" width="40%" alt="Dashboard">
+</p>
 
-* 📋 **[Meine Checklisten](help/help_de.md#meine-listen)**
-  * Erstellen Sie schnell und einfach eigene Listen (Kunden, Leitern, Maschinen, UVV-Prüfung, etc.)
-  * Schnellzugriff auf Ihre Listen über die Kategorie (Stammdaten, UVV, Gesundheit, etc.)
-  * Filtern Sie Ihre Listen nach Titel und Beschreibung
-  
+### 📋 [Meine Checklisten](help/help_de.md#meine-listen)
+
+* Erstellen Sie schnell und einfach eigene Listen (Kunden, Leitern, Maschinen, UVV-Prüfung, etc.)
+* Schnellzugriff auf Ihre Listen über die Kategorie (Stammdaten, UVV, Gesundheit, etc.)
+* Filtern Sie Ihre Listen nach Titel und Beschreibung
+
+<p>
   <img src="help/images/de/my-checklists.png" width="40%" alt="Checklisten">
+</p>
 
-* 📋 **[Checkpunkte / Fragen](help/help_de.md#checkpunkte--fragen)**
-  * Gliedern Sie Ihre Liste mit Hilfe von Checkpunkten (thematische Abschnitte)
-  * Fügen Sie Fragen (Felder) mit folgenden Eingabetypen hinzu: Freitext, Zahl, Datum, Datum &
-    Uhrzeit, Ja-Nein-Checkbox, einfache und mehrfache Auswahl von frei definierbaren Optionen,
-    NFC-Tags, QR-Codes, GPS-Koordinaten, einfache Berechnungen sowie Datenübernahme aus einer
-    anderen Liste
-  * Legen Sie fest, ob Eingaben erforderlich oder optional sind und ob diese in der Übersicht und in
-    Diagrammen angezeigt werden sollen
-  * Stellen Sie ein, wie die Übersichten sortiert werden sollen
-  * Passen Sie die Reihenfolge der Checkpunkte und Fragen flexibel und einfach an
+### 📋 [Checkpunkte / Fragen](help/help_de.md#checkpunkte--fragen)
 
-* 🔍 **[Prüfung durchführen](help/help_de.md#prüfung-durchführen)**
-  * Erfassen Sie die Ergebnisse von Prüfungen und anderen Aktivitäten (Stammdaten hinzufügen und
-    anpassen, etc.)
-  * Ein Fortschrittsbalken im Kopfbereich zeigt jederzeit an, wie viele erforderliche Fragen bereits
-    beantwortet wurden
-  * Erfassen Sie pro Frage/Feld Notizen, laden Sie vorgefertigte Textbausteine hinzu oder laden Sie
-    ein PDF-Dokument (z. B. Belege) hoch
-  * Nehmen Sie pro Frage/Feld ein Foto auf oder laden Sie ein Bild aus Ihrer Galerie hoch
-  * Scannen Sie QR-Codes und NFC-Tags oder erfassen Sie GPS-Koordinaten
-  * Wenn Daten für alle erforderlichen Fragen/Felder erfasst wurden, erstellt die App automatisch
-    ein PDF-Dokument und sichert die Daten in einer SQL-Datei
-  
+* Gliedern Sie Ihre Liste mit Hilfe von Checkpunkten (thematische Abschnitte)
+* Fügen Sie Fragen (Felder) mit folgenden Eingabetypen hinzu: Freitext, Zahl, Datum, Datum &
+  Uhrzeit, Ja-Nein-Checkbox, einfache und mehrfache Auswahl von frei definierbaren Optionen,
+  NFC-Tags, QR-Codes, GPS-Koordinaten, einfache Berechnungen sowie Datenübernahme aus einer
+  anderen Liste
+* Legen Sie fest, ob Eingaben erforderlich oder optional sind und ob diese in der Übersicht und in
+  Diagrammen angezeigt werden sollen
+* Stellen Sie ein, wie die Übersichten sortiert werden sollen
+* Passen Sie die Reihenfolge der Checkpunkte und Fragen flexibel und einfach an
+
+### 🔍 [Prüfung durchführen](help/help_de.md#prüfung-durchführen)
+
+* Erfassen Sie die Ergebnisse von Prüfungen und anderen Aktivitäten (Stammdaten hinzufügen und
+  anpassen, etc.)
+* Ein Fortschrittsbalken im Kopfbereich zeigt jederzeit an, wie viele erforderliche Fragen bereits
+  beantwortet wurden
+* Erfassen Sie pro Frage/Feld Notizen, laden Sie vorgefertigte Textbausteine hinzu oder laden Sie
+  ein PDF-Dokument (z. B. Belege) hoch
+* Nehmen Sie pro Frage/Feld ein Foto auf oder laden Sie ein Bild aus Ihrer Galerie hoch
+* Scannen Sie QR-Codes und NFC-Tags oder erfassen Sie GPS-Koordinaten
+* Wenn Daten für alle erforderlichen Fragen/Felder erfasst wurden, erstellt die App automatisch
+  ein PDF-Dokument und sichert die Daten in einer SQL-Datei
+
+<p>
   <img src="help/images/de/fill-out-checklist.png" width="40%" alt="Prüfung durchführen">
+</p>
 
-* 🔍 **[Meine Einträge/Protokolle](help/help_de.md#meine-einträge--pdf-protokolle)**
-  * Prüfen Sie die erfassten Daten in PDF-Dokumenten mit Bildern, angehängten PDF-Belegen und
-    digitalen Prüfplaketten
-  * Signieren Sie abgeschlossene Protokolle digital und werten Sie erfasste Zahlenwerte in
-    Diagrammen aus
-  * Filtern Sie die Übersichten nach Bearbeitungsstatus (in Bearbeitung, Abgeschlossen, Signiert)
-  * Durchsuchen Sie die Übersichten nach Prüfer, Ort, Datum und markierten Fragen/Antworten
-  * Ändern Sie die Sortierung der Übersichten – wenn erforderlich
-  
-  <img src="help/images/de/my-logs.png" width="40%" alt="Meine Protokolle">
-  
+### 🔍 [Meine Einträge/Protokolle](help/help_de.md#meine-einträge--pdf-protokolle)
+
+* Prüfen Sie die erfassten Daten in PDF-Dokumenten mit Bildern, angehängten PDF-Belegen und
+  digitalen Prüfplaketten
+* Signieren Sie abgeschlossene Protokolle digital und werten Sie erfasste Zahlenwerte in
+  Diagrammen aus
+* Filtern Sie die Übersichten nach Bearbeitungsstatus (in Bearbeitung, Abgeschlossen, Signiert)
+* Durchsuchen Sie die Übersichten nach Prüfer, Ort, Datum und markierten Fragen/Antworten
+* Ändern Sie die Sortierung der Übersichten – wenn erforderlich
+
+<p>
+  <img src="help/images/de/my-logs.png" width="40%" alt="Meine Protokolle">&nbsp;&nbsp;
   <img src="help/images/de/pdf.png" width="40%" alt="PDF-Bericht">
+</p>
 
-* 🔗 **[Datenimport über Deeplinks](help/help_de.md#deeplinks)**
-  * Starten Sie die App per `pobvolmychecks://fill?...` (oder `mychecks://fill?...`)
-  * Starten Sie damit direkt die Datenerfassung in einer ausgewählten Liste
-  * Übergeben Sie Daten für Prüfer, Ort, Datum, Notizen und andere Fragen/Felder
+### 🔗 [Datenimport über Deeplinks](help/help_de.md#deeplinks)
 
-* 📥 **[Datenimport aus CSV-Dateien](help/help_de.md#import-aus-csv-dateien)**
-  * Importieren Sie Stammdaten wie Kunden, Maschinen und Leitern in Ihre Listen, um diese in
-    Prüflisten zu nutzen
-  * Importieren Sie Prüfdaten und erstellen Sie damit Prüfprotokolle, in denen Sie nur noch die
-    Prüfergebnisse eintragen müssen
-  * Speichern Sie dazu CSV-Dateien in einem festgelegten Format im Importordner
-    `Download/pobvolMyChecks/import/`
-  * Starten Sie die App und damit den automatischen Import der Daten aus den CSV-Dateien
+* Starten Sie die App per `pobvolmychecks://fill?...` (oder `mychecks://fill?...`)
+* Starten Sie damit direkt die Datenerfassung in einer ausgewählten Liste
+* Übergeben Sie Daten für Prüfer, Ort, Datum, Notizen und andere Fragen/Felder
 
-* 💾 **[Datenverwaltung](help/help_de.md#datenverwaltung)**
-  * Vollständige Offline-Funktionalität – keine Internetverbindung benötigt
-  * Die App überträgt keine Daten an andere Server oder Dienstleister
-  * Erstellen Sie lokale Sicherungskopien Ihrer SQLite-Datenbank und importieren Sie diese bei
-    Bedarf
-  * Nutzen Sie eine mitgelieferte Demodatenbank mit integrierten Beispieldaten, um die App
-    kennenzulernen
-  * Hilfsskripte für SQL-Import, CSV-Import und Deeplink-Testpläne im Ordner [
-    `middleware/`](middleware/)
+### 📥 [Datenimport aus CSV-Dateien](help/help_de.md#import-aus-csv-dateien)
 
-* ⚙️ **[Einstellungen](help/help_de.md#ihre-einstellungen)**
-  * Anzeigemodus: Nutzen Sie den Anzeigemodus, der zu Ihnen passt – System / Hell / Dunkel oder
-    benutzerdefiniert
-  * Anzeige / Farben: Passen Sie die Anzeige an – Ihre Farben und Schriftgrößen
-  * CSV-Import-Log: Prüfen Sie das Protokoll der durchgeführten CSV-Importe inkl. Hinweisen und
-    Fehlermeldungen
-  * Datenbank: Verwalten Sie die Datenbank (Export, Import, Demodaten, Reset)
-  * Einstellungen exportieren/importieren: Sichern Sie Ihre persönlichen Einstellungen und
-    importieren Sie diese bei Bedarf
-  * Export/Import-Ordner: Legen Sie den gewünschten Export/Import-Ordner fest
-  * Kategorien verwalten: Passen Sie die Checklisten-Kategorien an Ihre Bedürfnisse an
-  * PDF-Designer: Passen Sie Ihre PDF-Dokumente im [PDF-Designer](help/help_de.md#pdf-designer) an
-  * Prüfer und Unterschrift: Hinterlegen Sie Ihren Namen und Ihre Unterschrift, damit Sie Ihre
-    PDF-Dokumente signieren können
-  * Sprachausgabe: Schalten Sie die Sprachausgabe (TTS) ein oder aus
-  * Sprache: Wählen Sie die gewünschte Sprache (Englisch, Deutsch, Spanisch, Französisch)
-  * Textbausteine: Hinterlegen Sie [Textbausteine](help/help_de.md#textbausteine), um
-    wiederverwendbare Standardtexte zu erstellen und zu nutzen
+* Importieren Sie Stammdaten wie Kunden, Maschinen und Leitern in Ihre Listen, um diese in
+  Prüflisten zu nutzen
+* Importieren Sie Prüfdaten und erstellen Sie damit Prüfprotokolle, in denen Sie nur noch die
+  Prüfergebnisse eintragen müssen
+* Speichern Sie dazu CSV-Dateien in einem festgelegten Format im Importordner
+  `Download/pobvolMyChecks/import/`
+* Starten Sie die App und damit den automatischen Import der Daten aus den CSV-Dateien
+
+### 💾 [Datenverwaltung](help/help_de.md#datenverwaltung)
+
+* Vollständige Offline-Funktionalität – keine Internetverbindung benötigt
+* Die App überträgt keine Daten an andere Server oder Dienstleister
+* Erstellen Sie lokale Sicherungskopien Ihrer SQLite-Datenbank und importieren Sie diese bei
+  Bedarf
+* Nutzen Sie eine mitgelieferte Demodatenbank mit integrierten Beispieldaten, um die App
+  kennenzulernen
+* Hilfsskripte für SQL-Import, CSV-Import und Deeplink-Testpläne im Ordner
+  [`middleware/`](middleware/)
+
+### ⚙️ [Einstellungen](help/help_de.md#ihre-einstellungen)
+
+* Anzeigemodus: Nutzen Sie den Anzeigemodus, der zu Ihnen passt – System / Hell / Dunkel oder
+  benutzerdefiniert
+* Anzeige / Farben: Passen Sie die Anzeige an – Ihre Farben und Schriftgrößen
+* CSV-Import-Log: Prüfen Sie das Protokoll der durchgeführten CSV-Importe inkl. Hinweisen und
+  Fehlermeldungen
+* Datenbank: Verwalten Sie die Datenbank (Export, Import, Demodaten, Reset)
+* Einstellungen exportieren/importieren: Sichern Sie Ihre persönlichen Einstellungen und
+  importieren Sie diese bei Bedarf
+* Export/Import-Ordner: Legen Sie den gewünschten Export/Import-Ordner fest
+* Kategorien verwalten: Passen Sie die Checklisten-Kategorien an Ihre Bedürfnisse an
+* PDF-Designer: Passen Sie Ihre PDF-Dokumente im [PDF-Designer](help/help_de.md#pdf-designer) an
+* Prüfer und Unterschrift: Hinterlegen Sie Ihren Namen und Ihre Unterschrift, damit Sie Ihre
+  PDF-Dokumente signieren können
+* Sprachausgabe: Schalten Sie die Sprachausgabe (TTS) ein oder aus
+* Sprache: Wählen Sie die gewünschte Sprache (Englisch, Deutsch, Spanisch, Französisch)
+* Textbausteine: Hinterlegen Sie [Textbausteine](help/help_de.md#textbausteine), um
+  wiederverwendbare Standardtexte zu erstellen und zu nutzen
 
 ---
 
