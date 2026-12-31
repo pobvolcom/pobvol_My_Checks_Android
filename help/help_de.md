@@ -6,7 +6,7 @@
 # ✅ pobvol My Checks - Benutzerhilfe
 
 <img src="./images/pobvol_my_checks.png" width="100" alt="Logo"> Mit der Android-App **pobvol My
-Checks** können Sie ganz einfach und schnell eigene Checklisten mit
+Checks** können Sie ganz einfach und schnell eigene Listen mit
 Checkpunkten und Fragen erstellen und anschließend die Ergebnisse von Prüfungen und anderen
 Aktivitäten festhalten und in PDF-Dokumenten ausgeben. Alle erfassten Daten werden
 automatisch in SQL-Dateien gesichert. Datenstrukturen müssen nicht mit großem Aufwand in Datenbanken
@@ -22,7 +22,7 @@ Die App wurde mit Google Android Studio, Gemini und Antigravity entwickelt.
   * Startseite für den Zugriff auf Ihre Listen und Daten (Protokolle)
   * Balkendiagramme zeigen die Anzahl Ihrer Protokolle pro Status und Monat
 
-* 📋 **[Meine Checklisten](#meine-checklisten)**
+* 📋 **[Meine Listen](#meine-listen)**
   * Erstellen Sie schnell und einfach eigene Listen (Kunden, Leitern, Maschinen, UVV-Prüfung, etc.)
   * Schnellzugriff auf Ihre Listen über die Kategorie (Stammdaten, UVV, Gesundheit, etc.)
   * Filtern Sie Ihre Listen nach Titel und Beschreibung
@@ -50,7 +50,7 @@ Die App wurde mit Google Android Studio, Gemini und Antigravity entwickelt.
   * Wenn Daten für alle erforderlichen Fragen/Felder erfasst wurden, erstellt die App automatisch
     ein PDF-Dokument und sichert die Daten in einer SQL-Datei
 
-* 🔍 **[Meine Protokolle](#meine-protokolle)**
+* 🔍 **[Meine Einträge](#meine-protokolle)**
   * Prüfen Sie die erfassten Daten in PDF-Dokumenten mit Bildern, angehängten PDF-Belegen und
     digitalen Prüfplaketten
   * Signieren Sie abgeschlossene Protokolle digital und werten Sie erfasste Zahlenwerte in
@@ -93,24 +93,23 @@ Das Dashboard ist Ihr Startpunkt.
 
 <img src="./images/de/dashboard.png" alt="Dashboard">
 
-Navigieren Sie über die Dashboard-Karten zu Ihren [Checklisten](#meine-checklisten) und
+Navigieren Sie über die Dashboard-Karten zu Ihren [Listen](#meine-listen) und
 [Protokollen](#meine-protokolle):
 
-- **Meine Checklisten**: Zeigt die Anzahl Ihrer Checklisten und öffnet die
-  [Checklisten-Übersicht](#meine-checklisten).
+- **Meine Listen**: Zeigt die Anzahl Ihrer Listen und öffnet die [Listenübersicht](#meine-listen).
 
-- **Meine Protokolle nach Status**: Zeigt die Anzahl der erfassten Protokolle nach Status (**Alle**,
+- **Meine Einträge nach Status**: Zeigt die Anzahl der Einträge nach Status (**Alle**,
   **Signiert**, **Abgeschlossen**, **in Bearbeitung**) als Balkendiagramm mit dem jeweiligen Wert
-  direkt über dem Balken. Ein Klick auf einen Balken öffnet direkt
-  [Meine Protokolle](#meine-protokolle) vorgefiltert nach dem gewählten Status; ein Klick auf die
-  Kartenüberschrift öffnet alle Protokolle.
+  direkt über dem Balken. Ein Klick auf einen Balken öffnet eine
+  [Übersicht](#meine-protokolle), vorgefiltert nach dem gewählten Status; ein Klick auf die
+  Kartenüberschrift zeigt alle Einträge in der Übersicht.
 
-- **Meine Protokolle nach Monat**: Zeigt die Anzahl der erfassten Protokolle pro Monat als
+- **Meine Einträge nach Monat**: Zeigt die Anzahl der Einträge pro Monat als
   Balkendiagramm (mit dem Wert direkt über jedem Balken) für die letzten 6 Monate mit Einträgen.
   Sind Werte für mehr als 6 Monate vorhanden, können Sie per Wischgeste oder über die Pfeiltasten
-  nach links und rechts scrollen. Ein Klick auf einen Monatsbalken öffnet direkt
-  [Meine Protokolle](#meine-protokolle) vorgefiltert nach dem gewählten Monat; ein Klick auf die
-  Kartenüberschrift öffnet alle Protokolle.
+  nach links und rechts scrollen. Ein Klick auf einen Monatsbalken öffnet eine
+  [Übersicht](#meine-protokolle) vorgefiltert nach dem gewählten Monat; ein Klick auf die
+  Kartenüberschrift zeigt alle Einträge in der Übersicht.
 
 Über das Menüsymbol oben links öffnen Sie ein Menü. Hier haben Sie Zugriff auf
 - die Lizenzvereinbarung,
@@ -123,83 +122,83 @@ Navigieren Sie über die Dashboard-Karten zu Ihren [Checklisten](#meine-checklis
 
 ---
 
-## Meine Checklisten
+## Meine Listen
 
-Klicken Sie im Dashboard auf die Karte "Meine Checklisten" und öffnen Sie damit den entsprechenden
+Klicken Sie im Dashboard auf die Karte "Meine Listen" und öffnen Sie damit den entsprechenden
 Bildschirm.
 
-<img src="./images/de/my-checklists.png" alt="Meine Checklisten">
+<img src="./images/de/my-checklists.png" alt="Meine Listen">
 
 ---
 
-**Checkliste hinzufügen**: Neue Checklisten erstellen Sie recht schnell. Klicken Sie einfach auf den
-**`+`** Button in der unteren rechten Ecke. Es öffnet sich der Dialog "Neue Checkliste".
+**Liste hinzufügen**: Neue Listen erstellen Sie recht schnell. Klicken Sie einfach auf den
+**`+`** Button in der unteren rechten Ecke. Es öffnet sich der Dialog "Neue Liste".
 
 <img src="./images/de/add-checklist.png" width="400" alt="add-checklist">
 
-Tragen Sie im Feld Titel einen Namen für Ihre neue Checkliste ein,
+Tragen Sie im Feld Titel einen Namen für Ihre neue Liste ein,
 ordnen Sie eine Kategorie zu und wenn Sie mögen, geben Sie eine kurze Beschreibung ein.
 
-Optional können Sie unter *Fragen aus Checkliste kopieren* die Checkpunkte einer bestehenden
-Checkliste als Vorlage übernehmen.
+Optional können Sie unter *Fragen aus Liste kopieren* die Checkpunkte einer bestehenden
+Liste als Vorlage übernehmen.
 
 Mit dem Button "Hinzufügen" werden Ihre Eingaben gespeichert,
-Ihre neue Checkliste wird erstellt und in der Übersicht angezeigt.
+Ihre neue Liste wird erstellt und in der Übersicht angezeigt.
 
 ---
 
-**Checklisten suchen**: Klicken Sie auf das Suchsymbol (🔍) in der oberen Leiste, um Checklisten nach
+**Listen suchen**: Klicken Sie auf das Suchsymbol (🔍) in der oberen Leiste, um Listen nach
 Titel, Beschreibung oder Kategorie zu finden.
 
 ---
 
-**Checklisten nach Kategorie filtern**: Filtern Sie die Liste, indem Sie auf eine Kategorie klicken
+**Listen nach Kategorie filtern**: Filtern Sie die Liste, indem Sie auf eine Kategorie klicken
 (Health, UVV, usw.). Ein Klick auf **Alle** hebt den Filter wieder auf.
 
 ---
 
-**Checkliste bearbeiten**: Klicken Sie in einer Checklistenkarte auf das Ändern-Symbol (✏️), öffnet
-sich das Fenster "Checkliste bearbeiten". Hier können Sie den Titel, die Kategorie und die
+**Liste bearbeiten**: Klicken Sie in einer Listenkarte auf das Ändern-Symbol (✏️), öffnet
+sich das Fenster "Liste bearbeiten". Hier können Sie den Titel, die Kategorie und die
 Beschreibung anpassen.
 
 <img src="./images/de/edit-checklist.png" width="400" alt="edit-checklist">
 
 ---
 
-**Checkliste kopieren**: Klicken Sie in einer Checklistenkarte auf das Kopieren-Symbol (📄), öffnet
-sich das Fenster "Checkliste duplizieren".
+**Liste kopieren**: Klicken Sie in einer Listenkarte auf das Kopieren-Symbol (📄), öffnet
+sich das Fenster "Liste duplizieren".
 
 <img src="./images/de/copy-checklist.png" width="400" alt="copy-checklist">
 
 Passen Sie den Titel an und wählen Sie **[Duplizieren]**.
-Die neue Checkliste wird als Kopie der gewählten Checkliste erstellt und in der Übersicht angezeigt.
+Die neue Liste wird als Kopie der gewählten Liste erstellt und in der Übersicht angezeigt.
 
 ---
 
-**Checkpunkte / Fragen**: Klicken Sie in einer Checklistenkarte auf das Frage-Symbol (💬), öffnet
+**Checkpunkte / Fragen**: Klicken Sie in einer Listenkarte auf das Frage-Symbol (💬), öffnet
 sich der Bildschirm "Checkpunkte/Fragen". Hier verwalten Sie die Checkpunkte und Fragen für die
 gewählte
-Checkliste. Wie das geht, finden Sie etwas weiter unten im
+Liste. Wie das geht, finden Sie etwas weiter unten im
 Kapitel [Checkpunkte / Fragen](#checkpunkte--fragen).
 
 ---
 
-**Checkliste löschen**: Klicken Sie in einer Checklistenkarte auf das Lösch-Symbol (🗑️), öffnet sich
-ein Fenster, in welchem Sie die Löschung bestätigen müssen. Das Löschen einer Checkliste löscht
-automatisch die zugehörigen Fragen. Bitte beachten Sie: Checklisten, zu denen bereits ein Protokoll
+**Liste löschen**: Klicken Sie in einer Listenkarte auf das Lösch-Symbol (🗑️), öffnet sich
+ein Fenster, in welchem Sie die Löschung bestätigen müssen. Das Löschen einer Liste löscht
+automatisch die zugehörigen Fragen. Bitte beachten Sie: Listen, zu denen bereits ein Protokoll
 erfasst wurde, können nicht gelöscht werden.
 
 ---
 
-**Protokolle anzeigen und Prüfung hinzufügen**: Klicken Sie auf eine Checkliste, öffnet sich
+**Protokolle anzeigen und Prüfung hinzufügen**: Klicken Sie auf eine Liste, öffnet sich
 der Bildschirm "Meine Protokolle". Dieser listet die erfassten Protokolle für die gewählte
-Checkliste. Klicken Sie auf den **`+`** Button in der unteren rechten Ecke, um ein Protokoll
+Liste. Klicken Sie auf den **`+`** Button in der unteren rechten Ecke, um ein Protokoll
 hinzuzufügen. Weitere Informationen finden Sie im
 Kapitel [Prüfung durchführen](#prüfung-durchführen).
 
 ---
 
-**Chart(s) anzeigen**: Wurden zu einer Checkliste mindestens 3 Protokolle erfasst, wird das
+**Chart(s) anzeigen**: Wurden zu einer Liste mindestens 3 Protokolle erfasst, wird das
 Chart-Symbol (📈) angezeigt. Mit diesem Icon öffnen Sie den Chart-Bildschirm. Dieser zeigt in einem
 ersten Chart, wie viele Prüfberichte pro Tag erfasst wurden. Über die Auswahlchips unterhalb der
 Zeitraum-Filter (**Datenreihen auswählen**) können Sie flexibel festlegen, welche numerischen und
@@ -217,7 +216,7 @@ exportieren und teilen.
 
 ## Checkpunkte / Fragen
 
-Auf diesem Bildschirm verwalten Sie die Checkpunkte und Fragen einer Checkliste.
+Auf diesem Bildschirm verwalten Sie die Checkpunkte und Fragen einer Liste.
 
 <img src="./images/de/checkpoints-questions.png" alt="Checkpunkte / Fragen">
 
@@ -225,16 +224,16 @@ Auf diesem Bildschirm verwalten Sie die Checkpunkte und Fragen einer Checkliste.
 
 Dazu werden folgende Antworttypen unterstützt: Abschnitt / Kontrollpunkt, Text, Zahl, Datum, Datum
 & Uhrzeit, Kontrollkästchen, einfache Auswahlliste, Mehrfachauswahlliste, NFC, QR-Code,
-GPS-Koordinaten, Berechnung und Andere Checkliste.
+GPS-Koordinaten, Berechnung und Andere Liste.
 
 - **Abschnitt / Kontrollpunkt**: Dient als Überschrift zur optischen Gliederung längerer
-  Checklisten in thematische Abschnitte (erfordert keine Eingabe beim Ausfüllen).
+  Listen in thematische Abschnitte (erfordert keine Eingabe beim Ausfüllen).
 
 - **Text**: Flexible Texteingaben. Kurze Texteingaben werden im PDF rechtsbündig ausgegeben. Längere
   Texteingaben und Eingaben über mehrere Zeilen werden linksbündig ausgegeben.
 
 - **Zahl**: Eingabe von numerischen Werten. Sie können einen Minimum- und einen Maximumwert
-  sowie optional einen **Standardwert** zuordnen (dieser wird beim Ausfüllen einer neuen Checkliste
+  sowie optional einen **Standardwert** zuordnen (dieser wird beim Ausfüllen einer neuen Liste
   automatisch vorbelegt und kann jederzeit geändert werden). Min-/Max-Werte dürfen bei der Eingabe
   nicht unter- bzw. überschritten werden. Über die Option **In Diagrammen anzeigen** legen Sie
   fest, ob dieser Zahlenwert standardmäßig in den Statistik-Diagrammen ausgewählt ist.
@@ -248,14 +247,14 @@ GPS-Koordinaten, Berechnung und Andere Checkliste.
 - **Kontrollkästchen**: Ja/Nein-Umschalter.
 
 - **Auswahlliste**: Mögliche Optionen müssen kommagetrennt erfasst werden. Eine Option wird dann
-  beim Ausfüllen der Checkliste ausgewählt. Man kann auch Hintergrundfarben (grün, gelb oder rot)
+  beim Ausfüllen der Liste ausgewählt. Man kann auch Hintergrundfarben (grün, gelb oder rot)
   angeben, indem man Farbtags in Klammern einfügt, wie zum Beispiel
   `ohne erkennbare Mängel [grün], Reparatur erforderlich [rot]` oder `Mängel beseitigt [gelb]`. Im
   PDF-Export wird die ausgewählte Option mit einem farblich hervorgehobenen Hintergrundfeld
   gedruckt.
 
 - **Mehrfachauswahl**: Mögliche Optionen müssen kommagetrennt erfasst werden. Eine oder mehrere
-  Optionen werden dann beim Ausfüllen der Checkliste ausgewählt. Man kann auch Hintergrundfarben
+  Optionen werden dann beim Ausfüllen der Liste ausgewählt. Man kann auch Hintergrundfarben
   (grün, gelb oder rot) angeben, indem man Farbtags in Klammern einfügt, wie zum Beispiel
   `Option 1 [grün], Option 2 [rot]` oder `Option 3 [gelb]`. Im PDF-Export werden die ausgewählten
   Optionen mit einem farblich hervorgehobenen Hintergrundfeld gedruckt.
@@ -271,28 +270,28 @@ GPS-Koordinaten, Berechnung und Andere Checkliste.
   werden.
 
 - **Berechnung**: Berechnet automatisch schreibgeschützte Ergebnisse aus anderen Feldern derselben
-  Checkliste – ohne Formelsyntax eingeben zu müssen. Unterstützt werden numerische Operationen
+  Liste – ohne Formelsyntax eingeben zu müssen. Unterstützt werden numerische Operationen
   (`A − B`, `A + B`, `A × B`, `A ÷ B` mit optionaler Einheit und Nachkommastellen, z. B.
   `Kilometerstand Zielort − Kilometerstand Startort` in `km`), Zeitdifferenzen zwischen zwei Datums-
   oder Datum-&-Uhrzeit-Feldern (z. B. `Ankunft − Abfahrt` als `1,25 Std (1 Std 15 Min)`,
-  `1 Std 15 Min`, Dezimalstunden, Minuten oder Tage) sowie **Wert aus verknüpfter Checkliste**
-  (liest ein beliebiges Feld aus dem gewählten Protokoll einer Frage vom Typ *Andere Checkliste*
+  `1 Std 15 Min`, Dezimalstunden, Minuten oder Tage) sowie **Wert aus verknüpfter Liste**
+  (liest ein beliebiges Feld aus dem gewählten Protokoll einer Frage vom Typ *Andere Liste*
   schreibgeschützt aus, z. B. `Kunde → KDNR` oder `Kunde → Stundensatz`). Berechnungen können auch
   auf andere Berechnungen zugreifen (z. B. Durchschnittsgeschwindigkeit `Strecke ÷ Fahrzeit` oder
   Weiterrechnen mit einem ausgelesenen Zahlenwert). Über **In Diagrammen anzeigen** legen Sie fest,
   ob das Ergebnis standardmäßig in den Statistik-Diagrammen erscheint.
 
-- **Andere Checkliste**: Verknüpft eine **Quell-Checkliste** (z. B. eine eigene Stammdaten-Checkliste
+- **Andere Liste**: Verknüpft eine **Quell-Liste** (z. B. eine eigene Stammdaten-Liste
   wie *Kunde*, *Maschinen*, *Standorte* oder *Prüfmittel*), sodass bereits erfasste Protokolle
   direkt als Textantwort ausgewählt werden können – ganz ohne erneutes Abtippen. Zur Auswahl steht
-  exakt der zusammengesetzte Übersichts-String jedes Protokolls aus der Quell-Checkliste (alle
+  exakt der zusammengesetzte Übersichts-String jedes Protokolls aus der Quell-Liste (alle
   Fragen mit aktivierter Option **In Protokollübersicht anzeigen**). Die Reihenfolge im Auswahlmenü
-  richtet sich automatisch nach der Sortierung der Quell-Checkliste (Standard: Datum absteigend oder
-  die über **In Protokollübersicht sortieren** festgelegte Frage). Enthält die aktuelle Checkliste
-  weitere bearbeitbare Felder mit **demselben Fragentitel** wie in der Quell-Checkliste (z. B.
+  richtet sich automatisch nach der Sortierung der Quell-Liste (Standard: Datum absteigend oder
+  die über **In Protokollübersicht sortieren** festgelegte Frage). Enthält die aktuelle Liste
+  weitere bearbeitbare Felder mit **demselben Fragentitel** wie in der Quell-Liste (z. B.
   `KDNR`, `Adresse` oder `Telefon`), werden diese beim Auswählen automatisch vorbelegt; für
   schreibgeschützte Stammdatenfelder steht alternativ die Berechnungsart **Wert aus verknüpfter
-  Checkliste** zur Verfügung. Da die gewählten Werte direkt im Protokoll gespeichert werden, bleiben
+  Liste** zur Verfügung. Da die gewählten Werte direkt im Protokoll gespeichert werden, bleiben
   abgeschlossene Prüfprotokolle auch bei späteren Änderungen an den Stammdaten revisionssicher und
   funktionieren nahtlos in Protokollübersicht, Suche, PDF-Bericht und SQL-Export.
 
@@ -310,7 +309,7 @@ Wert)* oder *Ja – neue Zeile (Titel: Wert)*) legen Sie fest, ob und ggf. ab ei
 Antwort direkt auf den Protokollkarten angezeigt wird. Über **In Protokollübersicht sortieren**
 (*Nein (Standard: Datum ↓)*, *Aufsteigend (↑)* oder *Absteigend (↓)*) können Sie die Frage
 zusätzlich
-als Standard-Sortierkriterium für die Protokollübersicht dieser Checkliste festlegen (pro Checkliste
+als Standard-Sortierkriterium für die Protokollübersicht dieser Liste festlegen (pro Liste
 ist maximal eine Frage als Standard-Sortierung aktiv; die gewählte Frage wird in der Fragenliste mit
 dem Hinweis **Sortierung ↑** bzw. **Sortierung ↓** markiert). Mit dem Button "Speichern" werden Ihre
 Eingaben gespeichert und in der Übersicht angezeigt.
@@ -342,8 +341,8 @@ ein Fenster, in welchem Sie die Löschung bestätigen müssen.
 
 ## Prüfung durchführen
 
-Klicken Sie im Dashboard auf die Karte "Meine Checklisten" und öffnen Sie damit den entsprechenden
-Bildschirm. Mit einem Klick auf eine Checklistenkarte öffnen Sie dann den Bildschirm "Meine
+Klicken Sie im Dashboard auf die Karte "Meine Listen" und öffnen Sie damit den entsprechenden
+Bildschirm. Mit einem Klick auf eine Listenkarte öffnen Sie dann den Bildschirm "Meine
 Protokolle". Hier starten Sie die Erfassung einer Prüfung mit einem Klick auf das "+"-Zeichen unten
 rechts.
 Es öffnet sich das Formular "Eintrag hinzufügen".
@@ -352,7 +351,7 @@ Es öffnet sich das Formular "Eintrag hinzufügen".
 
 ---
 
-- **Fortschrittsbalken im Kopfbereich**: Direkt unter Titel und Status der Checkliste zeigt ein
+- **Fortschrittsbalken im Kopfbereich**: Direkt unter Titel und Status der Liste zeigt ein
   Fortschrittsbalken live an, wie viele erforderliche Fragen bereits beantwortet wurden (z. B.
   `3 / 5 (60 %)`). Sobald alle Pflichtfragen ausgefüllt sind, wechselt die Anzeige auf Grün.
 
@@ -371,7 +370,7 @@ Es öffnet sich das Formular "Eintrag hinzufügen".
 
 ---
 
-- **Checkpunkte/Fragen**: Beantworten Sie nun alle erforderlichen Checklistenfragen. Zahlenfelder
+- **Checkpunkte/Fragen**: Beantworten Sie nun alle erforderlichen Listenfragen. Zahlenfelder
   mit konfiguriertem **Standardwert** werden bei einer neuen Prüfung automatisch vorbelegt und
   können jederzeit angepasst werden. Sie können die Bearbeitung jederzeit speichern und später
   weitermachen. Nutzen Sie dazu den Speichern-Button im Kopfbereich des Formulars. Zusätzlich
@@ -422,13 +421,13 @@ Es öffnet sich das Formular "Eintrag hinzufügen".
 
 ---
 
-- **Andere Checkliste (Stammdaten übernehmen)**: Bei Fragen vom Typ *Andere Checkliste* tippen Sie
-  auf das Checklisten-Symbol rechts im Eingabefeld (analog zu den Textbausteinen). Es öffnet sich
+- **Andere Liste (Stammdaten übernehmen)**: Bei Fragen vom Typ *Andere Liste* tippen Sie
+  auf das Listen-Symbol rechts im Eingabefeld (analog zu den Textbausteinen). Es öffnet sich
   ein Auswahlmenü mit den vollständigen Übersichts-Strings aller Protokolle der verknüpften
-  Quell-Checkliste (z. B. alle Einträge Ihrer Checkliste *Kunde*). Mit einem Tipp auf den
+  Quell-Liste (z. B. alle Einträge Ihrer Liste *Kunde*). Mit einem Tipp auf den
   gewünschten Eintrag wird der Text direkt übernommen (und ersetzt eine eventuell vorherige Auswahl)
-  – gleichnamige bearbeitbare Felder derselben Checkliste (z. B. `KDNR`, `Telefon`) werden dabei
-  automatisch mit ausgefüllt und passende **Berechnung (Wert aus verknüpfter Checkliste)**-Felder
+  – gleichnamige bearbeitbare Felder derselben Liste (z. B. `KDNR`, `Telefon`) werden dabei
+  automatisch mit ausgefüllt und passende **Berechnung (Wert aus verknüpfter Liste)**-Felder
   aktualisieren sich schreibgeschützt in Echtzeit. Das spart viel Tipparbeit bei wiederkehrenden
   Prüfungen (z. B. UVV), und bei Bedarf lassen sich bearbeitbare Felder noch manuell anpassen.
 
@@ -473,7 +472,7 @@ Es öffnet sich das Formular "Eintrag hinzufügen".
 
 ---
 
-- **PDF- und SQL-Dateien**: PDF- und SQL-Dateien werden für vollständig ausgefüllte Checklisten
+- **PDF- und SQL-Dateien**: PDF- und SQL-Dateien werden für vollständig ausgefüllte Listen
   automatisch erstellt, sobald alle erforderlichen Daten erfasst wurden. Der Status wird automatisch
   auf "Abgeschlossen" gesetzt. Eine PDF-Datei wird im Ordner `Download/pobvolMyChecks/pdf`
   gespeichert. Eine SQL-Datei wird im Ordner `Download/pobvolMyChecks/sql` gespeichert. Für jede
@@ -484,18 +483,18 @@ Es öffnet sich das Formular "Eintrag hinzufügen".
 
 ---
 
-## Meine Protokolle
+## Meine Einträge / PDF-Protokolle
 
-Klicken Sie im Dashboard auf die Karten „Meine Protokolle nach Status“ (oder direkt auf einen
-Status-Balken für eine vorgefilterte Ansicht) bzw. „Meine Protokolle nach Monat“ (oder direkt auf
+Klicken Sie im Dashboard auf die Karten „Meine Einträge nach Status“ (oder direkt auf einen
+Status-Balken für eine vorgefilterte Ansicht) bzw. „Meine Einträge nach Monat“ (oder direkt auf
 einen Monatsbalken für den jeweiligen Monat), um den entsprechenden Bildschirm zu öffnen.
 
 <img src="./images/de/my-logs.png" alt="Meine Protokolle">
 
 ---
 
-Sehen Sie aufgezeichnete Protokolle an, filtern Sie die Liste, bearbeiten Sie Ihre
-Antworten und erstellen Sie sofort Ihren DIN A4 PDF-Bericht.
+Filtern Sie die Liste, bearbeiten Sie Ihre Antworten oder 
+erstellen Sie sofort ein DIN A4 PDF-Protokoll.
 
 ---
 
@@ -507,25 +506,25 @@ Ihre Wünsche anzupassen.
 
 ---
 
-**Protokoll hinzufügen**: Klicken Sie dazu einfach auf den **`+`** Button in der unteren rechten
+**Eintrag hinzufügen**: Klicken Sie dazu einfach auf den **`+`** Button in der unteren rechten
 Ecke. Weitere Informationen finden Sie im Kapitel [Prüfung durchführen](#prüfung-durchführen).
 
 ---
 
-**Protokolle suchen**: Klicken Sie auf das Suchsymbol (🔍) in der oberen Leiste, um Protokolle nach
-Datum, Checklisten-Titel, Prüfer, Notizen sowie allen Antworten zu durchsuchen, die für die Anzeige
-in der Protokollübersicht aktiviert sind (bei der Option *Ja (Titel: Wert)* einschließlich des
+**Eintrag suchen**: Klicken Sie auf das Suchsymbol (🔍) in der oberen Leiste, um die Übersicht nach
+Datum, Listen-Titel, Prüfer, Notizen sowie allen Antworten zu durchsuchen, die für die Anzeige
+in der Übersicht aktiviert sind (bei der Option *Ja (Titel: Wert)* einschließlich des
 Fragetitels).
 
 ---
 
-**Protokolle nach Status filtern**: Filtern Sie die Liste, indem Sie auf einen Status klicken
+**Übersicht nach Status filtern**: Filtern Sie die Liste, indem Sie auf einen Status klicken
 (Signiert, Abgeschlossen, In Bearbeitung). Ein Klick auf Alle hebt den Filter wieder auf.
 
 ---
 
-**Protokolle sortieren**: Standardmäßig werden Protokolle nach Datum absteigend sortiert – oder
-nach der Frage, die für die jeweilige Checkliste unter [Checkpunkte / Fragen](#checkpunkte--fragen)
+**Übersicht sortieren**: Standardmäßig wird die Übersicht nach Datum absteigend sortiert – oder
+nach der Frage, die für die jeweilige Liste unter [Checkpunkte / Fragen](#checkpunkte--fragen)
 als Standard-Sortierkriterium hinterlegt wurde. Über den Chip **Sortierung** direkt unter den
 Status-Filtern können Sie jederzeit spontan zwischen **Datum** und jeder beliebigen Frage/Antwort
 wechseln sowie die Richtung festlegen. Mit dem Chip **Aufsteigend / Absteigend** kehren Sie die
@@ -546,13 +545,12 @@ kann das PDF anschließend wieder signiert werden.
 
 ---
 
-**Protokoll löschen**: Klicken Sie in einer Karte auf das Lösch-Symbol (🗑️), öffnet sich ein
-Fenster, in welchem Sie die Löschung bestätigen müssen. Das Löschen eines Protokolls löscht alle
-zugehörigen
-Antworten. Bitte beachten Sie: Im Status **Signiert** sind Protokolle vor direktem Löschen geschützt
-(das Lösch-Symbol ist nicht aktiv). Möchten Sie ein signiertes Protokoll dennoch löschen, öffnen Sie
-es zunächst über das Ändern-Symbol (✏️) und speichern es erneut – dadurch wechselt der Status auf
-**Abgeschlossen** (bzw. **In Bearbeitung**) und das Protokoll kann anschließend gelöscht werden.
+**Eintrag löschen**: Klicken Sie in einer Karte auf das Lösch-Symbol (🗑️), öffnet sich ein
+Fenster, in welchem Sie die Löschung bestätigen müssen. Das Löschen eines Eintrags löscht alle
+zugehörigen Antworten. Bitte beachten Sie: Im Status **Signiert** sind Einträge vor direktem Löschen geschützt
+(das Lösch-Symbol ist nicht aktiv). Möchten Sie ein signiertes Protokoll dennoch löschen, öffnen Sie den Eintrag 
+zunächst über das Ändern-Symbol (✏️) und speichern sie diesen erneut – dadurch wechselt der Status auf
+**Abgeschlossen** (bzw. **In Bearbeitung**) und der Eintrag kann anschließend gelöscht werden.
 
 ---
 
@@ -579,7 +577,7 @@ erstellt.
 
 ## Deeplinks
 
-Über Deeplinks können Sie eine bestimmte Checkliste direkt von außen (z. B. aus einer
+Über Deeplinks können Sie eine bestimmte Liste direkt von außen (z. B. aus einer
 HTML-Aufgabenliste im Browser oder über einen QR-Code) starten und Felder automatisch vorbelegen.
 
 **Aufbau:**
@@ -591,7 +589,7 @@ pobvolmychecks://fill?checklist=UVV&prüfer=Max&prüfort=Halle%201&notizen=Leite
 *(Alternativ wird auch das Schema `mychecks://fill?...` unterstützt. Werte mit Leer- oder
 Sonderzeichen müssen URL-codiert werden.)*
 
-- **Checkliste auswählen**: `checklist` (oder `checklistId`, `id`, `title`) – sucht nach ID oder
+- **Liste auswählen**: `checklist` (oder `checklistId`, `id`, `title`) – sucht nach ID oder
   Titelbestandteil.
 
 - **Kopfdaten vorbelegen**: `prüfer` (`pruefer`, `inspector`), `prüfort` (`pruefort`, `standort`,
@@ -613,7 +611,7 @@ Sonderzeichen müssen URL-codiert werden.)*
 ## Import aus CSV-Dateien
 
 Über den automatischen CSV-Import können Sie Protokolle (z. B. Kunden-, Anlagen- oder
-Gerätestammdaten) gesammelt aus CSV-Dateien in bestehende Checklisten importieren.
+Gerätestammdaten) gesammelt aus CSV-Dateien in bestehende Listen importieren.
 
 * **Import-Ordner:** Legen Sie eine oder mehrere `.csv`-Dateien im Unterordner
   `Download/pobvolMyChecks/import/` ab.
@@ -636,12 +634,12 @@ data;Kunden;A002 Import;Strasse 2, D-12345 Ort;B. Name;0123-789;b@example.com;A0
   `checklist`. Alle weiteren Spaltenüberschriften geben die Titel der Fragen/Checkpunkte an, in
   welche die Antworten eingetragen werden sollen (Groß-/Kleinschreibung wird ignoriert).
 * **Datenzeilen (`data`):** Die erste Spalte enthält das Schlüsselwort `data`, die zweite Spalte den
-  Titel der Ziel-Checkliste (z. B. `Kunden`), gefolgt von den jeweiligen Antwortwerten.
+  Titel der Ziel-Liste (z. B. `Kunden`), gefolgt von den jeweiligen Antwortwerten.
 * **Trennzeichen & Zeichensatz:** Trennzeichen (`;`, `,` oder Tabulator) sowie UTF-8 (mit/ohne BOM)
   und Windows-1252/ISO-8859-1 (z. B. Excel-Exporte mit Umlauten) werden automatisch erkannt.
 * **Bestehende Protokolle überschreiben (`**key**`):** Enthält die Kopfzeile die optionale
   Steuerspalte `**key**`, kann in jeder `data`-Zeile der Titel einer Frage angegeben werden, die als
-  eindeutiger Schlüssel dient (z. B. `KDNR`). Existiert in der Ziel-Checkliste bereits ein Protokoll
+  eindeutiger Schlüssel dient (z. B. `KDNR`). Existiert in der Ziel-Liste bereits ein Protokoll
   mit demselben Schlüsselwert (z. B. `A001`), wird dieses Protokoll überschrieben; andernfalls wird
   ein neues Protokoll angelegt.
 * **Protokoll-Header optional übergeben:** Über die optionalen Steuerspalten `**inspector**`
@@ -651,7 +649,7 @@ data;Kunden;A002 Import;Strasse 2, D-12345 Ort;B. Name;0123-789;b@example.com;A0
   setzen. Fehlen Spalten oder sind Zellen leer, greifen die Standardwerte der App (Einstellungen,
   heutiges Datum, automatischer Status anhand der Pflichtfragen).
 * **CSV-Import-Log:** Jeder Import-Vorgang (verarbeitete Dateien, neu angelegte/überschriebene
-  Protokolle, Warnungen bei nicht gefundenen Checklisten oder Spalten sowie Fehler) wird lokal im
+  Protokolle, Warnungen bei nicht gefundenen Listen oder Spalten sowie Fehler) wird lokal im
   Importverzeichnis unter `Download/pobvolMyChecks/import/CSV-Import-Log.log` protokolliert. Sie
   können das Log direkt über den Button **CSV-Import-Log anzeigen** im Abschlussdialog oder
   jederzeit unter **Einstellungen → CSV-Import-Log** einsehen (inkl. **Zeilenumbruch** und
@@ -671,11 +669,11 @@ data;Kunden;A002 Import;Strasse 2, D-12345 Ort;B. Name;0123-789;b@example.com;A0
 **Persönliche Einstellungen:** Ihre persönlichen Einstellungen liegen in einem abgesicherten Bereich
 der App (`/data/data/com.pobvol.mychecks/shared_prefs`).
 
-**SQLite Datenbank:** Checklisten, Protokolle und Textbausteine werden in einer lokalen Android
+**SQLite Datenbank:** Listen, Protokolle und Textbausteine werden in einer lokalen Android
 SQLite-Datenbank gespeichert. Auch diese liegt im abgesicherten Bereich der App
 (`/data/data/com.pobvol.mychecks/databases`).
 Das folgende Bild visualisiert genau die Beziehungen und Struktur der SQLite-Datenbank – von
-Checklisten über Checkpunkte / Fragen, Protokollen, Antworten, Fotos bis hin zu Textbausteinen und
+Listen über Checkpunkte / Fragen, Protokollen, Antworten, Fotos bis hin zu Textbausteinen und
 Nachschlagetabellen.
 
 <img src="./images/sqlite-db-schema-pobvol-my-checks.jpg" alt="DB Schema">
@@ -730,7 +728,7 @@ Wählen Sie den Anzeigemodus, der zu Ihnen passt – System / Hell / Dunkel oder
 
 Passen Sie das Erscheinungsbild an Ihre Bedürfnisse an: Farben sowie das Schriftbild
 (Titel-/Textfarbe, Schriftgröße und Fettdruck) lassen sich getrennt nach **Anzeigemodus** (*Hell*,
-*Dunkel*, *Benutzerdefiniert*) und **Kartenart** (*Checkliste*, *Protokolle*, *Andere*) konfigurieren.
+*Dunkel*, *Benutzerdefiniert*) und **Kartenart** (*Liste*, *Protokolle*, *Andere*) konfigurieren.
 
 <img src="./images/de/settings-design-and-colors.png" width="400" alt="Anzeige und Farben">
 
@@ -794,7 +792,7 @@ Legen Sie den gewünschten Export-Ordner fest.
 
 ### Kategorien verwalten
 
-Passen Sie die Checklisten-Kategorien (Titel, Symbol und Farbe) an Ihre Bedürfnisse an.
+Passen Sie die Listen-Kategorien (Titel, Symbol und Farbe) an Ihre Bedürfnisse an.
 
 <img src="./images/de/settings-categories.png" width="400" alt="Kategorien verwalten">
 
@@ -807,8 +805,8 @@ Passen Sie das Layout und die Inhalte Ihrer PDF-Dokumente an.
 <img src="./images/de/pdf-designer.png" width="400" alt="PDF-Designer">
 
 - **Kopfzeilen-Design**: Legen Sie den PDF-Kopfzeilentitel sowie Ihren **Standard-Prüfort** fest
-  (dieser wird beim Ausfüllen neuer Checklisten automatisch vorbelegt). Über Schalter steuern Sie,
-  ob Checklisten-Titel, Beschreibung, Status und Protokoll-Notizen (optional fett gedruckt) im PDF
+  (dieser wird beim Ausfüllen neuer Listen automatisch vorbelegt). Über Schalter steuern Sie,
+  ob Listen-Titel, Beschreibung, Status und Protokoll-Notizen (optional fett gedruckt) im PDF
   erscheinen.
 - **Antworten-Design**: Bestimmen Sie über Schalter, ob unbeantwortete Fragen, Fragentitel,
   Fragenbeschreibungen, Antwortwerte, Antwortnotizen und Antwortbilder im PDF-Bericht ausgegeben
@@ -850,7 +848,7 @@ Wählen Sie die gewünschte App-Sprache (Englisch, Deutsch, Spanisch, Französis
 ### Textbausteine
 
 Hinterlegen Sie Textbausteine, um wiederverwendbare Standardtexte zu erstellen und beim Ausfüllen
-von Checklisten schnell einzufügen.
+von Listen schnell einzufügen.
 
 <img src="./images/de/text-blocks.png" width="400" alt="Textbausteine">
 
