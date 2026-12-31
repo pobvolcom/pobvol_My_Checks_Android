@@ -19,90 +19,94 @@
 
 ---
 
-## 📸 Screenshots
-
-<img src="help/images/en/dashboard.png" width="40%" alt="Dashboard"> <img src="help/images/en/my-checklists.png" width="40%" alt="Checklists">
-
-<img src="help/images/en/fill-out-checklist.png" width="40%" alt="Inspection Execution"> <img src="help/images/en/my-logs.png" width="40%" alt="My Logs">
-
-<img src="help/images/en/pdf.png" width="40%" alt="PDF Report"> <img src="help/images/en/charts.png" width="40%" alt="Charts">
-
----
-
 ## ✨ Key Features
 
-* 📋 **[Dashboard](help/help_en.md#dashboard)**
-  * Start screen for accessing your lists and data (logs)
-  * Bar charts show the number of your logs by status and by month
+### 📋 [Dashboard](help/help_en.md#dashboard)
 
-* 📋 **[My Checklists](help/help_en.md#my-checklists)**
-  * Quickly and easily create your own lists (customers, ladders, machines, UVV inspections, etc.)
-  * Quick access to your lists by category (Master Data, UVV, Health, etc.)
-  * Filter your lists by title and description
+* Start screen for accessing your lists and data (logs)
+* Bar charts show the number of your entries by status and by month<br><br>
+  <img src="help/images/en/dashboard.png" width="40%" alt="Dashboard">
 
-* 📋 **[Checkpoints / Questions](help/help_en.md#checkpoints--questions)**
-  * Structure your list using checkpoints (thematic sections)
-  * Add questions (fields) with the following input types: free text, number, date, date & time,
-    yes/no checkbox, single and multiple choice from freely definable options, NFC tags, QR codes,
-    GPS coordinates, simple calculations, and reusing data from another list
-  * Define whether inputs are required or optional and whether they should be displayed in the
-    overview and in charts
-  * Configure how the overviews should be sorted
-  * Flexibly and easily adjust the order of checkpoints and questions
+### 📋 [My Checklists](help/help_en.md#my-checklists)
 
-* 🔍 **[Perform Inspection](help/help_en.md#perform-inspection)**
-  * Record the results of inspections and other activities (adding and updating master data, etc.)
-  * A progress bar in the header area shows at any time how many required questions have already
-    been answered
-  * Add notes per question/field, insert predefined text blocks, or attach a PDF document (e.g.
-    receipts)
-  * Take a photo per question/field or upload an image from your gallery
-  * Scan QR codes and NFC tags or capture GPS coordinates
-  * Once data has been entered for all required questions/fields, the app automatically creates a
-    PDF document and backs up the data in an SQL file
+* Quickly and easily create your own lists (customers, ladders, machines, UVV inspections, etc.)
+* Quick access to your lists by category (Master Data, UVV, Health, etc.)
+* Filter your lists by title and description<br><br>
+  <img src="help/images/en/my-checklists.png" width="40%" alt="My Checklists">
 
-* 🔍 **[My Logs](help/help_en.md#my-logs)**
-  * Review captured data in PDF documents with images, attached PDF receipts, and digital inspection
-    badges
-  * Digitally sign completed logs and evaluate recorded numeric values in charts
-  * Filter the overviews by processing status (In process, Completed, Signed)
-  * Search the overviews by inspector, location, date, and highlighted questions/answers
-  * Change the sorting of the overviews – whenever needed
+### 📋 [Checkpoints / Questions](help/help_en.md#checkpoints--questions)
 
-* 🔗 **[Data Import via Deep Links](help/help_en.md#deep-links)**
-  * Launch the app via `pobvolmychecks://fill?...` (or `mychecks://fill?...`)
-  * Start data capture directly in a selected list
-  * Pass data for inspector, location, date, notes, and other questions/fields
+* Structure your list using checkpoints (thematic sections)
+* Add questions (fields) with the following input types: free text, number, date, date & time,
+  yes/no checkbox, single and multiple choice from freely definable options, NFC tags, QR codes,
+  GPS coordinates, simple calculations, and reusing data from another list
+* Define whether inputs are required or optional and whether they should be displayed in the
+  overview and in charts
+* Configure how the overviews should be sorted
+* Flexibly and easily adjust the order of checkpoints and questions
 
-* 📥 **[Data Import from CSV Files](help/help_en.md#import-from-csv-files)**
-  * Import master data such as customers, machines, and ladders into your lists so you can reuse
-    them in inspection checklists
-  * Import inspection data to pre-create inspection logs where you only need to fill in the
-    inspection results
-  * Save CSV files in a defined format in the import folder `Download/pobvolMyChecks/import/`
-  * Start the app to trigger automatic import of the data from the CSV files
+### 🔍 [Add Entry / Perform Inspection](help/help_en.md#perform-inspection)
 
-* 💾 **[Data Management](help/help_en.md#data-management)**
-  * Full offline functionality – no internet connection required
-  * The app does not transmit any data to external servers or service providers
-  * Create local backup copies of your SQLite database and import them whenever needed
-  * Use the included demo database with built-in sample data to get to know the app
-  * Helper scripts for SQL import, CSV import, and deep-link test plans in [
-    `middleware/`](middleware/)
+* Record the results of inspections and other activities (adding and updating master data, etc.)
+* A progress bar in the header area shows at any time how many required questions have already
+  been answered
+* Add notes per question/field, insert predefined text blocks, or attach a PDF document (e.g.
+  receipts)
+* Take a photo per question/field or upload an image from your gallery
+* Scan QR codes and NFC tags or capture GPS coordinates
+* Once data has been entered for all required questions/fields, the app automatically creates a
+  PDF report and backs up the data in an SQL file<br><br>
+  <img src="help/images/en/fill-out-checklist.png" width="40%" alt="Perform Inspection">
 
-* ⚙️ **[Settings](help/help_en.md#your-settings)**
-  * Display mode: Choose the display mode that suits you – System / Light / Dark or custom
-  * Display / Colors: Customize the appearance – your colors and font sizes
-  * CSV Import Log: Review the log of completed CSV imports including warnings and error messages
-  * Database: Manage the database (export, import, demo data, reset)
-  * Export/import settings: Back up your personal settings and import them whenever needed
-  * Export/import folder: Choose your preferred export/import folder
-  * Manage categories: Adapt checklist categories to your needs
-  * PDF Designer: Customize your PDF documents in the [PDF Designer](help/help_en.md#pdf-designer)
-  * Inspector and signature: Store your name and signature so you can sign your PDF documents
-  * Voice feedback: Turn Text-to-Speech (TTS) on or off
-  * Language: Choose your preferred language (English, German, Spanish, French)
-  * Text blocks: Store [Text Blocks](help/help_en.md#text-blocks) to create and reuse standard texts
+### 🔍 [My Logs](help/help_en.md#my-logs)
+
+* Filter the overviews by processing status (In process, Completed, Signed)
+* Search the overviews by inspector, location, date, and highlighted questions/answers
+* Change the sorting of the overviews – whenever needed<br><br>
+  <img src="help/images/en/my-logs.png" width="40%" alt="My Logs">
+* Review captured data in the PDF documents with images, attached PDF receipts, and digital
+  inspection badges
+* Digitally sign completed logs<br><br>
+  <img src="help/images/en/pdf.png" width="40%" alt="PDF Report">
+
+### 🔗 [Data Import via Deep Links](help/help_en.md#deep-links)
+
+* Launch the app via `pobvolmychecks://fill?...` (or `mychecks://fill?...`)
+* Start data capture directly in a selected list
+* Pass data for inspector, location, date, notes, and other questions/fields
+
+### 📥 [Data Import from CSV Files](help/help_en.md#import-from-csv-files)
+
+* Import master data such as customers, machines, and ladders into your lists so you can reuse
+  them in inspection checklists
+* Import inspection data to pre-create inspection logs where you only need to fill in the
+  inspection results
+* Save CSV files in a defined format in the import folder `Download/pobvolMyChecks/import/`
+* Start the app to trigger automatic import of the data from the CSV files
+
+### 💾 [Data Management](help/help_en.md#data-management)
+
+* Full offline functionality – no internet connection required
+* The app does not transmit any data to external servers or service providers
+* Create local backup copies of your SQLite database and import them whenever needed
+* Use the included demo database with built-in sample data to get to know the app
+* Helper scripts for SQL import, CSV import, and deep-link test plans in
+  [`middleware/`](middleware/)
+
+### ⚙️ [Settings](help/help_en.md#your-settings)
+
+* Display mode: Choose the display mode that suits you – System / Light / Dark or custom
+* Display / Colors: Customize the appearance – your colors and font sizes
+* CSV Import Log: Review the log of completed CSV imports including warnings and error messages
+* Database: Manage the database (export, import, demo data, reset)
+* Export/import settings: Back up your personal settings and import them whenever needed
+* Export/import folder: Choose your preferred export/import folder
+* Manage categories: Adapt checklist categories to your needs
+* PDF Designer: Customize your PDF documents in the [PDF Designer](help/help_en.md#pdf-designer)
+* Inspector and signature: Store your name and signature so you can sign your PDF documents
+* Voice feedback: Turn Text-to-Speech (TTS) on or off
+* Language: Choose your preferred language (English, German, Spanish, French)
+* Text blocks: Store [Text Blocks](help/help_en.md#text-blocks) to create and reuse standard texts
 
 ---
 
