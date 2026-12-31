@@ -19,26 +19,20 @@
 
 ---
 
-## 📸 Screenshots
-
-<img src="help/images/de/dashboard.png" width="40%" alt="Dashboard"> <img src="help/images/de/my-checklists.png" width="40%" alt="Checklisten">
-
-<img src="help/images/de/fill-out-checklist.png" width="40%" alt="Prüfung durchführen"> <img src="help/images/de/my-logs.png" width="40%" alt="Meine Protokolle">
-
-<img src="help/images/de/pdf.png" width="40%" alt="PDF-Bericht"> <img src="help/images/de/charts.png" width="40%" alt="Diagramme">
-
----
-
 ## ✨ Hauptfunktionen
 
 * 📋 **[Dashboard](help/help_de.md#dashboard)**
   * Startseite für den Zugriff auf Ihre Listen und Daten (Protokolle)
   * Balkendiagramme zeigen die Anzahl Ihrer Protokolle pro Status und Monat
+  
+  <img src="help/images/de/dashboard.png" width="40%" alt="Dashboard">
 
-* 📋 **[Meine Checklisten](help/help_de.md#meine-checklisten)**
+* 📋 **[Meine Checklisten](help/help_de.md#meine-listen)**
   * Erstellen Sie schnell und einfach eigene Listen (Kunden, Leitern, Maschinen, UVV-Prüfung, etc.)
   * Schnellzugriff auf Ihre Listen über die Kategorie (Stammdaten, UVV, Gesundheit, etc.)
   * Filtern Sie Ihre Listen nach Titel und Beschreibung
+  
+  <img src="help/images/de/my-checklists.png" width="40%" alt="Checklisten">
 
 * 📋 **[Checkpunkte / Fragen](help/help_de.md#checkpunkte--fragen)**
   * Gliedern Sie Ihre Liste mit Hilfe von Checkpunkten (thematische Abschnitte)
@@ -62,8 +56,10 @@
   * Scannen Sie QR-Codes und NFC-Tags oder erfassen Sie GPS-Koordinaten
   * Wenn Daten für alle erforderlichen Fragen/Felder erfasst wurden, erstellt die App automatisch
     ein PDF-Dokument und sichert die Daten in einer SQL-Datei
+  
+  <img src="help/images/de/fill-out-checklist.png" width="40%" alt="Prüfung durchführen">
 
-* 🔍 **[Meine Protokolle](help/help_de.md#meine-protokolle)**
+* 🔍 **[Meine Einträge/Protokolle](help/help_de.md#meine-einträge--pdf-protokolle)**
   * Prüfen Sie die erfassten Daten in PDF-Dokumenten mit Bildern, angehängten PDF-Belegen und
     digitalen Prüfplaketten
   * Signieren Sie abgeschlossene Protokolle digital und werten Sie erfasste Zahlenwerte in
@@ -71,6 +67,10 @@
   * Filtern Sie die Übersichten nach Bearbeitungsstatus (in Bearbeitung, Abgeschlossen, Signiert)
   * Durchsuchen Sie die Übersichten nach Prüfer, Ort, Datum und markierten Fragen/Antworten
   * Ändern Sie die Sortierung der Übersichten – wenn erforderlich
+  
+  <img src="help/images/de/my-logs.png" width="40%" alt="Meine Protokolle">
+  
+  <img src="help/images/de/pdf.png" width="40%" alt="PDF-Bericht">
 
 * 🔗 **[Datenimport über Deeplinks](help/help_de.md#deeplinks)**
   * Starten Sie die App per `pobvolmychecks://fill?...` (oder `mychecks://fill?...`)

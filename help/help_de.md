@@ -50,7 +50,7 @@ Die App wurde mit Google Android Studio, Gemini und Antigravity entwickelt.
   * Wenn Daten für alle erforderlichen Fragen/Felder erfasst wurden, erstellt die App automatisch
     ein PDF-Dokument und sichert die Daten in einer SQL-Datei
 
-* 🔍 **[Meine Einträge](#meine-protokolle)**
+* 🔍 **[Meine Einträge](#meine-einträge--pdf-protokolle)**
   * Prüfen Sie die erfassten Daten in PDF-Dokumenten mit Bildern, angehängten PDF-Belegen und
     digitalen Prüfplaketten
   * Signieren Sie abgeschlossene Protokolle digital und werten Sie erfasste Zahlenwerte in
@@ -94,21 +94,21 @@ Das Dashboard ist Ihr Startpunkt.
 <img src="./images/de/dashboard.png" alt="Dashboard">
 
 Navigieren Sie über die Dashboard-Karten zu Ihren [Listen](#meine-listen) und
-[Protokollen](#meine-protokolle):
+[Protokollen](#meine-einträge--pdf-protokolle):
 
 - **Meine Listen**: Zeigt die Anzahl Ihrer Listen und öffnet die [Listenübersicht](#meine-listen).
 
 - **Meine Einträge nach Status**: Zeigt die Anzahl der Einträge nach Status (**Alle**,
   **Signiert**, **Abgeschlossen**, **in Bearbeitung**) als Balkendiagramm mit dem jeweiligen Wert
   direkt über dem Balken. Ein Klick auf einen Balken öffnet eine
-  [Übersicht](#meine-protokolle), vorgefiltert nach dem gewählten Status; ein Klick auf die
+  [Übersicht](#meine-einträge--pdf-protokolle), vorgefiltert nach dem gewählten Status; ein Klick auf die
   Kartenüberschrift zeigt alle Einträge in der Übersicht.
 
 - **Meine Einträge nach Monat**: Zeigt die Anzahl der Einträge pro Monat als
   Balkendiagramm (mit dem Wert direkt über jedem Balken) für die letzten 6 Monate mit Einträgen.
   Sind Werte für mehr als 6 Monate vorhanden, können Sie per Wischgeste oder über die Pfeiltasten
   nach links und rechts scrollen. Ein Klick auf einen Monatsbalken öffnet eine
-  [Übersicht](#meine-protokolle) vorgefiltert nach dem gewählten Monat; ein Klick auf die
+  [Übersicht](#meine-einträge--pdf-protokolle) vorgefiltert nach dem gewählten Monat; ein Klick auf die
   Kartenüberschrift zeigt alle Einträge in der Übersicht.
 
 Über das Menüsymbol oben links öffnen Sie ein Menü. Hier haben Sie Zugriff auf
