@@ -24,21 +24,15 @@
 ### 📋 [Dashboard](help/help_de.md#dashboard)
 
 * Startseite für den Zugriff auf Ihre Listen und Daten (Protokolle)
-* Balkendiagramme zeigen die Anzahl Ihrer Protokolle pro Status und Monat
-
-<p>
+* Balkendiagramme zeigen die Anzahl Ihrer Einträge pro Status und Monat<br><br>
   <img src="help/images/de/dashboard.png" width="40%" alt="Dashboard">
-</p>
 
-### 📋 [Meine Checklisten](help/help_de.md#meine-listen)
+### 📋 [Meine Listen](help/help_de.md#meine-listen)
 
 * Erstellen Sie schnell und einfach eigene Listen (Kunden, Leitern, Maschinen, UVV-Prüfung, etc.)
 * Schnellzugriff auf Ihre Listen über die Kategorie (Stammdaten, UVV, Gesundheit, etc.)
-* Filtern Sie Ihre Listen nach Titel und Beschreibung
-
-<p>
+* Filtern Sie Ihre Listen nach Titel und Beschreibung<br><br>
   <img src="help/images/de/my-checklists.png" width="40%" alt="Checklisten">
-</p>
 
 ### 📋 [Checkpunkte / Fragen](help/help_de.md#checkpunkte--fragen)
 
@@ -52,7 +46,7 @@
 * Stellen Sie ein, wie die Übersichten sortiert werden sollen
 * Passen Sie die Reihenfolge der Checkpunkte und Fragen flexibel und einfach an
 
-### 🔍 [Prüfung durchführen](help/help_de.md#prüfung-durchführen)
+### 🔍 [Eintrag hinzufügen / Prüfung durchführen](help/help_de.md#prüfung-durchführen)
 
 * Erfassen Sie die Ergebnisse von Prüfungen und anderen Aktivitäten (Stammdaten hinzufügen und
   anpassen, etc.)
@@ -63,26 +57,18 @@
 * Nehmen Sie pro Frage/Feld ein Foto auf oder laden Sie ein Bild aus Ihrer Galerie hoch
 * Scannen Sie QR-Codes und NFC-Tags oder erfassen Sie GPS-Koordinaten
 * Wenn Daten für alle erforderlichen Fragen/Felder erfasst wurden, erstellt die App automatisch
-  ein PDF-Dokument und sichert die Daten in einer SQL-Datei
-
-<p>
+  ein PDF-Protokoll und sichert die Daten in einer SQL-Datei<br><br>
   <img src="help/images/de/fill-out-checklist.png" width="40%" alt="Prüfung durchführen">
-</p>
 
 ### 🔍 [Meine Einträge/Protokolle](help/help_de.md#meine-einträge--pdf-protokolle)
 
-* Prüfen Sie die erfassten Daten in PDF-Dokumenten mit Bildern, angehängten PDF-Belegen und
+* Prüfen Sie die erfassten Daten in den PDF-Dokumenten mit Bildern, angehängten PDF-Belegen und
   digitalen Prüfplaketten
-* Signieren Sie abgeschlossene Protokolle digital und werten Sie erfasste Zahlenwerte in
-  Diagrammen aus
+* Signieren Sie abgeschlossene Protokolle digital
 * Filtern Sie die Übersichten nach Bearbeitungsstatus (in Bearbeitung, Abgeschlossen, Signiert)
 * Durchsuchen Sie die Übersichten nach Prüfer, Ort, Datum und markierten Fragen/Antworten
-* Ändern Sie die Sortierung der Übersichten – wenn erforderlich
-
-<p>
-  <img src="help/images/de/my-logs.png" width="40%" alt="Meine Protokolle">&nbsp;&nbsp;
-  <img src="help/images/de/pdf.png" width="40%" alt="PDF-Bericht">
-</p>
+* Ändern Sie die Sortierung der Übersichten – wenn erforderlich<br><br>
+  <img src="help/images/de/my-logs.png" width="40%" alt="Meine Protokolle">&nbsp;&nbsp;<img src="help/images/de/pdf.png" width="40%" alt="PDF-Bericht">
 
 ### 🔗 [Datenimport über Deeplinks](help/help_de.md#deeplinks)
 
