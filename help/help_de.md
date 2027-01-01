@@ -129,84 +129,60 @@ Bildschirm.
 
 <img src="./images/de/my-checklists.png" alt="Meine Listen">
 
----
-
-**Liste hinzufügen**: Neue Listen erstellen Sie recht schnell. Klicken Sie einfach auf den
-**`+`** Button in der unteren rechten Ecke. Es öffnet sich der Dialog "Neue Liste".
+### Liste hinzufügen
+Neue Listen erstellen Sie recht schnell. Klicken Sie einfach auf den **`+`** Button in der unteren rechten Ecke. 
+Es öffnet sich der Dialog "Neue Liste".
 
 <img src="./images/de/add-checklist.png" width="400" alt="add-checklist">
 
-Tragen Sie im Feld Titel einen Namen für Ihre neue Liste ein,
-ordnen Sie eine Kategorie zu und wenn Sie mögen, geben Sie eine kurze Beschreibung ein.
-
-Optional können Sie unter *Fragen aus Liste kopieren* die Checkpunkte einer bestehenden
-Liste als Vorlage übernehmen.
+Tragen Sie im Feld Titel einen Namen für Ihre neue Liste ein, ordnen Sie eine Kategorie zu und wenn Sie mögen, geben Sie eine kurze Beschreibung ein. 
+Optional können Sie unter *Fragen aus Liste kopieren* die Checkpunkte einer bestehenden Liste als Vorlage übernehmen.
 
 Mit dem Button "Hinzufügen" werden Ihre Eingaben gespeichert,
 Ihre neue Liste wird erstellt und in der Übersicht angezeigt.
 
----
+### Liste suchen
+Klicken Sie auf das Suchsymbol (🔍) in der oberen Leiste, um Listen nach Titel, Beschreibung oder Kategorie zu finden.
 
-**Listen suchen**: Klicken Sie auf das Suchsymbol (🔍) in der oberen Leiste, um Listen nach
-Titel, Beschreibung oder Kategorie zu finden.
+### Liste nach Kategorie filtern
+Filtern Sie die Liste, indem Sie auf eine Kategorie klicken (Health, UVV, usw.). Ein Klick auf **Alle** hebt den Filter wieder auf.
 
----
-
-**Listen nach Kategorie filtern**: Filtern Sie die Liste, indem Sie auf eine Kategorie klicken
-(Health, UVV, usw.). Ein Klick auf **Alle** hebt den Filter wieder auf.
-
----
-
-**Liste bearbeiten**: Klicken Sie in einer Listenkarte auf das Ändern-Symbol (✏️), öffnet
-sich das Fenster "Liste bearbeiten". Hier können Sie den Titel, die Kategorie und die
-Beschreibung anpassen.
+### Liste bearbeiten
+Klicken Sie in einer Listenkarte auf das Ändern-Symbol (✏️), öffnet sich das Fenster "Liste bearbeiten". 
+Hier können Sie den Titel, die Kategorie und die Beschreibung anpassen.
 
 <img src="./images/de/edit-checklist.png" width="400" alt="edit-checklist">
 
----
-
-**Liste kopieren**: Klicken Sie in einer Listenkarte auf das Kopieren-Symbol (📄), öffnet
-sich das Fenster "Liste duplizieren".
+### Liste kopieren
+Klicken Sie in einer Listenkarte auf das Kopieren-Symbol (📄), öffnet sich das Fenster "Liste duplizieren".
 
 <img src="./images/de/copy-checklist.png" width="400" alt="copy-checklist">
 
-Passen Sie den Titel an und wählen Sie **[Duplizieren]**.
-Die neue Liste wird als Kopie der gewählten Liste erstellt und in der Übersicht angezeigt.
+Passen Sie den Titel an und wählen Sie **[Duplizieren]**. Die neue Liste wird als Kopie der gewählten Liste erstellt und in der Übersicht angezeigt.
 
----
+### Checkpunkte / Fragen 
+Klicken Sie in einer Listenkarte auf das Frage-Symbol (💬), öffnet sich der Bildschirm "Checkpunkte/Fragen". 
+Hier verwalten Sie die Checkpunkte und Fragen für die gewählte Liste. 
+Wie das geht, finden Sie etwas weiter unten im Kapitel [Checkpunkte / Fragen](#checkpunkte--fragen).
 
-**Checkpunkte / Fragen**: Klicken Sie in einer Listenkarte auf das Frage-Symbol (💬), öffnet
-sich der Bildschirm "Checkpunkte/Fragen". Hier verwalten Sie die Checkpunkte und Fragen für die
-gewählte
-Liste. Wie das geht, finden Sie etwas weiter unten im
-Kapitel [Checkpunkte / Fragen](#checkpunkte--fragen).
+### Liste löschen
+Klicken Sie in einer Listenkarte auf das Lösch-Symbol (🗑️), öffnet sich ein Fenster, in welchem Sie die Löschung bestätigen müssen. 
+Das Löschen einer Liste löscht automatisch die zugehörigen Fragen. 
+Bitte beachten Sie: Listen, zu denen bereits ein Eintrag erfasst wurde, können nicht gelöscht werden.
 
----
+### Einträge anzeigen und Prüfung hinzufügen
+Klicken Sie auf eine Liste, öffnet sich der Bildschirm "Meine Einträge". 
+Dieser listet die erfassten Einträge für die gewählte Liste. 
+Klicken Sie auf den **`+`** Button in der unteren rechten Ecke, um einen Eintrag hinzuzufügen. 
+Weitere Informationen finden Sie im Kapitel [Prüfung durchführen](#prüfung-durchführen).
 
-**Liste löschen**: Klicken Sie in einer Listenkarte auf das Lösch-Symbol (🗑️), öffnet sich
-ein Fenster, in welchem Sie die Löschung bestätigen müssen. Das Löschen einer Liste löscht
-automatisch die zugehörigen Fragen. Bitte beachten Sie: Listen, zu denen bereits ein Eintrag
-erfasst wurde, können nicht gelöscht werden.
-
----
-
-**Einträge anzeigen und Prüfung hinzufügen**: Klicken Sie auf eine Liste, öffnet sich
-der Bildschirm "Meine Einträge". Dieser listet die erfassten Einträge für die gewählte
-Liste. Klicken Sie auf den **`+`** Button in der unteren rechten Ecke, um einen Eintrag
-hinzuzufügen. Weitere Informationen finden Sie im
-Kapitel [Prüfung durchführen](#prüfung-durchführen).
-
----
-
-**Chart(s) anzeigen**: Wurden zu einer Liste mindestens 3 Einträge erfasst, wird das
-Chart-Symbol (📈) angezeigt. Mit diesem Icon öffnen Sie den Chart-Bildschirm. Dieser zeigt in einem
-ersten Chart, wie viele Einträge pro Tag erfasst wurden. Über die Auswahlchips unterhalb der
-Zeitraum-Filter (**Datenreihen auswählen**) können Sie flexibel festlegen, welche numerischen und
-berechneten Fragen (Typ *Zahl* oder *Berechnung*) als Diagramme angezeigt werden sollen. Die
-Vorauswahl entspricht der jeweiligen Fragen-Einstellung **In Diagrammen anzeigen**. Über die
-Zeitraum-Filter (**Alle**, **1 Monat**, **6 Monate**) können Sie den angezeigten Zeitraum
-eingrenzen, und über das PDF-Symbol lassen sich die ausgewählten Diagramme direkt als PDF
-exportieren und teilen.
+### Chart(s) anzeigen
+Wurden zu einer Liste mindestens 3 Einträge erfasst, wird das Chart-Symbol (📈) angezeigt. 
+Mit diesem Icon öffnen Sie den Chart-Bildschirm. 
+Dieser zeigt in einem ersten Chart, wie viele Einträge pro Tag erfasst wurden. 
+Über die Auswahlchips unterhalb der Zeitraum-Filter (**Datenreihen auswählen**) können Sie flexibel festlegen, welche numerischen und berechneten Fragen (Typ *Zahl* oder *Berechnung*) als Diagramme angezeigt werden sollen. 
+Die Vorauswahl entspricht der jeweiligen Fragen-Einstellung **In Diagrammen anzeigen**. 
+Über die Zeitraum-Filter (**Alle**, **1 Monat**, **6 Monate**) können Sie den angezeigten Zeitraum eingrenzen, und über das PDF-Symbol lassen sich die ausgewählten Diagramme direkt als PDF exportieren und teilen.
 
 <img src="./images/de/charts.png" alt="Statistik-Diagramme">
 
@@ -938,7 +914,7 @@ wird quelloffen ausgeliefert. Entwickelt mit Google Android Studio, Gemini und A
 Sourcecode wird
 über [GitHub](https://github.com/pobvolcom/pobvol_My_Checks_Android)☯ veröffentlicht.
 
-## ⚖️ Lizenz
+### ⚖️ Lizenz
 
 ![GPLv3 oder neuer](./images/gplv3-or-later.png)
 
@@ -946,24 +922,24 @@ Sie können die App unter den Bedingungen
 der [GNU General Public License v3](https://www.gnu.org/licenses/gpl-3.0)☯ herunterladen,
 installieren, betreiben, modifizieren und weiterverteilen.
 
-## ⚠️ Haftungsausschluss
+### ⚠️ Haftungsausschluss
 
 Die App wird in der Hoffnung, dass sie nützlich sein wird, aber OHNE JEGLICHE GEWÄHRLEISTUNG
 bereitgestellt; sogar ohne die implizite Gewährleistung der MARKTFÄHIGKEIT oder EIGNUNG FÜR EINEN
 BESTIMMTEN ZWECK. Der Entwickler haftet nicht für Datenverluste oder fehlerhafte Protokolle.
 
-## ✅ Zustimmung
+### ✅ Zustimmung
 
 Durch Klicken auf [Akzeptieren & Zustimmen] haben Sie beim ersten Start bestätigt, dass Sie diese
 Bedingungen gelesen, verstanden und akzeptiert haben.
 
-## 🔗 Externe Links
+### 🔗 Externe Links
 
 Für die Inhalte verlinkter Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten
 verantwortlich. Externe Links sind mit diesem Symbol gekennzeichnet: ☯
 
-## ©️ Urheberrecht
+### ©️ Urheberrecht
 
-Copyright © 2026 Volker Pobloth, pobvol Software Services. Alle Rechte vorbehalten.
+Copyright © Volker Pobloth, pobvol Software Services. Alle Rechte vorbehalten.
 
 [Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
