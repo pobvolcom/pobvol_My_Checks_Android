@@ -15,7 +15,7 @@
 ![Privacy: 100% Offline](https://img.shields.io/badge/Privacy-100%25%20Local%20%26%20Offline-success)
 [![Latest Release](https://img.shields.io/github/v/release/pobvolcom/pobvol_My_Checks_Android?label=Release)](https://github.com/pobvolcom/pobvol_My_Checks_Android/releases/latest)
 
-<img src="help/images/pobvol_my_checks.png" width="100" alt="Logo"> **pobvol My Checks** es una aplicación móvil para crear, gestionar y ejecutar listas de verificación digitales, inspecciones de seguridad y controles de equipos (como inspecciones UVV, registros de salud, mantenimiento, etc.), con generación automática de informes en PDF y gráficos estadísticos. La aplicación es Software Libre, publicado y distribuido como código abierto a través de GitHub. Desarrollada con Google Android Studio, Gemini y Antigravity.
+<img src="help/images/pobvol_my_checks.png" width="100" alt="Logo"> **pobvol My Checks** es una aplicación móvil para crear, gestionar y utilizar listas digitales para inspecciones de seguridad, controles de equipos y registro de datos (como inspecciones UVV, seguimiento de salud, mantenimiento, etc.), con generación automática de informes PDF y gráficos estadísticos. La aplicación es Software Libre, publicado y distribuido como código abierto a través de GitHub. Desarrollada con Google Android Studio, Gemini y Antigravity.
 
 ---
 
@@ -23,17 +23,17 @@
 
 ### 📋 [Panel](help/help_es.md#panel)
 
-* Pantalla de inicio para acceder a sus listas y datos (registros)
+* Pantalla de inicio para acceder a sus listas, entradas e informes PDF
 * Los gráficos de barras muestran el número de sus entradas por estado y por mes<br><br>
   <img src="help/images/es/dashboard.png" width="40%" alt="Panel">
 
-### 📋 [Mis listas de control](help/help_es.md#mis-listas-de-control)
+### 📋 [Mis listas](help/help_es.md#mis-listas)
 
 * Cree rápida y fácilmente sus propias listas (clientes, escaleras, máquinas, inspecciones UVV,
   etc.)
 * Acceso rápido a sus listas mediante categorías (Datos maestros, UVV, Salud, etc.)
 * Filtre sus listas por título y descripción<br><br>
-  <img src="help/images/es/my-checklists.png" width="40%" alt="Mis listas de control">
+  <img src="help/images/es/my-checklists.png" width="40%" alt="Mis listas">
 
 ### 📋 [Puntos de control / Preguntas](help/help_es.md#puntos-de-control--preguntas)
 
@@ -60,15 +60,15 @@
   automáticamente un informe PDF y guarda los datos en un archivo SQL<br><br>
   <img src="help/images/es/fill-out-checklist.png" width="40%" alt="Realizar inspección">
 
-### 🔍 [Mis registros](help/help_es.md#mis-registros)
+### 🔍 [Mis entradas / Informes PDF](help/help_es.md#mis-entradas--informes-pdf)
 
 * Filtre los resúmenes por estado de tramitación (En progreso, Completado, Firmado)
 * Busque en los resúmenes por inspector, ubicación, fecha y preguntas/respuestas destacadas
 * Cambie la ordenación de los resúmenes – cuando sea necesario<br><br>
-  <img src="help/images/es/my-logs.png" width="40%" alt="Mis registros">
-* Revise los datos registrados en los documentos PDF con imágenes, comprobantes PDF adjuntos y
+  <img src="help/images/es/my-logs.png" width="40%" alt="Mis entradas">
+* Revise los datos registrados en los informes PDF con imágenes, comprobantes PDF adjuntos y
   sellos de inspección digitales
-* Firme digitalmente los registros completados<br><br>
+* Firme digitalmente los informes PDF completados<br><br>
   <img src="help/images/es/pdf.png" width="40%" alt="Informe PDF">
 
 ### 🔗 [Importación de datos mediante Deep Links](help/help_es.md#deep-links)
@@ -81,7 +81,7 @@
 
 * Importe datos maestros como clientes, máquinas y escaleras en sus listas para reutilizarlos en
   listas de inspección
-* Importe datos de inspección para crear registros en los que solo tenga que completar los
+* Importe datos de inspección para crear entradas en las que solo tenga que completar los
   resultados de la inspección
 * Guarde archivos CSV en un formato definido en la carpeta de importación
   `Download/pobvolMyChecks/import/`
@@ -107,10 +107,10 @@
   restablecimiento)
 * Exportar/importar ajustes: Guarde sus ajustes personales e impórtelos cuando sea necesario
 * Carpeta de exportación/importación: Defina la carpeta de exportación/importación deseada
-* Gestionar categorías: Adapte las categorías de listas de control a sus necesidades
-* Diseñador PDF: Personalice sus documentos PDF en
+* Gestionar categorías: Adapte las categorías de listas a sus necesidades
+* Diseñador PDF: Personalice sus informes PDF en
   el [Diseñador PDF](help/help_es.md#diseñador-pdf)
-* Inspector y firma: Guarde su nombre y firma para poder firmar sus documentos PDF
+* Inspector y firma: Guarde su nombre y firma para poder firmar sus informes PDF
 * Síntesis de voz: Active o desactive la lectura en voz alta (TTS)
 * Idioma: Seleccione el idioma deseado (inglés, alemán, español, francés)
 * Bloques de texto: Guarde [Bloques de texto](help/help_es.md#bloques-de-texto) para crear y
@@ -125,7 +125,7 @@
 * **Almacenamiento:** Aprox. 20–30 MB para la aplicación, más espacio libre adicional para bases de datos locales, fotos, informes PDF y copias de seguridad
 * **Conexión a Internet:** No requerida (100 % utilizable sin conexión; la aplicación no solicita permiso de Internet)
 * **Hardware y permisos opcionales:**
-    * **Cámara:** Opcional – solo necesaria para fotos en protocolos y el escáner de códigos QR
+    * **Cámara:** Opcional – solo necesaria para fotos en entradas/informes PDF y el escáner de códigos QR
     * **NFC:** Opcional – solo necesario para leer etiquetas NFC
     * **GPS / Ubicación:** Opcional – solo necesario para registrar coordenadas GPS
     * **Síntesis de voz (TTS):** Opcional – utiliza el motor Text-to-Speech instalado en el sistema
@@ -175,13 +175,13 @@ Si desea recibir futuras actualizaciones de forma cómoda y automática directam
 
 <img src="help/images/sqlite-db-schema-pobvol-my-checks.jpg" alt="DB Schema">
 
-La imagen visualiza las relaciones y la estructura de la base de datos SQLite: desde listas de verificación y puntos de control/preguntas hasta registros, respuestas, fotos, bloques de texto y tablas de consulta.
+La imagen visualiza las relaciones y la estructura de la base de datos SQLite: desde listas y puntos de control/preguntas hasta entradas, respuestas, fotos, bloques de texto y tablas de consulta.
 
 ---
 
 ## 🔒 Privacidad
 
-* **Almacenamiento 100 % local:** Todas las listas de verificación, registros de inspección, fotos, bloques de texto y configuraciones se almacenan exclusivamente de forma local en su dispositivo.
+* **Almacenamiento 100 % local:** Todas las listas, entradas, informes PDF, fotos, bloques de texto y configuraciones se almacenan exclusivamente de forma local en su dispositivo.
 * **Sin intercambio de datos:** No se transmiten datos a servidores externos, servicios en la nube ni terceros. Usted mantiene el control total sobre sus datos de inspección en todo momento.
 * [Política de privacidad (Privacy Policy)](PRIVACY_POLICY.md)
 
@@ -195,7 +195,7 @@ Puede descargar, instalar, utilizar, modificar y redistribuir la aplicación baj
 
 ## ⚠️ Exención de responsabilidad
 
-La Aplicación se proporciona con la esperanza de que sea útil, pero SIN GARANTÍA DE NINGÚN TIPO; ni siquiera la garantía implícita de COMERCIABILIDAD o IDONEIDAD PARA UN PROPÓSITO PARTICULAR. El Desarrollador no se hace responsable de ninguna pérdida de datos o registros erróneos.
+La Aplicación se proporciona con la esperanza de que sea útil, pero SIN GARANTÍA DE NINGÚN TIPO; ni siquiera la garantía implícita de COMERCIABILIDAD o IDONEIDAD PARA UN PROPÓSITO PARTICULAR. El Desarrollador no se hace responsable de ninguna pérdida de datos o informes erróneos.
 
 ---
 

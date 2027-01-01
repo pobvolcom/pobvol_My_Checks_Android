@@ -7,7 +7,7 @@
 
 <img src="./images/pobvol_my_checks.png" width="100" alt="Logo"> Con la aplicación de Android
 **pobvol My Checks**, puede crear de forma rápida y sencilla sus
-propias listas de control con puntos de control y preguntas, y posteriormente registrar los
+propias listas con puntos de control y preguntas, y posteriormente registrar los
 resultados de inspecciones y otras actividades y emitirlos en informes PDF. Todos los datos
 registrados se guardan automáticamente en archivos SQL. No es necesario programar complejas
 estructuras de datos en bases de datos. Se admiten alemán, inglés, español y francés.
@@ -19,10 +19,10 @@ La aplicación fue desarrollada con Google Android Studio, Gemini y Antigravity.
 ## ✨ Funciones principales
 
 * 📋 **[Panel](#panel)**
-  * Pantalla de inicio para acceder a sus listas y datos (registros)
-  * Los gráficos de barras muestran el número de sus registros por estado y por mes
+  * Pantalla de inicio para acceder a sus listas, entradas e informes PDF
+  * Los gráficos de barras muestran el número de sus entradas por estado y por mes
 
-* 📋 **[Mis listas de control](#mis-listas-de-control)**
+* 📋 **[Mis listas](#mis-listas)**
   * Cree rápida y fácilmente sus propias listas (clientes, escaleras, máquinas, inspecciones UVV,
     etc.)
   * Acceso rápido a sus listas mediante categorías (Datos maestros, UVV, Salud, etc.)
@@ -48,12 +48,12 @@ La aplicación fue desarrollada con Google Android Studio, Gemini y Antigravity.
   * Tome una foto por pregunta/campo o cargue una imagen desde su galería
   * Escanee códigos QR y etiquetas NFC o registre coordenadas GPS
   * Cuando se hayan introducido los datos de todas las preguntas/campos obligatorios, la app crea
-    automáticamente un documento PDF y guarda los datos en un archivo SQL
+    automáticamente un informe PDF y guarda los datos en un archivo SQL
 
-* 🔍 **[Mis registros](#mis-registros)**
-  * Revise los datos registrados en documentos PDF con imágenes, comprobantes PDF adjuntos y sellos
+* 🔍 **[Mis entradas / Informes PDF](#mis-entradas--informes-pdf)**
+  * Revise los datos registrados en informes PDF con imágenes, comprobantes PDF adjuntos y sellos
     de inspección digitales
-  * Firme digitalmente los registros completados y analice los valores numéricos registrados en
+  * Firme digitalmente los informes PDF completados y analice los valores numéricos registrados en
     gráficos
   * Filtre los resúmenes por estado de tramitación (En progreso, Completado, Firmado)
   * Busque en los resúmenes por inspector, ubicación, fecha y preguntas/respuestas destacadas
@@ -67,7 +67,7 @@ La aplicación fue desarrollada con Google Android Studio, Gemini y Antigravity.
 * 📥 **[Importación de datos desde archivos CSV](#importar-desde-archivos-csv)**
   * Importe datos maestros como clientes, máquinas y escaleras en sus listas para reutilizarlos en
     listas de inspección
-  * Importe datos de inspección para crear registros en los que solo tenga que completar los
+  * Importe datos de inspección para crear entradas en las que solo tenga que completar los
     resultados de la inspección
   * Guarde archivos CSV en un formato definido en la carpeta de importación
     `Download/pobvolMyChecks/import/`
@@ -91,22 +91,22 @@ El panel es su punto de partida.
 
 <img src="./images/es/dashboard.png" alt="Panel">
 
-Utilice las tarjetas del panel para acceder a sus [Listas de control](#mis-listas-de-control) y
-[Registros](#mis-registros):
+Utilice las tarjetas del panel para acceder a sus [Listas](#mis-listas) y
+[Entradas / Informes PDF](#mis-entradas--informes-pdf):
 
-- **Listas de verificación**: Muestra el número de listas de control y abre la pantalla
-  [Mis listas de control](#mis-listas-de-control).
+- **Mis listas**: Muestra el número de listas y abre la pantalla
+  [Mis listas](#mis-listas).
 
-- **Mis registros por estado**: Muestra el número de registros por estado (**Todos**, **Firmado**,
+- **Mis entradas por estado**: Muestra el número de entradas por estado (**Todos**, **Firmado**,
   **Completado**, **En progreso**) en un gráfico de barras con el valor situado directamente sobre
-  cada barra. Al pulsar una barra se abre [Mis registros](#mis-registros) filtrado por el estado
-  seleccionado; al pulsar el encabezado de la tarjeta se abren todos los registros.
+  cada barra. Al pulsar una barra se abre [Mis entradas](#mis-entradas--informes-pdf) filtrado por el estado
+  seleccionado; al pulsar el encabezado de la tarjeta se abren todas las entradas.
 
-- **Mis registros por mes**: Muestra el número de registros por mes en un gráfico de barras (con el
-  valor situado directamente sobre cada barra) para los últimos 6 meses con datos. Si hay registros
+- **Mis entradas por mes**: Muestra el número de entradas por mes en un gráfico de barras (con el
+  valor situado directamente sobre cada barra) para los últimos 6 meses con datos. Si hay entradas
   en más de 6 meses, puede desplazarse hacia la izquierda y la derecha deslizando o mediante los
-  botones de flecha. Al pulsar una barra de mes se abre [Mis registros](#mis-registros) filtrado por
-  el mes seleccionado; al pulsar el encabezado de la tarjeta se abren todos los registros.
+  botones de flecha. Al pulsar una barra de mes se abre [Mis entradas](#mis-entradas--informes-pdf) filtrado por
+  el mes seleccionado; al pulsar el encabezado de la tarjeta se abren todas las entradas.
 
 A través del icono de menú en la parte superior izquierda se abre un menú con acceso a
 - el acuerdo de licencia,
@@ -120,22 +120,22 @@ A través del icono de menú en la parte superior izquierda se abre un menú con
 
 ---
 
-## Mis listas de control
+## Mis listas
 
-Pulse la tarjeta "Listas de verificación" en el panel para abrir la pantalla correspondiente.
+Pulse la tarjeta "Mis listas" en el panel para abrir la pantalla correspondiente.
 
-<img src="./images/es/my-checklists.png" alt="Mis listas de control">
+<img src="./images/es/my-checklists.png" alt="Mis listas">
 
 ---
 
-**Agregar lista de verificación**: Puede crear nuevas listas rápidamente. Pulse el botón **`+`** en
-la esquina inferior derecha para abrir el diálogo "Agregar lista de verificación".
+**Nueva lista**: Puede crear nuevas listas rápidamente. Pulse el botón **`+`** en
+la esquina inferior derecha para abrir el diálogo "Nueva lista".
 
-<img src="./images/es/add-checklist.png" width="400" alt="Agregar lista de verificación">
+<img src="./images/es/add-checklist.png" width="400" alt="Nueva lista">
 
 Introduzca un título, asigne una categoría y, si lo desea, una breve descripción.
 
-Opcionalmente, en *Copiar preguntas de lista existente* puede tomar directamente los puntos de
+Opcionalmente, en *Copiar preguntas de una lista existente* puede tomar directamente los puntos de
 control de otra lista como plantilla.
 
 Con el botón "Agregar" se guardará su nueva lista y aparecerá en la vista general.
@@ -147,7 +147,7 @@ título, descripción o categoría.
 
 ---
 
-**Filtrar por categoría**: Filtre la lista pulsando sobre una categoría (Salud, UVV, etc.). Al
+**Filtrar por categoría**: Filtre las listas pulsando sobre una categoría (Salud, UVV, etc.). Al
 pulsar en **Todos** se elimina el filtro.
 
 ---
@@ -159,10 +159,9 @@ el título, la categoría y la descripción.
 
 ---
 
-**Duplicar lista**: En una tarjeta, pulse el icono de copiar (📄) para abrir "Duplicar lista de
-control".
+**Duplicar lista**: En una tarjeta, pulse el icono de copiar (📄) para abrir "Duplicar lista".
 
-<img src="./images/es/copy-checklist.png" width="400" alt="Duplicar lista de control">
+<img src="./images/es/copy-checklist.png" width="400" alt="Duplicar lista">
 
 Ajuste el título y seleccione **[Duplicar]**.
 La nueva lista se creará como copia de la seleccionada y aparecerá en la vista general.
@@ -170,26 +169,26 @@ La nueva lista se creará como copia de la seleccionada y aparecerá en la vista
 ---
 
 **Puntos de control / Preguntas**: En una tarjeta, pulse el icono de pregunta (💬) para abrir la
-pantalla "Preguntas de la lista", donde gestiona los puntos de control y preguntas de esa lista.
+pantalla "Puntos de control/Preguntas", donde gestiona los puntos de control y preguntas de esa lista.
 Más detalles en el capítulo [Puntos de control / Preguntas](#puntos-de-control--preguntas).
 
 ---
 
 **Eliminar lista**: En una tarjeta, pulse el icono de eliminar (🗑️) y confirme la eliminación. Al
 eliminar una lista se eliminan automáticamente sus preguntas asociadas. Tenga en cuenta que no se
-pueden eliminar listas que ya tengan algún registro guardado.
+pueden eliminar listas que ya tengan alguna entrada guardada.
 
 ---
 
-**Ver registros y añadir inspección**: Pulse sobre una lista para abrir la pantalla de registros
-correspondiente a esa lista. Pulse el botón **`+`** en la esquina inferior derecha para añadir un
-nuevo registro. Más información en el capítulo [Realizar inspección](#realizar-inspección).
+**Ver entradas y añadir inspección**: Pulse sobre una lista para abrir la pantalla "Mis entradas"
+correspondiente a esa lista. Pulse el botón **`+`** en la esquina inferior derecha para añadir una
+nueva entrada. Más información en el capítulo [Realizar inspección](#realizar-inspección).
 
 ---
 
-**Mostrar gráfico(s)**: Cuando se hayan registrado al menos 3 informes para una lista, aparecerá el
-icono de gráfico (📈). Al pulsarlo se abre la pantalla de gráficos: el primero muestra cuántos
-informes se registraron por día. Mediante los chips de selección debajo de los filtros de período
+**Mostrar gráfico(s)**: Cuando se hayan registrado al menos 3 entradas para una lista, aparecerá el
+icono de gráfico (📈). Al pulsarlo se abre la pantalla de gráficos: el primero muestra cuántas
+entradas se registraron por día. Mediante los chips de selección debajo de los filtros de período
 (**Seleccionar series de datos**) puede elegir libremente qué preguntas numéricas y calculadas (tipo
 *Número* o *Cálculo*) se muestran en los gráficos. La selección inicial sigue la opción **Mostrar en
 gráficos** de cada pregunta. Con los filtros de período (**Todos**, **1 mes**, **6 meses**) puede
@@ -204,17 +203,17 @@ directamente como PDF.
 
 ## Puntos de control / Preguntas
 
-En esta pantalla gestiona los puntos de control y preguntas de una lista de control.
+En esta pantalla gestiona los puntos de control y preguntas de una lista.
 
 <img src="./images/es/checkpoints-questions.png" alt="Puntos de control / Preguntas">
 
 ---
 
-Se admiten los siguientes tipos de respuesta: Encabezado de sección, Texto, Número, Fecha, Fecha y
+Se admiten los siguientes tipos de respuesta: Encabezado de sección / Punto de control, Texto, Número, Fecha, Fecha y
 hora, Casilla de verificación, Cuadro combinado (lista de selección simple), Selección múltiple,
 NFC, Código QR, Coordenadas GPS, Cálculo y Otra lista.
 
-- **Encabezado de sección**: Sirve como título para estructurar visualmente listas largas en
+- **Encabezado de sección / Punto de control**: Sirve como título para estructurar visualmente listas largas en
   secciones temáticas (no requiere entrada al rellenar).
 
 - **Texto**: Entrada flexible de texto. Los textos cortos se alinean a la derecha en el PDF; los
@@ -257,12 +256,12 @@ NFC, Código QR, Coordenadas GPS, Cálculo y Otra lista.
   instalada mediante **Abrir en el mapa**.
 
 - **Cálculo**: Calcula automáticamente resultados de solo lectura a partir de otros campos de la
-  misma lista de control sin tener que escribir sintaxis de fórmulas. Admite operaciones numéricas
+  misma lista sin tener que escribir sintaxis de fórmulas. Admite operaciones numéricas
   (`A − B`, `A + B`, `A × B`, `A ÷ B` con unidad y decimales opcionales, p. ej., `Kilometraje
   destino − Kilometraje origen` en `km`), diferencias de tiempo entre dos campos de Fecha o Fecha y
   hora (p. ej., `Llegada − Salida` como `1,25 h (1 h 15 min)`, `1 h 15 min`, horas decimales,
-  minutos o días) y **Valor de lista vinculada** (extrae automáticamente cualquier campo del
-  registro elegido en una pregunta de tipo *Otra lista* como valor de solo lectura, p. ej.,
+  minutos o días) y **Valor de lista vinculada** (extrae automáticamente cualquier campo de la
+  entrada elegida en una pregunta de tipo *Otra lista* como valor de solo lectura, p. ej.,
   `Cliente → N.º cliente` o `Cliente → Tarifa por hora`). Un cálculo también puede basarse en otros
   cálculos (p. ej., velocidad media `Distancia ÷ Tiempo de viaje` o seguir calculando con un valor
   numérico extraído). Con **Mostrar en gráficos** decide si el resultado se preselecciona en los
@@ -270,31 +269,31 @@ NFC, Código QR, Coordenadas GPS, Cálculo y Otra lista.
 
 - **Otra lista**: Vincula una **lista de origen** (por ejemplo, una lista dedicada a datos maestros
   como *Clientes*, *Equipos*, *Ubicaciones* o *Instrumentos de medición*) para poder seleccionar
-  cualquiera de sus registros como respuesta de texto sin volver a escribirlo. Las opciones muestran
-  exactamente la misma cadena de resumen que aparece en el resumen de protocolos de la lista de
-  origen (todos los campos marcados con **Mostrar en el resumen del protocolo**). El orden sigue
+  cualquiera de sus entradas como respuesta de texto sin volver a escribirlo. Las opciones muestran
+  exactamente la misma cadena de resumen que aparece en el resumen de entradas de la lista de
+  origen (todos los campos marcados con **Mostrar en el resumen de entradas**). El orden sigue
   automáticamente la ordenación configurada en la lista de origen (por defecto: fecha descendente o
-  la pregunta configurada en **Ordenar resumen del protocolo por esta pregunta**). Si la lista
+  la pregunta configurada en **Ordenar resumen por esta pregunta**). Si la lista
   actual contiene otros campos editables con el **mismo título de pregunta** que en la lista de
-  origen (p. ej., `N.º cliente`, `Dirección` o `Teléfono`), se rellenan automáticamente al elegir un
-  registro; para campos de datos maestros de solo lectura, utilice una pregunta de tipo **Cálculo**
-  con **Valor de lista vinculada**. Como los valores seleccionados se guardan directamente en el
-  protocolo, los registros permanecen inalterables aunque los datos maestros cambien más adelante, y
-  funcionan automáticamente en el resumen, la búsqueda, el PDF y la exportación SQL.
+  origen (p. ej., `N.º cliente`, `Dirección` o `Teléfono`), se rellenan automáticamente al elegir una
+  entrada; para campos de datos maestros de solo lectura, utilice una pregunta de tipo **Cálculo**
+  con **Valor de lista vinculada**. Como los valores seleccionados se guardan directamente en la
+  entrada, las entradas e informes PDF completados permanecen inalterables aunque los datos maestros cambien más adelante, y
+  funcionan automáticamente en el resumen, la búsqueda, el informe PDF y la exportación SQL.
 
 ---
 
 **Agregar punto de control/pregunta**: Pulse el botón **`+`** en la esquina inferior derecha. Se
-abrirá el diálogo "Agregar pregunta". Introduzca un nombre en el campo Título y seleccione un tipo
+abrirá el diálogo "Agregar punto de control/pregunta". Introduzca un nombre en el campo Título y seleccione un tipo
 de respuesta. Según el tipo elegido, se requerirán o permitirán datos adicionales. Si lo desea,
 añada una breve descripción y un número de orden (la app también lo asigna automáticamente). Las
 nuevas preguntas se marcan por defecto como obligatorias; cambie esta opción si es opcional. Con la
-opción **Mostrar en el resumen del protocolo** (*No*, *Sí (solo valor)*, *Sí (Título: Valor)*, *Sí –
+opción **Mostrar en el resumen de entradas** (*No*, *Sí (solo valor)*, *Sí (Título: Valor)*, *Sí –
 nueva línea (solo valor)* o *Sí – nueva línea (Título: Valor)*) puede elegir si la respuesta se
-muestra directamente en las tarjetas de registros y si debe empezar en una nueva línea. Mediante
-**Ordenar resumen del protocolo por esta pregunta** (*No (Predeterminado: Fecha ↓)*,
+muestra directamente en las tarjetas de entradas y si debe empezar en una nueva línea. Mediante
+**Ordenar resumen por esta pregunta** (*No (Predeterminado: Fecha ↓)*,
 *Ascendente (↑)* o *Descendente (↓)*) puede definir además la pregunta como criterio de orden
-predeterminado para los registros de esta lista (como máximo una pregunta por lista actúa como orden
+predeterminado para las entradas de esta lista (como máximo una pregunta por lista actúa como orden
 predeterminado; la pregunta configurada se marca en la lista con la etiqueta **Orden ↑** u **Orden
 ↓**). Pulse "Guardar" para guardar la entrada.
 
@@ -308,9 +307,9 @@ entradas se ajustan automáticamente.
 
 **Editar punto de control/pregunta**: Pulse el icono de editar (✏️) para modificar el título, la
 descripción, el orden, el tipo de respuesta, la visualización y el orden predeterminado en el
-resumen del protocolo, así como si es obligatorio u opcional.
+resumen de entradas, así como si es obligatorio u opcional.
 
-<img src="./images/es/edit-checkpoint-question.png" width="400" alt="Editar pregunta">
+<img src="./images/es/edit-checkpoint-question.png" width="400" alt="Editar punto de control/pregunta">
 
 ---
 
@@ -322,8 +321,8 @@ resumen del protocolo, así como si es obligatorio u opcional.
 
 ## Realizar inspección
 
-Pulse la tarjeta "Listas de verificación" en el panel y luego seleccione una tarjeta de lista para
-abrir sus registros. Inicie una nueva inspección pulsando el botón "+" en la esquina inferior
+Pulse la tarjeta "Mis listas" en el panel y luego seleccione una tarjeta de lista para
+abrir "Mis entradas". Inicie una nueva inspección pulsando el botón "+" en la esquina inferior
 derecha. Se abrirá el formulario "Añadir entrada".
 
 <img src="./images/es/fill-out-checklist.png" alt="Añadir entrada">
@@ -340,15 +339,15 @@ derecha. Se abrirá el formulario "Añadir entrada".
   - **Inspector**: Se rellena automáticamente desde la configuración y puede modificarse.
   - **Fecha de control**: Se rellena con la fecha actual y puede modificarse.
   - **Ubicación**: Se rellena automáticamente desde el Diseñador PDF y puede modificarse.
-  - **Notas**: Si lo desea, añada información adicional sobre la inspección (hasta 500 caracteres,
-    con el contador alineado a la derecha debajo del campo). Las notas se muestran en la vista
-    general de registros para localizar fácilmente cada inspección.
+  - **Notas**: Si lo desea, añada información adicional sobre la entrada (hasta 500 caracteres,
+    con el contador alineado a la derecha debajo del campo). Las notas se muestran en el resumen
+    de entradas para localizar fácilmente cada entrada.
 
 ---
 
 - **Puntos de control / Preguntas**: Responda a todas las preguntas obligatorias. Los campos
   numéricos con un **Valor predeterminado** configurado se rellenan automáticamente al iniciar una
-  nueva inspección y pueden modificarse en cualquier momento. Puede guardar en cualquier momento y
+  nueva entrada y pueden modificarse en cualquier momento. Puede guardar en cualquier momento y
   continuar más tarde usando el botón Guardar de la cabecera o el botón situado al final de la
   lista. Si faltan preguntas obligatorias, el estado permanecerá en "En progreso"; cuando estén
   todas respondidas, al guardar cambiará automáticamente a "Completado".
@@ -358,7 +357,7 @@ derecha. Se abrirá el formulario "Añadir entrada".
 - **Notas de respuesta y bloques de texto**: Justo debajo de cada campo de entrada, a la izquierda,
   se encuentra una barra compacta de iconos para funciones adicionales (en los campos de texto, el
   contador `x / 500` aparece a la derecha). Pulse el icono de notas para mostrar u ocultar el campo
-  opcional de **Notas de respuesta** (hasta 500 caracteres), que se imprimen en el PDF si está
+  opcional de **Notas de respuesta** (hasta 500 caracteres), que se imprimen en el informe PDF si está
   activado. Tanto en respuestas de texto como en notas de respuesta puede pulsar el icono de bloques
   de texto a la derecha del campo para insertar directamente textos guardados en sus
   [Bloques de texto](#bloques-de-texto).
@@ -389,15 +388,15 @@ derecha. Se abrirá el formulario "Añadir entrada".
 ---
 
 - **Cálculos**: Los campos de tipo *Cálculo* se actualizan automáticamente en tiempo real tanto al
-  rellenar una lista como al editar posteriormente un registro guardado, en cuanto se introducen
-  los valores de referencia. El resultado se guarda con el registro y queda disponible en el
+  rellenar una lista como al editar posteriormente una entrada guardada, en cuanto se introducen
+  los valores de referencia. El resultado se guarda con la entrada y queda disponible en el
   resumen, en los informes PDF y en los gráficos estadísticos.
 
 ---
 
 - **Otra lista (Datos maestros reutilizables)**: En preguntas de tipo *Otra lista*, pulse el icono
   de lista a la derecha del campo de entrada (de forma similar a los bloques de texto) para abrir un
-  menú desplegable con las cadenas de resumen de todos los registros guardados en la lista de origen
+  menú desplegable con las cadenas de resumen de todas las entradas guardadas en la lista de origen
   vinculada (p. ej., todos los clientes). Al tocar una entrada, el texto del campo se sustituye por
   dicha cadena de resumen, los demás campos editables con el mismo título (p. ej., `N.º cliente`,
   `Teléfono`) se rellenan automáticamente y los campos de **Cálculo (Valor de lista vinculada)** se
@@ -425,7 +424,7 @@ derecha. Se abrirá el formulario "Añadir entrada".
 - **Añadir foto**: Pulse el icono de cámara (*Tomar foto*) o el de galería (*Subir foto*) en la
   barra de iconos debajo del campo de respuesta para adjuntar una foto. Las imágenes se guardan en
   la carpeta `/Download/pobvolMyChecks/pictures`. Mediante los chips "S", "M" y "L" puede elegir el
-  tamaño de cada imagen en el PDF (por defecto: S = 75px, M = 150px, L = 300px) de forma individual
+  tamaño de cada imagen en el informe PDF (por defecto: S = 75px, M = 150px, L = 300px) de forma individual
   por respuesta.
 
 ---
@@ -435,12 +434,12 @@ derecha. Se abrirá el formulario "Añadir entrada".
   facturas o justificantes; si tiene varios documentos, puede combinarlos previamente en un solo
   PDF). El PDF adjunto puede abrirse directamente en un visor PDF, sustituirse por otro o eliminarse
   desde la propia tarjeta de respuesta. El archivo se guarda en `/Download/pobvolMyChecks/documents`.
-  Al generar el PDF del protocolo se muestra una nota debajo de la respuesta y todas las páginas de
-  los PDF adjuntos se añaden automáticamente como páginas anexas al final del informe.
+  Al generar el informe PDF se muestra una nota debajo de la respuesta y todas las páginas de
+  los PDF adjuntos se añaden automáticamente como páginas anexas al final del informe PDF.
 
 ---
 
-- **Archivos PDF y SQL**: Los archivos PDF y SQL se crean automáticamente para las listas
+- **Archivos PDF y SQL**: Los informes PDF y archivos SQL se crean automáticamente para las listas
   completadas en cuanto se guardan todos los datos obligatorios, cambiando el estado a "Completado".
   El archivo PDF se guarda en `Download/pobvolMyChecks/pdf` y el archivo SQL en
   `Download/pobvolMyChecks/sql` (junto con su archivo de suma de comprobación y copias de las
@@ -450,17 +449,17 @@ derecha. Se abrirá el formulario "Añadir entrada".
 
 ---
 
-## Mis registros
+## Mis entradas / Informes PDF
 
-Pulse en el panel la tarjeta «Mis registros por estado» (o directamente una barra de estado para
-abrir la lista filtrada) o la tarjeta «Mis registros por mes» (o directamente una barra de mes para
+Pulse en el panel la tarjeta «Mis entradas por estado» (o directamente una barra de estado para
+abrir el resumen filtrado) o la tarjeta «Mis entradas por mes» (o directamente una barra de mes para
 filtrar por ese mes) para abrir la pantalla correspondiente.
 
-<img src="./images/es/my-logs.png" alt="Mis registros">
+<img src="./images/es/my-logs.png" alt="Mis entradas">
 
 ---
 
-Consulte los registros guardados, filtre la lista, edite sus respuestas y genere al instante su
+Consulte las entradas guardadas, filtre el resumen, edite sus respuestas y genere al instante su
 informe PDF en formato DIN A4.
 
 ---
@@ -472,24 +471,24 @@ estado) y ajustar los tamaños de imagen S, M y L (por defecto: 75px, 150px y 30
 
 ---
 
-**Añadir registro**: Pulse el botón **`+`** en la esquina inferior derecha. Más información en el
+**Añadir entrada**: Pulse el botón **`+`** en la esquina inferior derecha. Más información en el
 capítulo [Realizar inspección](#realizar-inspección).
 
 ---
 
-**Buscar registros**: Pulse el icono de búsqueda (🔍) en la barra superior para buscar registros por
+**Buscar entradas**: Pulse el icono de búsqueda (🔍) en la barra superior para buscar entradas por
 fecha, título de la lista, inspector, notas y también por todas las respuestas habilitadas para
-mostrarse en el resumen del protocolo (incluido el título de la pregunta si está configurada la
+mostrarse en el resumen de entradas (incluido el título de la pregunta si está configurada la
 opción *Sí (Título: Valor)*).
 
 ---
 
-**Filtrar registros por estado**: Filtre la lista pulsando sobre un estado (Firmado, Completado, En
+**Filtrar entradas por estado**: Filtre el resumen pulsando sobre un estado (Firmado, Completado, En
 progreso). Al pulsar en **Todos** se elimina el filtro.
 
 ---
 
-**Ordenar registros**: Por defecto, los registros se ordenan por fecha descendente — o según la
+**Ordenar entradas**: Por defecto, las entradas se ordenan por fecha descendente — o según la
 pregunta configurada como orden predeterminado para esa lista en
 [Puntos de control / Preguntas](#puntos-de-control--preguntas). Pulse el chip **Orden** debajo de
 los filtros de estado para cambiar en cualquier momento entre **Fecha** y cualquier
@@ -499,28 +498,28 @@ automáticamente al tipo de dato (números y fórmulas de forma numérica, fecha
 cronológicamente, texto alfabéticamente sin distinguir mayúsculas/minúsculas); las respuestas vacías
 aparecen siempre al final y en caso de empate se ordena por fecha descendente. Si ordena por una
 pregunta que no se muestra habitualmente en el resumen, su valor aparece automáticamente en las
-tarjetas de registro.
+tarjetas de entrada.
 
 ---
 
 **Editar entrada**: En una tarjeta, pulse el icono de editar (✏️) para abrir "Editar entrada" y
-modificar sus entradas. También pueden editarse los registros ya firmados: al volver a guardarlos,
+modificar sus datos. También pueden editarse las entradas ya firmadas: al volver a guardarlas,
 el estado cambia de nuevo a **Completado** (o **En progreso** si faltan campos obligatorios). Tras
-una nueva revisión, el PDF podrá volver a firmarse.
+una nueva revisión, el informe PDF podrá volver a firmarse.
 
 ---
 
-**Eliminar registro**: En una tarjeta, pulse el icono de eliminar (🗑️) y confirme la eliminación. Al
-eliminar un registro se borran todas sus respuestas asociadas. Tenga en cuenta que, en el estado
-**Firmado**, los registros están protegidos frente a la eliminación directa. Si aun así desea
-eliminar un registro firmado, ábralo con el icono de editar (✏️) y vuelva a guardarlo; de este modo
-el estado volverá a **Completado** (o **En progreso**) y podrá eliminarlo a continuación.
+**Eliminar entrada**: En una tarjeta, pulse el icono de eliminar (🗑️) y confirme la eliminación. Al
+eliminar una entrada se borran todas sus respuestas asociadas. Tenga en cuenta que, en el estado
+**Firmado**, las entradas están protegidas frente a la eliminación directa. Si aun así desea
+eliminar una entrada firmada, ábrala con el icono de editar (✏️) y vuelva a guardarla; de este modo
+el estado volverá a **Completado** (o **En progreso**) y podrá eliminarla a continuación.
 
 ---
 
-**Ver PDF**: En una tarjeta, pulse el icono de PDF para abrir un visor PDF y consultar el documento
+**Ver PDF**: En una tarjeta, pulse el icono de PDF para abrir un visor PDF y consultar el informe PDF
 generado (incluidas todas las páginas de los PDF adjuntos añadidas al final), que podrá imprimir o
-compartir. Si necesita una nueva versión del PDF, edite el registro (✏️) y vuelva a guardarlo.
+compartir. Si necesita una nueva versión del informe PDF, edite la entrada (✏️) y vuelva a guardarla.
 Cuando todas las preguntas obligatorias estén respondidas se generará un nuevo archivo PDF. Espere a
 que desaparezca el mensaje de la app antes de pulsar el icono de PDF.
 
@@ -528,8 +527,8 @@ que desaparezca el mensaje de la app antes de pulsar el icono de PDF.
 
 ---
 
-**Firmar PDF**: En los registros completados aparece el icono de firma (✍️). Púlselo para incorporar
-al PDF la firma guardada en el [Diseñador PDF](#diseñador-pdf). El estado cambiará a **Firmado** y
+**Firmar PDF**: En las entradas completadas aparece el icono de firma (✍️). Púlselo para incorporar
+al informe PDF la firma guardada en el [Diseñador PDF](#diseñador-pdf). El estado cambiará a **Firmado** y
 el archivo PDF se regenerará automáticamente.
 
 [Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
@@ -538,7 +537,7 @@ el archivo PDF se regenerará automáticamente.
 
 ## Deep Links
 
-Con los Deep Links puede iniciar una lista de control directamente desde fuera de la app (p. ej.,
+Con los Deep Links puede iniciar una lista directamente desde fuera de la app (p. ej.,
 desde una lista de tareas HTML en el navegador o mediante un código QR) y rellenar campos
 automáticamente.
 
@@ -551,7 +550,7 @@ pobvolmychecks://fill?checklist=UVV&inspector=Max&location=Nave%201&notes=Escale
 *(También se admite el esquema `mychecks://fill?...`. Los valores con espacios o caracteres
 especiales deben ir codificados en URL.)*
 
-- **Seleccionar lista de control**: `checklist` (o `checklistId`, `id`, `title`) – busca por ID o
+- **Seleccionar lista**: `checklist` (o `checklistId`, `id`, `title`) – busca por ID o
   parte del título.
 
 - **Precompletar datos de cabecera**: `inspector`, `location`, `date`, `notes`, `deviceId`
@@ -572,15 +571,15 @@ especiales deben ir codificados en URL.)*
 
 ## Importar desde archivos CSV
 
-Mediante la importación automática de CSV puede importar registros de forma masiva (p. ej., datos
-maestros de clientes, equipos o instalaciones) desde archivos CSV directamente en listas de control
+Mediante la importación automática de CSV puede importar entradas de forma masiva (p. ej., datos
+maestros de clientes, equipos o instalaciones) desde archivos CSV directamente en listas
 existentes.
 
 * **Carpeta de importación:** Coloque uno o varios archivos `.csv` en la subcarpeta
   `Download/pobvolMyChecks/import/`.
 * **Inicio automático:** Al iniciar la aplicación (y justo después de confirmar la carpeta de
   exportación), todos los archivos `.csv` pendientes se procesan automáticamente. Un diálogo muestra
-  el progreso en vivo y, al finalizar, un resumen del resultado (nuevos, actualizados,
+  el progreso en vivo y, al finalizar, un resumen del resultado (nuevas, actualizadas,
   avisos/errores).
 * **Protección contra duplicados:** Tras el procesamiento, cada archivo `<nombre>.csv` se renombra
   automáticamente a `<nombre>.csv.done` para evitar volver a importarlo en el siguiente inicio.
@@ -597,21 +596,21 @@ data;Clientes;A002 Import;Calle 2, 12345 Ciudad;B. Nombre;0123-789;b@example.com
   `checklist`. Los demás encabezados indican los títulos de las preguntas/puntos de control donde se
   guardarán las respuestas (sin distinguir mayúsculas/minúsculas).
 * **Filas de datos (`data`):** La primera columna contiene la marca `data`, la segunda el título de
-  la lista de control de destino (p. ej. `Clientes`) y a continuación los valores de cada respuesta.
+  la lista de destino (p. ej. `Clientes`) y a continuación los valores de cada respuesta.
 * **Delimitadores y codificación:** Los delimitadores (`;`, `,` o tabulador) así como UTF-8 (con o
   sin BOM) y Windows-1252/ISO-8859-1 (p. ej., exportaciones de Excel) se detectan automáticamente.
-* **Sobrescribir registros existentes (`**key**`):** Si el encabezado incluye la columna de control
+* **Sobrescribir entradas existentes (`**key**`):** Si el encabezado incluye la columna de control
   opcional `**key**`, cada fila `data` puede indicar el título de la pregunta que actúa como clave
-  única (p. ej. `IDCliente`). Si ya existe un registro en esa lista con el mismo valor clave (p. ej.
-  `A001`), se sobrescribe; en caso contrario, se crea un registro nuevo.
-* **Campos de cabecera del protocolo (opcionales):** Mediante las columnas de control opcionales
+  única (p. ej. `IDCliente`). Si ya existe una entrada en esa lista con el mismo valor clave (p. ej.
+  `A001`), se sobrescribe; en caso contrario, se crea una entrada nueva.
+* **Campos de cabecera de la entrada (opcionales):** Mediante las columnas de control opcionales
   `**inspector**` (inspector), `**location**` (ubicación), `**date**` (fecha, p. ej. `27/12/2026` o
   `2026-12-27`), `**notes**` (notas) y `**status**` (`IN_PROGRESS`, `COMPLETED` o `SIGNED`), puede
   definir los Datos generales por fila. Si faltan o están vacías, se aplican los valores
   predeterminados de la app (configuración, fecha actual y estado automático según las preguntas
   obligatorias).
-* **Registro de importación CSV:** Cada importación (archivos procesados, registros
-  creados/actualizados, avisos por listas o columnas no encontradas y errores) queda registrada
+* **Registro de importación CSV:** Cada importación (archivos procesados, entradas
+  creadas/actualizadas, avisos por listas o columnas no encontradas y errores) queda registrada
   localmente en la carpeta de importación en `Download/pobvolMyChecks/import/CSV-Import-Log.log`.
   Puede abrirlo directamente con el botón **Abrir Registro de importación CSV** del diálogo final o
   en cualquier momento desde **Configuración → Registro de importación CSV** (con **Ajuste de
@@ -631,32 +630,32 @@ data;Clientes;A002 Import;Calle 2, 12345 Ciudad;B. Nombre;0123-789;b@example.com
 **Ajustes personales:** Sus ajustes personales se almacenan en una zona protegida de la aplicación
 (`/data/data/com.pobvol.mychecks/shared_prefs`).
 
-**Base de datos SQLite:** Las listas de control, los registros y los bloques de texto se guardan en
+**Base de datos SQLite:** Las listas, las entradas y los bloques de texto se guardan en
 una base de datos local SQLite de Android. Esta también se encuentra en la zona protegida de la
 aplicación (`/data/data/com.pobvol.mychecks/databases`).
 La siguiente imagen visualiza con precisión las relaciones y la estructura de la base de datos
-SQLite: desde las listas de control y los puntos de control / preguntas, pasando por los registros,
+SQLite: desde las listas y los puntos de control / preguntas, pasando por las entradas,
 respuestas y fotos, hasta los bloques de texto y tablas de consulta.
 
 <img src="./images/sqlite-db-schema-pobvol-my-checks.jpg" alt="DB Schema">
 
-**Archivos PDF:** La app genera automáticamente archivos PDF al completar y guardar un registro. Los
+**Informes PDF:** La app genera automáticamente informes PDF al completar y guardar una entrada. Los
 encontrará en su carpeta **Download**, subcarpeta `pobvolMyChecks/pdf`. Puede eliminar los PDF que
-ya no necesite; se volverán a generar cuando guarde el registro de nuevo.
+ya no necesite; se volverán a generar cuando guarde la entrada de nuevo.
 
 Las **imágenes** añadidas a sus respuestas se guardan en su carpeta **Download**, subcarpeta
-`pobvolMyChecks/pictures`, y la app las utiliza al regenerar un PDF. Puede borrar las imágenes que
-ya no necesite, pero las imágenes borradas no aparecerán en los PDF que se generen posteriormente.
+`pobvolMyChecks/pictures`, y la app las utiliza al regenerar un informe PDF. Puede borrar las imágenes que
+ya no necesite, pero las imágenes borradas no aparecerán en los informes PDF que se generen posteriormente.
 
 Los **documentos PDF (adjuntos)** añadidos a respuestas concretas se guardan en su carpeta
 **Download**, subcarpeta `pobvolMyChecks/documents`. La app anexa automáticamente sus páginas al
-generar el PDF del protocolo. Tenga en cuenta que los documentos eliminados no podrán incluirse al
+generar el informe PDF. Tenga en cuenta que los documentos eliminados no podrán incluirse al
 regenerar un informe PDF.
 
-La app genera automáticamente **archivos SQL** al completar y guardar un registro, en su carpeta
+La app genera automáticamente **archivos SQL** al completar y guardar una entrada, en su carpeta
 **Download**, subcarpeta `pobvolMyChecks/sql`. En esa carpeta encontrará también el archivo de suma
 de comprobación de cada SQL y copias de las imágenes y documentos PDF utilizados. Los archivos SQL
-se regeneran cada vez que vuelva a guardar un registro completado.
+se regeneran cada vez que vuelva a guardar una entrada completada.
 
 Los datos almacenados en su carpeta de Descargas pueden transferirse a un PC o a la nube mediante
 otra aplicación (p. ej., Autosync). **La aplicación pobvol My Checks no transmite ningún dato.**
@@ -687,7 +686,7 @@ personalizado.
 
 Personalice el aspecto a su gusto: los colores y la tipografía (color de título/texto, tamaño de
 fuente y negrita) pueden configurarse de forma independiente para cada **Modo** (*Modo claro*,
-*Modo oscuro*, *Tema personalizado*) y **Tipo de tarjeta** (*Lista*, *Registros*, *Otras*).
+*Modo oscuro*, *Tema personalizado*) y **Tipo de tarjeta** (*Lista*, *Entradas*, *Otras*).
 
 <img src="./images/es/settings-design-and-colors.png" width="400" alt="Pantalla y colores">
 
@@ -716,7 +715,7 @@ restablecimiento y caché de la app).
   `/Download/pobvolMyChecks/dbbackup`. ¡Atención! Esto sobrescribirá sus datos actuales. Si todavía
   los necesita, cree primero una copia de la base de datos.
 - **Cargar datos de demostración**: Para probar la aplicación, puede cargar una base de datos de
-  demostración integrada con listas de control y registros de ejemplo. ¡Atención! Esto sobrescribirá
+  demostración integrada con listas y entradas de ejemplo. ¡Atención! Esto sobrescribirá
   sus datos actuales. Si todavía los necesita, cree primero una copia de la base de datos.
 - **Restablecer base de datos**: Restablece la base de datos a su estado original de fábrica.
   ¡Atención! Esto sobrescribirá sus datos actuales. Si todavía los necesita, cree primero una copia
@@ -752,7 +751,7 @@ Defina la carpeta de exportación deseada.
 
 ### Administrar categorías
 
-Adapte las categorías de listas de control (título, icono y color) a sus necesidades.
+Adapte las categorías de listas (título, icono y color) a sus necesidades.
 
 <img src="./images/es/settings-categories.png" width="400" alt="Administrar categorías">
 
@@ -760,14 +759,14 @@ Adapte las categorías de listas de control (título, icono y color) a sus neces
 
 ### Diseñador PDF
 
-Personalice el diseño y el contenido de sus documentos PDF.
+Personalice el diseño y el contenido de sus informes PDF.
 
 <img src="./images/es/pdf-designer.png" width="400" alt="Diseñador PDF">
 
 - **Diseño de Encabezado**: Defina el título de cabecera PDF y su **Ubicación predeterminada de
-  inspección** (se rellena automáticamente al completar nuevas listas de control). Mediante los
+  inspección** (se rellena automáticamente al completar nuevas listas). Mediante los
   interruptores puede decidir si el título de la lista, la descripción, el estado y las notas de
-  envío (opcionalmente en negrita) aparecen en el PDF.
+  entrada (opcionalmente en negrita) aparecen en el informe PDF.
 - **Diseño de Respuestas**: Controle mediante interruptores si se incluyen en el informe PDF las
   preguntas sin responder, los títulos de las preguntas, las descripciones de las preguntas, los
   valores de respuesta, las notas de respuesta y las imágenes de respuesta.
@@ -781,8 +780,8 @@ Personalice el diseño y el contenido de sus documentos PDF.
 
 ### Inspector y firma
 
-Introduzca su nombre en el campo Inspector. Su nombre se incluirá automáticamente en los registros y
-se mostrará en el PDF. Guarde su firma personal para poder firmar los informes PDF completados.
+Introduzca su nombre en el campo Inspector. Su nombre se incluirá automáticamente en las entradas y
+se mostrará en el informe PDF. Guarde su firma personal para poder firmar los informes PDF completados.
 
 <img src="./images/es/settings-inspector.png" width="400" alt="Inspector y firma">
 
@@ -807,8 +806,7 @@ Seleccione el idioma deseado para la aplicación (inglés, alemán, español, fr
 
 ### Bloques de texto
 
-Guarde bloques de texto reutilizables para insertarlos rápidamente al rellenar sus listas de
-control.
+Guarde bloques de texto reutilizables para insertarlos rápidamente al rellenar sus listas.
 
 <img src="./images/es/text-blocks.png" width="400" alt="Bloques de texto">
 
@@ -861,7 +859,7 @@ control.
   permiso de Internet)
 
 - **Hardware y permisos opcionales**:
-  - **Cámara**: Opcional – solo necesaria para fotos en protocolos y el escáner de códigos QR
+  - **Cámara**: Opcional – solo necesaria para fotos en entradas/informes PDF y el escáner de códigos QR
   - **NFC**: Opcional – solo necesario para leer etiquetas NFC
   - **GPS / Ubicación**: Opcional – solo necesario para registrar coordenadas GPS
   - **Síntesis de voz (TTS)**: Opcional – utiliza el motor Text-to-Speech instalado en el sistema
@@ -888,7 +886,7 @@ la [GNU General Public License v3](https://www.gnu.org/licenses/gpl-3.0)☯.
 
 La aplicación se proporciona con la esperanza de que sea útil, pero SIN GARANTÍA DE NINGÚN TIPO; ni
 siquiera la garantía implícita de COMERCIABILIDAD o IDONEIDAD PARA UN PROPÓSITO PARTICULAR. El
-desarrollador no se hace responsable de pérdidas de datos ni de registros erróneos.
+desarrollador no se hace responsable de pérdidas de datos ni de informes erróneos.
 
 ## ✅ Consentimiento
 

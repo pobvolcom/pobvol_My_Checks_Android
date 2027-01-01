@@ -15,7 +15,7 @@
 ![Privacy: 100% Offline](https://img.shields.io/badge/Privacy-100%25%20Local%20%26%20Offline-success)
 [![Latest Release](https://img.shields.io/github/v/release/pobvolcom/pobvol_My_Checks_Android?label=Release)](https://github.com/pobvolcom/pobvol_My_Checks_Android/releases/latest)
 
-<img src="help/images/pobvol_my_checks.png" width="100" alt="Logo"> **pobvol My Checks** est une application mobile permettant de créer, gérer et exécuter des listes de contrôle numériques, des inspections de sécurité et des vérifications d'équipements (telles que les contrôles UVV, le suivi de santé, la maintenance, etc.), avec génération automatique de rapports PDF et de graphiques d'analyse. L'application est un logiciel libre, publié et distribué en open source via GitHub. Développée avec Google Android Studio, Gemini et Antigravity.
+<img src="help/images/pobvol_my_checks.png" width="100" alt="Logo"> **pobvol My Checks** est une application mobile permettant de créer, gérer et utiliser des listes numériques pour les inspections de sécurité, les vérifications d'équipements et la saisie de données (telles que les contrôles UVV, le suivi de santé, la maintenance, etc.), avec génération automatique de rapports PDF et de graphiques d'analyse. L'application est un logiciel libre, publié et distribué en open source via GitHub. Développée avec Google Android Studio, Gemini et Antigravity.
 
 ---
 
@@ -23,17 +23,17 @@
 
 ### 📋 [Tableau de bord](help/help_fr.md#tableau-de-bord)
 
-* Page d'accueil pour accéder à vos listes et données (journaux)
+* Page d'accueil pour accéder à vos listes, entrées et rapports PDF
 * Des graphiques en barres indiquent le nombre de vos entrées par statut et par mois<br><br>
   <img src="help/images/fr/dashboard.png" width="40%" alt="Tableau de bord">
 
-### 📋 [Mes listes de contrôle](help/help_fr.md#mes-listes-de-contrôle)
+### 📋 [Mes listes](help/help_fr.md#mes-listes)
 
 * Créez rapidement et facilement vos propres listes (clients, échelles, machines, contrôles UVV,
   etc.)
 * Accès rapide à vos listes par catégorie (Données de référence, UVV, Santé, etc.)
 * Filtrez vos listes par titre et description<br><br>
-  <img src="help/images/fr/my-checklists.png" width="40%" alt="Mes listes de contrôle">
+  <img src="help/images/fr/my-checklists.png" width="40%" alt="Mes listes">
 
 ### 📋 [Points de contrôle / Questions](help/help_fr.md#points-de-contrôle--questions)
 
@@ -61,15 +61,15 @@
   automatiquement un rapport PDF et sauvegarde les données dans un fichier SQL<br><br>
   <img src="help/images/fr/fill-out-checklist.png" width="40%" alt="Effectuer une inspection">
 
-### 🔍 [Mes journaux](help/help_fr.md#mes-journaux)
+### 🔍 [Mes entrées / Rapports PDF](help/help_fr.md#mes-entrées--rapports-pdf)
 
 * Filtrez les aperçus par statut de traitement (En cours, Terminé, Signé)
 * Recherchez dans les aperçus par inspecteur, lieu, date et questions/réponses mises en évidence
 * Modifiez le tri des aperçus – selon vos besoins<br><br>
-  <img src="help/images/fr/my-logs.png" width="40%" alt="Mes journaux">
-* Consultez les données saisies dans les documents PDF avec images, justificatifs PDF joints et
+  <img src="help/images/fr/my-logs.png" width="40%" alt="Mes entrées">
+* Consultez les données saisies dans les rapports PDF avec images, justificatifs PDF joints et
   vignettes de contrôle numériques
-* Signez numériquement les journaux terminés<br><br>
+* Signez numériquement les rapports PDF terminés<br><br>
   <img src="help/images/fr/pdf.png" width="40%" alt="Rapport PDF">
 
 ### 🔗 [Import de données via Deep Links](help/help_fr.md#deep-links)
@@ -83,7 +83,7 @@
 
 * Importez des données de référence telles que clients, machines et échelles dans vos listes afin
   de les réutiliser dans des listes d'inspection
-* Importez des données d'inspection pour pré-créer des rapports dans lesquels il ne vous reste
+* Importez des données d'inspection pour pré-créer des entrées dans lesquelles il ne vous reste
   plus qu'à saisir les résultats de contrôle
 * Enregistrez vos fichiers CSV dans un format défini dans le dossier d'import
   `Download/pobvolMyChecks/import/`
@@ -104,17 +104,17 @@
 * Mode d'affichage : Choisissez le mode d'affichage qui vous convient – Système / Clair / Sombre
   ou personnalisé
 * Affichage / Couleurs : Personnalisez l'affichage – vos couleurs et tailles de police
-* Journal d'import CSV : Consultez le journal des imports CSV effectués, y compris les
+* Journal d'importation CSV : Consultez le journal des imports CSV effectués, y compris les
   avertissements et erreurs
 * Base de données : Gérez la base de données (export, import, données de démonstration,
   réinitialisation)
 * Exporter/importer les paramètres : Sauvegardez vos paramètres personnels et importez-les au
   besoin
 * Dossier d'export/import : Définissez le dossier d'export/import souhaité
-* Gérer les catégories : Adaptez les catégories de listes de contrôle à vos besoins
-* Concepteur PDF : Personnalisez vos documents PDF dans
+* Gérer les catégories : Adaptez les catégories de listes à vos besoins
+* Concepteur PDF : Personnalisez vos rapports PDF dans
   le [Concepteur PDF](help/help_fr.md#concepteur-pdf)
-* Inspecteur et signature : Enregistrez votre nom et votre signature afin de signer vos documents
+* Inspecteur et signature : Enregistrez votre nom et votre signature afin de signer vos rapports
   PDF
 * Synthèse vocale : Activez ou désactivez la synthèse vocale (TTS)
 * Langue : Choisissez la langue souhaitée (anglais, allemand, espagnol, français)
@@ -130,7 +130,7 @@
 * **Espace de stockage :** Env. 20 à 30 Mo pour l'application, plus de l'espace libre supplémentaire pour les bases de données locales, photos, rapports PDF et sauvegardes
 * **Connexion Internet :** Non requise (100 % utilisable hors ligne ; l'application ne demande aucune autorisation Internet)
 * **Matériel et autorisations optionnels :**
-    * **Appareil photo :** Optionnel – uniquement requis pour les photos dans les rapports et le scanner de codes QR
+    * **Appareil photo :** Optionnel – uniquement requis pour les photos dans les entrées/rapports PDF et le scanner de codes QR
     * **NFC :** Optionnel – uniquement requis pour la lecture de tags NFC
     * **GPS / Localisation :** Optionnel – uniquement requis pour l'enregistrement des coordonnées GPS
     * **Synthèse vocale (TTS) :** Optionnelle – utilise le moteur Text-to-Speech installé sur le système
@@ -180,13 +180,13 @@ Si vous souhaitez recevoir les futures mises à jour automatiquement directement
 
 <img src="help/images/sqlite-db-schema-pobvol-my-checks.jpg" alt="DB Schema">
 
-L'image visualise les relations et la structure de la base de données SQLite – des listes de contrôle aux points de contrôle/questions, en passant par les journaux, les réponses, les photos, les blocs de texte et les tables de référence.
+L'image visualise les relations et la structure de la base de données SQLite – des listes aux points de contrôle/questions, en passant par les entrées, les réponses, les photos, les blocs de texte et les tables de référence.
 
 ---
 
 ## 🔒 Confidentialité
 
-* **Stockage 100 % local :** Toutes les listes de contrôle, journaux d'inspection, photos, blocs de texte et paramètres sont stockés exclusivement en local sur votre appareil.
+* **Stockage 100 % local :** Toutes les listes, entrées, rapports PDF, photos, blocs de texte et paramètres sont stockés exclusivement en local sur votre appareil.
 * **Aucun partage de données :** Aucune donnée n'est transmise à des serveurs externes, des services cloud ou des tiers. Vous conservez à tout moment le contrôle total de vos données d'inspection.
 * [Politique de confidentialité (Privacy Policy)](PRIVACY_POLICY.md)
 
@@ -200,7 +200,7 @@ Vous pouvez télécharger, installer, utiliser, modifier et redistribuer l'appli
 
 ## ⚠️ Clause de non-responsabilité
 
-L'Application est fournie dans l'espoir qu'elle sera utile, mais SANS AUCUNE GARANTIE ; sans même la garantie implicite de QUALITÉ MARCHANDE ou D'ADÉQUATION À UN USAGE PARTICULIER. Le Développeur ne saurait être tenu responsable de toute perte de données ou de journaux erronés.
+L'Application est fournie dans l'espoir qu'elle sera utile, mais SANS AUCUNE GARANTIE ; sans même la garantie implicite de QUALITÉ MARCHANDE ou D'ADÉQUATION À UN USAGE PARTICULIER. Le Développeur ne saurait être tenu responsable de toute perte de données ou de rapports erronés.
 
 ---
 

@@ -1,7 +1,3 @@
-<!--
-  ~  My software is <a href="https://en.wikipedia.org/wiki/Free_software" target="_blank" rel="nofollow">Free Software</a>☯ and delivered as open source via <a href="https://github.com/pobvolcom/" target="_blank" rel="nofollow">GitHub</a>☯. You can download, install, operate, modify, and redistribute my software under the terms of the <a href="https://www.gnu.org/licenses/gpl-3.0" target="_blank" rel="nofollow">GNU General Public License v3</a>☯. Copyright © 2026 Volker Pobloth, pobvol Software Services, poppi66292@gmail.com. Developed with Google Android Studio and Gemini 3.5 Flash Lite and Gemini 3.6 Flash
-  -->
-
 <resources>
     <string name="app_name">My Checks</string>
     <string name="checklists">Meine Listen</string>
@@ -17,7 +13,7 @@
     <string name="inspector">Prüfer</string>
     <string name="add_checklist">Neue Liste</string>
     <string name="manage_categories">Kategorien verwalten</string>
-    <string name="no_checklists_found">Noch keine Daten erfasst</string>
+    <string name="no_checklists_found">Noch keine Liste vorhanden</string>
     <string name="start_description">Listen schnell und einfach erstellen | Daten erfassen, Prüfergebnisse festhalten | Freie Software | Open Source | Android Smartphones und Tablets</string>
     <string name="checklists_subtitle">Erstellen Sie eigene Listen, erfassen Sie die Daten und speichern Sie die Ergebnisse Ihrer Prüfungen in PDF-Protokollen</string>
     <string name="submissions_subtitle">Überprüfen Sie Ihre PDF-Protokolle. Sie können diese auch ausdrucken oder teilen</string>
@@ -193,7 +189,7 @@
     <string name="other_checklist_deleted">Liste nicht gefunden</string>
     <string name="show_in_charts_label">In Diagrammen anzeigen</string>
     <string name="chart_select_series">In Diagrammen angezeigte Werte</string>
-    <string name="records">Einträge</string>
+    <string name="records">Listen</string>
     <string name="msg_checklist_added">Liste erfolgreich hinzugefügt</string>
     <string name="msg_checklist_updated">Liste erfolgreich aktualisiert</string>
     <string name="msg_checklist_deleted">Liste erfolgreich gelöscht</string>
@@ -233,7 +229,7 @@
     <string name="status_in_progress">in Bearbeitung</string>
     <string name="status_pending">Ausstehend</string>
     <string name="sign_pdf">PDF signieren</string>
-    <string name="msg_no_signature_saved">Bitte speichern Sie zuerst eine Unterschrift in den PDF-Einstellungen</string>
+    <string name="msg_no_signature_saved">Bitte speichern Sie zuerst eine Unterschrift in den Einstellungen</string>
     <string name="msg_pdf_signed_success">PDF erfolgreich signiert und neu erstellt</string>
     <string name="back">Zurück</string>
     <!-- Strings used for fragments for navigation -->
@@ -254,7 +250,7 @@
     <string name="camera">Kamera</string>
     <string name="upload">Hochladen</string>
     <string name="remove">Entfernen</string>
-    <string name="pdf_report_designer">PDF-Berichts-Designer</string>
+    <string name="pdf_report_designer">PDF-Protokoll-Designer</string>
     <string name="pdf_header_section">Kopfzeilen-Design</string>
     <string name="pdf_table_header_section">Tabellenüberschrift</string>
     <string name="pdf_table_header_pos_label">Spalte 1 (Position)</string>
@@ -275,7 +271,7 @@
     <string name="pdf_default_location_label">Standard-Prüfort</string>
     <string name="inspection_location">Prüfort</string>
     <string name="location_date_label">Ort, Datum</string>
-    <string name="configure_pdf_settings">PDF-Bericht Layout anpassen…</string>
+    <string name="configure_pdf_settings">PDF-Protokoll-Layout anpassen…</string>
     <string name="checklist_analytics">Charts</string>
     <string name="submissions_per_day">Einträge pro Tag</string>
     <string name="pdf_generated_on">Erstellt am %1$s</string>
@@ -311,7 +307,7 @@
     <string name="license_agreement">ENDBENUTZER - LIZENZVEREINBARUNG (EULA)</string>
     <string name="menu_license">Lizenzvereinbarung</string>
     <string name="accept_license">Akzeptieren &amp; Zustimmen</string>
-    <string name="license_text_content">"Danke, dass Sie ** pobvol My Checks ** installiert haben. Die App ist Freie Software und wird quelloffen ausgeliefert. Die App wurde entwickelt mit Google Android Studio, Gemini und Antigravity. Der Sourcecode wird über GitHub veröffentlicht.
+    <string name="license_text_content">"Danke, dass Sie **pobvol My Checks** installiert haben. Die App ist Freie Software und wird quelloffen ausgeliefert. Die App wurde entwickelt mit Google Android Studio, Gemini und Antigravity. Der Sourcecode wird über GitHub veröffentlicht.
 
 1. LIZENZERTEILUNG
 Sie können die App unter den Bedingungen der GNU General Public License v3 herunterladen, installieren, betreiben, modifizieren und weiter verteilen. Siehe https://www.gnu.org/licenses/gpl-3.0
@@ -320,7 +316,7 @@ Sie können die App unter den Bedingungen der GNU General Public License v3 heru
 Copyright © 2026 Volker Pobloth, pobvol Software Services
 
 3. DATENSCHUTZ / DATENSICHERUNG
-Daten werden auf Ihrem Gerät in einem abgesicherten Bereich der App gespeichert (/data/data/com.pobvol.mychecks). Sie können jederzeit über den Startbildschirm eine Sicherungskopie der Datenbank erstellen. PDF- und SQL-Dateien erstellt die App automatisch, sobald eine Liste vollständig ausgefüllt wurde. Datenbankkopien, PDF- und SQL-Dateien finden Sie in ihrem Download-Folder, Unterordner pobvolMyChecks. Sie können diese Daten auf einen PC oder ein anderes Gerät kopieren und sichern. Die App überträgt keine Daten in die Cloud oder auf fremde Server.
+Daten werden auf Ihrem Gerät in einem abgesicherten Bereich der App gespeichert (/data/data/com.pobvol.mychecks). Sie können jederzeit über den Startbildschirm eine Sicherungskopie der Datenbank erstellen. PDF- und SQL-Dateien erstellt die App automatisch, sobald eine Liste vollständig ausgefüllt wurde. Datenbankkopien, PDF- und SQL-Dateien finden Sie in Ihrem Download-Ordner, Unterordner pobvolMyChecks. Sie können diese Daten auf einen PC oder ein anderes Gerät kopieren und sichern. Die App überträgt keine Daten in die Cloud oder auf fremde Server.
 
 4. HAFTUNGSAUSSCHLUSS
 Die App wird in der Hoffnung, dass sie nützlich sein wird, aber OHNE JEGLICHE GEWÄHRLEISTUNG bereitgestellt; sogar ohne die implizite Gewährleistung der MARKTFÄHIGKEIT oder EIGNUNG FÜR EINEN BESTIMMTEN ZWECK. Der Entwickler haftet nicht für Datenverluste oder fehlerhafte Protokolle.
@@ -348,8 +344,8 @@ Durch Klicken auf [Akzeptieren &amp; Zustimmen] bestätigen Sie, dass Sie diese 
     <string name="add_new_submission">Neuen Eintrag hinzufügen</string>
     <string name="pdf_include_checklist_description">Beschreibung einschließen</string>
     <plurals name="load_more_submissions">
-        <item quantity="one">Weitere Daten laden (%1$d von %2$d angezeigt)</item>
-        <item quantity="other">Weitere Daten laden (%1$d von %2$d angezeigt)</item>
+        <item quantity="one">Weitere Einträge laden (%1$d von %2$d angezeigt)</item>
+        <item quantity="other">Weitere Einträge laden (%1$d von %2$d angezeigt)</item>
     </plurals>
     <string name="invalid_number">Ungültiges Zahlenformat</string>
     <string name="number_out_of_range">Wert muss zwischen %1$s und %2$s liegen</string>
@@ -376,7 +372,7 @@ Durch Klicken auf [Akzeptieren &amp; Zustimmen] bestätigen Sie, dass Sie diese 
     <string name="export_charts_pdf">Diagramme als PDF exportieren</string>
     <string name="msg_charts_pdf_exported">Diagramm als PDF gespeichert: %1$s</string>
     <string name="msg_charts_pdf_export_failed">Export der Diagramme als PDF fehlgeschlagen</string>
-    <string name="chart_no_submissions">Noch keine Protokolle vorhanden.</string>
+    <string name="chart_no_submissions">Noch keine Einträge vorhanden.</string>
     <string name="chart_no_answers">Keine Antworten vorhanden.</string>
     <string name="menu_clear_cache">App-Cache leeren</string>
     <string name="clear_cache_confirm_title">App-Cache leeren?</string>
@@ -395,7 +391,7 @@ Durch Klicken auf [Akzeptieren &amp; Zustimmen] bestätigen Sie, dass Sie diese 
     <string name="display_live_preview">Live-Vorschau</string>
     <string name="display_card_colors">Kartenfarben</string>
     <string name="display_checklist_cards_color">Listen-Karten</string>
-    <string name="display_log_cards_color">Eintrag/Protokoll-Karten</string>
+    <string name="display_log_cards_color">Eintrag-Karten</string>
     <string name="display_other_cards_color">Alle anderen Karten</string>
     <string name="display_background_color">Hintergrundfarbe</string>
     <string name="display_text_color">Textfarbe</string>
@@ -414,7 +410,7 @@ Durch Klicken auf [Akzeptieren &amp; Zustimmen] bestätigen Sie, dass Sie diese 
     <string name="display_typography_section">Schriftbild</string>
     <string name="display_card_type_label">Kartenart</string>
     <string name="display_card_type_checklist">Liste</string>
-    <string name="display_card_type_log">Einträge/Protokolle</string>
+    <string name="display_card_type_log">Einträge</string>
     <string name="display_card_type_other">Andere</string>
     <string name="display_title_size">Titelgröße</string>
     <string name="display_title_color">Titelfarbe</string>
@@ -431,7 +427,7 @@ Durch Klicken auf [Akzeptieren &amp; Zustimmen] bestätigen Sie, dass Sie diese 
     <string name="display_reset_confirm_message">Alle Farben für den hellen, dunklen und benutzerdefinierten Modus sowie Textstile auf die Standardwerte zurücksetzen?</string>
     <string name="display_reset_confirm_button">Zurücksetzen</string>
     <string name="display_preview_checklist_title">Listen-Karte</string>
-    <string name="display_preview_log_title">Eintrag/Protokoll-Karte</string>
+    <string name="display_preview_log_title">Eintrag-Karte</string>
     <string name="display_preview_other_title">Andere Karte</string>
     <string name="display_preview_sample_text">Beispieltext mit Ihrer gewählten Größe und Schriftstärke.</string>
     <string name="display_preview_active">Aktiv</string>
@@ -466,17 +462,17 @@ Durch Klicken auf [Akzeptieren &amp; Zustimmen] bestätigen Sie, dass Sie diese 
     <string name="msg_settings_file_not_found">Einstellungsdatei nicht gefunden: %1$s</string>
     <string name="msg_settings_import_invalid">Die Einstellungsdatei ist ungültig oder beschädigt.</string>
     <string name="msg_settings_import_failed">Einstellungen konnten nicht importiert werden.</string>
-    <string name="settings_menu_app_log">CSV-Import-Protokoll</string>
-    <string name="settings_menu_app_log_subtitle">Protokoll der CSV-Importe anzeigen</string>
-    <string name="app_log_dialog_title">CSV-Import-Protokoll</string>
-    <string name="app_log_empty">Noch keine Protokolleinträge vorhanden.</string>
-    <string name="app_log_clear">Protokoll leeren</string>
-    <string name="app_log_cleared_msg">CSV-Import-Protokoll geleert.</string>
+    <string name="settings_menu_app_log">CSV-Import-Log</string>
+    <string name="settings_menu_app_log_subtitle">Log der CSV-Importe anzeigen</string>
+    <string name="app_log_dialog_title">CSV-Import-Log</string>
+    <string name="app_log_empty">Noch keine Log-Einträge vorhanden.</string>
+    <string name="app_log_clear">Log leeren</string>
+    <string name="app_log_cleared_msg">CSV-Import-Log geleert.</string>
     <string name="app_log_word_wrap">Zeilenumbruch</string>
     <string name="app_log_zoom_out">Schrift verkleinern</string>
     <string name="app_log_zoom_in">Schrift vergrößern</string>
-    <string name="msg_csv_import_completed">CSV-Import abgeschlossen: %1$d Protokoll(e) aus %2$d Datei(en) importiert.</string>
-    <string name="msg_csv_import_completed_with_warnings">CSV-Import abgeschlossen (%1$d Protokoll(e), %2$d Datei(en)) mit Hinweisen/Fehlern — siehe CSV-Import-Log.</string>
+    <string name="msg_csv_import_completed">CSV-Import abgeschlossen: %1$d Einträge aus %2$d Datei(en) importiert.</string>
+    <string name="msg_csv_import_completed_with_warnings">CSV-Import abgeschlossen (%1$d Einträge, %2$d Datei(en)) mit Hinweisen/Fehlern — siehe CSV-Import-Log.</string>
     <string name="csv_import_dialog_title">CSV-Import</string>
     <string name="csv_import_progress_file">Datei %1$d von %2$d: %3$s</string>
     <string name="csv_import_stage_reading">CSV-Datei wird gelesen und geprüft…</string>
@@ -491,7 +487,7 @@ Durch Klicken auf [Akzeptieren &amp; Zustimmen] bestätigen Sie, dass Sie diese 
     <string name="csv_import_summary_answers">Importierte Antworten: %1$d</string>
     <string name="csv_import_summary_skipped">Übersprungene Zeilen: %1$d</string>
     <string name="csv_import_summary_warnings_errors">Hinweise: %1$d · Fehler: %2$d</string>
-    <string name="csv_import_open_log_button">CSV-Import-Protokoll anzeigen</string>
+    <string name="csv_import_open_log_button">CSV-Import-Log anzeigen</string>
     <string name="required_questions_progress_label">Fortschritt</string>
     <string name="required_questions_progress_count">%1$d / %2$d (%3$d%%)</string>
 </resources>

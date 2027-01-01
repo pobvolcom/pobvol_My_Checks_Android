@@ -8,7 +8,7 @@
 <img src="./images/pobvol_my_checks.png" width="100" alt="Logo"> Mit der Android-App **pobvol My
 Checks** können Sie ganz einfach und schnell eigene Listen mit
 Checkpunkten und Fragen erstellen und anschließend die Ergebnisse von Prüfungen und anderen
-Aktivitäten festhalten und in PDF-Dokumenten ausgeben. Alle erfassten Daten werden
+Aktivitäten festhalten und in PDF-Protokollen ausgeben. Alle erfassten Daten werden
 automatisch in SQL-Dateien gesichert. Datenstrukturen müssen nicht mit großem Aufwand in Datenbanken
 programmiert werden. Deutsch, Englisch, Spanisch und Französisch werden unterstützt. 
 Die App ist Freie Software und wird als Open Source über GitHub veröffentlicht und bereitgestellt.
@@ -19,8 +19,8 @@ Die App wurde mit Google Android Studio, Gemini und Antigravity entwickelt.
 ## ✨ Hauptfunktionen
 
 * 📋 **[Dashboard](#dashboard)**
-  * Startseite für den Zugriff auf Ihre Listen und Daten (Protokolle)
-  * Balkendiagramme zeigen die Anzahl Ihrer Protokolle pro Status und Monat
+  * Startseite für den Zugriff auf Ihre Listen, Einträge und PDF-Protokolle
+  * Balkendiagramme zeigen die Anzahl Ihrer Einträge pro Status und Monat
 
 * 📋 **[Meine Listen](#meine-listen)**
   * Erstellen Sie schnell und einfach eigene Listen (Kunden, Leitern, Maschinen, UVV-Prüfung, etc.)
@@ -48,12 +48,12 @@ Die App wurde mit Google Android Studio, Gemini und Antigravity entwickelt.
   * Nehmen Sie pro Frage/Feld ein Foto auf oder laden Sie ein Bild aus Ihrer Galerie hoch
   * Scannen Sie QR-Codes und NFC-Tags oder erfassen Sie GPS-Koordinaten
   * Wenn Daten für alle erforderlichen Fragen/Felder erfasst wurden, erstellt die App automatisch
-    ein PDF-Dokument und sichert die Daten in einer SQL-Datei
+    ein PDF-Protokoll und sichert die Daten in einer SQL-Datei
 
-* 🔍 **[Meine Einträge](#meine-einträge--pdf-protokolle)**
-  * Prüfen Sie die erfassten Daten in PDF-Dokumenten mit Bildern, angehängten PDF-Belegen und
+* 🔍 **[Meine Einträge / PDF-Protokolle](#meine-einträge--pdf-protokolle)**
+  * Prüfen Sie die erfassten Daten in PDF-Protokollen mit Bildern, angehängten PDF-Belegen und
     digitalen Prüfplaketten
-  * Signieren Sie abgeschlossene Protokolle digital und werten Sie erfasste Zahlenwerte in
+  * Signieren Sie abgeschlossene PDF-Protokolle digital und werten Sie erfasste Zahlenwerte in
     Diagrammen aus
   * Filtern Sie die Übersichten nach Bearbeitungsstatus (in Bearbeitung, Abgeschlossen, Signiert)
   * Durchsuchen Sie die Übersichten nach Prüfer, Ort, Datum und markierten Fragen/Antworten
@@ -67,7 +67,7 @@ Die App wurde mit Google Android Studio, Gemini und Antigravity entwickelt.
 * 📥 **[Datenimport aus CSV-Dateien](#import-aus-csv-dateien)**
   * Importieren Sie Stammdaten wie Kunden, Maschinen und Leitern in Ihre Listen, um diese in
     Prüflisten zu nutzen
-  * Importieren Sie Prüfdaten und erstellen Sie damit Prüfprotokolle, in denen Sie nur noch die
+  * Importieren Sie Prüfdaten und erstellen Sie damit Einträge, in denen Sie nur noch die
     Prüfergebnisse eintragen müssen
   * Speichern Sie dazu CSV-Dateien in einem festgelegten Format im Importordner
     `Download/pobvolMyChecks/import/`
@@ -94,7 +94,7 @@ Das Dashboard ist Ihr Startpunkt.
 <img src="./images/de/dashboard.png" alt="Dashboard">
 
 Navigieren Sie über die Dashboard-Karten zu Ihren [Listen](#meine-listen) und
-[Protokollen](#meine-einträge--pdf-protokolle):
+[Einträgen / PDF-Protokollen](#meine-einträge--pdf-protokolle):
 
 - **Meine Listen**: Zeigt die Anzahl Ihrer Listen und öffnet die [Listenübersicht](#meine-listen).
 
@@ -185,22 +185,22 @@ Kapitel [Checkpunkte / Fragen](#checkpunkte--fragen).
 
 **Liste löschen**: Klicken Sie in einer Listenkarte auf das Lösch-Symbol (🗑️), öffnet sich
 ein Fenster, in welchem Sie die Löschung bestätigen müssen. Das Löschen einer Liste löscht
-automatisch die zugehörigen Fragen. Bitte beachten Sie: Listen, zu denen bereits ein Protokoll
+automatisch die zugehörigen Fragen. Bitte beachten Sie: Listen, zu denen bereits ein Eintrag
 erfasst wurde, können nicht gelöscht werden.
 
 ---
 
-**Protokolle anzeigen und Prüfung hinzufügen**: Klicken Sie auf eine Liste, öffnet sich
-der Bildschirm "Meine Protokolle". Dieser listet die erfassten Protokolle für die gewählte
-Liste. Klicken Sie auf den **`+`** Button in der unteren rechten Ecke, um ein Protokoll
+**Einträge anzeigen und Prüfung hinzufügen**: Klicken Sie auf eine Liste, öffnet sich
+der Bildschirm "Meine Einträge". Dieser listet die erfassten Einträge für die gewählte
+Liste. Klicken Sie auf den **`+`** Button in der unteren rechten Ecke, um einen Eintrag
 hinzuzufügen. Weitere Informationen finden Sie im
 Kapitel [Prüfung durchführen](#prüfung-durchführen).
 
 ---
 
-**Chart(s) anzeigen**: Wurden zu einer Liste mindestens 3 Protokolle erfasst, wird das
+**Chart(s) anzeigen**: Wurden zu einer Liste mindestens 3 Einträge erfasst, wird das
 Chart-Symbol (📈) angezeigt. Mit diesem Icon öffnen Sie den Chart-Bildschirm. Dieser zeigt in einem
-ersten Chart, wie viele Prüfberichte pro Tag erfasst wurden. Über die Auswahlchips unterhalb der
+ersten Chart, wie viele Einträge pro Tag erfasst wurden. Über die Auswahlchips unterhalb der
 Zeitraum-Filter (**Datenreihen auswählen**) können Sie flexibel festlegen, welche numerischen und
 berechneten Fragen (Typ *Zahl* oder *Berechnung*) als Diagramme angezeigt werden sollen. Die
 Vorauswahl entspricht der jeweiligen Fragen-Einstellung **In Diagrammen anzeigen**. Über die
@@ -275,25 +275,25 @@ GPS-Koordinaten, Berechnung und Andere Liste.
   `Kilometerstand Zielort − Kilometerstand Startort` in `km`), Zeitdifferenzen zwischen zwei Datums-
   oder Datum-&-Uhrzeit-Feldern (z. B. `Ankunft − Abfahrt` als `1,25 Std (1 Std 15 Min)`,
   `1 Std 15 Min`, Dezimalstunden, Minuten oder Tage) sowie **Wert aus verknüpfter Liste**
-  (liest ein beliebiges Feld aus dem gewählten Protokoll einer Frage vom Typ *Andere Liste*
+  (liest ein beliebiges Feld aus dem gewählten Eintrag einer Frage vom Typ *Andere Liste*
   schreibgeschützt aus, z. B. `Kunde → KDNR` oder `Kunde → Stundensatz`). Berechnungen können auch
   auf andere Berechnungen zugreifen (z. B. Durchschnittsgeschwindigkeit `Strecke ÷ Fahrzeit` oder
   Weiterrechnen mit einem ausgelesenen Zahlenwert). Über **In Diagrammen anzeigen** legen Sie fest,
   ob das Ergebnis standardmäßig in den Statistik-Diagrammen erscheint.
 
 - **Andere Liste**: Verknüpft eine **Quell-Liste** (z. B. eine eigene Stammdaten-Liste
-  wie *Kunde*, *Maschinen*, *Standorte* oder *Prüfmittel*), sodass bereits erfasste Protokolle
+  wie *Kunde*, *Maschinen*, *Standorte* oder *Prüfmittel*), sodass bereits erfasste Einträge
   direkt als Textantwort ausgewählt werden können – ganz ohne erneutes Abtippen. Zur Auswahl steht
-  exakt der zusammengesetzte Übersichts-String jedes Protokolls aus der Quell-Liste (alle
-  Fragen mit aktivierter Option **In Protokollübersicht anzeigen**). Die Reihenfolge im Auswahlmenü
+  exakt der zusammengesetzte Übersichts-String jedes Eintrags aus der Quell-Liste (alle
+  Fragen mit aktivierter Option **In Übersicht anzeigen**). Die Reihenfolge im Auswahlmenü
   richtet sich automatisch nach der Sortierung der Quell-Liste (Standard: Datum absteigend oder
-  die über **In Protokollübersicht sortieren** festgelegte Frage). Enthält die aktuelle Liste
+  die über **Übersicht sortieren** festgelegte Frage). Enthält die aktuelle Liste
   weitere bearbeitbare Felder mit **demselben Fragentitel** wie in der Quell-Liste (z. B.
   `KDNR`, `Adresse` oder `Telefon`), werden diese beim Auswählen automatisch vorbelegt; für
   schreibgeschützte Stammdatenfelder steht alternativ die Berechnungsart **Wert aus verknüpfter
-  Liste** zur Verfügung. Da die gewählten Werte direkt im Protokoll gespeichert werden, bleiben
-  abgeschlossene Prüfprotokolle auch bei späteren Änderungen an den Stammdaten revisionssicher und
-  funktionieren nahtlos in Protokollübersicht, Suche, PDF-Bericht und SQL-Export.
+  Liste** zur Verfügung. Da die gewählten Werte direkt im Eintrag gespeichert werden, bleiben
+  abgeschlossene Einträge und PDF-Protokolle auch bei späteren Änderungen an den Stammdaten revisionssicher und
+  funktionieren nahtlos in Übersicht, Suche, PDF-Protokoll und SQL-Export.
 
 ---
 
@@ -304,12 +304,12 @@ Antworttyp sind weitere Angaben erforderlich oder möglich. Wenn Sie mögen, geb
 Beschreibung ein. Sie können auch die Sortiernummer eintragen, das macht die App aber für Sie
 automatisch. Neue Checkpunkte/Fragen werden automatisch als erforderlich markiert. Ändern Sie diese
 Einstellung, wenn die Frage nicht unbedingt beantwortet werden muss. Über die Option **In
-Protokollübersicht anzeigen** (*Nein*, *Ja (nur Wert)*, *Ja (Titel: Wert)*, *Ja – neue Zeile (nur
+Übersicht anzeigen** (*Nein*, *Ja (nur Wert)*, *Ja (Titel: Wert)*, *Ja – neue Zeile (nur
 Wert)* oder *Ja – neue Zeile (Titel: Wert)*) legen Sie fest, ob und ggf. ab einer neuen Zeile die
-Antwort direkt auf den Protokollkarten angezeigt wird. Über **In Protokollübersicht sortieren**
+Antwort direkt auf den Karten in der Übersicht angezeigt wird. Über **Übersicht sortieren**
 (*Nein (Standard: Datum ↓)*, *Aufsteigend (↑)* oder *Absteigend (↓)*) können Sie die Frage
 zusätzlich
-als Standard-Sortierkriterium für die Protokollübersicht dieser Liste festlegen (pro Liste
+als Standard-Sortierkriterium für die Übersicht dieser Liste festlegen (pro Liste
 ist maximal eine Frage als Standard-Sortierung aktiv; die gewählte Frage wird in der Fragenliste mit
 dem Hinweis **Sortierung ↑** bzw. **Sortierung ↓** markiert). Mit dem Button "Speichern" werden Ihre
 Eingaben gespeichert und in der Übersicht angezeigt.
@@ -325,7 +325,7 @@ anderer Einträge automatisch angepasst werden.
 
 **Checkpunkt/Frage bearbeiten**: Klicken Sie bei einem Eintrag auf das Ändern-Symbol (✏️), öffnet
 sich der Dialog "Checkpunkt/Frage bearbeiten". Hier können Sie den Titel, die Beschreibung, die
-Sortiernummer, den Antworttyp, die Anzeige sowie die Standard-Sortierung in der Protokollübersicht
+Sortiernummer, den Antworttyp, die Anzeige sowie die Standard-Sortierung in der Übersicht
 anpassen. Natürlich können Sie auch anpassen, ob der Eintrag erforderlich oder optional ist.
 
 <img src="./images/de/edit-checkpoint-question.png" width="400" alt="Checkpunkt/Frage bearbeiten">
@@ -343,7 +343,7 @@ ein Fenster, in welchem Sie die Löschung bestätigen müssen.
 
 Klicken Sie im Dashboard auf die Karte "Meine Listen" und öffnen Sie damit den entsprechenden
 Bildschirm. Mit einem Klick auf eine Listenkarte öffnen Sie dann den Bildschirm "Meine
-Protokolle". Hier starten Sie die Erfassung einer Prüfung mit einem Klick auf das "+"-Zeichen unten
+Einträge". Hier starten Sie die Erfassung einer Prüfung mit einem Klick auf das "+"-Zeichen unten
 rechts.
 Es öffnet sich das Formular "Eintrag hinzufügen".
 
@@ -365,8 +365,8 @@ Es öffnet sich das Formular "Eintrag hinzufügen".
     ändern.
   - **Notizen**: Wenn Sie mögen, können Sie zusätzliche Angaben zur Prüfung in den Notizen
     eintragen (bis zu 500 Zeichen, Zeichenzähler rechts unter dem Feld). Nutzen Sie diese
-    Möglichkeit, da die Notizen in der Protokollübersicht angezeigt werden. Das erleichtert Ihnen
-    das Auffinden einer Prüfung.
+    Möglichkeit, da die Notizen in der Übersicht angezeigt werden. Das erleichtert Ihnen
+    das Auffinden eines Eintrags.
 
 ---
 
@@ -415,15 +415,15 @@ Es öffnet sich das Formular "Eintrag hinzufügen".
 ---
 
 - **Berechnungen**: Felder vom Typ *Berechnung* werden beim Ausfüllen und beim späteren Bearbeiten
-  eines Protokolls automatisch live berechnet, sobald die zugrunde liegenden Werte eingetragen
+  eines Eintrags automatisch live berechnet, sobald die zugrunde liegenden Werte eingetragen
   wurden. Das berechnete Ergebnis wird beim Speichern übernommen und steht in der
-  Protokollübersicht, im PDF-Bericht sowie in den Statistik-Diagrammen zur Verfügung.
+  Übersicht, im PDF-Protokoll sowie in den Statistik-Diagrammen zur Verfügung.
 
 ---
 
 - **Andere Liste (Stammdaten übernehmen)**: Bei Fragen vom Typ *Andere Liste* tippen Sie
   auf das Listen-Symbol rechts im Eingabefeld (analog zu den Textbausteinen). Es öffnet sich
-  ein Auswahlmenü mit den vollständigen Übersichts-Strings aller Protokolle der verknüpften
+  ein Auswahlmenü mit den vollständigen Übersichts-Strings aller Einträge der verknüpften
   Quell-Liste (z. B. alle Einträge Ihrer Liste *Kunde*). Mit einem Tipp auf den
   gewünschten Eintrag wird der Text direkt übernommen (und ersetzt eine eventuell vorherige Auswahl)
   – gleichnamige bearbeitbare Felder derselben Liste (z. B. `KDNR`, `Telefon`) werden dabei
@@ -456,7 +456,7 @@ Es öffnet sich das Formular "Eintrag hinzufügen".
   Kamera-Symbol (*Bild aufnehmen*) oder das Galerie-Symbol (*Bild hochladen*), um ein Foto zu einer
   Antwort hinzuzufügen. Bilder werden in dem Ordner (`/Download/pobvolMyChecks/pictures`)
   gespeichert. Legen Sie über die Auswahlchips "S", "M", "L" fest, in welcher Größe ein Bild im
-  PDF-Dokument ausgegeben werden soll (Standard: S = 75px, M = 150px, L = 300px). Das können Sie pro
+  PDF-Protokoll ausgegeben werden soll (Standard: S = 75px, M = 150px, L = 300px). Das können Sie pro
   Bild / Antwort individuell festlegen.
 
 ---
@@ -466,9 +466,9 @@ Es öffnet sich das Formular "Eintrag hinzufügen".
   Rechnungen oder Nachweise; mehrere Belege lassen sich vorab in einem gemeinsamen PDF bündeln). Ein
   angehängtes PDF lässt sich direkt über die Antwortkarte im PDF-Viewer öffnen, durch ein anderes
   PDF ersetzen oder wieder entfernen. Die Datei wird im Ordner `/Download/pobvolMyChecks/documents`
-  gespeichert. Beim Erstellen des Protokoll-PDFs erscheint ein entsprechender Hinweis direkt unter
+  gespeichert. Beim Erstellen des PDF-Protokolls erscheint ein entsprechender Hinweis direkt unter
   der Antwort und alle Seiten des angehängten PDFs werden automatisch als Anhangsseiten am Ende des
-  Prüfberichts eingebunden.
+  PDF-Protokolls eingebunden.
 
 ---
 
@@ -489,7 +489,7 @@ Klicken Sie im Dashboard auf die Karten „Meine Einträge nach Status“ (oder 
 Status-Balken für eine vorgefilterte Ansicht) bzw. „Meine Einträge nach Monat“ (oder direkt auf
 einen Monatsbalken für den jeweiligen Monat), um den entsprechenden Bildschirm zu öffnen.
 
-<img src="./images/de/my-logs.png" alt="Meine Protokolle">
+<img src="./images/de/my-logs.png" alt="Meine Einträge">
 
 ---
 
@@ -500,7 +500,7 @@ erstellen Sie sofort ein DIN A4 PDF-Protokoll.
 
 **Einstellungen**: Klicken Sie auf das Zahnrad-Symbol (⚙), öffnet sich das
 [Einstellungsmenü](#ihre-einstellungen). Von hier erreichen Sie unter anderem den
-[PDF-Designer](#pdf-designer), um das Layout der PDF-Berichte (Kopfzeile, Fußzeile, Seitenumbrüche,
+[PDF-Designer](#pdf-designer), um das Layout der PDF-Protokolle (Kopfzeile, Fußzeile, Seitenumbrüche,
 Datums- und Statusanzeige) sowie die Bildgrößen für S, M und L (Standard: 75px, 150px, 300px) an
 Ihre Wünsche anzupassen.
 
@@ -533,40 +533,40 @@ Standard-Sortierung wieder her. Die Sortierung erfolgt automatisch typgerecht (Z
 numerisch, Datum/Uhrzeit chronologisch, Text alphabetisch ohne Unterscheidung von Groß- und
 Kleinschreibung); leere Antworten erscheinen immer am Ende und bei Gleichstand gilt weiterhin das
 Datum absteigend. Wird nach einer Frage sortiert, die sonst nicht in der Übersicht eingeblendet ist,
-wird ihr Antwortwert automatisch auf den Protokollkarten angezeigt.
+wird ihr Antwortwert automatisch auf den Karten angezeigt.
 
 ---
 
 **Eintrag bearbeiten**: Klicken Sie in einer Karte auf das Ändern-Symbol (✏️), öffnet sich das
 Fenster "Eintrag bearbeiten" und Sie können Ihre Eingaben anpassen. Auch bereits signierte
-Protokolle können bearbeitet werden: Beim erneuten Speichern ändert sich der Status wieder auf
+Einträge können bearbeitet werden: Beim erneuten Speichern ändert sich der Status wieder auf
 **Abgeschlossen** (bzw. **In Bearbeitung**, falls Pflichtfelder leer sind). Nach erneuter Prüfung
-kann das PDF anschließend wieder signiert werden.
+kann das PDF-Protokoll anschließend wieder signiert werden.
 
 ---
 
 **Eintrag löschen**: Klicken Sie in einer Karte auf das Lösch-Symbol (🗑️), öffnet sich ein
 Fenster, in welchem Sie die Löschung bestätigen müssen. Das Löschen eines Eintrags löscht alle
 zugehörigen Antworten. Bitte beachten Sie: Im Status **Signiert** sind Einträge vor direktem Löschen geschützt
-(das Lösch-Symbol ist nicht aktiv). Möchten Sie ein signiertes Protokoll dennoch löschen, öffnen Sie den Eintrag 
-zunächst über das Ändern-Symbol (✏️) und speichern sie diesen erneut – dadurch wechselt der Status auf
+(das Lösch-Symbol ist nicht aktiv). Möchten Sie einen signierten Eintrag dennoch löschen, öffnen Sie den Eintrag 
+zunächst über das Ändern-Symbol (✏️) und speichern Sie diesen erneut – dadurch wechselt der Status auf
 **Abgeschlossen** (bzw. **In Bearbeitung**) und der Eintrag kann anschließend gelöscht werden.
 
 ---
 
 **PDF anzeigen**: Klicken Sie in einer Karte auf das PDF-Symbol, öffnet sich ein PDF-Viewer und
-zeigt das erzeugte PDF (inkl. aller an Antworten angehängten PDF-Seiten am Dokumentende) an. Dieses
+zeigt das erzeugte PDF-Protokoll (inkl. aller an Antworten angehängten PDF-Seiten am Dokumentende) an. Dieses
 können
-Sie dann drucken oder teilen. Sollten Sie eine neue Version des PDFs benötigen, klicken Sie in einer
-Karte auf das Ändern-Symbol (✏️). In dem Fenster "Eintrag bearbeiten" speichern Sie das Protokoll
+Sie dann drucken oder teilen. Sollten Sie eine neue Version des PDF-Protokolls benötigen, klicken Sie in einer
+Karte auf das Ändern-Symbol (✏️). In dem Fenster "Eintrag bearbeiten" speichern Sie den Eintrag
 erneut. Wenn alle erforderlichen Fragen beantwortet wurden, wird damit eine neue PDF-Datei erstellt.
 Warten Sie, bis die App-Nachricht nicht mehr sichtbar ist, bevor Sie auf das PDF-Icon klicken.
 
-<img src="./images/de/pdf.png" alt="PDF-Bericht">
+<img src="./images/de/pdf.png" alt="PDF-Protokoll">
 
 ---
 
-**PDF signieren**: Bei abgeschlossenen Protokollen erscheint das Signieren-Symbol (✍️). Klicken Sie
+**PDF signieren**: Bei abgeschlossenen Einträgen erscheint das Signieren-Symbol (✍️). Klicken Sie
 darauf, um das PDF-Protokoll mit Ihrer im [PDF-Designer](#pdf-designer) hinterlegten Unterschrift
 zu versehen. Der Status ändert sich dadurch auf **Signiert** und die PDF-Datei wird automatisch neu
 erstellt.
@@ -610,7 +610,7 @@ Sonderzeichen müssen URL-codiert werden.)*
 
 ## Import aus CSV-Dateien
 
-Über den automatischen CSV-Import können Sie Protokolle (z. B. Kunden-, Anlagen- oder
+Über den automatischen CSV-Import können Sie Einträge (z. B. Kunden-, Anlagen- oder
 Gerätestammdaten) gesammelt aus CSV-Dateien in bestehende Listen importieren.
 
 * **Import-Ordner:** Legen Sie eine oder mehrere `.csv`-Dateien im Unterordner
@@ -637,19 +637,19 @@ data;Kunden;A002 Import;Strasse 2, D-12345 Ort;B. Name;0123-789;b@example.com;A0
   Titel der Ziel-Liste (z. B. `Kunden`), gefolgt von den jeweiligen Antwortwerten.
 * **Trennzeichen & Zeichensatz:** Trennzeichen (`;`, `,` oder Tabulator) sowie UTF-8 (mit/ohne BOM)
   und Windows-1252/ISO-8859-1 (z. B. Excel-Exporte mit Umlauten) werden automatisch erkannt.
-* **Bestehende Protokolle überschreiben (`**key**`):** Enthält die Kopfzeile die optionale
+* **Bestehende Einträge überschreiben (`**key**`):** Enthält die Kopfzeile die optionale
   Steuerspalte `**key**`, kann in jeder `data`-Zeile der Titel einer Frage angegeben werden, die als
-  eindeutiger Schlüssel dient (z. B. `KDNR`). Existiert in der Ziel-Liste bereits ein Protokoll
-  mit demselben Schlüsselwert (z. B. `A001`), wird dieses Protokoll überschrieben; andernfalls wird
-  ein neues Protokoll angelegt.
-* **Protokoll-Header optional übergeben:** Über die optionalen Steuerspalten `**inspector**`
+  eindeutiger Schlüssel dient (z. B. `KDNR`). Existiert in der Ziel-Liste bereits ein Eintrag
+  mit demselben Schlüsselwert (z. B. `A001`), wird dieser Eintrag überschrieben; andernfalls wird
+  ein neuer Eintrag angelegt.
+* **Eintrag-Header optional übergeben:** Über die optionalen Steuerspalten `**inspector**`
   (Prüfer), `**location**` (Prüfort), `**date**` (Datum, z. B. `27.12.2026` oder `2026-12-27`),
   `**notes**` (Notizen) und `**status**` (`IN_PROGRESS` / `in Bearbeitung`, `COMPLETED` /
   `Abgeschlossen` oder `SIGNED` / `Signiert`) lassen sich die Allgemeinen Daten pro Zeile gezielt
   setzen. Fehlen Spalten oder sind Zellen leer, greifen die Standardwerte der App (Einstellungen,
   heutiges Datum, automatischer Status anhand der Pflichtfragen).
 * **CSV-Import-Log:** Jeder Import-Vorgang (verarbeitete Dateien, neu angelegte/überschriebene
-  Protokolle, Warnungen bei nicht gefundenen Listen oder Spalten sowie Fehler) wird lokal im
+  Einträge, Warnungen bei nicht gefundenen Listen oder Spalten sowie Fehler) wird lokal im
   Importverzeichnis unter `Download/pobvolMyChecks/import/CSV-Import-Log.log` protokolliert. Sie
   können das Log direkt über den Button **CSV-Import-Log anzeigen** im Abschlussdialog oder
   jederzeit unter **Einstellungen → CSV-Import-Log** einsehen (inkl. **Zeilenumbruch** und
@@ -669,36 +669,36 @@ data;Kunden;A002 Import;Strasse 2, D-12345 Ort;B. Name;0123-789;b@example.com;A0
 **Persönliche Einstellungen:** Ihre persönlichen Einstellungen liegen in einem abgesicherten Bereich
 der App (`/data/data/com.pobvol.mychecks/shared_prefs`).
 
-**SQLite Datenbank:** Listen, Protokolle und Textbausteine werden in einer lokalen Android
+**SQLite Datenbank:** Listen, Einträge und Textbausteine werden in einer lokalen Android
 SQLite-Datenbank gespeichert. Auch diese liegt im abgesicherten Bereich der App
 (`/data/data/com.pobvol.mychecks/databases`).
 Das folgende Bild visualisiert genau die Beziehungen und Struktur der SQLite-Datenbank – von
-Listen über Checkpunkte / Fragen, Protokollen, Antworten, Fotos bis hin zu Textbausteinen und
+Listen über Checkpunkte / Fragen, Einträge, Antworten, Fotos bis hin zu Textbausteinen und
 Nachschlagetabellen.
 
 <img src="./images/sqlite-db-schema-pobvol-my-checks.jpg" alt="DB Schema">
 
-**PDF-Dateien:** erstellt die App automatisch, sobald eine Prüfung abgeschlossen und das Protokoll
+**PDF-Protokolle:** erstellt die App automatisch, sobald eine Prüfung abgeschlossen und der Eintrag
 gespeichert wird. Die PDF-Dateien finden Sie in Ihrem **Download**-Ordner, Unterordner
 `pobvolMyChecks/pdf`. PDFs, die Sie nicht mehr benötigen, können Sie aus diesem Ordner löschen.
-Bitte beachten Sie, dass PDFs neu erstellt werden, sobald Sie das Protokoll noch einmal speichern.
+Bitte beachten Sie, dass PDF-Protokolle neu erstellt werden, sobald Sie den Eintrag noch einmal speichern.
 
 **Bilder**, die Sie Ihren Antworten hinzufügen, finden Sie in Ihrem **Download**-Ordner, Unterordner
-`pobvolMyChecks/pictures`. Die App nutzt diese, wenn ein PDF neu erstellt werden soll. Bilder, die
+`pobvolMyChecks/pictures`. Die App nutzt diese, wenn ein PDF-Protokoll neu erstellt werden soll. Bilder, die
 Sie nicht mehr benötigen, können Sie aus diesem Ordner löschen. Bitte beachten Sie, dass gelöschte
-Bilder nicht in neu erstellten PDFs ausgegeben werden!
+Bilder nicht in neu erstellten PDF-Protokollen ausgegeben werden!
 
 **PDF-Dokumente (Anhänge)**, die Sie einzelnen Antworten hinzufügen, finden Sie in Ihrem
 **Download**-Ordner, Unterordner `pobvolMyChecks/documents`. Die App bindet deren Seiten beim
-Erstellen eines Protokoll-PDFs automatisch als Anhang ein. Bitte beachten Sie, dass gelöschte
-Dokumente bei einer Neuerstellung des Protokoll-PDFs nicht mehr angehängt werden können.
+Erstellen eines PDF-Protokolls automatisch als Anhang ein. Bitte beachten Sie, dass gelöschte
+Dokumente bei einer Neuerstellung des PDF-Protokolls nicht mehr angehängt werden können.
 
-**SQL-Dateien** erstellt die App automatisch, sobald eine Prüfung abgeschlossen und das Protokoll
+**SQL-Dateien** erstellt die App automatisch, sobald eine Prüfung abgeschlossen und der Eintrag
 gespeichert wird. Die SQL-Dateien finden Sie in Ihrem **Download**-Ordner, Unterordner
 `pobvolMyChecks/sql`. In diesem Ordner finden Sie für jede SQL-Datei eine Datei mit der
 entsprechenden Checksumme. Zusätzlich werden Kopien der genutzten Bilder und PDF-Dokumente in diesem
-Ordner abgelegt. Bitte beachten Sie, dass SQL-Dateien neu erstellt werden, sobald Sie ein
-abgeschlossenes Protokoll noch einmal speichern.
+Ordner abgelegt. Bitte beachten Sie, dass SQL-Dateien neu erstellt werden, sobald Sie einen
+abgeschlossenen Eintrag noch einmal speichern.
 
 Daten, die in Ihrem Download-Ordner liegen, können Sie mit einer anderen App (bspw. Autosync) auf
 einen PC oder in die Cloud übertragen. **Die App pobvol My Checks überträgt keine Daten.**
@@ -728,7 +728,7 @@ Wählen Sie den Anzeigemodus, der zu Ihnen passt – System / Hell / Dunkel oder
 
 Passen Sie das Erscheinungsbild an Ihre Bedürfnisse an: Farben sowie das Schriftbild
 (Titel-/Textfarbe, Schriftgröße und Fettdruck) lassen sich getrennt nach **Anzeigemodus** (*Hell*,
-*Dunkel*, *Benutzerdefiniert*) und **Kartenart** (*Liste*, *Protokolle*, *Andere*) konfigurieren.
+*Dunkel*, *Benutzerdefiniert*) und **Kartenart** (*Liste*, *Einträge*, *Andere*) konfigurieren.
 
 <img src="./images/de/settings-design-and-colors.png" width="400" alt="Anzeige und Farben">
 
@@ -800,16 +800,16 @@ Passen Sie die Listen-Kategorien (Titel, Symbol und Farbe) an Ihre Bedürfnisse 
 
 ### PDF-Designer
 
-Passen Sie das Layout und die Inhalte Ihrer PDF-Dokumente an.
+Passen Sie das Layout und die Inhalte Ihrer PDF-Protokolle an.
 
 <img src="./images/de/pdf-designer.png" width="400" alt="PDF-Designer">
 
 - **Kopfzeilen-Design**: Legen Sie den PDF-Kopfzeilentitel sowie Ihren **Standard-Prüfort** fest
   (dieser wird beim Ausfüllen neuer Listen automatisch vorbelegt). Über Schalter steuern Sie,
-  ob Listen-Titel, Beschreibung, Status und Protokoll-Notizen (optional fett gedruckt) im PDF
+  ob Listen-Titel, Beschreibung, Status und Notizen (optional fett gedruckt) im PDF-Protokoll
   erscheinen.
 - **Antworten-Design**: Bestimmen Sie über Schalter, ob unbeantwortete Fragen, Fragentitel,
-  Fragenbeschreibungen, Antwortwerte, Antwortnotizen und Antwortbilder im PDF-Bericht ausgegeben
+  Fragenbeschreibungen, Antwortwerte, Antwortnotizen und Antwortbilder im PDF-Protokoll ausgegeben
   werden.
 - **Bildgröße im PDF**: Passen Sie die Pixelgrößen für die Stufen **S**, **M** und **L** nach Ihren
   Wünschen an (Standard: S = 75px, M = 150px, L = 300px).
@@ -820,8 +820,8 @@ Passen Sie das Layout und die Inhalte Ihrer PDF-Dokumente an.
 
 ### Prüfer und Unterschrift
 
-Tragen Sie Ihren Namen in das Feld Prüfer ein. Ihr Name wird damit in die Protokolle übernommen und
-im PDF ausgegeben. Hinterlegen Sie Ihre Unterschrift, um abgeschlossene PDF-Berichte signieren zu
+Tragen Sie Ihren Namen in das Feld Prüfer ein. Ihr Name wird damit in die Einträge übernommen und
+im PDF-Protokoll ausgegeben. Hinterlegen Sie Ihre Unterschrift, um abgeschlossene PDF-Protokolle signieren zu
 können.
 
 <img src="./images/de/settings-inspector.png" width="400" alt="Prüfer und Unterschrift">
@@ -901,7 +901,7 @@ von Listen schnell einzufügen.
   Internet-Berechtigung)
 
 - **Optionale Hardware & Berechtigungen**:
-  - **Kamera**: Optional – nur erforderlich für Fotos in Protokollen und den QR-Code-Scanner
+  - **Kamera**: Optional – nur erforderlich für Fotos in Einträgen/PDF-Protokollen und den QR-Code-Scanner
   - **NFC**: Optional – nur erforderlich zum Auslesen von NFC-Tags
   - **GPS / Standort**: Optional – nur erforderlich zum Erfassen von GPS-Koordinaten
   - **Sprachausgabe (TTS)**: Optional – nutzt die im System installierte Text-to-Speech-Engine

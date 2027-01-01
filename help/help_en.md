@@ -6,9 +6,9 @@
 # ✅ pobvol My Checks - User Help
 
 <img src="./images/pobvol_my_checks.png" width="100" alt="Logo"> With the Android app **pobvol My
-Checks**, you can easily and quickly create custom checklists with
+Checks**, you can easily and quickly create custom lists with
 checkpoints and questions, and then record the results of inspections and other activities and
-output them as PDF reports. All captured data is automatically backed up in SQL files. Data
+output them as PDF logs. All captured data is automatically backed up in SQL files. Data
 structures do not need to be programmed in databases with great effort. German, English, Spanish,
 and French are supported.
 The app is Free Software and is published and provided as open source via GitHub.
@@ -19,10 +19,10 @@ The app was developed with Google Android Studio, Gemini, and Antigravity.
 ## ✨ Key Features
 
 * 📋 **[Dashboard](#dashboard)**
-  * Start screen for accessing your lists and data (logs)
-  * Bar charts show the number of your logs by status and by month
+  * Start screen for accessing your lists, entries, and PDF logs
+  * Bar charts show the number of your entries by status and by month
 
-* 📋 **[My Checklists](#my-checklists)**
+* 📋 **[My Lists](#my-lists)**
   * Quickly and easily create your own lists (customers, ladders, machines, UVV inspections, etc.)
   * Quick access to your lists by category (Master Data, UVV, Health, etc.)
   * Filter your lists by title and description
@@ -46,12 +46,12 @@ The app was developed with Google Android Studio, Gemini, and Antigravity.
   * Take a photo per question/field or upload an image from your gallery
   * Scan QR codes and NFC tags or capture GPS coordinates
   * Once data has been entered for all required questions/fields, the app automatically creates a
-    PDF document and backs up the data in an SQL file
+    PDF log and backs up the data in an SQL file
 
-* 🔍 **[My Logs](#my-logs)**
-  * Review captured data in PDF documents with images, attached PDF receipts, and digital inspection
+* 🔍 **[My Entries / PDF Logs](#my-entries--pdf-logs)**
+  * Review captured data in PDF logs with images, attached PDF receipts, and digital inspection
     badges
-  * Digitally sign completed logs and evaluate recorded numeric values in charts
+  * Digitally sign completed PDF logs and evaluate recorded numeric values in charts
   * Filter the overviews by processing status (In process, Completed, Signed)
   * Search the overviews by inspector, location, date, and highlighted questions/answers
   * Change the sorting of the overviews – whenever needed
@@ -63,8 +63,8 @@ The app was developed with Google Android Studio, Gemini, and Antigravity.
 
 * 📥 **[Data Import from CSV Files](#import-from-csv-files)**
   * Import master data such as customers, machines, and ladders into your lists so you can reuse
-    them in inspection checklists
-  * Import inspection data to pre-create inspection logs where you only need to fill in the
+    them in inspection lists
+  * Import inspection data to pre-create entries where you only need to fill in the
     inspection results
   * Save CSV files in a defined format in the import folder `Download/pobvolMyChecks/import/`
   * Start the app to trigger automatic import of the data from the CSV files
@@ -87,21 +87,21 @@ The dashboard is your starting point.
 
 <img src="./images/en/dashboard.png" alt="Dashboard">
 
-Use the dashboard cards to navigate to your [Checklists](#my-checklists) and [Logs](#my-logs):
+Use the dashboard cards to navigate to your [Lists](#my-lists) and [Entries / PDF Logs](#my-entries--pdf-logs):
 
-- **My Checklists**: Shows the number of checklists and opens the [My Checklists](#my-checklists)
+- **My Lists**: Shows the number of lists and opens the [My Lists](#my-lists)
   screen.
 
-- **My Logs by Status**: Displays the number of submissions per status (**All**, **Signed**,
+- **My Entries by Status**: Displays the number of entries per status (**All**, **Signed**,
   **Completed**, **In process**) as a bar chart with each count shown directly above its bar.
-  Tapping a bar opens [My Logs](#my-logs) pre-filtered by the selected status; tapping the card
-  header opens all logs.
+  Tapping a bar opens [My Entries](#my-entries--pdf-logs) pre-filtered by the selected status; tapping the card
+  header opens all entries.
 
-- **My Logs by Month**: Displays the number of submissions per month as a bar chart (with each
+- **My Entries by Month**: Displays the number of entries per month as a bar chart (with each
   count shown directly above its bar) for the last 6 months with values. If values exist for more
   than 6 months, you can scroll left and right by swiping or using the arrow buttons. Tapping a
-  month bar opens [My Logs](#my-logs) pre-filtered to the selected month; tapping the card header
-  opens all logs.
+  month bar opens [My Entries](#my-entries--pdf-logs) pre-filtered to the selected month; tapping the card header
+  opens all entries.
 
 Tap the menu icon at the top left to open a menu. Here you have access to
 - the license agreement,
@@ -114,76 +114,76 @@ Tap the menu icon at the top left to open a menu. Here you have access to
 
 ---
 
-## My Checklists
+## My Lists
 
-Tap the "My Checklists" card on the dashboard to open this screen.
+Tap the "My Lists" card on the dashboard to open this screen.
 
-<img src="./images/en/my-checklists.png" alt="My Checklists">
-
----
-
-**Add Checklist**: Create new checklists quickly. Simply tap the **`+`** button in the lower right
-corner to open the "Add Checklist" dialog.
-
-<img src="./images/en/add-checklist.png" width="400" alt="Add Checklist">
-
-Enter a title for your new checklist, assign a category, and optionally add a short description.
-
-Optionally, under *Copy questions from checklist*, you can directly adopt the checkpoints of an
-existing checklist as a template.
-
-Tap "Add" to save your entries, create your new checklist, and display it in the overview.
+<img src="./images/en/my-checklists.png" alt="My Lists">
 
 ---
 
-**Search Checklists**: Tap the search icon (🔍) in the top bar to find checklists by title,
+**Add List**: Create new lists quickly. Simply tap the **`+`** button in the lower right
+corner to open the "Add List" dialog.
+
+<img src="./images/en/add-checklist.png" width="400" alt="Add List">
+
+Enter a title for your new list, assign a category, and optionally add a short description.
+
+Optionally, under *Copy questions from list*, you can directly adopt the checkpoints of an
+existing list as a template.
+
+Tap "Add" to save your entries, create your new list, and display it in the overview.
+
+---
+
+**Search Lists**: Tap the search icon (🔍) in the top bar to find lists by title,
 description, or category.
 
 ---
 
-**Filter Checklists by Category**: Filter the list by tapping a category (Health, UVV, etc.).
+**Filter Lists by Category**: Filter the lists by tapping a category (Health, UVV, etc.).
 Tapping **All** clears the filter.
 
 ---
 
-**Edit Checklist**: Tap the edit icon (✏️) on a checklist card to open the "Edit Checklist" window.
+**Edit List**: Tap the edit icon (✏️) on a list card to open the "Edit List" window.
 Here you can adjust the title, category, and description.
 
-<img src="./images/en/edit-checklist.png" width="400" alt="Edit Checklist">
+<img src="./images/en/edit-checklist.png" width="400" alt="Edit List">
 
 ---
 
-**Copy Checklist**: Tap the copy icon (📄) on a checklist card to open the "Duplicate Checklist"
+**Copy List**: Tap the copy icon (📄) on a list card to open the "Duplicate List"
 window.
 
-<img src="./images/en/copy-checklist.png" width="400" alt="Duplicate Checklist">
+<img src="./images/en/copy-checklist.png" width="400" alt="Duplicate List">
 
 Adjust the title and select **[Duplicate]**.
-The new checklist is created as a copy of the selected checklist and displayed in the overview.
+The new list is created as a copy of the selected list and displayed in the overview.
 
 ---
 
-**Checkpoints / Questions**: Tap the question icon (💬) on a checklist card to open the
+**Checkpoints / Questions**: Tap the question icon (💬) on a list card to open the
 "Checkpoints/Questions" screen. Here you manage the checkpoints and questions for the selected
-checklist. Find more details below in the
+list. Find more details below in the
 chapter [Checkpoints / Questions](#checkpoints--questions).
 
 ---
 
-**Delete Checklist**: Tap the delete icon (🗑️) on a checklist card to open a confirmation window.
-Deleting a checklist automatically deletes its associated questions. Please note: Checklists for
-which a log has already been recorded cannot be deleted.
+**Delete List**: Tap the delete icon (🗑️) on a list card to open a confirmation window.
+Deleting a list automatically deletes its associated questions. Please note: Lists for
+which an entry has already been recorded cannot be deleted.
 
 ---
 
-**View Logs and Add Inspection**: Tap a checklist card to open the "My Logs" screen, which lists the
-recorded logs for the selected checklist. Tap the **`+`** button in the lower right corner to add a
-log. For more details, see the chapter [Perform Inspection](#perform-inspection).
+**View Entries and Add Inspection**: Tap a list card to open the "My Entries" screen, which lists the
+recorded entries for the selected list. Tap the **`+`** button in the lower right corner to add an
+entry. For more details, see the chapter [Perform Inspection](#perform-inspection).
 
 ---
 
-**Show Chart(s)**: Once at least 3 logs have been recorded for a checklist, the chart icon (📈) is
-displayed. Tap it to open the chart screen. The first chart shows how many inspection reports were
+**Show Chart(s)**: Once at least 3 entries have been recorded for a list, the chart icon (📈) is
+displayed. Tap it to open the chart screen. The first chart shows how many entries were
 recorded per day. Using the selection chips below the time filters (**Select chart series**), you
 can flexibly choose which numeric and calculated questions (*Number* or *Calculation* type) are
 displayed as charts. The initial selection reflects each question's **Show in charts** setting. You
@@ -198,7 +198,7 @@ directly export and share the selected charts as a PDF via the PDF icon.
 
 ## Checkpoints / Questions
 
-On this screen, you manage the checkpoints and questions of a checklist.
+On this screen, you manage the checkpoints and questions of a list.
 
 <img src="./images/en/checkpoints-questions.png" alt="Checkpoints / Questions">
 
@@ -206,16 +206,16 @@ On this screen, you manage the checkpoints and questions of a checklist.
 
 The following response types are supported: Section Header / Checkpoint, Text, Number, Date, Date &
 Time, Checkbox, Combobox (single-select), Multi-select, NFC, QR Code, GPS Coordinates, Calculation,
-and Other checklist.
+and Other list.
 
-- **Section Header / Checkpoint**: Serves as a heading to visually organize longer checklists into
+- **Section Header / Checkpoint**: Serves as a heading to visually organize longer lists into
   thematic sections (requires no input when filling out).
 
 - **Text**: Flexible text input. Short text entries are right-aligned in the PDF. Longer text
   entries and multi-line inputs are left-aligned.
 
 - **Number**: Input of numeric values. You can assign a minimum value, a maximum value, and an
-  optional **Default Value** (automatically pre-filled when starting a new checklist and editable
+  optional **Default Value** (automatically pre-filled when starting a new list and editable
   at any time). Minimum and maximum limits must not be undercut or exceeded during entry. Use **Show
   in charts** to control whether this numeric value is selected by default on the charts screen.
 
@@ -228,13 +228,13 @@ and Other checklist.
 - **Checkbox**: Yes/No toggle.
 
 - **Combobox (Selection list)**: Possible options must be entered separated by commas. One option is
-  then selected when filling out the checklist. You can also specify background colors (green,
+  then selected when filling out the list. You can also specify background colors (green,
   yellow, or red) by adding color tags in brackets, such as
   `without recognizable defects [green], repair required [red]` or `defects eliminated [yellow]`. In
   the PDF export, the selected option is printed with a color-highlighted background box.
 
 - **Multi-select**: Possible options must be entered separated by commas. One or more options are
-  then selected when filling out the checklist. You can also specify background colors (green,
+  then selected when filling out the list. You can also specify background colors (green,
   yellow, or red) by adding color tags in brackets, such as `Option 1 [green], Option 2 [red]` or
   `Option 3 [yellow]`. In the PDF export, the selected options are printed with a color-highlighted
   background box.
@@ -248,28 +248,28 @@ and Other checklist.
   at any time and opened in any installed map app via **Open in Map**.
 
 - **Calculation**: Automatically calculates read-only results from other fields in the same
-  checklist without having to type formula syntax. Supports numeric operations (`A − B`, `A + B`,
+  list without having to type formula syntax. Supports numeric operations (`A − B`, `A + B`,
   `A × B`, `A ÷ B` with optional unit and decimal places, e.g., `Destination Odometer − Start
   Odometer` in `km`), time differences between two Date or Date & Time fields (e.g., `Arrival −
   Departure` as `1.25 h (1 h 15 min)`, `1 h 15 min`, decimal hours, minutes, or days), and **Lookup
-  from linked checklist** (automatically pulls any field from the protocol chosen in an *Other
-  checklist* field as a read-only value, e.g., `Customer → Customer No.` or `Customer → Hourly
+  from linked list** (automatically pulls any field from the entry chosen in an *Other
+  list* field as a read-only value, e.g., `Customer → Customer No.` or `Customer → Hourly
   Rate`). Calculations can also reference other calculations (e.g., average speed `Distance ÷ Drive
   Time` or using a looked-up numeric rate in another formula). Use **Show in charts** to control
   whether the calculated value is selected by default on the charts screen.
 
-- **Other checklist**: Links a **source checklist** (for example, a dedicated *Customers*,
-  *Machines*, *Locations*, or *Test Equipment* master-data checklist) so you can pick any of its
-  recorded logs as a text answer without retyping. The selectable entries use the exact same
-  concatenated summary string shown in the source checklist's log overview (all fields configured
-  with **Display in submission overview**). The list automatically follows the source checklist's
-  configured sort order (default: date descending, or the question configured via **Sort submission
-  overview by this question**). If the current checklist contains other editable fields with the
-  **same question title** as in the source checklist (e.g., `Customer No.`, `Address`, or `Phone`),
+- **Other list**: Links a **source list** (for example, a dedicated *Customers*,
+  *Machines*, *Locations*, or *Test Equipment* master-data list) so you can pick any of its
+  recorded entries as a text answer without retyping. The selectable entries use the exact same
+  concatenated summary string shown in the source list's entry overview (all fields configured
+  with **Display in entry overview**). The list automatically follows the source list's
+  configured sort order (default: date descending, or the question configured via **Sort overview
+  by this question**). If the current list contains other editable fields with the
+  **same question title** as in the source list (e.g., `Customer No.`, `Address`, or `Phone`),
   they are prefilled automatically upon selection; for read-only master-data fields, use a
-  **Calculation** question with **Lookup from linked checklist** instead. Because the selected
-  values are stored directly in the log, completed inspections remain audit-safe even if master data
-  is later changed or deleted, and work seamlessly in log overviews, search, PDF reports, and SQL
+  **Calculation** question with **Lookup from linked list** instead. Because the selected
+  values are stored directly in the entry, completed entries and PDF logs remain audit-safe even if master data
+  is later changed or deleted, and work seamlessly in entry overviews, search, PDF logs, and SQL
   exports.
 
 ---
@@ -279,12 +279,12 @@ Checkpoint/Question" dialog opens. Enter a name for your new checkpoint/question
 and select an answer type. Depending on the answer type, additional details are required or
 optional. You may also enter a short description and a sort number, although the app assigns the
 sort number automatically. New checkpoints/questions are automatically marked as required; change
-this setting if answering is optional. Use **Display in submission overview** (*No*, *Yes (Value
+this setting if answering is optional. Use **Display in entry overview** (*No*, *Yes (Value
 only)*, *Yes (Title: Value)*, *Yes – new line (Value only)*, or *Yes – new line (Title: Value)*) to
-choose whether the answer is shown directly on the log cards and whether it should start on a new
-line. Use **Sort submission overview by this question** (*No (Default: Date ↓)*, *Ascending (↑)*, or
-*Descending (↓)*) to configure the question as the default sort criterion for this checklist's log
-overview (at most one question per checklist can be the default sort criterion; the configured
+choose whether the answer is shown directly on the entry cards and whether it should start on a new
+line. Use **Sort overview by this question** (*No (Default: Date ↓)*, *Ascending (↑)*, or
+*Descending (↓)*) to configure the question as the default sort criterion for this list's entry
+overview (at most one question per list can be the default sort criterion; the configured
 question displays a **Sort ↑** or **Sort ↓** badge in the question list). Tap "Save" to store your
 entries and display them in the overview.
 
@@ -298,7 +298,7 @@ change automatically updates the sort numbers of the other entries.
 
 **Edit Checkpoint/Question**: Tap the edit icon (✏️) on an entry to open the "Edit Question" dialog.
 Here you can adjust the title, description, sort number, answer type, display and default sorting in
-the submission overview, and whether the entry is required or optional.
+the entry overview, and whether the entry is required or optional.
 
 <img src="./images/en/edit-checkpoint-question.png" width="400" alt="Edit Question">
 
@@ -312,15 +312,15 @@ the submission overview, and whether the entry is required or optional.
 
 ## Perform Inspection
 
-Tap the "My Checklists" card on the dashboard to open the checklists screen, then tap a checklist
-card to open "My Logs". Start recording an inspection by tapping the "+" button in the bottom right
+Tap the "My Lists" card on the dashboard to open the lists screen, then tap a list
+card to open "My Entries". Start recording an inspection by tapping the "+" button in the bottom right
 corner. The "Add Entry" form opens.
 
 <img src="./images/en/fill-out-checklist.png" alt="Add Entry">
 
 ---
 
-- **Header Progress Bar**: Directly below the checklist title and status, a live progress bar shows
+- **Header Progress Bar**: Directly below the list title and status, a live progress bar shows
   how many required questions have already been answered (e.g. `3 / 5 (60%)`). Once all required
   questions are filled in, the indicator switches to green.
 
@@ -331,14 +331,14 @@ corner. The "Add Entry" form opens.
   - **Inspection Date**: Pre-filled with the current date; you can change it.
   - **Inspection Location**: Automatically pre-filled from your PDF Designer settings; you can
     change it.
-  - **Notes**: Optionally add extra information about the inspection (up to 500 characters, with the
-    character counter right-aligned below the field). Notes are shown in the log overview, making it
-    easier to find specific inspections later.
+  - **Notes**: Optionally add extra information about the entry (up to 500 characters, with the
+    character counter right-aligned below the field). Notes are shown in the entry overview, making it
+    easier to find specific entries later.
 
 ---
 
-- **Checkpoints/Questions**: Answer all required checklist questions. Numeric fields with a
-  configured **Default Value** are pre-filled automatically when starting a new inspection and can
+- **Checkpoints/Questions**: Answer all required list questions. Numeric fields with a
+  configured **Default Value** are pre-filled automatically when starting a new entry and can
   be adjusted at any time. You can save your progress at any time and continue later using the Save
   button in the header or at the bottom of the list. If not all required questions are answered yet,
   the status is set to "In process". Once all required checkpoints/questions are answered, saving
@@ -349,7 +349,7 @@ corner. The "Add Entry" form opens.
 - **Answer Notes & Text Blocks**: Directly below each input field on the left is a compact action
   icon bar for extra functions (for text fields, the `x / 500` character counter is shown on the
   right). Tap the notes icon to toggle the optional **Answer Notes** field (up to 500 characters),
-  which can be printed in the PDF if enabled. For both text answers and answer notes, tap the
+  which can be printed in the PDF log if enabled. For both text answers and answer notes, tap the
   text-block icon on the right side of the input field to insert saved standard texts from your
   [Text Blocks](#text-blocks) directly.
 
@@ -377,18 +377,18 @@ corner. The "Add Entry" form opens.
 ---
 
 - **Calculations**: *Calculation* fields are evaluated automatically in real time both while filling
-  out a checklist and when editing a saved log later, as soon as the referenced input values are
-  entered. The calculated result is saved with the log and is available in the log overview, PDF
-  reports, and statistical charts.
+  out a list and when editing a saved entry later, as soon as the referenced input values are
+  entered. The calculated result is saved with the entry and is available in the entry overview, PDF
+  logs, and statistical charts.
 
 ---
 
-- **Other checklist (Reusable Master Data)**: For *Other checklist* questions, tap the checklist
+- **Other list (Reusable Master Data)**: For *Other list* questions, tap the list
   icon on the right side of the input field (similar to Text Blocks) to open a dropdown menu listing
-  the overview summary strings of all logs recorded in the linked source checklist (e.g., all
-  entries from your *Customers* checklist). Tapping an entry replaces the field text with that
+  the overview summary strings of all entries recorded in the linked source list (e.g., all
+  entries from your *Customers* list). Tapping an entry replaces the field text with that
   summary string, automatically prefills editable sibling fields with matching titles (e.g.,
-  `Customer No.`, `Phone`), and updates any **Calculation (Lookup from linked checklist)** fields in
+  `Customer No.`, `Phone`), and updates any **Calculation (Lookup from linked list)** fields in
   real time as read-only values — saving repetitive typing during recurring inspections while still
   letting you adjust editable fields manually if needed.
 
@@ -414,7 +414,7 @@ corner. The "Add Entry" form opens.
 - **Add Picture**: Tap the camera icon (*Take Picture*) or gallery icon (*Upload Picture*) in the
   action bar below the answer field to attach a photo to an answer. Pictures are saved in
   `/Download/pobvolMyChecks/pictures`. Use the "S", "M", and "L" chips to choose the image size in
-  the PDF document (default: S = 75px, M = 150px, L = 300px) individually for each image/answer.
+  the PDF log (default: S = 75px, M = 150px, L = 300px) individually for each image/answer.
 
 ---
 
@@ -422,13 +422,13 @@ corner. The "Add Entry" form opens.
   optional **PDF document** to any answer (for example, receipts, invoices, or supporting records;
   multiple documents can be combined into a single PDF beforehand). An attached PDF can be opened
   directly in a PDF viewer, replaced with another PDF, or removed right from the answer card. The
-  file is saved in `/Download/pobvolMyChecks/documents`. When the protocol PDF is generated, an
+  file is saved in `/Download/pobvolMyChecks/documents`. When the PDF log is generated, an
   attachment note is shown below the answer and all pages of attached PDFs are automatically
-  appended as attachment pages at the end of the PDF report.
+  appended as attachment pages at the end of the PDF log.
 
 ---
 
-- **PDF and SQL Files**: PDF and SQL files are automatically generated for completed checklists as
+- **PDF and SQL Files**: PDF logs and SQL files are automatically generated for completed lists as
   soon as all required data is saved. The status is automatically set to "Completed". The PDF file
   is saved in `Download/pobvolMyChecks/pdf` and the SQL file in `Download/pobvolMyChecks/sql`. For
   each SQL file, a corresponding checksum file is also saved in the `sql` folder, and any attached
@@ -438,82 +438,82 @@ corner. The "Add Entry" form opens.
 
 ---
 
-## My Logs
+## My Entries / PDF Logs
 
-Tap the "My Logs by Status" card (or tap a specific status bar for a pre-filtered view) or the
-"My Logs by Month" card (or tap a specific month bar to filter by that month) on the dashboard to
+Tap the "My Entries by Status" card (or tap a specific status bar for a pre-filtered view) or the
+"My Entries by Month" card (or tap a specific month bar to filter by that month) on the dashboard to
 open this screen.
 
-<img src="./images/en/my-logs.png" alt="My Logs">
+<img src="./images/en/my-logs.png" alt="My Entries">
 
 ---
 
-View recorded logs, filter the list, edit your answers, and immediately generate your A4 PDF report.
+View recorded entries, filter the overview, edit your answers, and immediately generate your A4 PDF log.
 
 ---
 
 **Settings**: Tap the gear icon (⚙) to open the [Settings Menu](#your-settings). From there you can
-open the [PDF Designer](#pdf-designer) to customize the layout of your PDF reports (header, footer,
+open the [PDF Designer](#pdf-designer) to customize the layout of your PDF logs (header, footer,
 page breaks, date, and status display) as well as the S, M, and L image sizes (default: 75px, 150px,
 300px).
 
 ---
 
-**Add Log**: Simply tap the **`+`** button in the lower right corner. For more information, see the
+**Add Entry**: Simply tap the **`+`** button in the lower right corner. For more information, see the
 chapter [Perform Inspection](#perform-inspection).
 
 ---
 
-**Search Logs**: Tap the search icon (🔍) in the top bar to find logs by date, checklist title,
-inspector, notes, as well as any answers enabled for display in the submission overview (including
+**Search Entries**: Tap the search icon (🔍) in the top bar to find entries by date, list title,
+inspector, notes, as well as any answers enabled for display in the entry overview (including
 the question title when set to *Yes (Title: Value)*).
 
 ---
 
-**Filter Logs by Status**: Filter the list by tapping a status (Signed, Completed, In process).
+**Filter Entries by Status**: Filter the overview by tapping a status (Signed, Completed, In process).
 Tapping **All** clears the filter.
 
 ---
 
-**Sort Logs**: By default, logs are sorted by date descending — or by the question configured as the
-default sort criterion for that checklist under [Checkpoints / Questions](#checkpoints--questions).
+**Sort Entries**: By default, entries are sorted by date descending — or by the question configured as the
+default sort criterion for that list under [Checkpoints / Questions](#checkpoints--questions).
 Tap the **Sort** chip right below the status filters at any time to switch between **Date** and any
 question/answer and pick the sort direction. Tap the **Ascending / Descending** chip to flip the
 direction with a single tap, or tap **Default** to restore the default sort order. Sorting is
 automatically type-aware (numbers and formulas numerically, dates/times chronologically, text
 alphabetically case-insensitively); empty answers are always placed at the bottom, with date
 descending used as the tie-breaker. When sorting by a question that is not otherwise shown in the
-overview, its answer value is automatically displayed on the log cards so the sort order is easy to
+overview, its answer value is automatically displayed on the entry cards so the sort order is easy to
 verify.
 
 ---
 
 **Edit Entry**: Tap the edit icon (✏️) on a card to open the "Edit Entry" window and adjust your
-entries. Logs that have already been signed can also be edited: saving them again resets the status
+entries. Entries that have already been signed can also be edited: saving them again resets the status
 to **Completed** (or **In process** if required fields are empty). After reviewing the changes, the
-PDF can be signed again.
+PDF log can be signed again.
 
 ---
 
-**Delete Log**: Tap the delete icon (🗑️) on a card to open a confirmation window. Deleting a log
-removes all associated answers. Please note: While in **Signed** status, logs are protected from
-direct deletion. If you still want to delete a signed log, open it via the edit icon (✏️) and save
-it again—this changes the status back to **Completed** (or **In process**), allowing the log to be
+**Delete Entry**: Tap the delete icon (🗑️) on a card to open a confirmation window. Deleting an entry
+removes all associated answers. Please note: While in **Signed** status, entries are protected from
+direct deletion. If you still want to delete a signed entry, open it via the edit icon (✏️) and save
+it again—this changes the status back to **Completed** (or **In process**), allowing the entry to be
 deleted afterwards.
 
 ---
 
-**View PDF**: Tap the PDF icon on a card to open a PDF viewer displaying the generated PDF
+**View PDF**: Tap the PDF icon on a card to open a PDF viewer displaying the generated PDF log
 (including any attached answer PDF pages appended at the end), which you can print or share. If you
-need a new version of the PDF, tap the edit icon (✏️) on a card and save the log again. When all
+need a new version of the PDF log, tap the edit icon (✏️) on a card and save the entry again. When all
 required questions are answered, a new PDF file is created. Wait until the app message disappears
 before tapping the PDF icon.
 
-<img src="./images/en/pdf.png" alt="PDF Report">
+<img src="./images/en/pdf.png" alt="PDF Log">
 
 ---
 
-**Sign PDF**: For completed logs, the sign icon (✍️) is shown. Tap it to sign the PDF report with
+**Sign PDF**: For completed entries, the sign icon (✍️) is shown. Tap it to sign the PDF log with
 the signature saved in the [PDF Designer](#pdf-designer). The status changes to **Signed** and the
 PDF file is automatically regenerated.
 
@@ -523,7 +523,7 @@ PDF file is automatically regenerated.
 
 ## Deep Links
 
-With Deep Links, you can launch a specific checklist directly from outside the app (e.g., from an
+With Deep Links, you can launch a specific list directly from outside the app (e.g., from an
 HTML task list in a browser or via a QR code) and automatically pre-fill fields.
 
 **Format:**
@@ -535,7 +535,7 @@ pobvolmychecks://fill?checklist=UVV&inspector=Max&location=Hall%201&notes=Ladder
 *(The scheme `mychecks://fill?...` is also supported. Values containing spaces or special characters
 must be URL-encoded.)*
 
-- **Select checklist**: `checklist` (or `checklistId`, `id`, `title`) – searches by ID or part of
+- **Select list**: `checklist` (or `checklistId`, `id`, `title`) – searches by ID or part of
   the title.
 
 - **Pre-fill header data**: `inspector`, `location`, `date`, `notes`, `deviceId` (`device`, `snr`,
@@ -555,8 +555,8 @@ must be URL-encoded.)*
 
 ## Import from CSV Files
 
-With automatic CSV import, you can bulk-import logs (such as customer, asset, or equipment master
-data) from CSV files directly into existing checklists.
+With automatic CSV import, you can bulk-import entries (such as customer, asset, or equipment master
+data) from CSV files directly into existing lists.
 
 * **Import folder:** Place one or more `.csv` files in the subfolder
   `Download/pobvolMyChecks/import/`.
@@ -575,23 +575,23 @@ data;Customers;A002 Import;Main St 2, 12345 City;B. Name;0123-789;b@example.com;
 ```
 
 * **Header row (`header`):** Column 1 contains the marker `header`, column 2 contains `checklist`.
-  All subsequent column headers match the titles of the checklist's questions/checkpoints
+  All subsequent column headers match the titles of the list's questions/checkpoints
   (case-insensitive).
 * **Data rows (`data`):** Column 1 contains the marker `data`, column 2 contains the target
-  checklist title (e.g. `Customers`), followed by the corresponding answer values.
+  list title (e.g. `Customers`), followed by the corresponding answer values.
 * **Delimiters & encoding:** Delimiters (`;`, `,`, or Tab) as well as UTF-8 (with or without BOM)
   and Windows-1252/ISO-8859-1 (e.g., Excel exports) are detected automatically.
-* **Overwriting existing logs (`**key**`):** If the header includes the optional control column
+* **Overwriting existing entries (`**key**`):** If the header includes the optional control column
   `**key**`, each `data` row may specify the title of a question to act as a unique key (e.g.
-  `CustomerID`). If a log for that checklist already exists with the same key value (e.g. `A001`),
-  that log is overwritten in place; otherwise a new log is created.
-* **Optional log header columns:** You can also pass General Data per row using the optional control
+  `CustomerID`). If an entry for that list already exists with the same key value (e.g. `A001`),
+  that entry is overwritten in place; otherwise a new entry is created.
+* **Optional entry header columns:** You can also pass General Data per row using the optional control
   columns `**inspector**`, `**location**`, `**date**` (e.g. `2026-12-27` or `12/27/2026`),
   `**notes**`, and `**status**` (`IN_PROGRESS`, `COMPLETED`, or `SIGNED`). If omitted or left blank,
   the app falls back to its defaults (saved settings, today's date, and automatic status based on
   required questions).
-* **CSV Import Log:** Every import run (processed files, created/updated logs, warnings for
-  unmatched checklists or columns, and errors) is recorded locally in the import directory at
+* **CSV Import Log:** Every import run (processed files, created/updated entries, warnings for
+  unmatched lists or columns, and errors) is recorded locally in the import directory at
   `Download/pobvolMyChecks/import/CSV-Import-Log.log`. You can open the log directly via **Open CSV
   Import Log** in the completion dialog or anytime under **Settings → CSV Import Log** (with **Line
   wrap** and **Zoom Out / Zoom In** text size controls), and clear it whenever needed.
@@ -610,31 +610,31 @@ data;Customers;A002 Import;Main St 2, 12345 City;B. Name;0123-789;b@example.com;
 **Personal Settings:** Your personal settings are stored in a protected area of the app
 (`/data/data/com.pobvol.mychecks/shared_prefs`).
 
-**SQLite Database:** Checklists, logs, and text blocks are stored in a local Android SQLite
+**SQLite Database:** Lists, entries, and text blocks are stored in a local Android SQLite
 database. This is also located in the protected area of the app
 (`/data/data/com.pobvol.mychecks/databases`).
 The following diagram visualizes the exact relationships and structure of the SQLite database – from
-checklists and checkpoints/questions to logs, answers, photos, text blocks, and lookup tables.
+lists and checkpoints/questions to entries, answers, photos, text blocks, and lookup tables.
 
 <img src="./images/sqlite-db-schema-pobvol-my-checks.jpg" alt="DB Schema">
 
-**PDF files:** are created automatically by the app as soon as an inspection is completed and the
-log is saved. You can find them in your **Download** folder, subfolder `pobvolMyChecks/pdf`. You
-can delete PDFs you no longer need; they are recreated whenever you save the log again.
+**PDF logs:** are created automatically by the app as soon as an inspection is completed and the
+entry is saved. You can find them in your **Download** folder, subfolder `pobvolMyChecks/pdf`. You
+can delete PDFs you no longer need; they are recreated whenever you save the entry again.
 
 **Pictures** attached to your answers are stored in your **Download** folder, subfolder
-`pobvolMyChecks/pictures`. The app uses them when regenerating a PDF. You can delete pictures you no
-longer need, but deleted pictures will no longer appear in newly generated PDFs.
+`pobvolMyChecks/pictures`. The app uses them when regenerating a PDF log. You can delete pictures you no
+longer need, but deleted pictures will no longer appear in newly generated PDF logs.
 
 **PDF documents (attachments)** uploaded for individual answers are stored in your **Download**
 folder, subfolder `pobvolMyChecks/documents`. The app automatically appends their pages when
-generating a protocol PDF. Please note that deleted documents can no longer be appended when a
-protocol PDF is regenerated.
+generating a PDF log. Please note that deleted documents can no longer be appended when a
+PDF log is regenerated.
 
 **SQL files** are created automatically by the app as soon as an inspection is completed and saved.
 They are stored in your **Download** folder, subfolder `pobvolMyChecks/sql`, together with a
 checksum file for each SQL file and copies of the used pictures and PDF documents. SQL files are
-recreated whenever you save a completed log again.
+recreated whenever you save a completed entry again.
 
 Data stored in your Download folder can be synced to a PC or the cloud using another app (such as
 Autosync). **The app pobvol My Checks does not transmit any data.**
@@ -664,7 +664,7 @@ Choose the display mode that suits you – System / Light / Dark or Custom Theme
 
 Customize the appearance to suit your needs: colors as well as typography (title/text colors, font
 sizes, and bold styles) can be configured independently per **Display Mode** (*Light Mode*, *Dark
-Mode*, *Custom Theme*) and **Card Type** (*Checklist*, *Logs*, *Other*).
+Mode*, *Custom Theme*) and **Card Type** (*List*, *Entries*, *Other*).
 
 <img src="./images/en/settings-design-and-colors.png" width="400" alt="Display & Colors">
 
@@ -692,7 +692,7 @@ Manage the local SQLite database (export, import, demo data, reset, and app cach
   Warning! This overwrites your data. If you still need your current data, create a database copy
   first.
 - **Load Demo Data**: To try out the app, you can load a built-in demo database with sample
-  checklists and logs. Warning! This overwrites your data. If you still need your current data,
+  lists and entries. Warning! This overwrites your data. If you still need your current data,
   create a database copy first.
 - **Reset Database**: Reset the database to its default factory state. Warning! This overwrites your
   data. If you still need your current data, create a database copy first.
@@ -726,7 +726,7 @@ Choose your preferred export folder.
 
 ### Manage Categories
 
-Adapt checklist categories (title, icon, and color) to your needs.
+Adapt list categories (title, icon, and color) to your needs.
 
 <img src="./images/en/settings-categories.png" width="400" alt="Manage Categories">
 
@@ -734,17 +734,17 @@ Adapt checklist categories (title, icon, and color) to your needs.
 
 ### PDF Designer
 
-Customize the layout and contents of your PDF documents.
+Customize the layout and contents of your PDF logs.
 
 <img src="./images/en/pdf-designer.png" width="400" alt="PDF Designer">
 
 - **Header Design**: Set the PDF header title and your **Default Inspection Location** (this is
-  automatically pre-filled when filling out new checklists). Use the switches to control whether the
-  checklist title, description, status, and submission notes (optionally printed in bold) appear in
-  the PDF.
+  automatically pre-filled when filling out new lists). Use the switches to control whether the
+  list title, description, status, and entry notes (optionally printed in bold) appear in
+  the PDF log.
 - **Answer Design**: Use the switches to decide whether unanswered questions, question titles,
   question descriptions, answer values, answer notes, and answer pictures are included in the PDF
-  report.
+  log.
 - **Picture Size in PDF**: Adjust the pixel widths for sizes **S**, **M**, and **L** to your
   preferences (default: S = 75px, M = 150px, L = 300px).
 - **Footer Design**: Enter custom footer text / disclaimer and choose whether timestamp, page
@@ -754,8 +754,8 @@ Customize the layout and contents of your PDF documents.
 
 ### Inspector & Signature
 
-Enter your name in the Inspector field. Your name will then be pre-filled in your logs and output in
-the PDF. Capture your signature so you can sign completed PDF reports.
+Enter your name in the Inspector field. Your name will then be pre-filled in your entries and output in
+the PDF log. Capture your signature so you can sign completed PDF logs.
 
 <img src="./images/en/settings-inspector.png" width="400" alt="Inspector & Signature">
 
@@ -779,7 +779,7 @@ Choose your preferred app language (English, German, Spanish, French).
 
 ### Text Blocks
 
-Store reusable standard texts so you can quickly insert them when filling out checklists.
+Store reusable standard texts so you can quickly insert them when filling out lists.
 
 <img src="./images/en/text-blocks.png" width="400" alt="Text Blocks">
 
@@ -823,13 +823,13 @@ Store reusable standard texts so you can quickly insert them when filling out ch
   API level 37)
 
 - **Storage**: Approx. 20–30 MB for the app, plus additional free storage for local databases,
-  photos, PDF reports, and backups (depending on usage)
+  photos, PDF logs, and backups (depending on usage)
 
 - **Internet Connection**: Not required (100% offline-capable; the app does not request any
   internet permission)
 
 - **Optional Hardware & Permissions**:
-  - **Camera**: Optional – only required for taking photos in reports and scanning QR codes
+  - **Camera**: Optional – only required for taking photos in entries/PDF logs and scanning QR codes
   - **NFC**: Optional – only required for reading NFC tags
   - **GPS / Location**: Optional – only required for recording GPS coordinates
   - **Text-to-Speech (TTS)**: Optional – uses the system's installed Text-to-Speech engine

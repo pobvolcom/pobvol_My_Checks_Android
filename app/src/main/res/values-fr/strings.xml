@@ -1,13 +1,13 @@
 <!--
-  ~  My software is <a href="https://en.wikipedia.org/wiki/Free_software" target="_blank" rel="nofollow">Free Software</a>☯ and delivered as open source via <a href="https://github.com/pobvolcom/" target="_blank" rel="nofollow">GitHub</a>☯. You can download, install, operate, modify, and redistribute my software under the terms of the <a href="https://www.gnu.org/licenses/gpl-3.0" target="_blank" rel="nofollow">GNU General Public License v3</a>☯. Copyright © 2026 Volker Pobloth, pobvol Software Services, poppi66292@gmail.com. Developed with Google Android Studio and Gemini 3.5 Flash Lite and Gemini 3.6 Flash
+  ~  Copyright © Volker Pobloth, pobvol Software Services. Developed with Google Android Studio and Gemini
   -->
 
 <resources>
     <string name="app_name">My Checks</string>
-    <string name="checklists">Listes de contrôle</string>
-    <string name="submissions">Soumissions</string>
-    <string name="preferred_language">Langue préférée</string>
-    <string name="user_name">"Nom d'utilisateur"</string>
+    <string name="checklists">Mes listes</string>
+    <string name="submissions">Mes entrées</string>
+    <string name="preferred_language">Ma langue</string>
+    <string name="user_name">Utilisateur</string>
     <string name="save">Enregistrer</string>
     <string name="cancel">Annuler</string>
     <string name="delete">Supprimer</string>
@@ -15,14 +15,14 @@
     <string name="notes">Remarques</string>
     <string name="date">Date</string>
     <string name="inspector">Inspecteur</string>
-    <string name="add_checklist">Ajouter une liste de contrôle</string>
+    <string name="add_checklist">Nouvelle liste</string>
     <string name="manage_categories">Gérer les catégories</string>
-    <string name="no_checklists_found">Aucune liste de contrôle enregistrée</string>
-    <string name="start_description">Créez des listes de contrôle rapidement et facilement | Consignez les résultats | Logiciel Libre | Open Source | Smartphones et Tablettes Android</string>
-    <string name="checklists_subtitle">Créez vos propres listes de contrôle et enregistrez les résultats dans des journaux</string>
-    <string name="submissions_subtitle">Consultez vos journaux. Vous pouvez aussi les imprimer ou les partager</string>
-    <string name="logs_by_status">Mes journaux par statut</string>
-    <string name="logs_by_month">Mes journaux par mois</string>
+    <string name="no_checklists_found">Aucune liste enregistrée</string>
+    <string name="start_description">Créez des listes rapidement et facilement | Saisissez données et résultats | Logiciel Libre | Open Source | Smartphones et Tablettes Android</string>
+    <string name="checklists_subtitle">Créez vos propres listes, saisissez vos données et enregistrez les résultats de vos contrôles dans des rapports PDF</string>
+    <string name="submissions_subtitle">Consultez vos rapports PDF. Vous pouvez aussi les imprimer ou les partager</string>
+    <string name="logs_by_status">Mes entrées par statut</string>
+    <string name="logs_by_month">Mes entrées par mois</string>
     <string name="scroll_left">Faire défiler vers la gauche</string>
     <string name="scroll_right">Faire défiler vers la droite</string>
     <string name="copyright_text">© Copyright Volker Pobloth. Développé avec Google Android Studio, Gemini et Antigravity</string>
@@ -33,7 +33,7 @@
     <string name="add">Ajouter</string>
     <string name="back_to_dashboard">Retour au tableau de bord</string>
     <string name="back_to_checklists">Retour aux listes</string>
-    <string name="search_checklists_placeholder">Rechercher par titre, description ou catégorie…</string>
+    <string name="search_checklists_placeholder">Rechercher par titre ou description…</string>
     <string name="clear_search">Effacer la recherche</string>
     <string name="add_new_checklist">Ajouter une nouvelle liste</string>
     <string name="add_new_category">Ajouter une nouvelle catégorie</string>
@@ -49,14 +49,14 @@
     <string name="custom_category">Catégorie personnalisée</string>
     <string name="description_label">Description</string>
     <string name="delete_checklist_title">Supprimer la liste ?</string>
-    <string name="delete_checklist_message">Êtes-vous sûr de vouloir supprimer \"%1$s\" ? Cette action est irréversible.</string>
-    <string name="checklist_questions_title">Questions de la liste</string>
-    <string name="no_questions_added">Aucun question ajoutée</string>
-    <string name="no_questions_hint">"Appuyez sur le bouton '+' ci-dessous pour ajouter des questions à cette liste."</string>
-    <string name="add_question">Ajouter une question</string>
-    <string name="edit_question">Modifier la question</string>
-    <string name="add_new_question">Ajouter une nouvelle question</string>
-    <string name="question_title_required">Titre de la question *</string>
+    <string name="delete_checklist_message">Êtes-vous sûr de vouloir supprimer la liste \"%1$s\" ? Cette action est irréversible.</string>
+    <string name="checklist_questions_title">Points de contrôle/Questions</string>
+    <string name="no_questions_added">Aucun point de contrôle/question ajouté</string>
+    <string name="no_questions_hint">"Appuyez sur le bouton '+' ci-dessous pour ajouter un point de contrôle/une question."</string>
+    <string name="add_question">Ajouter un point de contrôle/une question</string>
+    <string name="edit_question">Modifier le point de contrôle/la question</string>
+    <string name="add_new_question">Ajouter un point de contrôle/une question</string>
+    <string name="question_title_required">Titre *</string>
     <string name="title_cannot_be_empty">Le titre ne peut pas être vide</string>
     <string name="description_optional">Description (Facultatif)</string>
     <string name="sort_order_optional">Ordre de tri (Facultatif)</string>
@@ -64,31 +64,31 @@
     <string name="answer_type">Type de réponse</string>
     <string name="options_comma_separated">Options (séparées par des virgules)</string>
     <string name="options_placeholder">Option 1, Option 2, Option 3</string>
-    <string name="required_question">Question requise</string>
-    <string name="delete_question_title">Supprimer la question ?</string>
-    <string name="delete_question_message">Êtes-vous sûr de vouloir supprimer \"%1$s\" ? Cette action est irréversible.</string>
-    <string name="search_submissions">Rechercher des soumissions…</string>
+    <string name="required_question">Requis</string>
+    <string name="delete_question_title">Supprimer le point de contrôle/la question ?</string>
+    <string name="delete_question_message">Êtes-vous sûr de vouloir supprimer le point de contrôle/la question \"%1$s\" ? Cette action est irréversible.</string>
+    <string name="search_submissions">Rechercher des entrées…</string>
     <string name="filter_prefix">Filtre : %1$s</string>
-    <string name="clear_checklist_filter">Effacer le filtre de liste</string>
-    <string name="no_submissions_recorded">Aucune soumission enregistrée</string>
-    <string name="no_submissions_hint">"« Appuie sur le bouton '+' en bas pour ajouter une bûche. »</string>
-    <string name="delete_submission_title">Supprimer la soumission ?</string>
-    <string name="delete_submission_message">Êtes-vous sûr de vouloir supprimer cette soumission ? Toutes les réponses associées seront également supprimées.</string>
+    <string name="clear_checklist_filter">Effacer le filtre</string>
+    <string name="no_submissions_recorded">Aucune entrée trouvée</string>
+    <string name="no_submissions_hint">"Appuyez sur le bouton '+' en bas pour ajouter une entrée."</string>
+    <string name="delete_submission_title">Supprimer l\'entrée ?</string>
+    <string name="delete_submission_message">Êtes-vous sûr de vouloir supprimer cette entrée ? Toutes les réponses associées seront également supprimées.</string>
     <string name="edit_submission">Modifier l\'entrée</string>
-    <string name="pdf_report">Rapport PDF</string>
-    <string name="save_changes">Enregistrer les modifications</string>
-    <string name="check_date">Date du contrôle</string>
-    <string name="no_questions_for_submission">Aucune question trouvée pour cette soumission</string>
+    <string name="pdf_report">PDF</string>
+    <string name="save_changes">Enregistrer</string>
+    <string name="check_date">Date d\'inspection</string>
+    <string name="no_questions_for_submission">Aucun point de contrôle/question trouvé</string>
     <string name="fill_out_checklist">Ajouter une entrée</string>
-    <string name="inspector_user_name">"Inspecteur / Nom d'utilisateur"</string>
+    <string name="inspector_user_name">Inspecteur</string>
     <string name="notes_optional">Remarques (Facultatif)</string>
-    <string name="no_questions_in_checklist">Aucune question dans cette liste</string>
-    <string name="questions_need_to_be_added">Des questions doivent être ajoutées à cette liste avant de soumettre des réponses.</string>
+    <string name="no_questions_in_checklist">Aucun point de contrôle/question dans cette liste</string>
+    <string name="questions_need_to_be_added">Des points de contrôle/questions doivent être ajoutés à cette liste avant de saisir des réponses.</string>
     <string name="enter_number">Entrer un nombre</string>
     <string name="nfc_tag_content">Contenu de la balise NFC</string>
     <string name="scan_or_enter_nfc">Scanner ou entrer les données de la balise NFC</string>
     <string name="scan_nfc_button">Scanner la balise NFC pour cette question</string>
-    <string name="nfc_ready_tap">"Prêt : touchez la balise NFC à l'arrière de l'appareil…"</string>
+    <string name="nfc_ready_tap">"Prêt : approchez la balise NFC à l'arrière de l'appareil…"</string>
     <string name="qr_code_content">Contenu du code QR</string>
     <string name="scan_or_enter_qr">Scanner ou entrer les données du code QR</string>
     <string name="scan_qr_button">Scanner le code QR</string>
@@ -97,7 +97,7 @@
     <string name="enter_response">Entrer une réponse</string>
     <string name="answer_notes_optional">Remarques de réponse (Facultatif)</string>
     <string name="general_settings">Paramètres généraux</string>
-    <string name="preferred_screen_mode">"Mode d'écran préféré"</string>
+    <string name="preferred_screen_mode">"Mode d'affichage préféré"</string>
     <string name="system">Système</string>
     <string name="light">Clair</string>
     <string name="dark">Sombre</string>
@@ -108,17 +108,17 @@
     <string name="enter_simulate_qr">Entrer ou simuler du contenu QR</string>
     <string name="simulate_qr_scan">Simuler le scan QR (Test)</string>
     <string name="use_code">Utiliser le code</string>
-    <string name="enter_user_name">"Entrer le nom d'utilisateur"</string>
+    <string name="enter_user_name">Saisir le nom à afficher dans les rapports PDF</string>
     <string name="delete_category_desc">Supprimer la catégorie</string>
     <string name="move_question_up">Déplacer vers le haut</string>
     <string name="move_question_down">Déplacer vers le bas</string>
-    <string name="display_in_overview_label">Afficher dans l\'aperçu des protocoles</string>
+    <string name="display_in_overview_label">Afficher dans l\'aperçu des entrées</string>
     <string name="display_in_overview_no">Non</string>
     <string name="display_in_overview_value">Oui (valeur seule)</string>
     <string name="display_in_overview_title_value">Oui (Titre : Valeur)</string>
     <string name="display_in_overview_newline_value">Oui – nouvelle ligne (valeur seule)</string>
     <string name="display_in_overview_newline_title_value">Oui – nouvelle ligne (Titre : Valeur)</string>
-    <string name="sort_in_overview_label">Trier l\'aperçu des protocoles par cette question</string>
+    <string name="sort_in_overview_label">Trier l\'aperçu par cette question</string>
     <string name="sort_in_overview_none">Non (Par défaut : Date ↓)</string>
     <string name="sort_in_overview_asc">Croissant (↑)</string>
     <string name="sort_in_overview_desc">Décroissant (↓)</string>
@@ -130,21 +130,21 @@
     <string name="sort_direction_asc_short">Croissant</string>
     <string name="sort_direction_desc_short">Décroissant</string>
     <string name="sort_reset_default">Par défaut</string>
-    <string name="sort_submissions_title">Trier les protocoles</string>
+    <string name="sort_submissions_title">Trier les entrées</string>
     <string name="sort_default_tag">Par défaut</string>
     <string name="apply">Appliquer</string>
-    <string name="checklist_title_exists">Une liste de contrôle avec ce titre existe déjà.</string>
-    <string name="question_title_exists">Une question/point de contrôle avec ce titre existe déjà dans cette liste.</string>
+    <string name="checklist_title_exists">Une liste avec ce titre existe déjà.</string>
+    <string name="question_title_exists">Un point de contrôle/une question avec ce titre existe déjà dans cette liste.</string>
     <string name="check_for_updates">Rechercher des mises à jour</string>
     <string name="checking_for_updates">Recherche de mises à jour…</string>
     <string name="downloading_update">Téléchargement de la mise à jour… %1$d%%</string>
-    <string name="answer_type_header">En-tête de section</string>
+    <string name="answer_type_header">En-tête de section / Point de contrôle</string>
     <string name="answer_type_text">Texte</string>
     <string name="answer_type_number">Nombre</string>
     <string name="answer_type_date">Date</string>
     <string name="answer_type_date_time">Date et heure</string>
     <string name="answer_type_checkbox">Case à cocher</string>
-    <string name="answer_type_combobox">Boîte combinée</string>
+    <string name="answer_type_combobox">Liste déroulante</string>
     <string name="answer_type_multiselect">Sélection multiple</string>
     <string name="answer_type_nfc">NFC</string>
     <string name="answer_type_qr_code">Code QR</string>
@@ -189,22 +189,22 @@
     <string name="other_checklist_source_required">Veuillez sélectionner une liste source</string>
     <string name="other_checklist_no_other_checklists">Aucune autre liste disponible.</string>
     <string name="other_checklist_pick_protocol">Sélectionner une entrée</string>
-    <string name="other_checklist_no_protocols">Aucun rapport avec des données d\'aperçu disponible.</string>
+    <string name="other_checklist_no_protocols">Aucune entrée avec des données d\'aperçu disponible.</string>
     <string name="other_checklist_deleted">Liste introuvable</string>
     <string name="show_in_charts_label">Afficher dans les graphiques</string>
     <string name="chart_select_series">Valeurs affichées dans les graphiques</string>
-    <string name="records">Records</string>
+    <string name="records">Listes</string>
     <string name="msg_checklist_added">Liste ajoutée avec succès</string>
     <string name="msg_checklist_updated">Liste mise à jour avec succès</string>
     <string name="msg_checklist_deleted">Liste supprimée avec succès</string>
-    <string name="msg_submission_deleted">Soumission supprimée avec succès</string>
-    <string name="msg_question_added">Question ajoutée avec succès</string>
-    <string name="msg_question_updated">Question mise à jour avec succès</string>
-    <string name="msg_question_deleted">Question supprimée avec succès</string>
+    <string name="msg_submission_deleted">Entrée supprimée avec succès</string>
+    <string name="msg_question_added">Point de contrôle/question ajouté avec succès</string>
+    <string name="msg_question_updated">Point de contrôle/question mis à jour avec succès</string>
+    <string name="msg_question_deleted">Point de contrôle/question supprimé avec succès</string>
     <string name="msg_text_block_added">Bloc de texte ajouté avec succès</string>
     <string name="msg_text_block_updated">Bloc de texte mis à jour avec succès</string>
     <string name="msg_text_block_deleted">Bloc de texte supprimé avec succès</string>
-    <string name="help">Aide Utilisateur</string>
+    <string name="help">Aide utilisateur</string>
     <string name="submission_detail_title">Modifier l\'entrée</string>
     <string name="submission_details_header">Données générales</string>
     <string name="yes_checked">Oui / Coché</string>
@@ -229,13 +229,13 @@
     <string name="include_answer_notes">Inclure les notes de réponse</string>
     <string name="status_all">Tous</string>
     <string name="status_signed">Signé</string>
-    <string name="status_completed">TERMINÉ</string>
-    <string name="status_in_progress">EN COURS</string>
-    <string name="status_pending">EN ATTENTE</string>
-    <string name="sign_pdf">Signer PDF</string>
-    <string name="msg_no_signature_saved">Veuillez d\'abord enregistrer une signature dans les paramètres PDF</string>
-    <string name="msg_pdf_signed_success">PDF signé et mis à jour avec succès</string>
-    <string name="back">Retour </string>
+    <string name="status_completed">Terminé</string>
+    <string name="status_in_progress">En cours</string>
+    <string name="status_pending">En attente</string>
+    <string name="sign_pdf">Signer le rapport PDF</string>
+    <string name="msg_no_signature_saved">Veuillez d\'abord enregistrer une signature dans les paramètres</string>
+    <string name="msg_pdf_signed_success">Rapport PDF signé et mis à jour avec succès</string>
+    <string name="back">Retour</string>
     <!-- Strings used for fragments for navigation -->
     <string name="picture_optional">Image (Optionnel)</string>
     <string name="add_notes_or_picture">Remarques / Image / PDF</string>
@@ -252,9 +252,9 @@
     <string name="pdf_document_attachment_label">Pièce jointe PDF : %1$s (voir pages jointes)</string>
     <string name="pdf_attachment_page_header">Pièce jointe : %1$s (Page %2$d / %3$d)</string>
     <string name="camera">Caméra</string>
-    <string name="upload">Télécharger</string>
+    <string name="upload">Téléverser</string>
     <string name="remove">Supprimer</string>
-    <string name="pdf_report_designer">Concepteur de Rapport PDF</string>
+    <string name="pdf_report_designer">Concepteur de rapports PDF</string>
     <string name="pdf_header_section">Design d\'En-tête</string>
     <string name="pdf_table_header_section">En-tête de Tableau</string>
     <string name="pdf_table_header_pos_label">Colonne 1 (Position)</string>
@@ -265,8 +265,8 @@
     <string name="pdf_include_checklist_title">Inclure le Titre de la Liste</string>
     <string name="pdf_include_date">Inclure la Date d\'Inspection</string>
     <string name="pdf_include_status">Inclure le Statut</string>
-    <string name="pdf_include_notes">Inclure les Notes de Soumission</string>
-    <string name="pdf_notes_bold_label">Imprimer les notes du rapport en gras</string>
+    <string name="pdf_include_notes">Inclure les Notes de l\'Entrée</string>
+    <string name="pdf_notes_bold_label">Imprimer les notes de l\'entrée en gras</string>
     <string name="pdf_include_page_number">Inclure le Numéro de Page</string>
     <string name="pdf_include_question_title">Inclure le Titre de la Question</string>
     <string name="pdf_include_answer_value">Inclure la Valeur de la Réponse</string>
@@ -275,19 +275,19 @@
     <string name="pdf_default_location_label">Lieu d\'inspection par défaut</string>
     <string name="inspection_location">Lieu</string>
     <string name="location_date_label">Lieu, Date</string>
-    <string name="configure_pdf_settings">Configurer la mise en page PDF…</string>
-    <string name="checklist_analytics">Analyse</string>
-    <string name="submissions_per_day">Soumissions</string>
+    <string name="configure_pdf_settings">Configurer la mise en page du rapport PDF…</string>
+    <string name="checklist_analytics">Graphiques</string>
+    <string name="submissions_per_day">Entrées par jour</string>
     <string name="pdf_generated_on">Généré le %1$s</string>
     <string name="pdf_page_number">Page %1$d</string>
     <string name="pdf_no_answer">(Pas de réponse)</string>
     <string name="pdf_yes">Oui</string>
     <string name="pdf_no">Non</string>
-    <string name="msg_db_backup_saved">Sauvegarde enregistrée dans Downloads/MyChecks</string>
+    <string name="msg_db_backup_saved">Sauvegarde enregistrée dans Downloads/pobvolMyChecks</string>
     <string name="audio_feedback_label">Synthèse vocale (TTS)</string>
-    <string name="msg_submission_completed">Soumission terminée ! PDF &amp; SQL enregistrés dans MyChecks</string>
-    <string name="msg_submission_in_progress">Soumission enregistrée comme En cours</string>
-    <string name="msg_submission_updated_in_progress">Soumission mise à jour (En cours)</string>
+    <string name="msg_submission_completed">Entrée terminée ! Rapport PDF et SQL enregistrés dans Downloads/pobvolMyChecks</string>
+    <string name="msg_submission_in_progress">Entrée enregistrée (En cours)</string>
+    <string name="msg_submission_updated_in_progress">Entrée mise à jour (En cours)</string>
     <string name="menu">Menu</string>
     <string name="menu_create_db_copy">Créer une copie de la base de données</string>
     <string name="menu_import_db">Importer la base de données</string>
@@ -295,7 +295,7 @@
     <string name="msg_db_imported">Base de données importée. Redémarrage…</string>
     <string name="msg_db_import_failed">"Échec de l'importation de la base de données"</string>
     <string name="import_db_dialog_title">Importer et écraser la base de données ?</string>
-    <string name="import_db_dialog_message">"L'importation d'une sauvegarde de base de données écrasera toutes les listes, questions et journaux actuels dans l'application. Les modifications non enregistrées seront perdues. Voulez-vous continuer ?"</string>
+    <string name="import_db_dialog_message">"L'importation d'une sauvegarde de base de données écrasera toutes les listes, questions et entrées actuelles dans l'application. Les modifications non enregistrées seront perdues. Voulez-vous continuer ?"</string>
     <string name="import_db_confirm_button">Importer et écraser</string>
     <string name="text_blocks">Blocs de texte</string>
     <string name="add_text_block">Ajouter un bloc de texte</string>
@@ -311,7 +311,7 @@
     <string name="license_agreement">Contrat de licence</string>
     <string name="menu_license">Contrat de licence</string>
     <string name="accept_license">Accepter &amp; Approuver</string>
-    <string name="license_text_content">"Merci d'avoir installé **pobvol My Checks**. L'application est un logiciel libre et est livrée en open source. L'application a été développée avec Google Android Studio, Gemini et Antigravity. Le code source a été publié via GitHub.
+    <string name="license_text_content">"Merci d'avoir installé **pobvol My Checks**. L'application est un logiciel libre et est livrée en open source. L'application a été développée avec Google Android Studio, Gemini et Antigravity. Le code source est publié via GitHub.
 
 1. OCTROI DE LICENCE
 Vous pouvez télécharger, installer, utiliser, modifier et redistribuer l'application selon les termes de la GNU General Public License v3. Voir https://www.gnu.org/licenses/gpl-3.0
@@ -319,15 +319,15 @@ Vous pouvez télécharger, installer, utiliser, modifier et redistribuer l'appli
 2. DROITS D'AUTEUR
 Copyright © 2026 Volker Pobloth, pobvol Software Services
 
-3. VIE PRIVÉE / RENFORTS
-Toutes les données sont stockées sur votre appareil dans une zone sécurisée de l'application (/data/data/com.pobvol.mychecks). Vous pouvez créer une copie de sauvegarde de la base de données à tout moment depuis l'écran d'accueil. L'application crée automatiquement des fichiers PDF et SQL dès qu'une liste de contrôle a été entièrement remplie. Des copies de bases de données, des fichiers PDF et SQL sont disponibles dans son dossier de téléchargement. Vous pouvez copier et sauvegarder ces données sur un PC ou un autre appareil. L'application ne transfère aucune donnée vers le cloud ni vers des serveurs tiers.
+3. CONFIDENTIALITÉ / SAUVEGARDE
+Toutes les données sont stockées sur votre appareil dans une zone sécurisée de l'application (/data/data/com.pobvol.mychecks). Vous pouvez créer une copie de sauvegarde de la base de données à tout moment depuis l'écran d'accueil. L'application crée automatiquement des fichiers PDF et SQL dès qu'une liste a été entièrement remplie. Les copies de la base de données ainsi que les fichiers PDF et SQL se trouvent dans le dossier de téléchargement, sous-dossier pobvolMyChecks. Vous pouvez copier et sauvegarder ces données sur un PC ou un autre appareil. L'application ne transfère aucune donnée vers le cloud ni vers des serveurs tiers.
 
 4. AVERTISSEMENT
-L'application est fournie dans l'espoir qu'elle soit utile, mais SANS AUCUNE GARANTIE ; même sans la garantie implicite de MARCHANDABILITÉ ou ADÉQUATION À UN USAGE PARTICULIER. Le développeur n'est pas responsable de toute perte de données ou de journaux erronés.
+L'application est fournie dans l'espoir qu'elle soit utile, mais SANS AUCUNE GARANTIE ; même sans la garantie implicite de QUALITÉ MARCHANDE ou d'ADÉQUATION À UN USAGE PARTICULIER. Le développeur n'est pas responsable de toute perte de données ou de rapports erronés.
 
 5. CONSENTEMENT
-En cliquant sur « Accepter et Accepter », vous confirmez avoir lu, compris et accepté ces Conditions.
-"</string>
+En cliquant sur [Accepter &amp; Approuver], vous confirmez avoir lu, compris et accepté ces Conditions.
+    "</string>
     <string name="pdf_pos">Pos</string>
     <string name="pdf_checkpoint">Point de contrôle/Question</string>
     <string name="pdf_status">Résultat</string>
@@ -335,24 +335,24 @@ En cliquant sur « Accepter et Accepter », vous confirmez avoir lu, compris et 
     <string name="pdf_picture_size_s_label">Taille S (px)</string>
     <string name="pdf_picture_size_m_label">Taille M (px)</string>
     <string name="pdf_picture_size_l_label">Taille L (px)</string>
-    <string name="copy_checklist">Dupliquer la liste de contrôle</string>
-    <string name="copy_from_template">Copier les questions d\'une liste existante (Optionnel)</string>
-    <string name="msg_checklist_copied">Liste de contrôle et questions copiées avec succès.</string>
+    <string name="copy_checklist">Dupliquer la liste</string>
+    <string name="copy_from_template">Copier les questions d\'une liste (Optionnel)</string>
+    <string name="msg_checklist_copied">Liste et questions copiées avec succès.</string>
     <string name="duplicate">Dupliquer</string>
-    <string name="template_none">Aucun (Liste vide)</string>
+    <string name="template_none">Aucune (Liste vide)</string>
     <string name="pdf_include_question_description">Inclure la description de la question</string>
     <string name="capture_signature">Capturer la signature</string>
     <string name="pdf_signature_section">Signature</string>
     <string name="saved_signature_preview">Aperçu de la signature enregistrée :</string>
     <string name="clear">Effacer</string>
-    <string name="add_new_submission">Ajouter une nouvelle soumission</string>
-    <string name="pdf_include_checklist_description">Inclure description</string>
+    <string name="add_new_submission">Ajouter une nouvelle entrée</string>
+    <string name="pdf_include_checklist_description">Inclure la description de la liste</string>
     <plurals name="load_more_submissions">
-        <item quantity="one">Charger plus de rapports (%1$d sur %2$d affiché)</item>
-        <item quantity="many">Charger plus de rapports (%1$d sur %2$d affichés)</item>
-        <item quantity="other">Charger plus de rapports (%1$d sur %2$d affichés)</item>
+        <item quantity="one">Charger plus d\'entrées (%1$d sur %2$d affichée)</item>
+        <item quantity="many">Charger plus d\'entrées (%1$d sur %2$d affichées)</item>
+        <item quantity="other">Charger plus d\'entrées (%1$d sur %2$d affichées)</item>
     </plurals>
-    <string name="invalid_number">Format de numéro non valide</string>
+    <string name="invalid_number">Format de nombre non valide</string>
     <string name="number_out_of_range">La valeur doit être comprise entre %1$s et %2$s</string>
     <string name="number_min_value_error">La valeur doit être d\'au moins %1$s</string>
     <string name="number_max_value_error">La valeur ne peut pas dépasser %1$s</string>
@@ -363,21 +363,21 @@ En cliquant sur « Accepter et Accepter », vous confirmez avoir lu, compris et 
     <string name="manage_database_title">Gérer la Base de Données</string>
     <string name="manage_db_subtitle">Exporter, importer ou réinitialiser les données de la base de données locale.</string>
     <string name="import_db_warning">Attention : L\'importation d\'une sauvegarde écrasera votre base de données locale actuelle avec le fichier sélectionné.</string>
-    <string name="demo_db_warning">Attention : Le chargement de la base de données de démo réinitialisera votre base de données actuelle et chargera des listes de contrôle d\'exemple. Toutes les données actuelles seront perdues.</string>
+    <string name="demo_db_warning">Attention : Le chargement de la base de données de démo réinitialisera votre base de données actuelle et chargera des listes et données d\'exemple. Toutes les données actuelles seront perdues.</string>
     <string name="menu_reset_database">Réinitialiser la base de données</string>
-    <string name="reset_db_warning">Attention : La réinitialisation de la base de données supprimera toutes les données actuelles et la réinitialisera avec l\'état d\'usine. Toutes les listes de contrôle et rapports personnalisés seront perdus.</string>
+    <string name="reset_db_warning">Attention : La réinitialisation de la base de données supprimera toutes les données actuelles et la réinitialisera à son état initial. Toutes les listes et entrées personnalisées seront perdues.</string>
     <string name="msg_db_reset">Base de données réinitialisée avec succès.</string>
     <string name="chart_filter_all">Tous</string>
     <string name="chart_filter_1m">1 mois</string>
     <string name="chart_filter_6m">6 mois</string>
     <string name="numeric_value">Valeur numérique</string>
     <string name="numeric_values_dual">Valeurs numériques (Série 1 &amp; 2)</string>
-    <string name="series_1">• Série 1: </string>
-    <string name="series_2">• Série 2: </string>
+    <string name="series_1">• Série 1 : </string>
+    <string name="series_2">• Série 2 : </string>
     <string name="export_charts_pdf">Exporter les graphiques en PDF</string>
     <string name="msg_charts_pdf_exported">PDF des graphiques enregistré : %1$s</string>
     <string name="msg_charts_pdf_export_failed">Échec de l\'exportation des graphiques en PDF</string>
-    <string name="chart_no_submissions">Aucune soumission enregistrée pour le moment.</string>
+    <string name="chart_no_submissions">Aucune entrée enregistrée pour le moment.</string>
     <string name="chart_no_answers">Aucune réponse enregistrée.</string>
     <string name="menu_clear_cache">Vider le cache de l\'application</string>
     <string name="clear_cache_confirm_title">Vider le cache de l\'application ?</string>
@@ -396,7 +396,7 @@ En cliquant sur « Accepter et Accepter », vous confirmez avoir lu, compris et 
     <string name="display_live_preview">Aperçu en direct</string>
     <string name="display_card_colors">Couleurs des cartes</string>
     <string name="display_checklist_cards_color">Cartes de listes</string>
-    <string name="display_log_cards_color">Cartes de journaux</string>
+    <string name="display_log_cards_color">Cartes d\'entrées</string>
     <string name="display_other_cards_color">Toutes les autres cartes</string>
     <string name="display_background_color">Couleur d\'arrière-plan</string>
     <string name="display_text_color">Couleur du texte</string>
@@ -415,7 +415,7 @@ En cliquant sur « Accepter et Accepter », vous confirmez avoir lu, compris et 
     <string name="display_typography_section">Typographie</string>
     <string name="display_card_type_label">Type de carte</string>
     <string name="display_card_type_checklist">Liste</string>
-    <string name="display_card_type_log">Journaux</string>
+    <string name="display_card_type_log">Entrées</string>
     <string name="display_card_type_other">Autres</string>
     <string name="display_title_size">Taille du titre</string>
     <string name="display_title_color">Couleur du titre</string>
@@ -432,7 +432,7 @@ En cliquant sur « Accepter et Accepter », vous confirmez avoir lu, compris et 
     <string name="display_reset_confirm_message">Réinitialiser toutes les couleurs des modes clair, sombre et personnalisé ainsi que les styles de texte aux valeurs par défaut ?</string>
     <string name="display_reset_confirm_button">Réinitialiser</string>
     <string name="display_preview_checklist_title">Carte de liste</string>
-    <string name="display_preview_log_title">Carte de journal</string>
+    <string name="display_preview_log_title">Carte d\'entrée</string>
     <string name="display_preview_other_title">Autre carte</string>
     <string name="display_preview_sample_text">Texte d\'exemple avec la taille et la graisse choisies.</string>
     <string name="display_preview_active">Actif</string>
@@ -476,8 +476,8 @@ En cliquant sur « Accepter et Accepter », vous confirmez avoir lu, compris et 
     <string name="app_log_word_wrap">Retour à la ligne</string>
     <string name="app_log_zoom_out">Réduire la taille du texte</string>
     <string name="app_log_zoom_in">Agrandir la taille du texte</string>
-    <string name="msg_csv_import_completed">Import CSV terminé : %1$d rapport(s) importé(s) depuis %2$d fichier(s).</string>
-    <string name="msg_csv_import_completed_with_warnings">Import CSV terminé (%1$d rapport(s), %2$d fichier(s)) avec avertissements/erreurs — voir le Journal d\'importation CSV.</string>
+    <string name="msg_csv_import_completed">Import CSV terminé : %1$d entrées importées depuis %2$d fichier(s).</string>
+    <string name="msg_csv_import_completed_with_warnings">Import CSV terminé (%1$d entrées, %2$d fichier(s)) avec avertissements/erreurs — voir le Journal d\'importation CSV.</string>
     <string name="csv_import_dialog_title">Import CSV</string>
     <string name="csv_import_progress_file">Fichier %1$d sur %2$d : %3$s</string>
     <string name="csv_import_stage_reading">Lecture et vérification du fichier CSV…</string>
@@ -487,12 +487,12 @@ En cliquant sur « Accepter et Accepter », vous confirmez avoir lu, compris et 
     <string name="csv_import_result_warning">Import terminé avec avertissements</string>
     <string name="csv_import_result_error">Échec de l\'import</string>
     <string name="csv_import_summary_files">Fichiers traités : %1$d</string>
-    <string name="csv_import_summary_submissions">Rapports importés : %1$d</string>
-    <string name="csv_import_summary_submissions_detail">Rapports importés : %1$d (%2$d nouveaux, %3$d mis à jour)</string>
+    <string name="csv_import_summary_submissions">Entrées importées : %1$d</string>
+    <string name="csv_import_summary_submissions_detail">Entrées importées : %1$d (%2$d nouvelles, %3$d mises à jour)</string>
     <string name="csv_import_summary_answers">Réponses importées : %1$d</string>
     <string name="csv_import_summary_skipped">Lignes ignorées : %1$d</string>
     <string name="csv_import_summary_warnings_errors">Avertissements : %1$d · Erreurs : %2$d</string>
     <string name="csv_import_open_log_button">Ouvrir le Journal d\'importation CSV</string>
-    <string name="required_questions_progress_label">Progrès</string>
+    <string name="required_questions_progress_label">Progression</string>
     <string name="required_questions_progress_count">%1$d / %2$d (%3$d%%)</string>
 </resources>

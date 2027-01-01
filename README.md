@@ -15,7 +15,7 @@
 ![Privacy: 100% Offline](https://img.shields.io/badge/Privacy-100%25%20Local%20%26%20Offline-success)
 [![Latest Release](https://img.shields.io/github/v/release/pobvolcom/pobvol_My_Checks_Android?label=Release)](https://github.com/pobvolcom/pobvol_My_Checks_Android/releases/latest)
 
-<img src="help/images/pobvol_my_checks.png" width="100" alt="Logo"> **pobvol My Checks** is a mobile application for creating, managing, and executing digital checklists, safety inspections, and equipment checks (such as UVV inspections, health logs, maintenance checks, and more), complete with automated PDF report generation and analytics charts. The app is Free Software, published and delivered as open source via GitHub. Developed with Google Android Studio, Gemini, and Antigravity.
+<img src="help/images/pobvol_my_checks.png" width="100" alt="Logo"> **pobvol My Checks** is a mobile application for creating, managing, and using digital lists for safety inspections, equipment checks, and data recording (such as UVV inspections, health tracking, maintenance checks, and more), complete with automated PDF log generation and analytics charts. The app is Free Software, published and delivered as open source via GitHub. Developed with Google Android Studio, Gemini, and Antigravity.
 
 ---
 
@@ -23,16 +23,16 @@
 
 ### 📋 [Dashboard](help/help_en.md#dashboard)
 
-* Start screen for accessing your lists and data (logs)
+* Start screen for accessing your lists, entries, and PDF logs
 * Bar charts show the number of your entries by status and by month<br><br>
   <img src="help/images/en/dashboard.png" width="40%" alt="Dashboard">
 
-### 📋 [My Checklists](help/help_en.md#my-checklists)
+### 📋 [My Lists](help/help_en.md#my-lists)
 
 * Quickly and easily create your own lists (customers, ladders, machines, UVV inspections, etc.)
 * Quick access to your lists by category (Master Data, UVV, Health, etc.)
 * Filter your lists by title and description<br><br>
-  <img src="help/images/en/my-checklists.png" width="40%" alt="My Checklists">
+  <img src="help/images/en/my-checklists.png" width="40%" alt="My Lists">
 
 ### 📋 [Checkpoints / Questions](help/help_en.md#checkpoints--questions)
 
@@ -55,19 +55,19 @@
 * Take a photo per question/field or upload an image from your gallery
 * Scan QR codes and NFC tags or capture GPS coordinates
 * Once data has been entered for all required questions/fields, the app automatically creates a
-  PDF report and backs up the data in an SQL file<br><br>
+  PDF log and backs up the data in an SQL file<br><br>
   <img src="help/images/en/fill-out-checklist.png" width="40%" alt="Perform Inspection">
 
-### 🔍 [My Logs](help/help_en.md#my-logs)
+### 🔍 [My Entries / PDF Logs](help/help_en.md#my-entries--pdf-logs)
 
 * Filter the overviews by processing status (In process, Completed, Signed)
 * Search the overviews by inspector, location, date, and highlighted questions/answers
 * Change the sorting of the overviews – whenever needed<br><br>
-  <img src="help/images/en/my-logs.png" width="40%" alt="My Logs">
-* Review captured data in the PDF documents with images, attached PDF receipts, and digital
+  <img src="help/images/en/my-logs.png" width="40%" alt="My Entries">
+* Review captured data in the PDF logs with images, attached PDF receipts, and digital
   inspection badges
-* Digitally sign completed logs<br><br>
-  <img src="help/images/en/pdf.png" width="40%" alt="PDF Report">
+* Digitally sign completed PDF logs<br><br>
+  <img src="help/images/en/pdf.png" width="40%" alt="PDF Log">
 
 ### 🔗 [Data Import via Deep Links](help/help_en.md#deep-links)
 
@@ -78,8 +78,8 @@
 ### 📥 [Data Import from CSV Files](help/help_en.md#import-from-csv-files)
 
 * Import master data such as customers, machines, and ladders into your lists so you can reuse
-  them in inspection checklists
-* Import inspection data to pre-create inspection logs where you only need to fill in the
+  them in inspection lists
+* Import inspection data to pre-create entries where you only need to fill in the
   inspection results
 * Save CSV files in a defined format in the import folder `Download/pobvolMyChecks/import/`
 * Start the app to trigger automatic import of the data from the CSV files
@@ -101,9 +101,9 @@
 * Database: Manage the database (export, import, demo data, reset)
 * Export/import settings: Back up your personal settings and import them whenever needed
 * Export/import folder: Choose your preferred export/import folder
-* Manage categories: Adapt checklist categories to your needs
-* PDF Designer: Customize your PDF documents in the [PDF Designer](help/help_en.md#pdf-designer)
-* Inspector and signature: Store your name and signature so you can sign your PDF documents
+* Manage categories: Adapt list categories to your needs
+* PDF Designer: Customize your PDF logs in the [PDF Designer](help/help_en.md#pdf-designer)
+* Inspector and signature: Store your name and signature so you can sign your PDF logs
 * Voice feedback: Turn Text-to-Speech (TTS) on or off
 * Language: Choose your preferred language (English, German, Spanish, French)
 * Text blocks: Store [Text Blocks](help/help_en.md#text-blocks) to create and reuse standard texts
@@ -114,10 +114,10 @@
 
 * **Operating System:** Android 7.0 (Nougat, API level 24) or higher (targeted up to Android API level 37)
 * **Devices:** Android smartphones, tablets, and Android desktop / ChromeOS devices
-* **Storage:** Approx. 20–30 MB for the app, plus additional free storage for local databases, photos, PDF reports, and backups
+* **Storage:** Approx. 20–30 MB for the app, plus additional free storage for local databases, photos, PDF logs, and backups
 * **Internet Connection:** Not required (100% offline-capable; the app does not request any internet permission)
 * **Optional Hardware & Permissions:**
-    * **Camera:** Optional – only required for taking photos in reports and scanning QR codes
+    * **Camera:** Optional – only required for taking photos in entries/PDF logs and scanning QR codes
     * **NFC:** Optional – only required for reading NFC tags
     * **GPS / Location:** Optional – only required for recording GPS coordinates
     * **Text-to-Speech (TTS):** Optional – uses the system's installed Text-to-Speech engine
@@ -167,13 +167,13 @@ To receive future updates automatically directly from GitHub, you can use the fr
 
 <img src="help/images/sqlite-db-schema-pobvol-my-checks.jpg" alt="DB Schema">
 
-The image visualizes the relationships and structure of the SQLite database – from checklists and checkpoints/questions to logs, answers, photos, text blocks, and lookup tables.
+The image visualizes the relationships and structure of the SQLite database – from lists and checkpoints/questions to entries, answers, photos, text blocks, and lookup tables.
 
 ---
 
 ## 🔒 Privacy
 
-* **100% Local Storage:** All checklists, inspection logs, photos, text blocks, and settings are stored exclusively locally on your device.
+* **100% Local Storage:** All lists, entries, PDF logs, photos, text blocks, and settings are stored exclusively locally on your device.
 * **No Data Sharing:** No data is transmitted to external servers, cloud services, or third parties. You retain full control over your inspection data at all times.
 * [Privacy Policy](PRIVACY_POLICY.md)
 

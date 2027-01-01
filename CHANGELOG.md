@@ -4,6 +4,47 @@ All notable changes to **pobvol My Checks** are documented in this file.
 
 ## [Unreleased]
 
+## [27.0101.1] - 2027-01-01
+
+### Changed
+
+- **Unified terminology across UI, documentation, and landing pages (`EN`, `DE`, `ES`, `FR`)**:
+  standardized all strings (`values/strings.xml`, `values-de/strings.xml`, `values-es/strings.xml`,
+  `values-fr/strings.xml`), localized user help files (`help_de.md`, `help_en.md`, `help_es.md`,
+  `help_fr.md`), READMEs (`README.md`, `README.de.md`, `README.es.md`, `README.fr.md`), and GitHub
+  Pages landing pages (`docs/index.html`, `docs/de.html`, `docs/es.html`, `docs/fr.html`) around
+  consistent terms:
+  - **DE**: *Meine Listen / Liste*, *Meine Einträge / Eintrag*, *PDF-Protokolle / PDF-Protokoll*,
+    and *CSV-Import-Log*.
+  - **EN**: *My Lists / List*, *My Entries / Entry*, *PDF logs / PDF log*, and *CSV Import Log*.
+  - **ES**: *Mis listas / Lista*, *Mis entradas / Entrada*, *Informes PDF / Informe PDF*, and
+    *Registro de importación CSV*.
+  - **FR**: *Mes listes / Liste*, *Mes entrées / Entrée*, *Rapports PDF / Rapport PDF*, and
+    *Journal d'importation CSV*.
+- **Updated PDF screenshot links on GitHub Pages (`docs/es.html`, `docs/fr.html`)**: replaced
+  outdated `pdf-report-es.png` / `pdf-report-fr.png` references with the current `pdf.png`
+  screenshots to match `docs/index.html`, `docs/de.html`, and all help/README files.
+- **Streamlined source file copyright headers**: updated the copyright notice across 86 Kotlin,
+  Gradle, Android resource, manifest, properties, and testplan HTML files to match the simplified
+  Android Studio copyright profile, and removed HTML/XML comment headers from `docs/*.html` and
+  `docs/sitemap.xml`.
+
+## [26.3112.1] - 2026-12-31
+
+### Changed
+
+- **Localized user help & screenshots (`DE`, `EN`, `ES`, `FR`)**: updated `help_de.md`,
+  `help_en.md`, `help_es.md`, and `help_fr.md`, added dedicated settings dialog screenshots across
+  all four languages, refreshed existing PNG screenshots, and removed obsolete legacy `.jpg` images.
+- **README layout & screenshot alignment**: restructured feature tables, aligned screenshots with
+  descriptions, and separated logs and PDF screenshots across `README.md`, `README.de.md`,
+  `README.es.md`, and `README.fr.md`.
+
+### Fixed
+
+- **Social preview banner (`help/images/pobvolMyChecksSocialMedia.jpg`)**: updated the banner image
+  and fixed text typos (`sql`, `GPS Location`, `Notes & Text Blocks`).
+
 ## [26.2812.2] - 2026-12-28
 
 ### Added

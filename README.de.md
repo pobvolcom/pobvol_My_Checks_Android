@@ -15,7 +15,7 @@
 ![Privacy: 100% Offline](https://img.shields.io/badge/Privacy-100%25%20Local%20%26%20Offline-success)
 [![Latest Release](https://img.shields.io/github/v/release/pobvolcom/pobvol_My_Checks_Android?label=Release)](https://github.com/pobvolcom/pobvol_My_Checks_Android/releases/latest)
 
-<img src="help/images/pobvol_my_checks.png" width="100" alt="Logo"> **pobvol My Checks** ist eine mobile Anwendung zum Erstellen und Verwalten digitaler Checklisten, mit denen Sie die Ergebnisse von Inspektionen und Prüfungen (wie z. B. UVV-Prüfungen, Blutdruck, Wartungen usw.) erfassen, in Diagrammen auswerten und als PDF-Bericht ausgeben können. Die App ist Freie Software und wird als Open Source über GitHub veröffentlicht und bereitgestellt. Entwickelt mit Google Android Studio, Gemini und Antigravity.
+<img src="help/images/pobvol_my_checks.png" width="100" alt="Logo"> **pobvol My Checks** ist eine mobile Anwendung zum Erstellen und Verwalten digitaler Listen, mit denen Sie die Ergebnisse von Inspektionen und Prüfungen (wie z. B. UVV-Prüfungen, Blutdruck, Wartungen usw.) erfassen, in Diagrammen auswerten und als PDF-Protokoll ausgeben können. Die App ist Freie Software und wird als Open Source über GitHub veröffentlicht und bereitgestellt. Entwickelt mit Google Android Studio, Gemini und Antigravity.
 
 ---
 
@@ -23,7 +23,7 @@
 
 ### 📋 [Dashboard](help/help_de.md#dashboard)
 
-* Startseite für den Zugriff auf Ihre Listen und Daten (Protokolle)
+* Startseite für den Zugriff auf Ihre Listen, Einträge und PDF-Protokolle
 * Balkendiagramme zeigen die Anzahl Ihrer Einträge pro Status und Monat<br><br>
   <img src="help/images/de/dashboard.png" width="40%" alt="Dashboard">
 
@@ -32,7 +32,7 @@
 * Erstellen Sie schnell und einfach eigene Listen (Kunden, Leitern, Maschinen, UVV-Prüfung, etc.)
 * Schnellzugriff auf Ihre Listen über die Kategorie (Stammdaten, UVV, Gesundheit, etc.)
 * Filtern Sie Ihre Listen nach Titel und Beschreibung<br><br>
-  <img src="help/images/de/my-checklists.png" width="40%" alt="Checklisten">
+  <img src="help/images/de/my-checklists.png" width="40%" alt="Meine Listen">
 
 ### 📋 [Checkpunkte / Fragen](help/help_de.md#checkpunkte--fragen)
 
@@ -60,16 +60,16 @@
   ein PDF-Protokoll und sichert die Daten in einer SQL-Datei<br><br>
   <img src="help/images/de/fill-out-checklist.png" width="40%" alt="Prüfung durchführen">
 
-### 🔍 [Meine Einträge/Protokolle](help/help_de.md#meine-einträge--pdf-protokolle)
+### 🔍 [Meine Einträge / PDF-Protokolle](help/help_de.md#meine-einträge--pdf-protokolle)
 
 * Filtern Sie die Übersichten nach Bearbeitungsstatus (in Bearbeitung, Abgeschlossen, Signiert)
 * Durchsuchen Sie die Übersichten nach Prüfer, Ort, Datum und markierten Fragen/Antworten
 * Ändern Sie die Sortierung der Übersichten – wenn erforderlich<br><br>
-  <img src="help/images/de/my-logs.png" width="40%" alt="Meine Protokolle">
-* Prüfen Sie die erfassten Daten in den PDF-Dokumenten mit Bildern, angehängten PDF-Belegen und
+  <img src="help/images/de/my-logs.png" width="40%" alt="Meine Einträge">
+* Prüfen Sie die erfassten Daten in den PDF-Protokollen mit Bildern, angehängten PDF-Belegen und
   digitalen Prüfplaketten
-* Signieren Sie abgeschlossene Protokolle digital<br><br>
-  <img src="help/images/de/pdf.png" width="40%" alt="PDF-Bericht">
+* Signieren Sie abgeschlossene PDF-Protokolle digital<br><br>
+  <img src="help/images/de/pdf.png" width="40%" alt="PDF-Protokoll">
 
 ### 🔗 [Datenimport über Deeplinks](help/help_de.md#deeplinks)
 
@@ -81,7 +81,7 @@
 
 * Importieren Sie Stammdaten wie Kunden, Maschinen und Leitern in Ihre Listen, um diese in
   Prüflisten zu nutzen
-* Importieren Sie Prüfdaten und erstellen Sie damit Prüfprotokolle, in denen Sie nur noch die
+* Importieren Sie Prüfdaten und erstellen Sie damit Einträge, in denen Sie nur noch die
   Prüfergebnisse eintragen müssen
 * Speichern Sie dazu CSV-Dateien in einem festgelegten Format im Importordner
   `Download/pobvolMyChecks/import/`
@@ -109,10 +109,10 @@
 * Einstellungen exportieren/importieren: Sichern Sie Ihre persönlichen Einstellungen und
   importieren Sie diese bei Bedarf
 * Export/Import-Ordner: Legen Sie den gewünschten Export/Import-Ordner fest
-* Kategorien verwalten: Passen Sie die Checklisten-Kategorien an Ihre Bedürfnisse an
-* PDF-Designer: Passen Sie Ihre PDF-Dokumente im [PDF-Designer](help/help_de.md#pdf-designer) an
+* Kategorien verwalten: Passen Sie die Listen-Kategorien an Ihre Bedürfnisse an
+* PDF-Designer: Passen Sie Ihre PDF-Protokolle im [PDF-Designer](help/help_de.md#pdf-designer) an
 * Prüfer und Unterschrift: Hinterlegen Sie Ihren Namen und Ihre Unterschrift, damit Sie Ihre
-  PDF-Dokumente signieren können
+  PDF-Protokolle signieren können
 * Sprachausgabe: Schalten Sie die Sprachausgabe (TTS) ein oder aus
 * Sprache: Wählen Sie die gewünschte Sprache (Englisch, Deutsch, Spanisch, Französisch)
 * Textbausteine: Hinterlegen Sie [Textbausteine](help/help_de.md#textbausteine), um
@@ -127,7 +127,7 @@
 * **Speicherplatz:** ca. 20–30 MB für die App sowie zusätzlicher freier Speicherplatz für lokale Datenbanken, Fotos, PDF-Protokolle und Datensicherungen
 * **Internetverbindung:** Nicht erforderlich (100 % offline nutzbar; die App benötigt keine Internet-Berechtigung)
 * **Optionale Hardware & Berechtigungen:**
-    * **Kamera:** Optional – nur erforderlich für Fotos in Protokollen und den QR-Code-Scanner
+    * **Kamera:** Optional – nur erforderlich für Fotos in Einträgen/PDF-Protokollen und den QR-Code-Scanner
     * **NFC:** Optional – nur erforderlich zum Auslesen von NFC-Tags
     * **GPS / Standort:** Optional – nur erforderlich zum Erfassen von GPS-Koordinaten
     * **Sprachausgabe (TTS):** Optional – nutzt die im System installierte Text-to-Speech-Engine
@@ -177,13 +177,13 @@ Wenn Sie zukünftige Updates bequem und automatisch direkt von GitHub erhalten m
 
 <img src="help/images/sqlite-db-schema-pobvol-my-checks.jpg" alt="DB Schema">
 
-Das Bild visualisiert die Beziehungen und Struktur der SQLite-Datenbank – von Checklisten über Checkpunkte / Fragen, Protokolle, Antworten und Fotos bis hin zu Textbausteinen und Nachschlagetabellen.
+Das Bild visualisiert die Beziehungen und Struktur der SQLite-Datenbank – von Listen über Checkpunkte / Fragen, Einträge, Antworten und Fotos bis hin zu Textbausteinen und Nachschlagetabellen.
 
 ---
 
 ## 🔒 Datenschutz
 
-* **100 % lokale Speicherung:** Alle Checklisten, Prüfprotokolle, Fotos, Textbausteine und Einstellungen werden ausschließlich lokal auf Ihrem Gerät gespeichert.
+* **100 % lokale Speicherung:** Alle Listen, Einträge, PDF-Protokolle, Fotos, Textbausteine und Einstellungen werden ausschließlich lokal auf Ihrem Gerät gespeichert.
 * **Keine Datenweitergabe:** Es werden keinerlei Daten an externe Server, Cloud-Dienste oder Dritte übertragen. Sie behalten jederzeit die volle Kontrolle über Ihre Prüfdaten.
 * [Datenschutzerklärung (Privacy Policy)](PRIVACY_POLICY.md)
 
