@@ -218,115 +218,187 @@ exportieren und teilen.
 
 Auf diesem Bildschirm verwalten Sie die Checkpunkte und Fragen einer Liste.
 
-<img src="./images/de/checkpoints-questions.png" alt="Checkpunkte / Fragen">
-
----
-
 Dazu werden folgende Antworttypen unterstützt: Abschnitt / Kontrollpunkt, Text, Zahl, Datum, Datum
 & Uhrzeit, Kontrollkästchen, einfache Auswahlliste, Mehrfachauswahlliste, NFC, QR-Code,
 GPS-Koordinaten, Berechnung und Andere Liste.
 
-- **Abschnitt / Kontrollpunkt**: Dient als Überschrift zur optischen Gliederung längerer
-  Listen in thematische Abschnitte (erfordert keine Eingabe beim Ausfüllen).
+<img src="./images/de/checkpoints-questions.png" alt="Checkpunkte / Fragen">
 
-- **Text**: Flexible Texteingaben. Kurze Texteingaben werden im PDF rechtsbündig ausgegeben. Längere
-  Texteingaben und Eingaben über mehrere Zeilen werden linksbündig ausgegeben.
+---
 
-- **Zahl**: Eingabe von numerischen Werten. Sie können einen Minimum- und einen Maximumwert
-  sowie optional einen **Standardwert** zuordnen (dieser wird beim Ausfüllen einer neuen Liste
-  automatisch vorbelegt und kann jederzeit geändert werden). Min-/Max-Werte dürfen bei der Eingabe
-  nicht unter- bzw. überschritten werden. Über die Option **In Diagrammen anzeigen** legen Sie
-  fest, ob dieser Zahlenwert standardmäßig in den Statistik-Diagrammen ausgewählt ist.
+**Abschnitt / Kontrollpunkt**: Dient als Überschrift zur optischen Gliederung längerer Listen in 
+thematische Abschnitte (erfordert keine Eingabe beim Ausfüllen).
 
-- **Datum**: Auswahl eines Datums über den Kalender-Dialog im sprachabhängigen Datumsformat.
+---
 
-- **Datum & Uhrzeit (Datum_Zeit)**: Auswahl von Datum und Uhrzeit über Kalender- und Uhrzeit-Dialog
-  im sprachabhängigen Format. Über den Button **Jetzt** lassen sich das aktuelle Datum und die
-  aktuelle Uhrzeit mit einem Klick eintragen und bei Bedarf anschließend anpassen.
+**Text**: Flexible Texteingaben. Kurze Texteingaben werden im PDF rechtsbündig ausgegeben. 
+Längere Texteingaben und Eingaben über mehrere Zeilen werden linksbündig ausgegeben.
+Enthält eine Textantwort eine Webadresse (URL), erscheint automatisch der Button **Link im Browser öffnen**, mit dem Sie die Zielseite direkt aufrufen können.
 
-- **Kontrollkästchen**: Ja/Nein-Umschalter.
+---
 
-- **Auswahlliste**: Mögliche Optionen müssen kommagetrennt erfasst werden. Eine Option wird dann
-  beim Ausfüllen der Liste ausgewählt. Man kann auch Hintergrundfarben (grün, gelb oder rot)
-  angeben, indem man Farbtags in Klammern einfügt, wie zum Beispiel
-  `ohne erkennbare Mängel [grün], Reparatur erforderlich [rot]` oder `Mängel beseitigt [gelb]`. Im
-  PDF-Export wird die ausgewählte Option mit einem farblich hervorgehobenen Hintergrundfeld
-  gedruckt.
+**Zahl**: Eingabe von numerischen Werten. 
+Sie können einen Minimum- und einen Maximumwert sowie optional einen **Standardwert** zuordnen. 
+Min-/Max-Werte dürfen bei der Eingabe nicht unter- bzw. überschritten werden. 
+Der Standardwert wird beim Ausfüllen einer neuen Liste automatisch vorbelegt, kann aber geändert werden.
+Über die Option **In Diagrammen anzeigen** legen Sie fest, ob dieser Zahlenwert standardmäßig in den Statistik-Diagrammen dargestellt wird.
 
-- **Mehrfachauswahl**: Mögliche Optionen müssen kommagetrennt erfasst werden. Eine oder mehrere
-  Optionen werden dann beim Ausfüllen der Liste ausgewählt. Man kann auch Hintergrundfarben
-  (grün, gelb oder rot) angeben, indem man Farbtags in Klammern einfügt, wie zum Beispiel
-  `Option 1 [grün], Option 2 [rot]` oder `Option 3 [gelb]`. Im PDF-Export werden die ausgewählten
-  Optionen mit einem farblich hervorgehobenen Hintergrundfeld gedruckt.
+---
 
-- **NFC**: Physische NFC-Tags auslesen und die Daten übernehmen.
+**Datum**: Auswahl eines Datums über den Kalender-Dialog.
 
-- **QR-Code**: QR-Codes mit der Kamera scannen und den enthaltenen Wert in das Antwortfeld
-  übernehmen.
+---
 
-- **GPS-Koordinaten**: Ermittelt die aktuelle Position direkt über die Android-Standortdienste (ohne
-  Google Play Services) im Format `Breitengrad, Längengrad`. Die Koordinaten können jederzeit
-  manuell angepasst und über **Auf Karte öffnen** in einer installierten Karten-App angezeigt
-  werden.
+**Datum & Uhrzeit (Datum_Zeit)**: Auswahl von Datum und Uhrzeit über Kalender- und Uhrzeit-Dialog. 
 
-- **Berechnung**: Berechnet automatisch schreibgeschützte Ergebnisse aus anderen Feldern derselben
-  Liste – ohne Formelsyntax eingeben zu müssen. Unterstützt werden numerische Operationen
-  (`A − B`, `A + B`, `A × B`, `A ÷ B` mit optionaler Einheit und Nachkommastellen, z. B.
-  `Kilometerstand Zielort − Kilometerstand Startort` in `km`), Zeitdifferenzen zwischen zwei Datums-
-  oder Datum-&-Uhrzeit-Feldern (z. B. `Ankunft − Abfahrt` als `1,25 Std (1 Std 15 Min)`,
-  `1 Std 15 Min`, Dezimalstunden, Minuten oder Tage) sowie **Wert aus verknüpfter Liste**
-  (liest ein beliebiges Feld aus dem gewählten Eintrag einer Frage vom Typ *Andere Liste*
-  schreibgeschützt aus, z. B. `Kunde → KDNR` oder `Kunde → Stundensatz`). Berechnungen können auch
-  auf andere Berechnungen zugreifen (z. B. Durchschnittsgeschwindigkeit `Strecke ÷ Fahrzeit` oder
-  Weiterrechnen mit einem ausgelesenen Zahlenwert). Über **In Diagrammen anzeigen** legen Sie fest,
-  ob das Ergebnis standardmäßig in den Statistik-Diagrammen erscheint.
+Bei Fragen vom Typ *Datum & Uhrzeit* können Sie über den Button **Jetzt** mit einem einzigen Klick 
+das aktuelle Datum und die aktuelle Uhrzeit eintragen (ideal z. B. für Start- und Ankunftszeiten). 
+Durch Anklicken des Feldes oder des Uhr-Symbols lässt sich der Wert jederzeit über den 
+Kalender- und Uhrzeit-Dialog ändern.
 
-- **Andere Liste**: Verknüpft eine **Quell-Liste** (z. B. eine eigene Stammdaten-Liste
-  wie *Kunde*, *Maschinen*, *Standorte* oder *Prüfmittel*), sodass bereits erfasste Einträge
-  direkt als Textantwort ausgewählt werden können – ganz ohne erneutes Abtippen. Zur Auswahl steht
-  exakt der zusammengesetzte Übersichts-String jedes Eintrags aus der Quell-Liste (alle
-  Fragen mit aktivierter Option **In Übersicht anzeigen**). Die Reihenfolge im Auswahlmenü
-  richtet sich automatisch nach der Sortierung der Quell-Liste (Standard: Datum absteigend oder
-  die über **Übersicht sortieren** festgelegte Frage). Enthält die aktuelle Liste
-  weitere bearbeitbare Felder mit **demselben Fragentitel** wie in der Quell-Liste (z. B.
-  `KDNR`, `Adresse` oder `Telefon`), werden diese beim Auswählen automatisch vorbelegt; für
-  schreibgeschützte Stammdatenfelder steht alternativ die Berechnungsart **Wert aus verknüpfter
-  Liste** zur Verfügung. Da die gewählten Werte direkt im Eintrag gespeichert werden, bleiben
-  abgeschlossene Einträge und PDF-Protokolle auch bei späteren Änderungen an den Stammdaten revisionssicher und
-  funktionieren nahtlos in Übersicht, Suche, PDF-Protokoll und SQL-Export.
+---
+
+**Kontrollkästchen**: Ja/Nein-Umschalter.
+
+---
+
+**Auswahlliste**: Mögliche Optionen müssen kommagetrennt erfasst werden. 
+Eine Option wird dann beim Ausfüllen der Liste ausgewählt. 
+
+Man kann auch Hintergrundfarben (grün, gelb oder rot) angeben, indem man Farbtags in Klammern einfügt.
+Beispiel: `ohne erkennbare Mängel [grün], Reparatur erforderlich [rot], Mängel beseitigt [gelb]`.
+Im PDF-Protokoll wird die ausgewählte Option mit einem farblich hervorgehobenen Hintergrundfeld gedruckt.
+
+---
+
+**Mehrfachauswahl**: Mögliche Optionen müssen kommagetrennt erfasst werden.
+Eine oder mehrere Optionen werden dann beim Ausfüllen der Liste ausgewählt.
+
+Man kann auch Hintergrundfarben (grün, gelb oder rot) angeben, indem man Farbtags in Klammern einfügt.
+Beispiel: `Option 1 [grün], Option 2 [rot], Option 3 [gelb]`.
+Im PDF-Protokoll werden die ausgewählten Optionen mit einem farblich hervorgehobenen Hintergrundfeld gedruckt.
+
+---
+
+**NFC**: Bei NFC-Fragen klicken Sie auf den NFC-Button und halten einen NFC-Tag an die Rückseite Ihres Geräts,
+damit dieser gescannt werden kann.
+Wenn alles geklappt hat, wurden die Daten in das Antwortfeld übernommen.
+Enthält eine NFC-Antwort eine Webadresse (URL), erscheint automatisch der Button **Link im Browser öffnen**,
+mit dem Sie die Zielseite direkt aufrufen können.
+
+Bitte beachten Sie, dass Ihr Gerät NFC unterstützen und NFC eingeschaltet sein muss.
+
+---
+
+**QR-Code**: Für QR-Code-Fragen klicken Sie auf den Button "QR-Code scannen". 
+Damit öffnet sich der Kamerascanner und Sie können den Code aufnehmen. 
+Wenn alles geklappt hat, wurden die Daten in das Antwortfeld übernommen. 
+Enthält eine QR-Code-Antwort eine Webadresse (URL), erscheint automatisch der Button **Link im Browser öffnen**, 
+mit dem Sie die Zielseite direkt aufrufen können.
+
+Bitte beachten Sie, dass die App dazu Kamera-Berechtigungen benötigt.
+
+---
+
+**GPS-Koordinaten**: Klicken Sie bei GPS-Fragen auf **GPS-Position ermitteln**, um Ihren aktuellen 
+Standort direkt über die Android-Standortdienste (ohne Google Play Services) als Breitengrad, Längengrad zu erfassen.
+Ein erneuter Klick während der Ortung bricht die Suche ab. 
+Die Koordinaten können jederzeit manuell angepasst werden. 
+
+Sobald gültige Koordinaten eingetragen sind, öffnet der Button **Auf Karte öffnen** den Standort 
+in einer auf Ihrem Gerät installierten Karten-App.
+
+Die App benötigt dazu die Standortberechtigung und aktivierte Standortdienste auf Ihrem Gerät. 
+
+---
+
+**Berechnung**: Berechnet automatisch schreibgeschützte Ergebnisse. Felder vom Typ *Berechnung* werden 
+beim Ausfüllen und beim späteren Bearbeiten eines Eintrags automatisch live berechnet, sobald die 
+zugrunde liegenden Werte eingetragen wurden. Das berechnete Ergebnis wird beim Speichern übernommen 
+und steht in der Übersicht, im PDF-Protokoll sowie in den Statistik-Diagrammen zur Verfügung.
+
+Unterstützt werden numerische Operationen (A − B, A + B, A × B, A ÷ B) mit optionaler Einheit und Nachkommastellen, 
+z. B. Kilometerstand Zielort − Kilometerstand Startort in km.  
+
+Unterstützt werden auch Zeitdifferenzen zwischen zwei Datums- oder Datum-&-Uhrzeit-Feldern, 
+z. B. Ankunft − Abfahrt als 1,25 Std (1 Std 15 Min), 1 Std 15 Min, Dezimalstunden, Minuten oder Tage. 
+
+Unterstützt wird auch **Wert aus verknüpfter Liste**: Damit wird ein beliebiges Feld aus dem gewählten
+Eintrag einer Frage vom Typ *Andere Liste* schreibgeschützt ausgelesen,
+z. B. `Kunde → KDNR` oder `Kunde → Stundensatz`.
+
+Berechnungen können auch auf andere Berechnungen zugreifen oder mit einem ausgelesenen Zahlenwert
+weiterrechnen, z. B. `Durchschnittsgeschwindigkeit = Strecke ÷ Fahrzeit`.
+
+Über **In Diagrammen anzeigen** legen Sie fest, ob das Ergebnis standardmäßig in den Statistik-Diagrammen erscheint.
+
+---
+
+**Andere Liste**: Verknüpft eine **Quell-Liste** (z. B. eine eigene Stammdaten-Liste wie *Kunde*, 
+*Maschinen*, *Standorte* oder *Prüfmittel*), sodass bereits erfasste Einträge direkt als Textantwort 
+ausgewählt werden können – ganz ohne erneutes Abtippen. 
+
+Zur Auswahl steht exakt der zusammengesetzte Übersichts-String jedes Eintrags aus der Quell-Liste 
+(alle Fragen mit aktivierter Option **In Übersicht anzeigen**). 
+
+Die Reihenfolge im Auswahlmenü richtet sich automatisch nach der Sortierung der Quell-Liste 
+(Standard: Datum absteigend oder die über **Übersicht sortieren** festgelegte Frage). 
+
+Enthält die aktuelle Liste weitere bearbeitbare Felder mit **demselben Fragentitel** wie in der 
+Quell-Liste (z. B. KDNR, Adresse oder Telefon), werden diese beim Auswählen automatisch vorbelegt; 
+für schreibgeschützte Stammdatenfelder steht alternativ die Berechnungsart **Wert aus verknüpfter Liste** 
+zur Verfügung. Da die gewählten Werte direkt im Eintrag gespeichert werden, bleiben abgeschlossene 
+Einträge und PDF-Protokolle auch bei späteren Änderungen an den Stammdaten revisionssicher und 
+funktionieren nahtlos in Übersicht, Suche, PDF-Protokoll und SQL-Export.
+
+Bei Fragen vom Typ *Andere Liste* tippen Sie auf das Listen-Symbol rechts im Eingabefeld 
+(analog zu den Textbausteinen). Es öffnet sich ein Auswahlmenü mit den vollständigen Übersichts-Strings 
+aller Einträge der verknüpften Quell-Liste (z. B. alle Einträge Ihrer Liste *Kunde*). 
+Mit einem Tipp auf den gewünschten Eintrag wird der Text direkt übernommen 
+(und ersetzt eine eventuell vorherige Auswahl) – gleichnamige bearbeitbare Felder derselben Liste 
+(z. B. KDNR, Telefon) werden dabei automatisch mit ausgefüllt und passende **Berechnung (Wert aus verknüpfter Liste)**-Felder 
+aktualisieren sich schreibgeschützt in Echtzeit. Das spart viel Tipparbeit bei wiederkehrenden 
+Prüfungen (z. B. UVV), und bei Bedarf lassen sich bearbeitbare Felder noch manuell anpassen.
 
 ---
 
 **Checkpunkt/Frage hinzufügen**: Klicken Sie einfach auf den **`+`** Button in der unteren rechten
-Ecke. Es öffnet sich der Dialog "Checkpunkt/Frage hinzufügen". Tragen Sie im Feld Titel einen Namen
-für Ihren neuen Checkpunkt / Ihre neue Frage ein und ordnen Sie einen Antworttyp zu. Abhängig vom
-Antworttyp sind weitere Angaben erforderlich oder möglich. Wenn Sie mögen, geben Sie eine kurze
-Beschreibung ein. Sie können auch die Sortiernummer eintragen, das macht die App aber für Sie
-automatisch. Neue Checkpunkte/Fragen werden automatisch als erforderlich markiert. Ändern Sie diese
-Einstellung, wenn die Frage nicht unbedingt beantwortet werden muss. Über die Option **In
-Übersicht anzeigen** (*Nein*, *Ja (nur Wert)*, *Ja (Titel: Wert)*, *Ja – neue Zeile (nur
+Ecke. Es öffnet sich der Dialog "Checkpunkt/Frage hinzufügen". 
+
+<img src="./images/de/add-checkpoint-question.png" width="400" alt="Checkpunkt/Frage hinzufügen">
+
+Tragen Sie im Feld Titel einen Namen für Ihren neuen Checkpunkt / Ihre neue Frage ein und ordnen Sie 
+einen Antworttyp zu. Abhängig vom Antworttyp sind weitere Angaben erforderlich oder möglich. 
+Wenn Sie mögen, geben Sie eine kurze Beschreibung ein. 
+Sie können auch die Sortiernummer eintragen, das macht die App aber für Sie automatisch. 
+
+Neue Checkpunkte/Fragen werden automatisch als erforderlich markiert. Ändern Sie diese
+Einstellung, wenn die Frage nicht unbedingt beantwortet werden muss. 
+
+Über die Option **In Übersicht anzeigen** (*Nein*, *Ja (nur Wert)*, *Ja (Titel: Wert)*, *Ja – neue Zeile (nur
 Wert)* oder *Ja – neue Zeile (Titel: Wert)*) legen Sie fest, ob und ggf. ab einer neuen Zeile die
-Antwort direkt auf den Karten in der Übersicht angezeigt wird. Über **Übersicht sortieren**
-(*Nein (Standard: Datum ↓)*, *Aufsteigend (↑)* oder *Absteigend (↓)*) können Sie die Frage
-zusätzlich
-als Standard-Sortierkriterium für die Übersicht dieser Liste festlegen (pro Liste
+Antwort direkt auf den Karten in der Übersicht angezeigt wird. 
+
+Über **Übersicht sortieren** (*Nein (Standard: Datum ↓)*, *Aufsteigend (↑)* oder *Absteigend (↓)*) können Sie die Frage
+zusätzlich als Standard-Sortierkriterium für die Übersicht dieser Liste festlegen (pro Liste
 ist maximal eine Frage als Standard-Sortierung aktiv; die gewählte Frage wird in der Fragenliste mit
-dem Hinweis **Sortierung ↑** bzw. **Sortierung ↓** markiert). Mit dem Button "Speichern" werden Ihre
-Eingaben gespeichert und in der Übersicht angezeigt.
+dem Hinweis **Sortierung ↑** bzw. **Sortierung ↓** markiert). 
+
+Mit dem Button "Speichern" werden Ihre Eingaben gespeichert und in der Übersicht angezeigt.
 
 ---
 
 **Reihenfolge anpassen**: Zu jedem Eintrag wird die Sortiernummer angezeigt (z. B. `#1`, `#2`).
-Damit wird die Position in der Liste gesteuert. Verwenden Sie die Aufwärts- (↑) / Abwärts-Pfeile
-(↓), um die Reihenfolge der Fragen anzupassen. Eine Änderung bewirkt, dass die Sortiernummern
-anderer Einträge automatisch angepasst werden.
+Damit wird die Position in der Liste gesteuert. Sie können die Reihenfolge entweder über die
+Aufwärts- (↑) / Abwärts-Pfeile (↓) schrittweise verschieben oder eine Karte **gedrückt halten und
+per Drag & Drop** an die gewünschte Position ziehen (rechts unten auf der Karte durch das
+Griff-Symbol gekennzeichnet). Eine Änderung bewirkt, dass die Sortiernummern anderer Einträge
+automatisch angepasst werden.
 
 ---
 
 **Checkpunkt/Frage bearbeiten**: Klicken Sie bei einem Eintrag auf das Ändern-Symbol (✏️), öffnet
-sich der Dialog "Checkpunkt/Frage bearbeiten". Hier können Sie den Titel, die Beschreibung, die
-Sortiernummer, den Antworttyp, die Anzeige sowie die Standard-Sortierung in der Übersicht
-anpassen. Natürlich können Sie auch anpassen, ob der Eintrag erforderlich oder optional ist.
+sich der Dialog "Checkpunkt/Frage bearbeiten". Hier können Sie die Definition an Ihre Bedürfnisse anpassen.
 
 <img src="./images/de/edit-checkpoint-question.png" width="400" alt="Checkpunkt/Frage bearbeiten">
 
@@ -334,6 +406,7 @@ anpassen. Natürlich können Sie auch anpassen, ob der Eintrag erforderlich oder
 
 **Checkpunkt/Frage löschen**: Klicken Sie bei einem Eintrag auf das Lösch-Symbol (🗑️), öffnet sich
 ein Fenster, in welchem Sie die Löschung bestätigen müssen.
+
 
 [Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
 
@@ -351,133 +424,79 @@ Es öffnet sich das Formular "Eintrag hinzufügen".
 
 ---
 
-- **Fortschrittsbalken im Kopfbereich**: Direkt unter Titel und Status der Liste zeigt ein
-  Fortschrittsbalken live an, wie viele erforderliche Fragen bereits beantwortet wurden (z. B.
-  `3 / 5 (60 %)`). Sobald alle Pflichtfragen ausgefüllt sind, wechselt die Anzeige auf Grün.
+**Fortschrittsbalken im Kopfbereich**: Direkt unter Titel und Status der Liste zeigt ein Fortschrittsbalken live an, 
+wie viele erforderliche Fragen bereits beantwortet wurden (z. B. `3 / 5 (60 %)`). 
+Sobald alle Pflichtfragen ausgefüllt sind, wechselt die Anzeige auf Grün.
 
 ---
 
-- **Allgemeine Daten (Prüfer, Prüfdatum, Prüfort, Notizen)**:
-  - **Prüfer**: Der Prüfer wurde automatisch aus den Einstellungen ausgefüllt. Sie können diesen
-    ändern.
-  - **Prüfdatum**: Das Datum wurde mit dem aktuellen Datum vorbelegt. Sie können dieses ändern.
-  - **Prüfort**: Der Ort wurde automatisch aus den Einstellungen ausgefüllt. Sie können diesen
-    ändern.
-  - **Notizen**: Wenn Sie mögen, können Sie zusätzliche Angaben zur Prüfung in den Notizen
-    eintragen (bis zu 500 Zeichen, Zeichenzähler rechts unter dem Feld). Nutzen Sie diese
-    Möglichkeit, da die Notizen in der Übersicht angezeigt werden. Das erleichtert Ihnen
-    das Auffinden eines Eintrags.
+**Allgemeine Daten (Prüfer, Prüfdatum, Prüfort, Notizen)**:
+- **Prüfer**: Der Prüfer wurde automatisch aus den Einstellungen ausgefüllt. Sie können diesen ändern.
+- **Prüfdatum**: Das Datum wurde mit dem aktuellen Datum vorbelegt. Sie können dieses ändern.
+- **Prüfort**: Der Ort wurde automatisch aus den Einstellungen ausgefüllt. Sie können diesen ändern.
+- **Notizen**: Wenn Sie mögen, können Sie zusätzliche Angaben zur Prüfung in den Notizen
+  eintragen (bis zu 500 Zeichen, Zeichenzähler rechts unter dem Feld). Nutzen Sie diese
+  Möglichkeit, da die Notizen in der Übersicht angezeigt werden. Das erleichtert Ihnen
+  das Auffinden eines Eintrags.
 
 ---
 
-- **Checkpunkte/Fragen**: Beantworten Sie nun alle erforderlichen Listenfragen. Zahlenfelder
-  mit konfiguriertem **Standardwert** werden bei einer neuen Prüfung automatisch vorbelegt und
-  können jederzeit angepasst werden. Sie können die Bearbeitung jederzeit speichern und später
-  weitermachen. Nutzen Sie dazu den Speichern-Button im Kopfbereich des Formulars. Zusätzlich
-  finden Sie einen Speicherbutton auch am Ende der Liste. Sollten noch nicht alle erforderlichen
-  Fragen beantwortet sein, wird der Status mit "In Bearbeitung" vorbelegt. Wenn alle erforderlichen
-  Checkpunkte/Fragen beantwortet wurden, wird der Status beim Speichern automatisch auf
-  "Abgeschlossen" geändert.
+**Checkpunkte/Fragen**: Beantworten Sie nun alle erforderlichen Listenfragen.
+
+Sie können die Bearbeitung jederzeit speichern und später weitermachen.
+Nutzen Sie dazu den Speichern-Button im Kopfbereich des Formulars.
+Zusätzlich finden Sie einen Speichern-Button auch am Ende der Liste.
+
+Sollten noch nicht alle erforderlichen Fragen beantwortet sein, wird der Status mit "In Bearbeitung" vorbelegt.
+Wenn alle erforderlichen Checkpunkte/Fragen beantwortet wurden, wird der Status beim Speichern automatisch auf "Abgeschlossen" geändert.
 
 ---
 
-- **Antwortnotizen & Textbausteine**: Direkt unterhalb jedes Eingabefeldes befindet sich links eine
-  kompakte Symbolleiste für Zusatzfunktionen (bei Textfeldern steht rechts daneben der
-  Zeichenzähler `x / 500`). Über das Notiz-Symbol blenden Sie das Feld für optionale
-  **Antwortnotizen** (bis zu 500 Zeichen) ein oder aus; diese werden auf Wunsch mit im PDF
-  ausgegeben. Sowohl bei Textantworten als auch bei Antwortnotizen können Sie über das
-  Textbaustein-Symbol rechts im Eingabefeld gespeicherte Standardtexte aus Ihren
-  [Textbausteinen](#textbausteine) direkt einfügen.
+**Antwortnotizen & Textbausteine**: Direkt unterhalb jedes Eingabefeldes befindet sich links eine
+kompakte Symbolleiste für Zusatzfunktionen (bei Textfeldern steht rechts daneben der Zeichenzähler `x / 500`).
+
+Über das Notiz-Symbol blenden Sie das Feld für optionale **Antwortnotizen** (bis zu 500 Zeichen) ein oder aus;
+diese werden auf Wunsch mit im PDF ausgegeben. Sowohl bei Textantworten als auch bei Antwortnotizen
+können Sie über das Textbaustein-Symbol rechts im Eingabefeld gespeicherte Standardtexte aus
+Ihren [Textbausteinen](#textbausteine) direkt einfügen.
 
 ---
 
-- **Eingabe zurücksetzen**: Über das Zurücksetzen-Symbol (↺) in der Symbolleiste unterhalb einer
-  Frage können Sie alle Eingaben zu dieser einzelnen Frage wieder auf leer (`NULL`) zurücksetzen –
-  inklusive Antwortwert, Antwortnotiz, Foto (inkl. Bildgröße) und angehängtem PDF-Dokument.
+**Eingabe zurücksetzen**: Über das Zurücksetzen-Symbol (↺) in der Symbolleiste unterhalb einer Frage
+können Sie alle Eingaben zu dieser einzelnen Frage wieder auf leer (`NULL`) zurücksetzen – inklusive Antwortwert,
+Antwortnotiz, Foto (inkl. Bildgröße) und angehängtem PDF-Dokument.
 
 ---
 
-- **Datum & Uhrzeit („Jetzt“)**: Bei Fragen vom Typ *Datum & Uhrzeit* können Sie über den Button
-  **Jetzt** mit einem einzigen Klick das aktuelle Datum und die aktuelle Uhrzeit eintragen (ideal
-  z. B. für Start- und Ankunftszeiten). Durch Anklicken des Feldes oder des Uhr-Symbols lässt sich
-  der Wert jederzeit über den Kalender- und Uhrzeit-Dialog ändern.
+**Bild hinzufügen**: Klicken Sie in der Symbolleiste unterhalb des Antwortfeldes auf das Kamera-Symbol
+(*Bild aufnehmen*) oder das Galerie-Symbol (*Bild hochladen*), um ein Foto zu einer Antwort hinzuzufügen.
+
+Bilder werden im Ordner `Download/pobvolMyChecks/pictures` gespeichert.
+
+Legen Sie über die Auswahlchips "S", "M", "L" fest, in welcher Größe ein Bild im PDF-Protokoll ausgegeben werden soll
+(Standard: S = 75px, M = 150px, L = 300px). Das können Sie pro Bild / Antwort individuell festlegen.
 
 ---
 
-- **GPS-Koordinaten**: Klicken Sie bei GPS-Fragen auf **GPS-Position ermitteln**, um Ihren aktuellen
-  Standort direkt über die Android-Standortdienste (ohne Google Play Services) als
-  `Breitengrad, Längengrad` zu erfassen. Die App benötigt dazu die Standortberechtigung und
-  aktivierte Standortdienste auf Ihrem Gerät. Ein erneuter Klick während der Ortung bricht die Suche
-  ab. Die Koordinaten können jederzeit manuell angepasst werden; sobald gültige Koordinaten
-  eingetragen sind, öffnet der Button **Auf Karte öffnen** den Standort in einer auf Ihrem Gerät
-  installierten Karten-App.
+**PDF-Dokument anhängen**: Über das PDF-Symbol in der Symbolleiste unterhalb des Antwortfeldes können
+Sie zu jeder Antwort zusätzlich ein optionales **PDF-Dokument** hochladen (z. B. Belege, Rechnungen
+oder Nachweise; mehrere Belege lassen sich vorab in einem gemeinsamen PDF bündeln). Ein angehängtes
+PDF lässt sich direkt über die Antwortkarte im PDF-Viewer öffnen, durch ein anderes PDF ersetzen
+oder wieder entfernen.
+
+Die Datei wird im Ordner `Download/pobvolMyChecks/documents` gespeichert.
+
+Beim Erstellen des PDF-Protokolls erscheint ein entsprechender Hinweis direkt unter der Antwort und
+alle Seiten des angehängten PDFs werden automatisch als Anhangsseiten am Ende des PDF-Protokolls eingebunden.
 
 ---
 
-- **Berechnungen**: Felder vom Typ *Berechnung* werden beim Ausfüllen und beim späteren Bearbeiten
-  eines Eintrags automatisch live berechnet, sobald die zugrunde liegenden Werte eingetragen
-  wurden. Das berechnete Ergebnis wird beim Speichern übernommen und steht in der
-  Übersicht, im PDF-Protokoll sowie in den Statistik-Diagrammen zur Verfügung.
+**PDF-Protokolle und SQL-Dateien**: Sobald alle erforderlichen Daten erfasst wurden, setzt die App
+den Status automatisch auf „Abgeschlossen“ und erzeugt ein PDF-Protokoll im Ordner
+`Download/pobvolMyChecks/pdf` sowie eine SQL-Datei samt zugehöriger Checksummen-Datei im Ordner
+`Download/pobvolMyChecks/sql`. Wurden Bilder oder PDF-Dokumente hinzugefügt, werden diese zusätzlich
+in den `sql`-Ordner kopiert.
 
----
-
-- **Andere Liste (Stammdaten übernehmen)**: Bei Fragen vom Typ *Andere Liste* tippen Sie
-  auf das Listen-Symbol rechts im Eingabefeld (analog zu den Textbausteinen). Es öffnet sich
-  ein Auswahlmenü mit den vollständigen Übersichts-Strings aller Einträge der verknüpften
-  Quell-Liste (z. B. alle Einträge Ihrer Liste *Kunde*). Mit einem Tipp auf den
-  gewünschten Eintrag wird der Text direkt übernommen (und ersetzt eine eventuell vorherige Auswahl)
-  – gleichnamige bearbeitbare Felder derselben Liste (z. B. `KDNR`, `Telefon`) werden dabei
-  automatisch mit ausgefüllt und passende **Berechnung (Wert aus verknüpfter Liste)**-Felder
-  aktualisieren sich schreibgeschützt in Echtzeit. Das spart viel Tipparbeit bei wiederkehrenden
-  Prüfungen (z. B. UVV), und bei Bedarf lassen sich bearbeitbare Felder noch manuell anpassen.
-
----
-
-- **NFC Tags**: Für NFC-Fragen klicken Sie auf den NFC-Button und halten einen NFC-Tag an die
-  Rückseite Ihres Geräts, damit dieser gescannt werden kann. Wenn alles geklappt hat, wurden die
-  Daten in das Antwortfeld übernommen. Bitte beachten Sie, dass dazu auf Ihrem Gerät NFC
-  eingeschaltet sein muss.
-
----
-
-- **QR-Codes**: Für QR-Code-Fragen klicken Sie auf den Button "QR-Code scannen". Damit öffnet sich
-  der Kamerascanner und Sie können den Code aufnehmen. Wenn alles geklappt hat, wurden die Daten in
-  das Antwortfeld übernommen. Bitte beachten Sie, dass die App dazu Kamera-Berechtigungen benötigt.
-
----
-
-- **Links im Browser öffnen**: Enthält eine Text-, NFC- oder QR-Code-Antwort eine Webadresse (URL),
-  erscheint automatisch der Button **Link im Browser öffnen**, mit dem Sie die Zielseite direkt
-  aufrufen können.
-
----
-
-- **Bild hinzufügen**: Klicken Sie in der Symbolleiste unterhalb des Antwortfeldes auf das
-  Kamera-Symbol (*Bild aufnehmen*) oder das Galerie-Symbol (*Bild hochladen*), um ein Foto zu einer
-  Antwort hinzuzufügen. Bilder werden in dem Ordner (`/Download/pobvolMyChecks/pictures`)
-  gespeichert. Legen Sie über die Auswahlchips "S", "M", "L" fest, in welcher Größe ein Bild im
-  PDF-Protokoll ausgegeben werden soll (Standard: S = 75px, M = 150px, L = 300px). Das können Sie pro
-  Bild / Antwort individuell festlegen.
-
----
-
-- **PDF-Dokument anhängen**: Über das PDF-Symbol in der Symbolleiste unterhalb des Antwortfeldes
-  können Sie zu jeder Antwort zusätzlich ein optionales **PDF-Dokument** hochladen (z. B. Belege,
-  Rechnungen oder Nachweise; mehrere Belege lassen sich vorab in einem gemeinsamen PDF bündeln). Ein
-  angehängtes PDF lässt sich direkt über die Antwortkarte im PDF-Viewer öffnen, durch ein anderes
-  PDF ersetzen oder wieder entfernen. Die Datei wird im Ordner `/Download/pobvolMyChecks/documents`
-  gespeichert. Beim Erstellen des PDF-Protokolls erscheint ein entsprechender Hinweis direkt unter
-  der Antwort und alle Seiten des angehängten PDFs werden automatisch als Anhangsseiten am Ende des
-  PDF-Protokolls eingebunden.
-
----
-
-- **PDF- und SQL-Dateien**: PDF- und SQL-Dateien werden für vollständig ausgefüllte Listen
-  automatisch erstellt, sobald alle erforderlichen Daten erfasst wurden. Der Status wird automatisch
-  auf "Abgeschlossen" gesetzt. Eine PDF-Datei wird im Ordner `Download/pobvolMyChecks/pdf`
-  gespeichert. Eine SQL-Datei wird im Ordner `Download/pobvolMyChecks/sql` gespeichert. Für jede
-  SQL-Datei wird zusätzlich eine Datei mit der entsprechenden Checksumme im sql-Ordner gespeichert.
-  Wurden Bilder oder PDF-Dokumente hinzugefügt, werden diese ebenfalls in den sql-Ordner kopiert.
 
 [Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
 
@@ -856,9 +875,11 @@ von Listen schnell einzufügen.
   Ecke. Es öffnet sich der Dialog "Textbaustein hinzufügen". Tragen Sie im Feld den Text ein. Mit
   dem Button "Speichern" wird Ihr Textbaustein gespeichert und in der Übersicht angezeigt.
 - **Reihenfolge anpassen**: Zu jedem Eintrag wird die Sortiernummer angezeigt (z. B. `#1`, `#2`).
-  Damit wird die Position in der Liste gesteuert. Verwenden Sie die Aufwärts- (↑) / Abwärts-Pfeile
-  (↓), um die Reihenfolge der Texte anzupassen. Eine Änderung bewirkt, dass die Sortiernummern
-  anderer Einträge automatisch angepasst werden.
+  Damit wird die Position in der Liste gesteuert. Sie können die Reihenfolge entweder über die
+  Aufwärts- (↑) / Abwärts-Pfeile (↓) schrittweise verschieben oder eine Karte **gedrückt halten und
+  per Drag & Drop** an die gewünschte Position ziehen (rechts unten auf der Karte durch das
+  Griff-Symbol gekennzeichnet). Eine Änderung bewirkt, dass die Sortiernummern anderer Einträge
+  automatisch angepasst werden.
 - **Textbaustein bearbeiten**: Klicken Sie bei einem Eintrag auf das Ändern-Symbol (✏️), öffnet
   sich der Dialog "Textbaustein bearbeiten". Hier können Sie den Text anpassen.
 - **Textbaustein löschen**: Klicken Sie bei einem Eintrag auf das Lösch-Symbol (🗑️), öffnet sich

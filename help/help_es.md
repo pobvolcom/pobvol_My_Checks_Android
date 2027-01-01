@@ -205,109 +205,185 @@ directamente como PDF.
 
 En esta pantalla gestiona los puntos de control y preguntas de una lista.
 
+Se admiten los siguientes tipos de respuesta: Encabezado de sección / Punto de control, Texto, Número,
+Fecha, Fecha y hora, Casilla de verificación, Cuadro combinado (lista de selección simple), Selección
+múltiple, NFC, Código QR, Coordenadas GPS, Cálculo y Otra lista.
+
 <img src="./images/es/checkpoints-questions.png" alt="Puntos de control / Preguntas">
 
 ---
 
-Se admiten los siguientes tipos de respuesta: Encabezado de sección / Punto de control, Texto, Número, Fecha, Fecha y
-hora, Casilla de verificación, Cuadro combinado (lista de selección simple), Selección múltiple,
-NFC, Código QR, Coordenadas GPS, Cálculo y Otra lista.
+**Encabezado de sección / Punto de control**: Sirve como título para estructurar visualmente listas
+largas en secciones temáticas (no requiere entrada al rellenar).
 
-- **Encabezado de sección / Punto de control**: Sirve como título para estructurar visualmente listas largas en
-  secciones temáticas (no requiere entrada al rellenar).
+---
 
-- **Texto**: Entrada flexible de texto. Los textos cortos se alinean a la derecha en el PDF; los
-  textos más largos o de varias líneas se alinean a la izquierda.
+**Texto**: Entrada flexible de texto. Los textos cortos se alinean a la derecha en el PDF; los
+textos más largos o de varias líneas se alinean a la izquierda.
+Si una respuesta de texto contiene una dirección web (URL), aparece automáticamente el botón
+**Abrir enlace en el navegador** para abrir la página directamente.
 
-- **Número**: Entrada de valores numéricos. Puede asignar un valor mínimo, un valor máximo y un
-  **Valor predeterminado** opcional (que se rellena automáticamente al iniciar una nueva lista y
-  puede modificarse en cualquier momento). Los límites mínimo y máximo no podrán rebasarse al
-  introducir los datos. Con **Mostrar en gráficos** decide si este valor numérico se preselecciona
-  en la pantalla de gráficos.
+---
 
-- **Fecha**: Selección de una fecha mediante el calendario en el formato correspondiente al idioma.
+**Número**: Entrada de valores numéricos.
+Puede asignar un valor mínimo, un valor máximo y un **Valor predeterminado** opcional.
+Los límites mínimo y máximo no podrán rebasarse al introducir los datos.
+El valor predeterminado se rellena automáticamente al iniciar una nueva lista y puede modificarse en
+cualquier momento.
+Con **Mostrar en gráficos** decide si este valor numérico se muestra por defecto en la pantalla de
+gráficos.
 
-- **Fecha y hora (date_time)**: Selección de fecha y hora mediante los selectores de calendario y
-  hora en el formato correspondiente al idioma. Con el botón **Ahora** puede insertar la fecha y
-  hora actuales con un solo toque y modificarlas después si lo desea.
+---
 
-- **Casilla de verificación**: Interruptor Sí/No.
+**Fecha**: Selección de una fecha mediante el calendario.
 
-- **Cuadro combinado (Lista de selección)**: Las opciones posibles deben introducirse separadas por
-  comas. Al rellenar la lista se selecciona una opción. También puede indicar colores de fondo
-  (verde, amarillo o rojo) añadiendo etiquetas de color entre corchetes, por ejemplo
-  `sin defectos reconocibles [verde], reparación requerida [rojo]` o
-  `defectos eliminados [amarillo]`. En la exportación PDF, la opción seleccionada se imprime con un
-  fondo resaltado.
+---
 
-- **Selección múltiple**: Las opciones posibles deben introducirse separadas por comas. Al rellenar
-  la lista se pueden seleccionar una o varias opciones. También puede indicar colores de fondo
-  (verde, amarillo o rojo) entre corchetes, como `Opción 1 [verde], Opción 2 [rojo]` u
-  `Opción 3 [amarillo]`. En el PDF, las opciones seleccionadas se imprimen con un fondo resaltado.
+**Fecha y hora (date_time)**: Selección de fecha y hora mediante los selectores de calendario y hora.
 
-- **NFC**: Lee etiquetas NFC físicas y transfiere los datos.
+En preguntas de tipo *Fecha y hora*, pulse el botón **Ahora** para insertar la fecha y hora actuales
+con un solo toque (ideal, por ejemplo, para horas de salida y llegada). Al pulsar el campo o el icono
+del reloj puede ajustar el valor en cualquier momento mediante los selectores de calendario y hora.
 
-- **Código QR**: Escanea códigos QR con la cámara y transfiere el valor contenido al campo de
-  respuesta.
+---
 
-- **Coordenadas GPS**: Obtiene la posición actual directamente mediante los servicios de ubicación
-  nativos de Android (sin Google Play Services) en formato `latitud, longitud`. Las coordenadas se
-  pueden editar manualmente en cualquier momento y abrirse en cualquier aplicación de mapas
-  instalada mediante **Abrir en el mapa**.
+**Casilla de verificación**: Interruptor Sí/No.
 
-- **Cálculo**: Calcula automáticamente resultados de solo lectura a partir de otros campos de la
-  misma lista sin tener que escribir sintaxis de fórmulas. Admite operaciones numéricas
-  (`A − B`, `A + B`, `A × B`, `A ÷ B` con unidad y decimales opcionales, p. ej., `Kilometraje
-  destino − Kilometraje origen` en `km`), diferencias de tiempo entre dos campos de Fecha o Fecha y
-  hora (p. ej., `Llegada − Salida` como `1,25 h (1 h 15 min)`, `1 h 15 min`, horas decimales,
-  minutos o días) y **Valor de lista vinculada** (extrae automáticamente cualquier campo de la
-  entrada elegida en una pregunta de tipo *Otra lista* como valor de solo lectura, p. ej.,
-  `Cliente → N.º cliente` o `Cliente → Tarifa por hora`). Un cálculo también puede basarse en otros
-  cálculos (p. ej., velocidad media `Distancia ÷ Tiempo de viaje` o seguir calculando con un valor
-  numérico extraído). Con **Mostrar en gráficos** decide si el resultado se preselecciona en los
-  gráficos estadísticos.
+---
 
-- **Otra lista**: Vincula una **lista de origen** (por ejemplo, una lista dedicada a datos maestros
-  como *Clientes*, *Equipos*, *Ubicaciones* o *Instrumentos de medición*) para poder seleccionar
-  cualquiera de sus entradas como respuesta de texto sin volver a escribirlo. Las opciones muestran
-  exactamente la misma cadena de resumen que aparece en el resumen de entradas de la lista de
-  origen (todos los campos marcados con **Mostrar en el resumen de entradas**). El orden sigue
-  automáticamente la ordenación configurada en la lista de origen (por defecto: fecha descendente o
-  la pregunta configurada en **Ordenar resumen por esta pregunta**). Si la lista
-  actual contiene otros campos editables con el **mismo título de pregunta** que en la lista de
-  origen (p. ej., `N.º cliente`, `Dirección` o `Teléfono`), se rellenan automáticamente al elegir una
-  entrada; para campos de datos maestros de solo lectura, utilice una pregunta de tipo **Cálculo**
-  con **Valor de lista vinculada**. Como los valores seleccionados se guardan directamente en la
-  entrada, las entradas e informes PDF completados permanecen inalterables aunque los datos maestros cambien más adelante, y
-  funcionan automáticamente en el resumen, la búsqueda, el informe PDF y la exportación SQL.
+**Cuadro combinado (Lista de selección)**: Las opciones posibles deben introducirse separadas por
+comas. Al rellenar la lista se selecciona una opción.
+
+También puede indicar colores de fondo (verde, amarillo o rojo) añadiendo etiquetas de color entre
+corchetes.
+Ejemplo: `sin defectos reconocibles [verde], reparación requerida [rojo], defectos eliminados [amarillo]`.
+En el informe PDF, la opción seleccionada se imprime con un fondo resaltado.
+
+---
+
+**Selección múltiple**: Las opciones posibles deben introducirse separadas por comas. Al rellenar
+la lista se pueden seleccionar una o varias opciones.
+
+También puede indicar colores de fondo (verde, amarillo o rojo) entre corchetes.
+Ejemplo: `Opción 1 [verde], Opción 2 [rojo], Opción 3 [amarillo]`.
+En el informe PDF, las opciones seleccionadas se imprimen con un fondo resaltado.
+
+---
+
+**NFC**: Para preguntas NFC, pulse el botón NFC y acerque una etiqueta NFC a la parte trasera del
+dispositivo para escanearla. Una vez escaneada, los datos se insertan en el campo de respuesta.
+Si una respuesta NFC contiene una dirección web (URL), aparece automáticamente el botón
+**Abrir enlace en el navegador** para abrir la página directamente.
+
+Tenga en cuenta que su dispositivo debe ser compatible con NFC y tener NFC activado.
+
+---
+
+**Código QR**: Para preguntas QR, pulse el botón "Escanear código QR" para abrir el escáner de
+cámara y capturar el código. Una vez escaneado, el valor se inserta en el campo de respuesta.
+Si una respuesta de código QR contiene una dirección web (URL), aparece automáticamente el botón
+**Abrir enlace en el navegador** para abrir la página directamente.
+
+Tenga en cuenta que la aplicación requiere permiso de cámara.
+
+---
+
+**Coordenadas GPS**: En preguntas GPS, pulse **Obtener posición GPS** para registrar su ubicación
+actual directamente mediante los servicios de ubicación nativos de Android (sin Google Play
+Services) en formato `latitud, longitud`. Volver a pulsar el botón durante la búsqueda cancela la
+solicitud. Las coordenadas se pueden editar manualmente en cualquier momento.
+
+Cuando haya coordenadas válidas, el botón **Abrir en el mapa** abre la ubicación en cualquier
+aplicación de mapas instalada en su dispositivo.
+
+Se requiere permiso de ubicación y tener activados los servicios de ubicación del dispositivo.
+
+---
+
+**Cálculo**: Calcula automáticamente resultados de solo lectura. Los campos de tipo *Cálculo* se
+actualizan automáticamente en tiempo real tanto al rellenar una lista como al editar posteriormente
+una entrada guardada, en cuanto se introducen los valores de referencia. El resultado se guarda con
+la entrada y queda disponible en el resumen, en los informes PDF y en los gráficos estadísticos.
+
+Se admiten operaciones numéricas (`A − B`, `A + B`, `A × B`, `A ÷ B`) con unidad y decimales
+opcionales, p. ej. `Kilometraje destino − Kilometraje origen` en `km`.
+
+También se admiten diferencias de tiempo entre dos campos de Fecha o Fecha y hora, p. ej. `Llegada −
+Salida` como `1,25 h (1 h 15 min)`, `1 h 15 min`, horas decimales, minutos o días.
+
+También se admite **Valor de lista vinculada**: extrae automáticamente cualquier campo de la entrada
+elegida en una pregunta de tipo *Otra lista* como valor de solo lectura, p. ej.
+`Cliente → N.º cliente` o `Cliente → Tarifa por hora`.
+
+Un cálculo también puede basarse en otros cálculos o seguir calculando con un valor numérico
+extraído, p. ej. `Velocidad media = Distancia ÷ Tiempo de viaje`.
+
+Con **Mostrar en gráficos** decide si el resultado se preselecciona en los gráficos estadísticos.
+
+---
+
+**Otra lista**: Vincula una **lista de origen** (por ejemplo, una lista dedicada a datos maestros
+como *Clientes*, *Equipos*, *Ubicaciones* o *Instrumentos de medición*) para poder seleccionar
+cualquiera de sus entradas como respuesta de texto sin volver a escribirlo.
+
+Las opciones muestran exactamente la misma cadena de resumen que aparece en el resumen de entradas
+de la lista de origen (todos los campos marcados con **Mostrar en el resumen de entradas**).
+
+El orden sigue automáticamente la ordenación configurada en la lista de origen (por defecto: fecha
+descendente o la pregunta configurada en **Ordenar resumen por esta pregunta**).
+
+Si la lista actual contiene otros campos editables con el **mismo título de pregunta** que en la
+lista de origen (p. ej., `N.º cliente`, `Dirección` o `Teléfono`), se rellenan automáticamente al
+elegir una entrada; para campos de datos maestros de solo lectura, utilice una pregunta de tipo
+**Cálculo** con **Valor de lista vinculada**. Como los valores seleccionados se guardan directamente
+en la entrada, las entradas e informes PDF completados permanecen inalterables aunque los datos
+maestros cambien más adelante, y funcionan automáticamente en el resumen, la búsqueda, el informe
+PDF y la exportación SQL.
+
+En preguntas de tipo *Otra lista*, pulse el icono de lista a la derecha del campo de entrada (de
+forma similar a los bloques de texto) para abrir un menú desplegable con las cadenas de resumen de
+todas las entradas guardadas en la lista de origen vinculada (p. ej., todos los clientes). Al tocar
+una entrada, el texto del campo se sustituye por dicha cadena de resumen, los demás campos editables
+con el mismo título (p. ej., `N.º cliente`, `Teléfono`) se rellenan automáticamente y los campos de
+**Cálculo (Valor de lista vinculada)** se actualizan en tiempo real como valores de solo lectura —
+ahorrando escritura repetitiva y permitiendo ajustar manualmente los campos editables si lo necesita.
 
 ---
 
 **Agregar punto de control/pregunta**: Pulse el botón **`+`** en la esquina inferior derecha. Se
-abrirá el diálogo "Agregar punto de control/pregunta". Introduzca un nombre en el campo Título y seleccione un tipo
-de respuesta. Según el tipo elegido, se requerirán o permitirán datos adicionales. Si lo desea,
-añada una breve descripción y un número de orden (la app también lo asigna automáticamente). Las
-nuevas preguntas se marcan por defecto como obligatorias; cambie esta opción si es opcional. Con la
-opción **Mostrar en el resumen de entradas** (*No*, *Sí (solo valor)*, *Sí (Título: Valor)*, *Sí –
-nueva línea (solo valor)* o *Sí – nueva línea (Título: Valor)*) puede elegir si la respuesta se
-muestra directamente en las tarjetas de entradas y si debe empezar en una nueva línea. Mediante
-**Ordenar resumen por esta pregunta** (*No (Predeterminado: Fecha ↓)*,
-*Ascendente (↑)* o *Descendente (↓)*) puede definir además la pregunta como criterio de orden
-predeterminado para las entradas de esta lista (como máximo una pregunta por lista actúa como orden
-predeterminado; la pregunta configurada se marca en la lista con la etiqueta **Orden ↑** u **Orden
-↓**). Pulse "Guardar" para guardar la entrada.
+abrirá el diálogo "Agregar punto de control/pregunta".
+
+<img src="./images/es/add-checkpoint-question.png" width="400" alt="Agregar punto de control/pregunta">
+
+Introduzca un nombre en el campo Título y seleccione un tipo de respuesta. Según el tipo elegido, se
+requerirán o permitirán datos adicionales. Si lo desea, añada una breve descripción y un número de
+orden (la app también lo asigna automáticamente).
+
+Las nuevas preguntas se marcan por defecto como obligatorias; cambie esta opción si es opcional.
+
+Con la opción **Mostrar en el resumen de entradas** (*No*, *Sí (solo valor)*, *Sí (Título: Valor)*,
+*Sí – nueva línea (solo valor)* o *Sí – nueva línea (Título: Valor)*) puede elegir si la respuesta
+se muestra directamente en las tarjetas de entradas y si debe empezar en una nueva línea.
+
+Mediante **Ordenar resumen por esta pregunta** (*No (Predeterminado: Fecha ↓)*, *Ascendente (↑)* o
+*Descendente (↓)*) puede definir además la pregunta como criterio de orden predeterminado para las
+entradas de esta lista (como máximo una pregunta por lista actúa como orden predeterminado; la
+pregunta configurada se marca en la lista con la etiqueta **Orden ↑** u **Orden ↓**).
+
+Pulse "Guardar" para guardar la entrada y mostrarla en la vista general.
 
 ---
 
-**Ajustar orden**: En cada entrada se muestra el número de orden (p. ej., `#1`, `#2`). Use las
-flechas arriba (↑) / abajo (↓) para cambiar el orden de las preguntas; los números del resto de
-entradas se ajustan automáticamente.
+**Ajustar orden**: En cada entrada se muestra el número de orden (p. ej., `#1`, `#2`). Esto controla
+la posición en la lista. Puede mover los elementos paso a paso con las flechas arriba (↑) / abajo
+(↓) o **mantener pulsada una tarjeta y arrastrarla** directamente a la posición deseada (indicado
+mediante el icono de arrastre en la esquina inferior derecha de cada tarjeta). Los números de orden
+del resto de entradas se actualizan automáticamente.
 
 ---
 
-**Editar punto de control/pregunta**: Pulse el icono de editar (✏️) para modificar el título, la
-descripción, el orden, el tipo de respuesta, la visualización y el orden predeterminado en el
-resumen de entradas, así como si es obligatorio u opcional.
+**Editar punto de control/pregunta**: Pulse el icono de editar (✏️) en una entrada para abrir el
+diálogo "Editar punto de control/pregunta" y adaptar la definición a sus necesidades.
 
 <img src="./images/es/edit-checkpoint-question.png" width="400" alt="Editar punto de control/pregunta">
 
@@ -329,121 +405,76 @@ derecha. Se abrirá el formulario "Añadir entrada".
 
 ---
 
-- **Barra de progreso en el encabezado**: Justo debajo del título y estado de la lista, una barra
-  de progreso muestra en directo cuántas preguntas obligatorias se han respondido (p. ej., `3 / 5
-  (60 %)`). En cuanto se completan todas las preguntas obligatorias, el indicador cambia a verde.
+**Barra de progreso en el encabezado**: Justo debajo del título y estado de la lista, una barra
+de progreso muestra en directo cuántas preguntas obligatorias se han respondido (p. ej., `3 / 5
+(60 %)`). En cuanto se completan todas las preguntas obligatorias, el indicador cambia a verde.
 
 ---
 
-- **Datos generales (Inspector, Fecha de control, Ubicación, Notas)**:
-  - **Inspector**: Se rellena automáticamente desde la configuración y puede modificarse.
-  - **Fecha de control**: Se rellena con la fecha actual y puede modificarse.
-  - **Ubicación**: Se rellena automáticamente desde el Diseñador PDF y puede modificarse.
-  - **Notas**: Si lo desea, añada información adicional sobre la entrada (hasta 500 caracteres,
-    con el contador alineado a la derecha debajo del campo). Las notas se muestran en el resumen
-    de entradas para localizar fácilmente cada entrada.
+**Datos generales (Inspector, Fecha de control, Ubicación, Notas)**:
+- **Inspector**: Se rellena automáticamente desde la configuración y puede modificarse.
+- **Fecha de control**: Se rellena con la fecha actual y puede modificarse.
+- **Ubicación**: Se rellena automáticamente desde el Diseñador PDF y puede modificarse.
+- **Notas**: Si lo desea, añada información adicional sobre la entrada (hasta 500 caracteres, con el
+  contador alineado a la derecha debajo del campo). Las notas se muestran en el resumen de entradas
+  para localizar fácilmente cada entrada.
 
 ---
 
-- **Puntos de control / Preguntas**: Responda a todas las preguntas obligatorias. Los campos
-  numéricos con un **Valor predeterminado** configurado se rellenan automáticamente al iniciar una
-  nueva entrada y pueden modificarse en cualquier momento. Puede guardar en cualquier momento y
-  continuar más tarde usando el botón Guardar de la cabecera o el botón situado al final de la
-  lista. Si faltan preguntas obligatorias, el estado permanecerá en "En progreso"; cuando estén
-  todas respondidas, al guardar cambiará automáticamente a "Completado".
+**Puntos de control / Preguntas**: Responda a todas las preguntas obligatorias.
+
+Puede guardar en cualquier momento y continuar más tarde usando el botón Guardar de la cabecera o el
+botón situado al final de la lista.
+
+Si faltan preguntas obligatorias, el estado permanecerá en "En progreso"; cuando estén todas
+respondidas, al guardar cambiará automáticamente a "Completado".
 
 ---
 
-- **Notas de respuesta y bloques de texto**: Justo debajo de cada campo de entrada, a la izquierda,
-  se encuentra una barra compacta de iconos para funciones adicionales (en los campos de texto, el
-  contador `x / 500` aparece a la derecha). Pulse el icono de notas para mostrar u ocultar el campo
-  opcional de **Notas de respuesta** (hasta 500 caracteres), que se imprimen en el informe PDF si está
-  activado. Tanto en respuestas de texto como en notas de respuesta puede pulsar el icono de bloques
-  de texto a la derecha del campo para insertar directamente textos guardados en sus
-  [Bloques de texto](#bloques-de-texto).
+**Notas de respuesta y bloques de texto**: Justo debajo de cada campo de entrada, a la izquierda,
+se encuentra una barra compacta de iconos para funciones adicionales (en los campos de texto, el
+contador `x / 500` aparece a la derecha).
+
+Pulse el icono de notas para mostrar u ocultar el campo opcional de **Notas de respuesta** (hasta
+500 caracteres), que se imprimen en el informe PDF si está activado. Tanto en respuestas de texto
+como en notas de respuesta puede pulsar el icono de bloques de texto a la derecha del campo para
+insertar directamente textos guardados en sus [Bloques de texto](#bloques-de-texto).
 
 ---
 
-- **Restablecer entrada**: Mediante el icono de restablecimiento (↺) en la barra de iconos debajo de
-  una pregunta puede volver a dejar vacíos (`NULL`) todos los datos de esa pregunta: valor de
-  respuesta, nota de respuesta, foto (restableciendo el tamaño de imagen) y documento PDF adjunto.
+**Restablecer entrada**: Mediante el icono de restablecimiento (↺) en la barra de iconos debajo de
+una pregunta puede volver a dejar vacíos (`NULL`) todos los datos de esa pregunta: valor de
+respuesta, nota de respuesta, foto (restableciendo el tamaño de imagen) y documento PDF adjunto.
 
 ---
 
-- **Fecha y hora («Ahora»)**: En preguntas de tipo *Fecha y hora*, pulse el botón **Ahora** para
-  insertar la fecha y hora actuales con un solo toque (ideal, por ejemplo, para horas de salida y
-  llegada). Al pulsar el campo o el icono del reloj puede ajustar el valor en cualquier momento
-  mediante los selectores de calendario y hora.
+**Añadir foto**: Pulse el icono de cámara (*Tomar foto*) o el de galería (*Subir foto*) en la
+barra de iconos debajo del campo de respuesta para adjuntar una foto.
+
+Las imágenes se guardan en la carpeta `Download/pobvolMyChecks/pictures`.
+
+Mediante los chips "S", "M" y "L" puede elegir el tamaño de cada imagen en el informe PDF (por
+defecto: S = 75px, M = 150px, L = 300px) de forma individual por respuesta.
 
 ---
 
-- **Coordenadas GPS**: En preguntas GPS, pulse **Obtener posición GPS** para registrar su ubicación
-  actual directamente mediante los servicios de ubicación nativos de Android (sin Google Play
-  Services) en formato `latitud, longitud`. Se requiere permiso de ubicación y tener activados los
-  servicios de ubicación del dispositivo. Volver a pulsar el botón durante la búsqueda cancela la
-  solicitud. Las coordenadas se pueden editar manualmente en cualquier momento; cuando haya
-  coordenadas válidas, el botón **Abrir en el mapa** las abre en cualquier aplicación de mapas
-  instalada en su dispositivo.
+**Adjuntar documento PDF**: Pulse el icono de PDF en la barra de iconos debajo del campo de
+respuesta para subir un **documento PDF** opcional para cualquier respuesta (p. ej., recibos,
+facturas o justificantes; si tiene varios documentos, puede combinarlos previamente en un solo
+PDF). El PDF adjunto puede abrirse directamente en un visor PDF, sustituirse por otro o eliminarse
+desde la propia tarjeta de respuesta.
+
+El archivo se guarda en `Download/pobvolMyChecks/documents`.
+
+Al generar el informe PDF se muestra una nota debajo de la respuesta y todas las páginas de los PDF
+adjuntos se añaden automáticamente como páginas anexas al final del informe PDF.
 
 ---
 
-- **Cálculos**: Los campos de tipo *Cálculo* se actualizan automáticamente en tiempo real tanto al
-  rellenar una lista como al editar posteriormente una entrada guardada, en cuanto se introducen
-  los valores de referencia. El resultado se guarda con la entrada y queda disponible en el
-  resumen, en los informes PDF y en los gráficos estadísticos.
-
----
-
-- **Otra lista (Datos maestros reutilizables)**: En preguntas de tipo *Otra lista*, pulse el icono
-  de lista a la derecha del campo de entrada (de forma similar a los bloques de texto) para abrir un
-  menú desplegable con las cadenas de resumen de todas las entradas guardadas en la lista de origen
-  vinculada (p. ej., todos los clientes). Al tocar una entrada, el texto del campo se sustituye por
-  dicha cadena de resumen, los demás campos editables con el mismo título (p. ej., `N.º cliente`,
-  `Teléfono`) se rellenan automáticamente y los campos de **Cálculo (Valor de lista vinculada)** se
-  actualizan en tiempo real como valores de solo lectura — ahorrando escritura repetitiva y
-  permitiendo ajustar manualmente los campos editables si lo necesita.
-
----
-
-- **Etiquetas NFC**: Para preguntas NFC, pulse el botón NFC y acerque una etiqueta NFC a la parte
-  trasera del dispositivo para escanearla. Asegúrese de que NFC esté activado en su dispositivo.
-
----
-
-- **Códigos QR**: Para preguntas QR, pulse "Escanear código QR" para abrir el escáner de cámara y
-  capturar el código. La aplicación requiere permiso de cámara.
-
----
-
-- **Abrir enlace en el navegador**: Si una respuesta de texto, NFC o código QR contiene una
-  dirección web (URL), aparece automáticamente el botón **Abrir enlace en el navegador** para abrir
-  la página directamente.
-
----
-
-- **Añadir foto**: Pulse el icono de cámara (*Tomar foto*) o el de galería (*Subir foto*) en la
-  barra de iconos debajo del campo de respuesta para adjuntar una foto. Las imágenes se guardan en
-  la carpeta `/Download/pobvolMyChecks/pictures`. Mediante los chips "S", "M" y "L" puede elegir el
-  tamaño de cada imagen en el informe PDF (por defecto: S = 75px, M = 150px, L = 300px) de forma individual
-  por respuesta.
-
----
-
-- **Adjuntar documento PDF**: Pulse el icono de PDF en la barra de iconos debajo del campo de
-  respuesta para subir un **documento PDF** opcional para cualquier respuesta (p. ej., recibos,
-  facturas o justificantes; si tiene varios documentos, puede combinarlos previamente en un solo
-  PDF). El PDF adjunto puede abrirse directamente en un visor PDF, sustituirse por otro o eliminarse
-  desde la propia tarjeta de respuesta. El archivo se guarda en `/Download/pobvolMyChecks/documents`.
-  Al generar el informe PDF se muestra una nota debajo de la respuesta y todas las páginas de
-  los PDF adjuntos se añaden automáticamente como páginas anexas al final del informe PDF.
-
----
-
-- **Archivos PDF y SQL**: Los informes PDF y archivos SQL se crean automáticamente para las listas
-  completadas en cuanto se guardan todos los datos obligatorios, cambiando el estado a "Completado".
-  El archivo PDF se guarda en `Download/pobvolMyChecks/pdf` y el archivo SQL en
-  `Download/pobvolMyChecks/sql` (junto con su archivo de suma de comprobación y copias de las
-  imágenes y documentos PDF adjuntos).
+**Informes PDF y archivos SQL**: En cuanto se guardan todos los datos obligatorios, la app cambia
+automáticamente el estado a "Completado" y genera un informe PDF en `Download/pobvolMyChecks/pdf`
+junto con un archivo SQL y su suma de comprobación en `Download/pobvolMyChecks/sql`. Las imágenes y
+documentos PDF adjuntos también se copian en la carpeta `sql`.
 
 [Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
 
@@ -814,8 +845,10 @@ Guarde bloques de texto reutilizables para insertarlos rápidamente al rellenar 
   diálogo "Añadir bloque de texto". Introduzca el texto en el campo y pulse "Guardar" para guardarlo
   y mostrarlo en la vista general.
 - **Ajustar orden**: En cada entrada se muestra su número de orden (p. ej., `#1`, `#2`), que
-  controla su posición en la lista. Utilice las flechas arriba (↑) / abajo (↓) para reorganizar los
-  textos; los números de orden de las demás entradas se actualizan automáticamente.
+  controla su posición en la lista. Puede mover los elementos paso a paso con las flechas arriba (↑)
+  / abajo (↓) o **mantener pulsada una tarjeta y arrastrarla** directamente a la posición deseada
+  (indicado mediante el icono de arrastre en la esquina inferior derecha de cada tarjeta). Los
+  números de orden de las demás entradas se actualizan automáticamente.
 - **Editar bloque de texto**: Pulse el icono de editar (✏️) en una entrada para abrir el diálogo
   "Editar bloque de texto" y modificar el contenido.
 - **Eliminar bloque de texto**: Pulse el icono de eliminar (🗑️) en una entrada para abrir una

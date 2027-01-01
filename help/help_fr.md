@@ -213,108 +213,196 @@ permet d'exporter et de partager directement les graphiques sélectionnés en PD
 
 Sur cet écran, vous gérez les points de contrôle et les questions d'une liste.
 
+Les types de réponse suivants sont pris en charge : En-tête de section / Point de contrôle, Texte,
+Nombre, Date, Date et heure, Case à cocher, Liste déroulante (sélection simple), Sélection multiple,
+NFC, Code QR, Coordonnées GPS, Calcul et Autre liste.
+
 <img src="./images/fr/checkpoints-questions.png" alt="Points de contrôle / Questions">
 
 ---
 
-Les types de réponse suivants sont pris en charge : En-tête de section / Point de contrôle, Texte, Nombre, Date, Date et
-heure, Case à cocher, Liste déroulante (sélection simple), Sélection multiple, NFC, Code QR,
-Coordonnées GPS, Calcul et Autre liste.
+**En-tête de section / Point de contrôle** : Sert de titre pour structurer visuellement les longues
+listes en sections thématiques (aucune saisie requise lors du remplissage).
 
-- **En-tête de section / Point de contrôle** : Sert de titre pour structurer visuellement les longues listes
-  en sections thématiques (aucune saisie requise lors du remplissage).
+---
 
-- **Texte** : Saisie de texte flexible. Les textes courts sont alignés à droite dans le PDF ; les
-  textes longs ou sur plusieurs lignes sont alignés à gauche.
+**Texte** : Saisie de texte flexible. Les textes courts sont alignés à droite dans le PDF ; les
+textes longs ou sur plusieurs lignes sont alignés à gauche.
+Si une réponse texte contient une adresse web (URL), le bouton **Ouvrir le lien dans le navigateur**
+s'affiche automatiquement pour ouvrir la page cible directement.
 
-- **Nombre** : Saisie de valeurs numériques. Vous pouvez définir une valeur minimale, une valeur
-  maximale ainsi qu'une **Valeur par défaut** facultative (pré-remplie automatiquement lors de
-  l'ouverture d'une nouvelle liste et modifiable à tout moment). Les bornes minimale et maximale ne
-  peuvent pas être dépassées lors de la saisie. L'option **Afficher dans les graphiques** détermine
-  si cette valeur est présélectionnée dans l'écran d'analyse.
+---
 
-- **Date** : Sélection d'une date via le calendrier au format adapté à la langue.
+**Nombre** : Saisie de valeurs numériques.
+Vous pouvez définir une valeur minimale, une valeur maximale ainsi qu'une **Valeur par défaut**
+facultative.
+Les bornes minimale et maximale ne peuvent pas être dépassées lors de la saisie.
+La valeur par défaut est pré-remplie automatiquement lors de l'ouverture d'une nouvelle liste et
+reste modifiable à tout moment.
+L'option **Afficher dans les graphiques** détermine si cette valeur est affichée par défaut dans
+l'écran d'analyse.
 
-- **Date et heure (date_time)** : Sélection de la date et de l'heure via les sélecteurs de
-  calendrier et d'heure au format adapté à la langue. Le bouton **Maintenant** permet d'insérer la
-  date et l'heure actuelles en un seul geste et de les modifier ensuite si nécessaire.
+---
 
-- **Case à cocher** : Interrupteur Oui/Non.
+**Date** : Sélection d'une date via le calendrier.
 
-- **Liste déroulante (Sélection simple)** : Les options possibles doivent être saisies séparées par
-  des virgules. Une option est ensuite sélectionnée lors du remplissage. Vous pouvez également
-  définir des couleurs d'arrière-plan (vert, jaune ou rouge) avec des balises entre crochets, par
-  exemple `sans défauts reconnaissables [vert], réparation requise [rouge]` ou
-  `défauts éliminés [jaune]`. Dans le PDF, l'option choisie est imprimée sur un fond coloré.
+---
 
-- **Sélection multiple** : Les options possibles doivent être saisies séparées par des virgules. Une
-  ou plusieurs options peuvent être choisies lors du remplissage. Vous pouvez aussi indiquer des
-  couleurs d'arrière-plan entre crochets, par exemple `Option 1 [vert], Option 2 [rouge]` ou
-  `Option 3 [jaune]`. Dans le PDF, les options sélectionnées sont imprimées sur un fond coloré.
+**Date et heure (date_time)** : Sélection de la date et de l'heure via les sélecteurs de calendrier
+et d'heure.
 
-- **NFC** : Lit les balises NFC physiques et transfère les données.
+Pour les questions de type *Date et heure*, appuyez sur le bouton **Maintenant** pour insérer la
+date et l'heure actuelles en un seul geste (idéal par exemple pour les heures de départ et
+d'arrivée). Appuyez sur le champ ou l'icône d'horloge à tout moment pour modifier la valeur via les
+sélecteurs de calendrier et d'heure.
 
-- **Code QR** : Scanne les codes QR avec la caméra et transfère la valeur dans le champ de réponse.
+---
 
-- **Coordonnées GPS** : Détermine la position actuelle directement via les services de localisation
-  natifs d'Android (sans Google Play Services) au format `latitude, longitude`. Les coordonnées
-  peuvent être modifiées manuellement à tout moment et ouvertes dans n'importe quelle application
-  cartographique installée via **Ouvrir sur la carte**.
+**Case à cocher** : Interrupteur Oui/Non.
 
-- **Calcul** : Calcule automatiquement des résultats en lecture seule à partir d'autres champs de
-  la même liste sans avoir à saisir de syntaxe de formule. Prend en charge les
-  opérations numériques (`A − B`, `A + B`, `A × B`, `A ÷ B` avec unité et décimales facultatives,
-  p. ex. `Kilométrage arrivée − Kilométrage départ` en `km`), les différences de temps entre deux
-  champs Date ou Date et heure (p. ex. `Arrivée − Départ` au format `1,25 h (1 h 15 min)`,
-  `1 h 15 min`, heures décimales, minutes ou jours) ainsi que **Valeur d'une liste liée** (extrait
-  automatiquement n'importe quel champ de l'entrée choisie dans une question de type *Autre liste*
-  en lecture seule, p. ex. `Client → N° client` ou `Client → Tarif horaire`). Un calcul peut
-  également référencer d'autres calculs (p. ex. vitesse moyenne `Distance ÷ Durée` ou réutiliser une
-  valeur numérique extraite dans une autre formule). L'option **Afficher dans les graphiques**
-  détermine si le résultat est présélectionné dans les graphiques statistiques.
+---
 
-- **Autre liste** : Relie une **liste source** (par exemple une liste dédiée aux données de
-  référence telles que *Clients*, *Machines*, *Sites* ou *Appareils de mesure*) afin de pouvoir
-  sélectionner l'une de ses entrées enregistrées comme réponse texte sans tout ressaisir. Les
-  entrées proposées reprennent exactement la chaîne de résumé affichée dans l'aperçu des entrées
-  de la liste source (tous les champs configurés avec **Afficher dans l'aperçu des entrées**).
-  L'ordre respecte automatiquement le tri configuré dans la liste source (par défaut : date
-  décroissante, ou la question définie via **Trier l'aperçu par cette question**). Si
-  la liste actuelle comporte d'autres champs modifiables portant le **même titre de question** que
-  dans la liste source (p. ex. `N° client`, `Adresse` ou `Téléphone`), ils sont préremplis
-  automatiquement lors de la sélection ; pour des champs de référence en lecture seule, utilisez une
-  question de type **Calcul** avec **Valeur d'une liste liée**. Les valeurs choisies étant
-  enregistrées directement dans l'entrée, les entrées et rapports PDF restent fiables et
-  historiquement intacts même si les données de référence sont modifiées ultérieurement, et
-  fonctionnent immédiatement dans l'aperçu, la recherche, les rapports PDF et les exports SQL.
+**Liste déroulante (Sélection simple)** : Les options possibles doivent être saisies séparées par
+des virgules. Une option est ensuite sélectionnée lors du remplissage.
+
+Vous pouvez également définir des couleurs d'arrière-plan (vert, jaune ou rouge) avec des balises
+entre crochets.
+Exemple : `sans défauts reconnaissables [vert], réparation requise [rouge], défauts éliminés [jaune]`.
+Dans le rapport PDF, l'option choisie est imprimée sur un fond coloré.
+
+---
+
+**Sélection multiple** : Les options possibles doivent être saisies séparées par des virgules. Une
+ou plusieurs options peuvent être choisies lors du remplissage.
+
+Vous pouvez aussi indiquer des couleurs d'arrière-plan (vert, jaune ou rouge) entre crochets.
+Exemple : `Option 1 [vert], Option 2 [rouge], Option 3 [jaune]`.
+Dans le rapport PDF, les options sélectionnées sont imprimées sur un fond coloré.
+
+---
+
+**NFC** : Pour les questions NFC, appuyez sur le bouton NFC et approchez une balise NFC de l'arrière
+de votre appareil pour la lire. Une fois lue, les données sont insérées dans le champ de réponse.
+Si une réponse NFC contient une adresse web (URL), le bouton **Ouvrir le lien dans le navigateur**
+s'affiche automatiquement pour ouvrir la page cible directement.
+
+Veuillez noter que votre appareil doit prendre en charge le NFC et que le NFC doit être activé.
+
+---
+
+**Code QR** : Pour les questions Code QR, appuyez sur le bouton « Scanner le code QR » pour ouvrir
+la caméra et capturer le code. Une fois scannée, la valeur est insérée dans le champ de réponse.
+Si une réponse Code QR contient une adresse web (URL), le bouton **Ouvrir le lien dans le
+navigateur** s'affiche automatiquement pour ouvrir la page cible directement.
+
+Veuillez noter que l'autorisation d'accès à la caméra est requise.
+
+---
+
+**Coordonnées GPS** : Pour les questions GPS, appuyez sur **Obtenir la position GPS** afin de
+relever votre position actuelle directement via les services de localisation natifs d'Android
+(sans Google Play Services) au format `latitude, longitude`. Appuyer à nouveau sur le bouton pendant
+la recherche annule la demande. Les coordonnées restent modifiables manuellement à tout moment.
+
+Dès que des coordonnées valides sont saisies, le bouton **Ouvrir sur la carte** affiche la position
+dans n'importe quelle application cartographique installée sur votre appareil.
+
+L'autorisation de localisation et l'activation des services de localisation de l'appareil sont
+requises.
+
+---
+
+**Calcul** : Calcule automatiquement des résultats en lecture seule. Les champs de type *Calcul*
+sont évalués automatiquement en temps réel lors du remplissage d'une liste ainsi que lors de la
+modification ultérieure d'une entrée enregistrée, dès que les valeurs sources sont renseignées. Le
+résultat calculé est enregistré avec l'entrée et disponible dans l'aperçu des entrées, dans les
+rapports PDF et dans les graphiques statistiques.
+
+Les opérations numériques (`A − B`, `A + B`, `A × B`, `A ÷ B`) avec unité et décimales facultatives
+sont prises en charge, p. ex. `Kilométrage arrivée − Kilométrage départ` en `km`.
+
+Les différences de temps entre deux champs Date ou Date et heure sont également prises en charge,
+p. ex. `Arrivée − Départ` au format `1,25 h (1 h 15 min)`, `1 h 15 min`, heures décimales, minutes
+ou jours.
+
+La fonction **Valeur d'une liste liée** est aussi prise en charge : elle extrait automatiquement
+n'importe quel champ de l'entrée choisie dans une question de type *Autre liste* en lecture seule,
+p. ex. `Client → N° client` ou `Client → Tarif horaire`.
+
+Un calcul peut également référencer d'autres calculs ou poursuivre le calcul à partir d'une valeur
+numérique extraite, p. ex. `Vitesse moyenne = Distance ÷ Durée`.
+
+L'option **Afficher dans les graphiques** détermine si le résultat est présélectionné dans les
+graphiques statistiques.
+
+---
+
+**Autre liste** : Relie une **liste source** (par exemple une liste dédiée aux données de référence
+telles que *Clients*, *Machines*, *Sites* ou *Appareils de mesure*) afin de pouvoir sélectionner
+l'une de ses entrées enregistrées comme réponse texte sans tout ressaisir.
+
+Les entrées proposées reprennent exactement la chaîne de résumé affichée dans l'aperçu des entrées
+de la liste source (tous les champs configurés avec **Afficher dans l'aperçu des entrées**).
+
+L'ordre respecte automatiquement le tri configuré dans la liste source (par défaut : date
+décroissante, ou la question définie via **Trier l'aperçu par cette question**).
+
+Si la liste actuelle comporte d'autres champs modifiables portant le **même titre de question** que
+dans la liste source (p. ex. `N° client`, `Adresse` ou `Téléphone`), ils sont préremplis
+automatiquement lors de la sélection ; pour des champs de référence en lecture seule, utilisez une
+question de type **Calcul** avec **Valeur d'une liste liée**. Les valeurs choisies étant
+enregistrées directement dans l'entrée, les entrées et rapports PDF restent fiables et
+historiquement intacts même si les données de référence sont modifiées ultérieurement, et
+fonctionnent immédiatement dans l'aperçu, la recherche, les rapports PDF et les exports SQL.
+
+Pour les questions de type *Autre liste*, appuyez sur l'icône de liste à droite du champ de saisie
+(comme pour les blocs de texte) afin d'ouvrir un menu déroulant contenant les chaînes de résumé de
+toutes les entrées enregistrées dans la liste source associée (p. ex. tous vos clients). Appuyer sur
+une entrée remplace directement le texte du champ par cette chaîne de résumé, préremplit
+automatiquement les autres champs modifiables portant le même titre (p. ex. `N° client`,
+`Téléphone`) et met à jour en temps réel les champs **Calcul (Valeur d'une liste liée)** en lecture
+seule — ce qui évite toute saisie répétitive tout en permettant de modifier les champs éditables
+manuellement si besoin.
 
 ---
 
 **Ajouter un point de contrôle/question** : Appuyez sur le bouton **`+`** en bas à droite pour
-ouvrir « Ajouter un point de contrôle/une question ». Saisissez un titre et choisissez un type de réponse. Selon le type,
-d'autres informations sont requises ou facultatives. Vous pouvez saisir une courte description et un
-numéro de tri (attribué automatiquement sinon). Les nouvelles questions sont marquées comme requises
-par défaut ; modifiez ce réglage si la réponse est facultative. L'option **Afficher dans l'aperçu
-des entrées** (*Non*, *Oui (valeur seule)*, *Oui (Titre : Valeur)*, *Oui – nouvelle ligne (valeur
-seule)* ou *Oui – nouvelle ligne (Titre : Valeur)*) détermine si la réponse s'affiche directement
-sur les cartes des entrées et si elle commence sur une nouvelle ligne. L'option **Trier l'aperçu
-par cette question** (*Non (Par défaut : Date ↓)*, *Croissant (↑)* ou *Décroissant
-(↓)*) permet en outre de définir cette question comme critère de tri par défaut pour les entrées de
-la liste (une seule question par liste au maximum fait office de tri par défaut ; elle est signalée
-dans la liste des questions par le badge **Tri ↑** ou **Tri ↓**). Appuyez sur « Enregistrer » pour
-valider.
+ouvrir « Ajouter un point de contrôle/une question ».
+
+<img src="./images/fr/add-checkpoint-question.png" width="400" alt="Ajouter un point de contrôle/une question">
+
+Saisissez un titre et choisissez un type de réponse. Selon le type, d'autres informations sont
+requises ou facultatives. Vous pouvez saisir une courte description et un numéro de tri (attribué
+automatiquement sinon).
+
+Les nouvelles questions sont marquées comme requises par défaut ; modifiez ce réglage si la réponse
+est facultative.
+
+L'option **Afficher dans l'aperçu des entrées** (*Non*, *Oui (valeur seule)*, *Oui (Titre :
+Valeur)*, *Oui – nouvelle ligne (valeur seule)* ou *Oui – nouvelle ligne (Titre : Valeur)*)
+détermine si la réponse s'affiche directement sur les cartes des entrées et si elle commence sur une
+nouvelle ligne.
+
+L'option **Trier l'aperçu par cette question** (*Non (Par défaut : Date ↓)*, *Croissant (↑)* ou
+*Décroissant (↓)*) permet en outre de définir cette question comme critère de tri par défaut pour
+les entrées de la liste (une seule question par liste au maximum fait office de tri par défaut ;
+elle est signalée dans la liste des questions par le badge **Tri ↑** ou **Tri ↓**).
+
+Appuyez sur « Enregistrer » pour valider et afficher l'entrée dans l'aperçu.
 
 ---
 
-**Ajuster l'ordre** : Un numéro de tri s'affiche pour chaque entrée (par exemple `#1`, `#2`).
-Utilisez les flèches haut (↑) / bas (↓) pour réorganiser les questions ; les numéros des autres
-entrées sont mis à jour automatiquement.
+**Ajuster l'ordre** : Un numéro de tri s'affiche pour chaque entrée (par exemple `#1`, `#2`) et
+contrôle sa position dans la liste. Vous pouvez déplacer les éléments pas à pas à l'aide des flèches
+haut (↑) / bas (↓) ou **maintenir une carte appuyée et la faire glisser** directement vers sa
+nouvelle position (indiquée par l'icône de poignée de glissement en bas à droite de chaque carte).
+Les numéros de tri des autres entrées sont mis à jour automatiquement.
 
 ---
 
-**Modifier un point de contrôle/question** : Appuyez sur l'icône Modifier (✏️) pour ajuster le
-titre, la description, l'ordre de tri, le type de réponse, l'affichage et le tri par défaut dans
-l'aperçu des entrées ainsi que le caractère requis ou optionnel.
+**Modifier un point de contrôle/question** : Appuyez sur l'icône Modifier (✏️) sur une entrée pour
+ouvrir le dialogue « Modifier le point de contrôle/la question » et adapter sa définition selon vos
+besoins.
 
 <img src="./images/fr/edit-checkpoint-question.png" width="400" alt="Modifier le point de contrôle/la question">
 
@@ -337,125 +425,80 @@ pour ouvrir « Mes entrées ». Démarrez la saisie d'une inspection en appuyant
 
 ---
 
-- **Barre de progression dans l'en-tête** : Juste sous le titre et le statut de la liste, une barre
-  de progression indique en direct combien de questions obligatoires ont déjà été remplies (p. ex.
-  `3 / 5 (60 %)`). Dès que toutes les questions obligatoires sont complétées, l'indicateur passe au
-  vert.
+**Barre de progression dans l'en-tête** : Juste sous le titre et le statut de la liste, une barre
+de progression indique en direct combien de questions obligatoires ont déjà été remplies (p. ex.
+`3 / 5 (60 %)`). Dès que toutes les questions obligatoires sont complétées, l'indicateur passe au
+vert.
 
 ---
 
-- **Données générales (Inspecteur, Date du contrôle, Lieu, Remarques)** :
-  - **Inspecteur** : Pré-rempli automatiquement depuis vos paramètres ; modifiable.
-  - **Date du contrôle** : Pré-remplie avec la date du jour ; modifiable.
-  - **Lieu** : Pré-rempli automatiquement depuis le Concepteur PDF ; modifiable.
-  - **Remarques** : Ajoutez si vous le souhaitez des informations complémentaires sur l'entrée
-    (jusqu'à 500 caractères, compteur aligné à droite sous le champ). Elles s'affichent dans
-    l'aperçu des entrées pour retrouver facilement une entrée.
+**Données générales (Inspecteur, Date du contrôle, Lieu, Remarques)** :
+- **Inspecteur** : Pré-rempli automatiquement depuis vos paramètres ; modifiable.
+- **Date du contrôle** : Pré-remplie avec la date du jour ; modifiable.
+- **Lieu** : Pré-rempli automatiquement depuis le Concepteur PDF ; modifiable.
+- **Remarques** : Ajoutez si vous le souhaitez des informations complémentaires sur l'entrée
+  (jusqu'à 500 caractères, compteur aligné à droite sous le champ). Elles s'affichent dans l'aperçu
+  des entrées pour retrouver facilement une entrée.
 
 ---
 
-- **Points de contrôle / Questions** : Répondez à toutes les questions requises. Les champs
-  numériques dotés d'une **Valeur par défaut** configurée sont pré-remplis automatiquement lors
-  d'une nouvelle entrée et restent modifiables à tout moment. Vous pouvez enregistrer votre
-  avancement à tout moment et continuer plus tard via le bouton Enregistrer en haut ou en bas du
-  formulaire. Tant que toutes les questions requises ne sont pas remplies, le statut reste « En
-  cours » ; dès qu'elles sont toutes complétées, le statut passe automatiquement à « Terminé » lors
-  de l'enregistrement.
+**Points de contrôle / Questions** : Répondez à toutes les questions requises.
+
+Vous pouvez enregistrer votre avancement à tout moment et continuer plus tard via le bouton
+Enregistrer en haut ou en bas du formulaire.
+
+Tant que toutes les questions requises ne sont pas remplies, le statut reste « En cours » ; dès
+qu'elles sont toutes complétées, le statut passe automatiquement à « Terminé » lors de
+l'enregistrement.
 
 ---
 
-- **Remarques de réponse & blocs de texte** : Directement sous chaque champ de saisie, à gauche, se
-  trouve une barre d'icônes compacte pour les fonctions supplémentaires (pour les champs texte, le
-  compteur `x / 500` s'affiche à droite). Appuyez sur l'icône de remarque pour afficher ou masquer
-  le champ facultatif **Remarques de réponse** (jusqu'à 500 caractères), imprimé dans le rapport PDF si
-  l'option est activée. Pour les réponses texte comme pour les remarques de réponse, appuyez sur
-  l'icône de blocs de texte à droite du champ pour insérer directement un texte standard issu de vos
-  [Blocs de texte](#blocs-de-texte).
+**Remarques de réponse & blocs de texte** : Directement sous chaque champ de saisie, à gauche, se
+trouve une barre d'icônes compacte pour les fonctions supplémentaires (pour les champs texte, le
+compteur `x / 500` s'affiche à droite).
+
+Appuyez sur l'icône de remarque pour afficher ou masquer le champ facultatif **Remarques de
+réponse** (jusqu'à 500 caractères), imprimé dans le rapport PDF si l'option est activée. Pour les
+réponses texte comme pour les remarques de réponse, appuyez sur l'icône de blocs de texte à droite
+du champ pour insérer directement un texte standard issu de vos [Blocs de texte](#blocs-de-texte).
 
 ---
 
-- **Réinitialiser la saisie** : Appuyez sur l'icône de réinitialisation (↺) dans la barre d'icônes
-  sous une question pour remettre à vide (`NULL`) toutes les saisies de cette question : valeur de
-  réponse, remarque de réponse, photo (avec réinitialisation de la taille d'image) et document PDF
-  joint.
+**Réinitialiser la saisie** : Appuyez sur l'icône de réinitialisation (↺) dans la barre d'icônes
+sous une question pour remettre à vide (`NULL`) toutes les saisies de cette question : valeur de
+réponse, remarque de réponse, photo (avec réinitialisation de la taille d'image) et document PDF
+joint.
 
 ---
 
-- **Date et heure (« Maintenant »)** : Pour les questions de type *Date et heure*, appuyez sur le
-  bouton **Maintenant** pour insérer la date et l'heure actuelles en un seul geste (idéal par
-  exemple pour les heures de départ et d'arrivée). Appuyez sur le champ ou l'icône d'horloge à tout
-  moment pour modifier la valeur via les sélecteurs de calendrier et d'heure.
+**Ajouter une image** : Appuyez sur l'icône d'appareil photo (*Prendre une photo*) ou de galerie
+(*Importer une image*) dans la barre d'icônes sous le champ de réponse pour joindre une photo.
+
+Les images sont enregistrées dans le dossier `Download/pobvolMyChecks/pictures`.
+
+Choisissez via les puces « S », « M » et « L » la taille d'affichage dans le rapport PDF (par
+défaut : S = 75px, M = 150px, L = 300px) individuellement pour chaque image/réponse.
 
 ---
 
-- **Coordonnées GPS** : Pour les questions GPS, appuyez sur **Obtenir la position GPS** afin de
-  relever votre position actuelle directement via les services de localisation natifs d'Android
-  (sans Google Play Services) au format `latitude, longitude`. L'autorisation de localisation et
-  l'activation des services de localisation de l'appareil sont requises. Appuyer à nouveau sur le
-  bouton pendant la recherche annule la demande. Les coordonnées restent modifiables manuellement à
-  tout moment ; dès que des coordonnées valides sont saisies, le bouton **Ouvrir sur la carte** les
-  affiche dans n'importe quelle application cartographique installée sur votre appareil.
+**Joindre un document PDF** : Appuyez sur l'icône PDF dans la barre d'icônes sous le champ de
+réponse pour joindre un **document PDF** facultatif à n'importe quelle réponse (par exemple des
+reçus, factures ou justificatifs ; plusieurs pièces peuvent être regroupées au préalable dans un
+seul PDF). Le PDF joint peut être ouvert directement dans une visionneuse PDF, remplacé par un autre
+ou supprimé depuis la carte de réponse.
+
+Le fichier est enregistré dans `Download/pobvolMyChecks/documents`.
+
+Lors de la génération du rapport PDF, une mention apparaît sous la réponse et toutes les pages des
+PDF joints sont ajoutées automatiquement en annexe à la fin du rapport PDF.
 
 ---
 
-- **Calculs** : Les champs de type *Calcul* sont évalués automatiquement en temps réel lors du
-  remplissage d'une liste ainsi que lors de la modification ultérieure d'une entrée enregistrée, dès
-  que les valeurs sources sont renseignées. Le résultat calculé est enregistré avec l'entrée et
-  disponible dans l'aperçu des entrées, dans les rapports PDF et dans les graphiques statistiques.
-
----
-
-- **Autre liste (Données de référence réutilisables)** : Pour les questions de type *Autre liste*,
-  appuyez sur l'icône de liste à droite du champ de saisie (comme pour les blocs de texte) afin
-  d'ouvrir un menu déroulant contenant les chaînes de résumé de toutes les entrées enregistrées dans
-  la liste source associée (p. ex. tous vos clients). Appuyer sur une entrée remplace directement le
-  texte du champ par cette chaîne de résumé, préremplit automatiquement les autres champs
-  modifiables portant le même titre (p. ex. `N° client`, `Téléphone`) et met à jour en temps réel
-  les champs **Calcul (Valeur d'une liste liée)** en lecture seule — ce qui évite toute saisie
-  répétitive tout en permettant de modifier les champs éditables manuellement si besoin.
-
----
-
-- **Balises NFC** : Pour les questions NFC, appuyez sur le bouton NFC et approchez une balise NFC de
-  l'arrière de votre appareil pour la lire. Assurez-vous que le NFC est activé sur votre appareil.
-
----
-
-- **Codes QR** : Pour les questions Code QR, appuyez sur « Scanner le code QR » pour ouvrir la
-  caméra et capturer le code. L'autorisation d'accès à la caméra est requise.
-
----
-
-- **Ouvrir le lien dans le navigateur** : Si une réponse texte, NFC ou Code QR contient une adresse
-  web (URL), le bouton **Ouvrir le lien dans le navigateur** s'affiche automatiquement pour ouvrir
-  la page directement.
-
----
-
-- **Ajouter une image** : Appuyez sur l'icône d'appareil photo (*Prendre une photo*) ou de galerie
-  (*Importer une image*) dans la barre d'icônes sous le champ de réponse pour joindre une photo. Les
-  images sont enregistrées dans le dossier `/Download/pobvolMyChecks/pictures`. Choisissez via les
-  puces « S », « M » et « L » la taille d'affichage dans le rapport PDF (par défaut : S = 75px, M = 150px,
-  L = 300px) individuellement pour chaque image/réponse.
-
----
-
-- **Joindre un document PDF** : Appuyez sur l'icône PDF dans la barre d'icônes sous le champ de
-  réponse pour joindre un **document PDF** facultatif à n'importe quelle réponse (par exemple des
-  reçus, factures ou justificatifs ; plusieurs pièces peuvent être regroupées au préalable dans un
-  seul PDF). Le PDF joint peut être ouvert directement dans une visionneuse PDF, remplacé par un
-  autre ou supprimé depuis la carte de réponse. Le fichier est enregistré dans
-  `/Download/pobvolMyChecks/documents`. Lors de la génération du rapport PDF, une mention apparaît
-  sous la réponse et toutes les pages des PDF joints sont ajoutées automatiquement en annexe à la
-  fin du rapport PDF.
-
----
-
-- **Fichiers PDF et SQL** : Les rapports PDF et fichiers SQL sont créés automatiquement pour les listes
-  entièrement remplies dès que toutes les données requises sont enregistrées, et le statut passe à
-  « Terminé ». Le fichier PDF est enregistré dans `Download/pobvolMyChecks/pdf` et le fichier SQL
-  dans `Download/pobvolMyChecks/sql` (accompagné de son fichier de somme de contrôle et d'une copie
-  des images et documents PDF joints).
+**Rapports PDF et fichiers SQL** : Dès que toutes les données requises sont enregistrées,
+l'application passe automatiquement le statut à « Terminé » et génère un rapport PDF dans
+`Download/pobvolMyChecks/pdf` ainsi qu'un fichier SQL accompagné de son fichier de somme de contrôle
+dans `Download/pobvolMyChecks/sql`. Les images et documents PDF joints sont également copiés dans le
+dossier `sql`.
 
 [Haut ↑](#-pobvol-my-checks---aide-utilisateur)
 
@@ -836,8 +879,10 @@ listes.
   « Ajouter un bloc de texte » s'ouvre. Saisissez le texte puis appuyez sur « Enregistrer » pour le
   sauvegarder et l'afficher dans la liste.
 - **Ajuster l'ordre** : Un numéro de tri s'affiche pour chaque entrée (par exemple `#1`, `#2`) et
-  détermine sa position dans la liste. Utilisez les flèches haut (↑) / bas (↓) pour réorganiser les
-  textes ; les numéros de tri des autres entrées sont automatiquement mis à jour.
+  détermine sa position dans la liste. Vous pouvez déplacer les éléments pas à pas à l'aide des
+  flèches haut (↑) / bas (↓) ou **maintenir une carte appuyée et la faire glisser** directement vers
+  sa nouvelle position (indiquée par l'icône de poignée de glissement en bas à droite de chaque
+  carte). Les numéros de tri des autres entrées sont automatiquement mis à jour.
 - **Modifier un bloc de texte** : Appuyez sur l'icône Modifier (✏️) pour ouvrir « Modifier le bloc
   de texte » et adapter son contenu.
 - **Supprimer un bloc de texte** : Appuyez sur l'icône Supprimer (🗑️) et confirmez la suppression.

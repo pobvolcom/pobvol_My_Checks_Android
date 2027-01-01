@@ -200,105 +200,183 @@ directly export and share the selected charts as a PDF via the PDF icon.
 
 On this screen, you manage the checkpoints and questions of a list.
 
-<img src="./images/en/checkpoints-questions.png" alt="Checkpoints / Questions">
-
----
-
 The following response types are supported: Section Header / Checkpoint, Text, Number, Date, Date &
 Time, Checkbox, Combobox (single-select), Multi-select, NFC, QR Code, GPS Coordinates, Calculation,
 and Other list.
 
-- **Section Header / Checkpoint**: Serves as a heading to visually organize longer lists into
-  thematic sections (requires no input when filling out).
+<img src="./images/en/checkpoints-questions.png" alt="Checkpoints / Questions">
 
-- **Text**: Flexible text input. Short text entries are right-aligned in the PDF. Longer text
-  entries and multi-line inputs are left-aligned.
+---
 
-- **Number**: Input of numeric values. You can assign a minimum value, a maximum value, and an
-  optional **Default Value** (automatically pre-filled when starting a new list and editable
-  at any time). Minimum and maximum limits must not be undercut or exceeded during entry. Use **Show
-  in charts** to control whether this numeric value is selected by default on the charts screen.
+**Section Header / Checkpoint**: Serves as a heading to visually organize longer lists into
+thematic sections (requires no input when filling out).
 
-- **Date**: Select a date via the calendar dialog in the language-specific date format.
+---
 
-- **Date & Time (date_time)**: Select date and time via the calendar and time picker in the
-  language-specific format. Use the **Now** button to fill in the current date and time with a
-  single tap and adjust it afterwards if needed.
+**Text**: Flexible text input. Short text entries are right-aligned in the PDF.
+Longer text entries and multi-line inputs are left-aligned.
+If a text answer contains a web address (URL), an **Open Link in Browser** button appears
+automatically so you can launch the target page directly.
 
-- **Checkbox**: Yes/No toggle.
+---
 
-- **Combobox (Selection list)**: Possible options must be entered separated by commas. One option is
-  then selected when filling out the list. You can also specify background colors (green,
-  yellow, or red) by adding color tags in brackets, such as
-  `without recognizable defects [green], repair required [red]` or `defects eliminated [yellow]`. In
-  the PDF export, the selected option is printed with a color-highlighted background box.
+**Number**: Input of numeric values.
+You can assign a minimum value, a maximum value, and an optional **Default Value**.
+Minimum and maximum limits must not be undercut or exceeded during entry.
+The default value is automatically pre-filled when starting a new list and can be changed at any time.
+Use **Show in charts** to control whether this numeric value is displayed by default on the charts screen.
 
-- **Multi-select**: Possible options must be entered separated by commas. One or more options are
-  then selected when filling out the list. You can also specify background colors (green,
-  yellow, or red) by adding color tags in brackets, such as `Option 1 [green], Option 2 [red]` or
-  `Option 3 [yellow]`. In the PDF export, the selected options are printed with a color-highlighted
-  background box.
+---
 
-- **NFC**: Read physical NFC tags and transfer the data.
+**Date**: Select a date via the calendar dialog.
 
-- **QR Code**: Scan QR codes with the camera and transfer the contained value into the answer field.
+---
 
-- **GPS Coordinates**: Determines the current position directly via native Android location services
-  (without Google Play Services) in `latitude, longitude` format. Coordinates can be edited manually
-  at any time and opened in any installed map app via **Open in Map**.
+**Date & Time (date_time)**: Select date and time via the calendar and time picker.
 
-- **Calculation**: Automatically calculates read-only results from other fields in the same
-  list without having to type formula syntax. Supports numeric operations (`A − B`, `A + B`,
-  `A × B`, `A ÷ B` with optional unit and decimal places, e.g., `Destination Odometer − Start
-  Odometer` in `km`), time differences between two Date or Date & Time fields (e.g., `Arrival −
-  Departure` as `1.25 h (1 h 15 min)`, `1 h 15 min`, decimal hours, minutes, or days), and **Lookup
-  from linked list** (automatically pulls any field from the entry chosen in an *Other
-  list* field as a read-only value, e.g., `Customer → Customer No.` or `Customer → Hourly
-  Rate`). Calculations can also reference other calculations (e.g., average speed `Distance ÷ Drive
-  Time` or using a looked-up numeric rate in another formula). Use **Show in charts** to control
-  whether the calculated value is selected by default on the charts screen.
+For *Date & Time* questions, tap the **Now** button to insert the current date and time with a
+single tap (ideal for departure and arrival times, for example). Tap the field or clock icon at any
+time to adjust the value via the calendar and time picker.
 
-- **Other list**: Links a **source list** (for example, a dedicated *Customers*,
-  *Machines*, *Locations*, or *Test Equipment* master-data list) so you can pick any of its
-  recorded entries as a text answer without retyping. The selectable entries use the exact same
-  concatenated summary string shown in the source list's entry overview (all fields configured
-  with **Display in entry overview**). The list automatically follows the source list's
-  configured sort order (default: date descending, or the question configured via **Sort overview
-  by this question**). If the current list contains other editable fields with the
-  **same question title** as in the source list (e.g., `Customer No.`, `Address`, or `Phone`),
-  they are prefilled automatically upon selection; for read-only master-data fields, use a
-  **Calculation** question with **Lookup from linked list** instead. Because the selected
-  values are stored directly in the entry, completed entries and PDF logs remain audit-safe even if master data
-  is later changed or deleted, and work seamlessly in entry overviews, search, PDF logs, and SQL
-  exports.
+---
+
+**Checkbox**: Yes/No toggle.
+
+---
+
+**Combobox (Selection list)**: Possible options must be entered separated by commas.
+One option is then selected when filling out the list.
+
+You can also specify background colors (green, yellow, or red) by adding color tags in brackets.
+Example: `without recognizable defects [green], repair required [red], defects eliminated [yellow]`.
+In the PDF log, the selected option is printed with a color-highlighted background box.
+
+---
+
+**Multi-select**: Possible options must be entered separated by commas.
+One or more options are then selected when filling out the list.
+
+You can also specify background colors (green, yellow, or red) by adding color tags in brackets.
+Example: `Option 1 [green], Option 2 [red], Option 3 [yellow]`.
+In the PDF log, the selected options are printed with a color-highlighted background box.
+
+---
+
+**NFC**: For NFC questions, tap the NFC button and hold an NFC tag against the back of your device
+to scan it. Once scanned, the data is inserted into the answer field.
+If an NFC answer contains a web address (URL), an **Open Link in Browser** button appears
+automatically so you can launch the target page directly.
+
+Please note that your device must support NFC and NFC must be enabled.
+
+---
+
+**QR Code**: For QR code questions, tap the "Scan QR Code" button to open the camera scanner and
+capture the code. Once scanned, the value is inserted into the answer field.
+If a QR code answer contains a web address (URL), an **Open Link in Browser** button appears
+automatically so you can launch the target page directly.
+
+Please note that camera permission is required.
+
+---
+
+**GPS Coordinates**: For GPS questions, tap **Get GPS Position** to capture your current location
+directly via native Android location services (without Google Play Services) in
+`latitude, longitude` format. Tapping the button again while searching cancels the request.
+Coordinates can be edited manually at any time.
+
+Once valid coordinates are entered, **Open in Map** launches them in any installed map app on your
+device.
+
+Location permission and enabled device location services are required.
+
+---
+
+**Calculation**: Automatically calculates read-only results. *Calculation* fields are evaluated
+automatically in real time both while filling out a list and when editing a saved entry later, as
+soon as the referenced input values are entered. The calculated result is saved with the entry and
+is available in the entry overview, PDF logs, and statistical charts.
+
+Numeric operations (`A − B`, `A + B`, `A × B`, `A ÷ B`) with optional unit and decimal places are
+supported, e.g. `Destination Odometer − Start Odometer` in `km`.
+
+Time differences between two Date or Date & Time fields are also supported, e.g. `Arrival −
+Departure` as `1.25 h (1 h 15 min)`, `1 h 15 min`, decimal hours, minutes, or days.
+
+**Lookup from linked list** is also supported: it automatically pulls any field from the entry
+chosen in an *Other list* field as a read-only value, e.g. `Customer → Customer No.` or
+`Customer → Hourly Rate`.
+
+Calculations can also reference other calculations or continue calculating with a looked-up numeric
+value, e.g. `Average Speed = Distance ÷ Drive Time`.
+
+Use **Show in charts** to control whether the calculated value is selected by default on the charts
+screen.
+
+---
+
+**Other list**: Links a **source list** (for example, a dedicated *Customers*, *Machines*,
+*Locations*, or *Test Equipment* master-data list) so you can pick any of its recorded entries as a
+text answer without retyping.
+
+The selectable entries use the exact same concatenated summary string shown in the source list's
+entry overview (all fields configured with **Display in entry overview**).
+
+The list automatically follows the source list's configured sort order (default: date descending, or
+the question configured via **Sort overview by this question**).
+
+If the current list contains other editable fields with the **same question title** as in the source
+list (e.g., `Customer No.`, `Address`, or `Phone`), they are prefilled automatically upon selection;
+for read-only master-data fields, use a **Calculation** question with **Lookup from linked list**
+instead. Because the selected values are stored directly in the entry, completed entries and PDF
+logs remain audit-safe even if master data is later changed or deleted, and work seamlessly in entry
+overviews, search, PDF logs, and SQL exports.
+
+For *Other list* questions, tap the list icon on the right side of the input field (similar to Text
+Blocks) to open a dropdown menu listing the overview summary strings of all entries recorded in the
+linked source list (e.g., all entries from your *Customers* list). Tapping an entry replaces the
+field text with that summary string, automatically prefills editable sibling fields with matching
+titles (e.g., `Customer No.`, `Phone`), and updates any **Calculation (Lookup from linked list)**
+fields in real time as read-only values — saving repetitive typing during recurring inspections
+while still letting you adjust editable fields manually if needed.
 
 ---
 
 **Add Checkpoint/Question**: Simply tap the **`+`** button in the lower right corner. The "Add
-Checkpoint/Question" dialog opens. Enter a name for your new checkpoint/question in the Title field
-and select an answer type. Depending on the answer type, additional details are required or
-optional. You may also enter a short description and a sort number, although the app assigns the
-sort number automatically. New checkpoints/questions are automatically marked as required; change
-this setting if answering is optional. Use **Display in entry overview** (*No*, *Yes (Value
-only)*, *Yes (Title: Value)*, *Yes – new line (Value only)*, or *Yes – new line (Title: Value)*) to
-choose whether the answer is shown directly on the entry cards and whether it should start on a new
-line. Use **Sort overview by this question** (*No (Default: Date ↓)*, *Ascending (↑)*, or
+Checkpoint/Question" dialog opens.
+
+<img src="./images/en/add-checkpoint-question.png" width="400" alt="Add Checkpoint/Question">
+
+Enter a name for your new checkpoint/question in the Title field and select an answer type.
+Depending on the answer type, additional details are required or optional. You may also enter a
+short description and a sort number, although the app assigns the sort number automatically.
+
+New checkpoints/questions are automatically marked as required; change this setting if answering is
+optional.
+
+Use **Display in entry overview** (*No*, *Yes (Value only)*, *Yes (Title: Value)*, *Yes – new line
+(Value only)*, or *Yes – new line (Title: Value)*) to choose whether the answer is shown directly on
+the entry cards and whether it should start on a new line.
+
+Use **Sort overview by this question** (*No (Default: Date ↓)*, *Ascending (↑)*, or
 *Descending (↓)*) to configure the question as the default sort criterion for this list's entry
-overview (at most one question per list can be the default sort criterion; the configured
-question displays a **Sort ↑** or **Sort ↓** badge in the question list). Tap "Save" to store your
-entries and display them in the overview.
+overview (at most one question per list can be the default sort criterion; the configured question
+displays a **Sort ↑** or **Sort ↓** badge in the question list).
+
+Tap "Save" to store your entries and display them in the overview.
 
 ---
 
 **Adjust Order**: A sort number is displayed for each entry (e.g., `#1`, `#2`). This controls the
-position in the list. Use the Up (↑) / Down (↓) arrows to adjust the order of the questions. A
-change automatically updates the sort numbers of the other entries.
+position in the list. You can either use the Up (↑) / Down (↓) arrows to move items step by step, or
+**long-press and drag** any card directly to its new position (indicated by the drag handle icon in
+the bottom right corner of each card). Any change automatically updates the sort numbers of the
+other entries.
 
 ---
 
 **Edit Checkpoint/Question**: Tap the edit icon (✏️) on an entry to open the "Edit Question" dialog.
-Here you can adjust the title, description, sort number, answer type, display and default sorting in
-the entry overview, and whether the entry is required or optional.
+Here you can adjust the definition to suit your needs.
 
 <img src="./images/en/edit-checkpoint-question.png" width="400" alt="Edit Question">
 
@@ -320,119 +398,76 @@ corner. The "Add Entry" form opens.
 
 ---
 
-- **Header Progress Bar**: Directly below the list title and status, a live progress bar shows
-  how many required questions have already been answered (e.g. `3 / 5 (60%)`). Once all required
-  questions are filled in, the indicator switches to green.
+**Header Progress Bar**: Directly below the list title and status, a live progress bar shows
+how many required questions have already been answered (e.g. `3 / 5 (60%)`).
+Once all required questions are filled in, the indicator switches to green.
 
 ---
 
-- **General Data (Inspector, Inspection Date, Inspection Location, Notes)**:
-  - **Inspector**: Automatically pre-filled from your settings; you can change it.
-  - **Inspection Date**: Pre-filled with the current date; you can change it.
-  - **Inspection Location**: Automatically pre-filled from your PDF Designer settings; you can
-    change it.
-  - **Notes**: Optionally add extra information about the entry (up to 500 characters, with the
-    character counter right-aligned below the field). Notes are shown in the entry overview, making it
-    easier to find specific entries later.
+**General Data (Inspector, Inspection Date, Inspection Location, Notes)**:
+- **Inspector**: Automatically pre-filled from your settings; you can change it.
+- **Inspection Date**: Pre-filled with the current date; you can change it.
+- **Inspection Location**: Automatically pre-filled from your PDF Designer settings; you can change it.
+- **Notes**: Optionally add extra information about the entry (up to 500 characters, with the
+  character counter right-aligned below the field). Notes are shown in the entry overview, making it
+  easier to find specific entries later.
 
 ---
 
-- **Checkpoints/Questions**: Answer all required list questions. Numeric fields with a
-  configured **Default Value** are pre-filled automatically when starting a new entry and can
-  be adjusted at any time. You can save your progress at any time and continue later using the Save
-  button in the header or at the bottom of the list. If not all required questions are answered yet,
-  the status is set to "In process". Once all required checkpoints/questions are answered, saving
-  automatically changes the status to "Completed".
+**Checkpoints/Questions**: Answer all required list questions.
+
+You can save your progress at any time and continue later using the Save button in the header or at
+the bottom of the list.
+
+If not all required questions are answered yet, the status is set to "In process".
+Once all required checkpoints/questions are answered, saving automatically changes the status to
+"Completed".
 
 ---
 
-- **Answer Notes & Text Blocks**: Directly below each input field on the left is a compact action
-  icon bar for extra functions (for text fields, the `x / 500` character counter is shown on the
-  right). Tap the notes icon to toggle the optional **Answer Notes** field (up to 500 characters),
-  which can be printed in the PDF log if enabled. For both text answers and answer notes, tap the
-  text-block icon on the right side of the input field to insert saved standard texts from your
-  [Text Blocks](#text-blocks) directly.
+**Answer Notes & Text Blocks**: Directly below each input field on the left is a compact action
+icon bar for extra functions (for text fields, the `x / 500` character counter is shown on the
+right).
+
+Tap the notes icon to toggle the optional **Answer Notes** field (up to 500 characters), which can
+be printed in the PDF log if enabled. For both text answers and answer notes, tap the text-block
+icon on the right side of the input field to insert saved standard texts from your
+[Text Blocks](#text-blocks) directly.
 
 ---
 
-- **Reset Input**: Tap the reset icon (↺) in the action bar below a question to clear all inputs for
-  that single question back to empty (`NULL`) — including the answer value, answer notes, attached
-  photo (resetting picture size), and attached PDF document.
+**Reset Input**: Tap the reset icon (↺) in the action bar below a question to clear all inputs for
+that single question back to empty (`NULL`) — including the answer value, answer notes, attached
+photo (resetting picture size), and attached PDF document.
 
 ---
 
-- **Date & Time ("Now")**: For *Date & Time* questions, tap the **Now** button to insert the
-  current date and time with a single tap (ideal for departure and arrival times, for example). Tap
-  the field or clock icon at any time to adjust the value via the calendar and time picker.
+**Add Picture**: Tap the camera icon (*Take Picture*) or gallery icon (*Upload Picture*) in the
+action bar below the answer field to attach a photo to an answer.
+
+Pictures are saved in `Download/pobvolMyChecks/pictures`.
+
+Use the "S", "M", and "L" chips to choose the image size in the PDF log (default: S = 75px,
+M = 150px, L = 300px) individually for each image/answer.
 
 ---
 
-- **GPS Coordinates**: For GPS questions, tap **Get GPS Position** to capture your current location
-  directly via native Android location services (without Google Play Services) in
-  `latitude, longitude` format. Location permission and enabled device location services are
-  required. Tapping the button again while searching cancels the request. Coordinates can be edited
-  manually at any time; once valid coordinates are entered, **Open in Map** launches them in any
-  installed map app on your device.
+**Attach PDF Document**: Tap the PDF icon in the action bar below the answer field to attach an
+optional **PDF document** to any answer (for example, receipts, invoices, or supporting records;
+multiple documents can be combined into a single PDF beforehand). An attached PDF can be opened
+directly in a PDF viewer, replaced with another PDF, or removed right from the answer card.
+
+The file is saved in `Download/pobvolMyChecks/documents`.
+
+When the PDF log is generated, an attachment note is shown below the answer and all pages of
+attached PDFs are automatically appended as attachment pages at the end of the PDF log.
 
 ---
 
-- **Calculations**: *Calculation* fields are evaluated automatically in real time both while filling
-  out a list and when editing a saved entry later, as soon as the referenced input values are
-  entered. The calculated result is saved with the entry and is available in the entry overview, PDF
-  logs, and statistical charts.
-
----
-
-- **Other list (Reusable Master Data)**: For *Other list* questions, tap the list
-  icon on the right side of the input field (similar to Text Blocks) to open a dropdown menu listing
-  the overview summary strings of all entries recorded in the linked source list (e.g., all
-  entries from your *Customers* list). Tapping an entry replaces the field text with that
-  summary string, automatically prefills editable sibling fields with matching titles (e.g.,
-  `Customer No.`, `Phone`), and updates any **Calculation (Lookup from linked list)** fields in
-  real time as read-only values — saving repetitive typing during recurring inspections while still
-  letting you adjust editable fields manually if needed.
-
----
-
-- **NFC Tags**: For NFC questions, tap the NFC button and hold an NFC tag against the back of your
-  device to scan it. Once scanned, the data is inserted into the answer field. Please ensure NFC is
-  enabled on your device.
-
----
-
-- **QR Codes**: For QR code questions, tap the "Scan QR Code" button to open the camera scanner and
-  capture the code. Once scanned, the value is inserted into the answer field. Camera permission is
-  required.
-
----
-
-- **Open Link in Browser**: If a text, NFC, or QR code answer contains a web address (URL), an
-  **Open Link in Browser** button appears automatically so you can launch the page directly.
-
----
-
-- **Add Picture**: Tap the camera icon (*Take Picture*) or gallery icon (*Upload Picture*) in the
-  action bar below the answer field to attach a photo to an answer. Pictures are saved in
-  `/Download/pobvolMyChecks/pictures`. Use the "S", "M", and "L" chips to choose the image size in
-  the PDF log (default: S = 75px, M = 150px, L = 300px) individually for each image/answer.
-
----
-
-- **Attach PDF Document**: Tap the PDF icon in the action bar below the answer field to attach an
-  optional **PDF document** to any answer (for example, receipts, invoices, or supporting records;
-  multiple documents can be combined into a single PDF beforehand). An attached PDF can be opened
-  directly in a PDF viewer, replaced with another PDF, or removed right from the answer card. The
-  file is saved in `/Download/pobvolMyChecks/documents`. When the PDF log is generated, an
-  attachment note is shown below the answer and all pages of attached PDFs are automatically
-  appended as attachment pages at the end of the PDF log.
-
----
-
-- **PDF and SQL Files**: PDF logs and SQL files are automatically generated for completed lists as
-  soon as all required data is saved. The status is automatically set to "Completed". The PDF file
-  is saved in `Download/pobvolMyChecks/pdf` and the SQL file in `Download/pobvolMyChecks/sql`. For
-  each SQL file, a corresponding checksum file is also saved in the `sql` folder, and any attached
-  images and PDF documents are copied there as well.
+**PDF Logs and SQL Files**: Once all required data is captured, the app automatically sets the
+status to "Completed" and generates a PDF log in `Download/pobvolMyChecks/pdf` along with an SQL
+file and its corresponding checksum file in `Download/pobvolMyChecks/sql`. Any attached images and
+PDF documents are also copied into the `sql` folder.
 
 [Top ↑](#-pobvol-my-checks---user-help)
 
@@ -787,8 +822,10 @@ Store reusable standard texts so you can quickly insert them when filling out li
   dialog opens. Enter the text in the field and tap "Save" to store your text block and display it
   in the overview.
 - **Adjust Order**: A sort number is displayed for each entry (e.g., `#1`, `#2`). This controls the
-  position in the list. Use the Up (↑) / Down (↓) arrows to change the order of the texts. Any
-  change automatically adjusts the sort numbers of the other entries.
+  position in the list. You can either use the Up (↑) / Down (↓) arrows to move items step by step,
+  or **long-press and drag** any card directly to its new position (indicated by the drag handle
+  icon in the bottom right corner of each card). Any change automatically adjusts the sort numbers
+  of the other entries.
 - **Edit Text Block**: Tap the edit icon (✏️) on an entry to open the "Edit Text Block" dialog and
   modify the text.
 - **Delete Text Block**: Tap the delete icon (🗑️) on an entry to open a confirmation window.

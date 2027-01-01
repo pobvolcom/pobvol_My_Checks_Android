@@ -4,7 +4,7 @@ All notable changes to **pobvol My Checks** are documented in this file.
 
 ## [Unreleased]
 
-## [27.0101.1] - 2027-01-01
+## [27.0101.2] - 2027-01-01
 
 ### Added
 
@@ -16,6 +16,22 @@ All notable changes to **pobvol My Checks** are documented in this file.
   a single batch Room update on drop, while keeping the up/down arrow buttons available.
 - **Unit tests (`DragDropReorderTest`)**: added unit tests covering list moves, midpoint swap
   thresholds, variable-height offset adjustments, boundary checks, and oscillation prevention.
+
+### Changed
+
+- **Restructured localized user help (`help_de.md`, `help_en.md`, `help_es.md`, `help_fr.md`)**:
+  consolidated all answer-type usage details directly under *Checkpoints / Questions*, streamlined
+  *Perform Inspection* without duplicates, added `add-checkpoint-question.png` screenshots across
+  all four languages (including refreshed German question dialog screenshots), standardized folder
+  path formatting, and documented long-press drag-and-drop reordering for both Checkpoints/Questions
+  and Text Blocks.
+- **Language-scoped sequential text-block reordering (`MainViewModel`, `TextBlockDAO`)**: updated
+  `moveTextBlockUp` and `moveTextBlockDown` to filter by the active text block language and persist
+  sequential `1..N` `sortno` values atomically via batch `updateTextBlocks`.
+- **Updated demo database (`app/src/main/assets/demo_db.sqlite3`)**: refreshed bundled sample data
+  to match the latest terminology.
+
+## [27.0101.1] - 2027-01-01
 
 ### Changed
 
@@ -32,12 +48,9 @@ All notable changes to **pobvol My Checks** are documented in this file.
     *Registro de importación CSV*.
   - **FR**: *Mes listes / Liste*, *Mes entrées / Entrée*, *Rapports PDF / Rapport PDF*, and
     *Journal d'importation CSV*.
-- **Language-scoped sequential text-block reordering (`MainViewModel`, `TextBlockDAO`)**: updated
-  `moveTextBlockUp` and `moveTextBlockDown` to filter by the active text block language and persist
-  sequential `1..N` `sortno` values atomically via batch `updateTextBlocks`.
-- **Updated demo database & localized screenshots (`DE`, `EN`, `ES`, `FR`)**: refreshed
-  `app/src/main/assets/demo_db.sqlite3` and updated screenshots across `help/images/{de,en,es,fr}/`
-  to match the new terminology (including removal of obsolete `help/images/es/pdf-report-es.png`).
+- **Updated localized screenshots (`DE`, `EN`, `ES`, `FR`)**: refreshed screenshots across
+  `help/images/{de,en,es,fr}/` to match the new terminology and removed obsolete
+  `help/images/es/pdf-report-es.png`.
 - **Updated PDF screenshot links on GitHub Pages (`docs/es.html`, `docs/fr.html`)**: replaced
   outdated `pdf-report-es.png` / `pdf-report-fr.png` references with the current `pdf.png`
   screenshots to match `docs/index.html`, `docs/de.html`, and all help/README files.
