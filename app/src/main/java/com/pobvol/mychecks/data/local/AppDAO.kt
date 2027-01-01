@@ -85,6 +85,9 @@ interface TextBlockDAO {
     @Update
     suspend fun updateTextBlock(textblock: TextBlockEntity)
 
+    @Update
+    suspend fun updateTextBlocks(textblocks: List<TextBlockEntity>)
+
     @Delete
     suspend fun deleteTextBlock(textblock: TextBlockEntity)
 

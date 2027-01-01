@@ -1380,6 +1380,16 @@ class MainViewModel(
         }
     }
 
+    fun reorderQuestions(orderedQuestions: List<ChecklistQuestionEntity>) {
+        if (orderedQuestions.isEmpty()) return
+        viewModelScope.launch(Dispatchers.IO) {
+            val updatedQuestions = orderedQuestions.mapIndexed { index, question ->
+                question.copy(sortno = index + 1)
+            }
+            questionRepository.updateChecklistQuestions(updatedQuestions)
+        }
+    }
+
     fun submitChecklistAnswers(
         checklistId: String,
         inspector: String?,
@@ -1820,33 +1830,45 @@ class MainViewModel(
 
     fun moveTextBlockUp(tb: TextBlockEntity) {
         viewModelScope.launch(Dispatchers.IO) {
-            val list = textBlockRepository.getAllTextBlocks().first().sortedBy { it.sortno }
+            val targetLang = normalizeLanguage(tb.language)
+            val list = textBlockRepository.getAllTextBlocks().first()
+                .filter { normalizeLanguage(it.language) == targetLang }
+                .sortedWith(compareBy({ it.sortno }, { it.id }))
+                .toMutableList()
             val index = list.indexOfFirst { it.id == tb.id }
             if (index > 0) {
-                val prev = list[index - 1]
-                val newList = list.toMutableList()
-                val tempSortno = prev.sortno
-                newList[index - 1] = prev.copy(sortno = tb.sortno)
-                newList[index] = tb.copy(sortno = tempSortno)
-                textBlockRepository.updateTextBlock(newList[index - 1])
-                textBlockRepository.updateTextBlock(newList[index])
+                val item = list.removeAt(index)
+                list.add(index - 1, item)
+                val updated = list.mapIndexed { i, block -> block.copy(sortno = i + 1) }
+                textBlockRepository.updateTextBlocks(updated)
             }
         }
     }
 
     fun moveTextBlockDown(tb: TextBlockEntity) {
         viewModelScope.launch(Dispatchers.IO) {
-            val list = textBlockRepository.getAllTextBlocks().first().sortedBy { it.sortno }
+            val targetLang = normalizeLanguage(tb.language)
+            val list = textBlockRepository.getAllTextBlocks().first()
+                .filter { normalizeLanguage(it.language) == targetLang }
+                .sortedWith(compareBy({ it.sortno }, { it.id }))
+                .toMutableList()
             val index = list.indexOfFirst { it.id == tb.id }
             if (index in 0 until list.size - 1) {
-                val next = list[index + 1]
-                val newList = list.toMutableList()
-                val tempSortno = next.sortno
-                newList[index + 1] = next.copy(sortno = tb.sortno)
-                newList[index] = tb.copy(sortno = tempSortno)
-                textBlockRepository.updateTextBlock(newList[index + 1])
-                textBlockRepository.updateTextBlock(newList[index])
+                val item = list.removeAt(index)
+                list.add(index + 1, item)
+                val updated = list.mapIndexed { i, block -> block.copy(sortno = i + 1) }
+                textBlockRepository.updateTextBlocks(updated)
             }
+        }
+    }
+
+    fun reorderTextBlocks(orderedTextBlocks: List<TextBlockEntity>) {
+        if (orderedTextBlocks.isEmpty()) return
+        viewModelScope.launch(Dispatchers.IO) {
+            val updated = orderedTextBlocks.mapIndexed { index, block ->
+                block.copy(sortno = index + 1)
+            }
+            textBlockRepository.updateTextBlocks(updated)
         }
     }
 

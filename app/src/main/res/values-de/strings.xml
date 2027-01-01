@@ -108,6 +108,7 @@
     <string name="delete_category_desc">Kategorie löschen</string>
     <string name="move_question_up">Eintrag nach oben</string>
     <string name="move_question_down">Eintrag nach unten</string>
+    <string name="drag_to_reorder">Gedrückt halten und ziehen zum Sortieren</string>
     <string name="display_in_overview_label">In Übersicht anzeigen</string>
     <string name="display_in_overview_no">Nein</string>
     <string name="display_in_overview_value">Ja (nur Wert)</string>

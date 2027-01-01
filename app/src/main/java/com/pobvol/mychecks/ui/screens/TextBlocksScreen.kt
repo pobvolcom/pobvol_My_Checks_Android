@@ -5,6 +5,8 @@
 package com.pobvol.mychecks.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,6 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -28,6 +31,7 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.ArrowDownward
 import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.DragIndicator
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -44,20 +48,25 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.TextBlockEntity
 import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.ui.components.AddEditTextBlockDialog
 import com.pobvol.mychecks.ui.components.DeleteTextBlockConfirmationDialog
+import com.pobvol.mychecks.ui.components.dragDropReorderContainer
+import com.pobvol.mychecks.ui.components.rememberReorderableLazyListState
 import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -77,8 +86,16 @@ fun TextBlocksScreen(
     onOpenHelpClick: () -> Unit = {},
     onMoveTextBlockUp: (TextBlockEntity) -> Unit = {},
     onMoveTextBlockDown: (TextBlockEntity) -> Unit = {},
+    onReorderTextBlocks: (List<TextBlockEntity>) -> Unit = {},
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
+    val listState = rememberLazyListState()
+    val reorderState = rememberReorderableLazyListState(
+        items = uiState.textBlocks,
+        lazyListState = listState,
+        itemKey = { it.id },
+        onReorder = onReorderTextBlocks,
+    )
 
     BackHandler(onBack = onBackClick)
 
@@ -188,7 +205,10 @@ fun TextBlocksScreen(
                     }
                 } else {
                     LazyColumn(
-                        modifier = Modifier.fillMaxSize(),
+                        state = listState,
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .dragDropReorderContainer(reorderState),
                         contentPadding = PaddingValues(
                             start = 16.dp,
                             top = 16.dp,
@@ -198,21 +218,47 @@ fun TextBlocksScreen(
                         verticalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
                         itemsIndexed(
-                            items = uiState.textBlocks,
+                            items = reorderState.displayItems,
                             key = { _, item -> item.id },
                             contentType = { _, _ -> "text_block" },
                         ) { index, textBlock ->
                             val isFirst = index == 0
-                            val isLast = index == uiState.textBlocks.size - 1
+                            val isLast = index == reorderState.displayItems.size - 1
+                            val isDragged = reorderState.isItemDragged(textBlock.id)
+                            val dragScale by animateFloatAsState(
+                                targetValue = if (isDragged) 1.02f else 1f,
+                                label = "textBlockDragScale",
+                            )
+                            val dragElevation by animateDpAsState(
+                                targetValue = if (isDragged) 10.dp else 4.dp,
+                                label = "textBlockDragElevation",
+                            )
+                            val displaySortNo = if (reorderState.isDragging) index + 1 else textBlock.sortno
 
                             Card(
-                                modifier = Modifier.fillMaxWidth(),
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .then(if (isDragged) Modifier else Modifier.animateItem())
+                                    .zIndex(if (isDragged) 1f else 0f)
+                                    .graphicsLayer {
+                                        translationY = if (isDragged) reorderState.draggedDistance else 0f
+                                        scaleX = dragScale
+                                        scaleY = dragScale
+                                    },
                                 shape = RoundedCornerShape(16.dp),
                                 colors = CardDefaults.cardColors(
-                                    containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+                                    containerColor = if (isDragged) {
+                                        MaterialTheme.colorScheme.surfaceContainerHigh
+                                    } else {
+                                        MaterialTheme.colorScheme.surfaceContainerLow
+                                    },
                                 ),
-                                border = cardBorder,
-                                elevation = cardElevation,
+                                border = if (isDragged) {
+                                    BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
+                                } else {
+                                    cardBorder
+                                },
+                                elevation = CardDefaults.cardElevation(defaultElevation = dragElevation),
                             ) {
                             Column(
                                 modifier = Modifier
@@ -266,7 +312,7 @@ fun TextBlocksScreen(
                                             color = MaterialTheme.colorScheme.surfaceContainerHigh,
                                         ) {
                                             Text(
-                                                text = "#${textBlock.sortno}",
+                                                text = "#$displaySortNo",
                                                 style = MaterialTheme.typography.labelMedium,
                                                 fontWeight = FontWeight.Bold,
                                                 modifier = Modifier.padding(
@@ -294,6 +340,16 @@ fun TextBlocksScreen(
                                     Row(
                                         verticalAlignment = Alignment.CenterVertically,
                                     ) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.DragIndicator,
+                                            contentDescription = stringResource(R.string.drag_to_reorder),
+                                            tint = if (isDragged) {
+                                                MaterialTheme.colorScheme.primary
+                                            } else {
+                                                MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                                            },
+                                            modifier = Modifier.size(24.dp),
+                                        )
                                     }
                                 }
                             }

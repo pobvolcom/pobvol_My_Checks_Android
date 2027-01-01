@@ -6,6 +6,17 @@ All notable changes to **pobvol My Checks** are documented in this file.
 
 ## [27.0101.1] - 2027-01-01
 
+### Added
+
+- **Long-press drag-and-drop reordering for Checkpoints/Questions & Text Blocks** (`DragDropReorder`,
+  `ChecklistQuestionsScreen`, `TextBlocksScreen`, `MainViewModel`, `TextBlockDAO`,
+  `TextBlockRepository`, localized in `EN`, `DE`, `ES`, `FR`): long-press and hold any card to
+  visually mark it (primary border, elevated shadow, subtle scale, haptic feedback) and drag it to
+  a new position with smooth neighbor animations, live `#sortno` preview, edge auto-scrolling, and
+  a single batch Room update on drop, while keeping the up/down arrow buttons available.
+- **Unit tests (`DragDropReorderTest`)**: added unit tests covering list moves, midpoint swap
+  thresholds, variable-height offset adjustments, boundary checks, and oscillation prevention.
+
 ### Changed
 
 - **Unified terminology across UI, documentation, and landing pages (`EN`, `DE`, `ES`, `FR`)**:
@@ -21,6 +32,12 @@ All notable changes to **pobvol My Checks** are documented in this file.
     *Registro de importación CSV*.
   - **FR**: *Mes listes / Liste*, *Mes entrées / Entrée*, *Rapports PDF / Rapport PDF*, and
     *Journal d'importation CSV*.
+- **Language-scoped sequential text-block reordering (`MainViewModel`, `TextBlockDAO`)**: updated
+  `moveTextBlockUp` and `moveTextBlockDown` to filter by the active text block language and persist
+  sequential `1..N` `sortno` values atomically via batch `updateTextBlocks`.
+- **Updated demo database & localized screenshots (`DE`, `EN`, `ES`, `FR`)**: refreshed
+  `app/src/main/assets/demo_db.sqlite3` and updated screenshots across `help/images/{de,en,es,fr}/`
+  to match the new terminology (including removal of obsolete `help/images/es/pdf-report-es.png`).
 - **Updated PDF screenshot links on GitHub Pages (`docs/es.html`, `docs/fr.html`)**: replaced
   outdated `pdf-report-es.png` / `pdf-report-fr.png` references with the current `pdf.png`
   screenshots to match `docs/index.html`, `docs/de.html`, and all help/README files.

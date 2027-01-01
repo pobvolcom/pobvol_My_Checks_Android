@@ -112,6 +112,7 @@
     <string name="delete_category_desc">Delete Category</string>
     <string name="move_question_up">Move question up</string>
     <string name="move_question_down">Move question down</string>
+    <string name="drag_to_reorder">Long press and drag to reorder</string>
     <string name="display_in_overview_label">Display in entry overview</string>
     <string name="display_in_overview_no">No</string>
     <string name="display_in_overview_value">Yes (Value only)</string>

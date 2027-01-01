@@ -14,6 +14,9 @@ class TextBlockRepositoryImpl(
     override suspend fun updateTextBlock(textBlock: TextBlockEntity) =
         textBlockDao.updateTextBlock(textBlock)
 
+    override suspend fun updateTextBlocks(textBlocks: List<TextBlockEntity>) =
+        textBlockDao.updateTextBlocks(textBlocks)
+
     override suspend fun deleteTextBlock(textBlock: TextBlockEntity) =
         textBlockDao.deleteTextBlock(textBlock)
 }

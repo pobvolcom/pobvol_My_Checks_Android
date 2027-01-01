@@ -5,6 +5,9 @@
 package com.pobvol.mychecks.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,6 +22,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -29,6 +33,7 @@ import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.ArrowDownward
 import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.DragIndicator
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
@@ -47,21 +52,27 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.data.local.ChecklistEntity
 import com.pobvol.mychecks.data.local.ChecklistQuestionEntity
 import com.pobvol.mychecks.ui.ChecklistUiState
 import com.pobvol.mychecks.ui.components.AddEditQuestionDialog
 import com.pobvol.mychecks.ui.components.DeleteQuestionConfirmationDialog
+import com.pobvol.mychecks.ui.components.dragDropReorderContainer
+import com.pobvol.mychecks.ui.components.rememberReorderableLazyListState
 import com.pobvol.mychecks.ui.theme.MyChecksTheme
 import com.pobvol.mychecks.util.OverviewSummaryUtil
 
@@ -83,8 +94,16 @@ fun ChecklistQuestionsScreen(
     onOpenHelpClick: () -> Unit = {},
     onMoveQuestionUp: (ChecklistQuestionEntity) -> Unit = {},
     onMoveQuestionDown: (ChecklistQuestionEntity) -> Unit = {},
+    onReorderQuestions: (List<ChecklistQuestionEntity>) -> Unit = {},
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
+    val listState = rememberLazyListState()
+    val reorderState = rememberReorderableLazyListState(
+        items = uiState.questionsForSelectedChecklist,
+        lazyListState = listState,
+        itemKey = { it.id },
+        onReorder = onReorderQuestions,
+    )
 
     BackHandler(onBack = onBackClick)
 
@@ -191,26 +210,55 @@ fun ChecklistQuestionsScreen(
                 }
             } else {
                 LazyColumn(
-                    modifier = Modifier.fillMaxSize(),
-                    contentPadding = PaddingValues(16.dp),
+                    state = listState,
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .dragDropReorderContainer(reorderState),
+                    contentPadding = PaddingValues(
+                        start = 16.dp,
+                        top = 16.dp,
+                        end = 16.dp,
+                        bottom = 88.dp,
+                    ),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     itemsIndexed(
-                        items = uiState.questionsForSelectedChecklist,
+                        items = reorderState.displayItems,
                         key = { _, question -> question.id },
                         contentType = { _, question -> question.type.lowercase() },
                     ) { index, question ->
+                        val isDragged = reorderState.isItemDragged(question.id)
+                        val dragScale by animateFloatAsState(
+                            targetValue = if (isDragged) 1.02f else 1f,
+                            label = "questionDragScale",
+                        )
+                        val dragElevation by animateDpAsState(
+                            targetValue = if (isDragged) 10.dp else 2.dp,
+                            label = "questionDragElevation",
+                        )
+                        val itemModifier = Modifier
+                            .then(if (isDragged) Modifier else Modifier.animateItem())
+                            .zIndex(if (isDragged) 1f else 0f)
+                            .graphicsLayer {
+                                translationY = if (isDragged) reorderState.draggedDistance else 0f
+                                scaleX = dragScale
+                                scaleY = dragScale
+                            }
                         QuestionItem(
                             question = question,
-                            allQuestions = uiState.questionsForSelectedChecklist,
+                            allQuestions = reorderState.displayItems,
                             allDatabaseQuestions = uiState.allQuestions,
                             allChecklists = uiState.allChecklists,
                             isFirst = index == 0,
-                            isLast = index == uiState.questionsForSelectedChecklist.lastIndex,
+                            isLast = index == reorderState.displayItems.lastIndex,
+                            displaySortNo = if (reorderState.isDragging) index + 1 else question.sortno,
+                            isDragged = isDragged,
+                            elevation = dragElevation,
                             onMoveUpClick = { onMoveQuestionUp(question) },
                             onMoveDownClick = { onMoveQuestionDown(question) },
                             onEditClick = { onEditQuestionClick(question) },
                             onDeleteClick = { onDeleteQuestionClick(question) },
+                            modifier = itemModifier,
                         )
                     }
                 }
@@ -268,16 +316,28 @@ fun QuestionItem(
     modifier: Modifier = Modifier,
     allDatabaseQuestions: List<ChecklistQuestionEntity> = emptyList(),
     allChecklists: List<ChecklistEntity> = emptyList(),
+    displaySortNo: Int = question.sortno,
+    isDragged: Boolean = false,
+    elevation: Dp = 2.dp,
 ) {
     val otherStyle = com.pobvol.mychecks.ui.theme.LocalAppAppearance.current.otherCardStyle
     Card(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+            containerColor = if (isDragged) {
+                MaterialTheme.colorScheme.surfaceContainerHigh
+            } else {
+                MaterialTheme.colorScheme.surfaceContainerLow
+            },
             contentColor = otherStyle.textColor,
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        border = if (isDragged) {
+            BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
+        } else {
+            null
+        },
+        elevation = CardDefaults.cardElevation(defaultElevation = elevation),
     ) {
         Column(
             modifier = Modifier
@@ -471,7 +531,7 @@ fun QuestionItem(
                         color = MaterialTheme.colorScheme.surfaceContainerHigh,
                     ) {
                         Text(
-                            text = "#${question.sortno}",
+                            text = "#$displaySortNo",
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
@@ -498,6 +558,16 @@ fun QuestionItem(
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
+                    Icon(
+                        imageVector = Icons.Rounded.DragIndicator,
+                        contentDescription = stringResource(R.string.drag_to_reorder),
+                        tint = if (isDragged) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                        },
+                        modifier = Modifier.size(24.dp),
+                    )
                 }
             }
         }
