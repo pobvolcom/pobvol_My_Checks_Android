@@ -132,41 +132,40 @@ correspondant.
 
 <img src="./images/fr/my-checklists.png" alt="Mes listes">
 
----
+### Nouvelle liste
 
-**Nouvelle liste** : Créez de nouvelles listes très rapidement. Appuyez sur le bouton
+Créez de nouvelles listes très rapidement. Appuyez sur le bouton
 **`+`** en bas à droite pour ouvrir « Nouvelle liste ».
 
 <img src="./images/fr/add-checklist.png" width="400" alt="Nouvelle liste">
 
 Saisissez un titre, attribuez une catégorie et, si vous le souhaitez, ajoutez une courte
 description.
-
 En option, sous *Copier les questions d'une liste existante*, vous pouvez reprendre directement les
 points de contrôle d'une autre liste comme modèle.
 
 Appuyez sur « Ajouter » pour enregistrer et afficher la nouvelle liste.
 
----
+### Rechercher des listes
 
-**Rechercher des listes** : Appuyez sur l'icône de recherche (🔍) dans la barre supérieure pour
+Appuyez sur l'icône de recherche (🔍) dans la barre supérieure pour
 rechercher par titre, description ou catégorie.
 
----
+### Filtrer par catégorie
 
-**Filtrer par catégorie** : Filtrez les listes en appuyant sur une catégorie (Santé, UVV, etc.).
+Filtrez les listes en appuyant sur une catégorie (Santé, UVV, etc.).
 Appuyer sur **Tous** annule le filtre.
 
----
+### Modifier une liste
 
-**Modifier une liste** : Sur une carte, appuyez sur l'icône Modifier (✏️) pour ouvrir « Modifier la
+Sur une carte, appuyez sur l'icône Modifier (✏️) pour ouvrir « Modifier la
 liste » et ajuster le titre, la catégorie et la description.
 
 <img src="./images/fr/edit-checklist.png" width="400" alt="Modifier la liste">
 
----
+### Dupliquer une liste
 
-**Dupliquer une liste** : Sur une carte, appuyez sur l'icône Copier (📄) pour ouvrir « Dupliquer la
+Sur une carte, appuyez sur l'icône Copier (📄) pour ouvrir « Dupliquer la
 liste ».
 
 <img src="./images/fr/copy-checklist.png" width="400" alt="Dupliquer la liste">
@@ -174,27 +173,27 @@ liste ».
 Ajustez le titre puis sélectionnez **[Dupliquer]**.
 La nouvelle liste est créée comme copie de la liste choisie.
 
----
+### Gérer les points de contrôle / questions
 
-**Points de contrôle / Questions** : Sur une carte, appuyez sur l'icône Question (💬) pour ouvrir
+Sur une carte, appuyez sur l'icône Question (💬) pour ouvrir
 l'écran « Points de contrôle/Questions » et gérer les points de contrôle de cette liste. Plus de détails
 dans le chapitre [Points de contrôle / Questions](#points-de-contrôle--questions).
 
----
+### Supprimer une liste
 
-**Supprimer une liste** : Sur une carte, appuyez sur l'icône Supprimer (🗑️) et confirmez. La
+Sur une carte, appuyez sur l'icône Supprimer (🗑️) et confirmez. La
 suppression d'une liste supprime automatiquement les questions associées. Remarque : une liste qui
 possède déjà une entrée enregistrée ne peut pas être supprimée.
 
----
+### Consulter les entrées et ajouter une inspection
 
-**Consulter les entrées et ajouter une inspection** : Appuyez sur une liste pour ouvrir l'écran
+Appuyez sur une liste pour ouvrir l'écran
 « Mes entrées » avec les entrées enregistrées pour cette liste. Appuyez sur le bouton **`+`** en bas à droite pour
 ajouter une entrée. Voir le chapitre [Effectuer une inspection](#effectuer-une-inspection).
 
----
+### Afficher le(s) graphique(s)
 
-**Afficher le(s) graphique(s)** : Dès qu'au moins 3 entrées ont été enregistrées pour une liste,
+Dès qu'au moins 3 entrées ont été enregistrées pour une liste,
 l'icône de graphique (📈) apparaît. Elle ouvre l'écran d'analyse : un premier graphique indique le
 nombre d'entrées par jour. Grâce aux puces de sélection sous les filtres de période
 (**Sélectionner les séries**), vous pouvez choisir librement quelles questions numériques et
@@ -221,19 +220,21 @@ NFC, Code QR, Coordonnées GPS, Calcul et Autre liste.
 
 ---
 
-**En-tête de section / Point de contrôle** : Sert de titre pour structurer visuellement les longues
+### En-tête de section / Point de contrôle
+
+Sert de titre pour structurer visuellement les longues
 listes en sections thématiques (aucune saisie requise lors du remplissage).
 
----
+### Texte
 
-**Texte** : Saisie de texte flexible. Les textes courts sont alignés à droite dans le PDF ; les
+Saisie de texte flexible. Les textes courts sont alignés à droite dans le PDF ; les
 textes longs ou sur plusieurs lignes sont alignés à gauche.
 Si une réponse texte contient une adresse web (URL), le bouton **Ouvrir le lien dans le navigateur**
 s'affiche automatiquement pour ouvrir la page cible directement.
 
----
+### Nombre
 
-**Nombre** : Saisie de valeurs numériques.
+Saisie de valeurs numériques.
 Vous pouvez définir une valeur minimale, une valeur maximale ainsi qu'une **Valeur par défaut**
 facultative.
 Les bornes minimale et maximale ne peuvent pas être dépassées lors de la saisie.
@@ -242,13 +243,13 @@ reste modifiable à tout moment.
 L'option **Afficher dans les graphiques** détermine si cette valeur est affichée par défaut dans
 l'écran d'analyse.
 
----
+### Date
 
-**Date** : Sélection d'une date via le calendrier.
+Sélection d'une date via le calendrier.
 
----
+### Date et heure
 
-**Date et heure (date_time)** : Sélection de la date et de l'heure via les sélecteurs de calendrier
+Sélection de la date et de l'heure via les sélecteurs de calendrier
 et d'heure.
 
 Pour les questions de type *Date et heure*, appuyez sur le bouton **Maintenant** pour insérer la
@@ -256,13 +257,13 @@ date et l'heure actuelles en un seul geste (idéal par exemple pour les heures d
 d'arrivée). Appuyez sur le champ ou l'icône d'horloge à tout moment pour modifier la valeur via les
 sélecteurs de calendrier et d'heure.
 
----
+### Case à cocher
 
-**Case à cocher** : Interrupteur Oui/Non.
+Interrupteur Oui/Non.
 
----
+### Liste déroulante (Sélection simple)
 
-**Liste déroulante (Sélection simple)** : Les options possibles doivent être saisies séparées par
+Les options possibles doivent être saisies séparées par
 des virgules. Une option est ensuite sélectionnée lors du remplissage.
 
 Vous pouvez également définir des couleurs d'arrière-plan (vert, jaune ou rouge) avec des balises
@@ -270,36 +271,36 @@ entre crochets.
 Exemple : `sans défauts reconnaissables [vert], réparation requise [rouge], défauts éliminés [jaune]`.
 Dans le rapport PDF, l'option choisie est imprimée sur un fond coloré.
 
----
+### Sélection multiple
 
-**Sélection multiple** : Les options possibles doivent être saisies séparées par des virgules. Une
+Les options possibles doivent être saisies séparées par des virgules. Une
 ou plusieurs options peuvent être choisies lors du remplissage.
 
 Vous pouvez aussi indiquer des couleurs d'arrière-plan (vert, jaune ou rouge) entre crochets.
 Exemple : `Option 1 [vert], Option 2 [rouge], Option 3 [jaune]`.
 Dans le rapport PDF, les options sélectionnées sont imprimées sur un fond coloré.
 
----
+### NFC
 
-**NFC** : Pour les questions NFC, appuyez sur le bouton NFC et approchez une balise NFC de l'arrière
+Pour les questions NFC, appuyez sur le bouton NFC et approchez une balise NFC de l'arrière
 de votre appareil pour la lire. Une fois lue, les données sont insérées dans le champ de réponse.
 Si une réponse NFC contient une adresse web (URL), le bouton **Ouvrir le lien dans le navigateur**
 s'affiche automatiquement pour ouvrir la page cible directement.
 
 Veuillez noter que votre appareil doit prendre en charge le NFC et que le NFC doit être activé.
 
----
+### Code QR
 
-**Code QR** : Pour les questions Code QR, appuyez sur le bouton « Scanner le code QR » pour ouvrir
+Pour les questions Code QR, appuyez sur le bouton « Scanner le code QR » pour ouvrir
 la caméra et capturer le code. Une fois scannée, la valeur est insérée dans le champ de réponse.
 Si une réponse Code QR contient une adresse web (URL), le bouton **Ouvrir le lien dans le
 navigateur** s'affiche automatiquement pour ouvrir la page cible directement.
 
 Veuillez noter que l'autorisation d'accès à la caméra est requise.
 
----
+### Coordonnées GPS
 
-**Coordonnées GPS** : Pour les questions GPS, appuyez sur **Obtenir la position GPS** afin de
+Pour les questions GPS, appuyez sur **Obtenir la position GPS** afin de
 relever votre position actuelle directement via les services de localisation natifs d'Android
 (sans Google Play Services) au format `latitude, longitude`. Appuyer à nouveau sur le bouton pendant
 la recherche annule la demande. Les coordonnées restent modifiables manuellement à tout moment.
@@ -310,9 +311,9 @@ dans n'importe quelle application cartographique installée sur votre appareil.
 L'autorisation de localisation et l'activation des services de localisation de l'appareil sont
 requises.
 
----
+### Calcul
 
-**Calcul** : Calcule automatiquement des résultats en lecture seule. Les champs de type *Calcul*
+Calcule automatiquement des résultats en lecture seule. Les champs de type *Calcul*
 sont évalués automatiquement en temps réel lors du remplissage d'une liste ainsi que lors de la
 modification ultérieure d'une entrée enregistrée, dès que les valeurs sources sont renseignées. Le
 résultat calculé est enregistré avec l'entrée et disponible dans l'aperçu des entrées, dans les
@@ -335,9 +336,9 @@ numérique extraite, p. ex. `Vitesse moyenne = Distance ÷ Durée`.
 L'option **Afficher dans les graphiques** détermine si le résultat est présélectionné dans les
 graphiques statistiques.
 
----
+### Autre liste
 
-**Autre liste** : Relie une **liste source** (par exemple une liste dédiée aux données de référence
+Relie une **liste source** (par exemple une liste dédiée aux données de référence
 telles que *Clients*, *Machines*, *Sites* ou *Appareils de mesure*) afin de pouvoir sélectionner
 l'une de ses entrées enregistrées comme réponse texte sans tout ressaisir.
 
@@ -366,7 +367,9 @@ manuellement si besoin.
 
 ---
 
-**Ajouter un point de contrôle/question** : Appuyez sur le bouton **`+`** en bas à droite pour
+### Ajouter un point de contrôle/question
+
+Appuyez sur le bouton **`+`** en bas à droite pour
 ouvrir « Ajouter un point de contrôle/une question ».
 
 <img src="./images/fr/add-checkpoint-question.png" width="400" alt="Ajouter un point de contrôle/une question">
@@ -390,25 +393,25 @@ elle est signalée dans la liste des questions par le badge **Tri ↑** ou **Tri
 
 Appuyez sur « Enregistrer » pour valider et afficher l'entrée dans l'aperçu.
 
----
+### Ajuster l'ordre
 
-**Ajuster l'ordre** : Un numéro de tri s'affiche pour chaque entrée (par exemple `#1`, `#2`) et
+Un numéro de tri s'affiche pour chaque entrée (par exemple `#1`, `#2`) et
 contrôle sa position dans la liste. Vous pouvez déplacer les éléments pas à pas à l'aide des flèches
 haut (↑) / bas (↓) ou **maintenir une carte appuyée et la faire glisser** directement vers sa
 nouvelle position (indiquée par l'icône de poignée de glissement en bas à droite de chaque carte).
 Les numéros de tri des autres entrées sont mis à jour automatiquement.
 
----
+### Modifier un point de contrôle/question
 
-**Modifier un point de contrôle/question** : Appuyez sur l'icône Modifier (✏️) sur une entrée pour
+Appuyez sur l'icône Modifier (✏️) sur une entrée pour
 ouvrir le dialogue « Modifier le point de contrôle/la question » et adapter sa définition selon vos
 besoins.
 
 <img src="./images/fr/edit-checkpoint-question.png" width="400" alt="Modifier le point de contrôle/la question">
 
----
+### Supprimer un point de contrôle/question
 
-**Supprimer un point de contrôle/question** : Appuyez sur l'icône Supprimer (🗑️) et confirmez la
+Appuyez sur l'icône Supprimer (🗑️) et confirmez la
 suppression.
 
 [Haut ↑](#-pobvol-my-checks---aide-utilisateur)
@@ -423,16 +426,15 @@ pour ouvrir « Mes entrées ». Démarrez la saisie d'une inspection en appuyant
 
 <img src="./images/fr/fill-out-checklist.png" alt="Ajouter une entrée">
 
----
+### Barre de progression dans l'en-tête
 
-**Barre de progression dans l'en-tête** : Juste sous le titre et le statut de la liste, une barre
+Juste sous le titre et le statut de la liste, une barre
 de progression indique en direct combien de questions obligatoires ont déjà été remplies (p. ex.
 `3 / 5 (60 %)`). Dès que toutes les questions obligatoires sont complétées, l'indicateur passe au
 vert.
 
----
+### Données générales (Inspecteur, Date du contrôle, Lieu, Remarques)
 
-**Données générales (Inspecteur, Date du contrôle, Lieu, Remarques)** :
 - **Inspecteur** : Pré-rempli automatiquement depuis vos paramètres ; modifiable.
 - **Date du contrôle** : Pré-remplie avec la date du jour ; modifiable.
 - **Lieu** : Pré-rempli automatiquement depuis le Concepteur PDF ; modifiable.
@@ -440,9 +442,9 @@ vert.
   (jusqu'à 500 caractères, compteur aligné à droite sous le champ). Elles s'affichent dans l'aperçu
   des entrées pour retrouver facilement une entrée.
 
----
+### Points de contrôle/Questions
 
-**Points de contrôle / Questions** : Répondez à toutes les questions requises.
+Répondez à toutes les questions requises.
 
 Vous pouvez enregistrer votre avancement à tout moment et continuer plus tard via le bouton
 Enregistrer en haut ou en bas du formulaire.
@@ -451,9 +453,9 @@ Tant que toutes les questions requises ne sont pas remplies, le statut reste « 
 qu'elles sont toutes complétées, le statut passe automatiquement à « Terminé » lors de
 l'enregistrement.
 
----
+### Remarques de réponse & blocs de texte
 
-**Remarques de réponse & blocs de texte** : Directement sous chaque champ de saisie, à gauche, se
+Directement sous chaque champ de saisie, à gauche, se
 trouve une barre d'icônes compacte pour les fonctions supplémentaires (pour les champs texte, le
 compteur `x / 500` s'affiche à droite).
 
@@ -462,16 +464,16 @@ réponse** (jusqu'à 500 caractères), imprimé dans le rapport PDF si l'option 
 réponses texte comme pour les remarques de réponse, appuyez sur l'icône de blocs de texte à droite
 du champ pour insérer directement un texte standard issu de vos [Blocs de texte](#blocs-de-texte).
 
----
+### Réinitialiser la saisie
 
-**Réinitialiser la saisie** : Appuyez sur l'icône de réinitialisation (↺) dans la barre d'icônes
+Appuyez sur l'icône de réinitialisation (↺) dans la barre d'icônes
 sous une question pour remettre à vide (`NULL`) toutes les saisies de cette question : valeur de
 réponse, remarque de réponse, photo (avec réinitialisation de la taille d'image) et document PDF
 joint.
 
----
+### Ajouter une image
 
-**Ajouter une image** : Appuyez sur l'icône d'appareil photo (*Prendre une photo*) ou de galerie
+Appuyez sur l'icône d'appareil photo (*Prendre une photo*) ou de galerie
 (*Importer une image*) dans la barre d'icônes sous le champ de réponse pour joindre une photo.
 
 Les images sont enregistrées dans le dossier `Download/pobvolMyChecks/pictures`.
@@ -479,9 +481,9 @@ Les images sont enregistrées dans le dossier `Download/pobvolMyChecks/pictures`
 Choisissez via les puces « S », « M » et « L » la taille d'affichage dans le rapport PDF (par
 défaut : S = 75px, M = 150px, L = 300px) individuellement pour chaque image/réponse.
 
----
+### Joindre un document PDF
 
-**Joindre un document PDF** : Appuyez sur l'icône PDF dans la barre d'icônes sous le champ de
+Appuyez sur l'icône PDF dans la barre d'icônes sous le champ de
 réponse pour joindre un **document PDF** facultatif à n'importe quelle réponse (par exemple des
 reçus, factures ou justificatifs ; plusieurs pièces peuvent être regroupées au préalable dans un
 seul PDF). Le PDF joint peut être ouvert directement dans une visionneuse PDF, remplacé par un autre
@@ -492,13 +494,14 @@ Le fichier est enregistré dans `Download/pobvolMyChecks/documents`.
 Lors de la génération du rapport PDF, une mention apparaît sous la réponse et toutes les pages des
 PDF joints sont ajoutées automatiquement en annexe à la fin du rapport PDF.
 
----
+### Rapports PDF et fichiers SQL
 
-**Rapports PDF et fichiers SQL** : Dès que toutes les données requises sont enregistrées,
+Dès que toutes les données requises sont enregistrées,
 l'application passe automatiquement le statut à « Terminé » et génère un rapport PDF dans
 `Download/pobvolMyChecks/pdf` ainsi qu'un fichier SQL accompagné de son fichier de somme de contrôle
-dans `Download/pobvolMyChecks/sql`. Les images et documents PDF joints sont également copiés dans le
-dossier `sql`.
+dans `Download/pobvolMyChecks/sql`.
+
+Les images et documents PDF joints sont également copiés dans le dossier `sql`.
 
 [Haut ↑](#-pobvol-my-checks---aide-utilisateur)
 
@@ -509,72 +512,73 @@ dossier `sql`.
 Appuyez dans le tableau de bord sur la carte « Mes entrées par statut » (ou directement sur une
 barre de statut pour ouvrir l'aperçu filtré) ou sur la carte « Mes entrées par mois » (ou
 directement sur une barre de mois pour filtrer sur ce mois) pour ouvrir l'écran correspondant.
-
-<img src="./images/fr/my-logs.png" alt="Mes entrées">
-
----
-
 Consultez les entrées enregistrées, filtrez l'aperçu, modifiez vos réponses et créez immédiatement
 votre rapport PDF au format A4.
 
----
+<img src="./images/fr/my-logs.png" alt="Mes entrées">
 
-**Paramètres** : Appuyez sur l'icône d'engrenage (⚙) pour ouvrir le menu des
+### Paramètres
+
+Appuyez sur l'icône d'engrenage (⚙) pour ouvrir le menu des
 [Paramètres](#vos-paramètres). De là, vous pouvez accéder notamment au
 [Concepteur PDF](#concepteur-pdf) pour personnaliser la mise en page des rapports PDF (en-tête, pied
 de page, sauts de page, date et statut) ainsi que les tailles d'image S, M et L (par défaut : 75px,
 150px et 300px).
 
----
+### Ajouter une entrée
 
-**Ajouter une entrée** : Appuyez sur le bouton **`+`** en bas à droite. Pour plus d'informations,
+Appuyez sur le bouton **`+`** en bas à droite. Pour plus d'informations,
 voir le chapitre [Effectuer une inspection](#effectuer-une-inspection).
 
----
+### Rechercher des entrées
 
-**Rechercher des entrées** : Appuyez sur l'icône de recherche (🔍) dans la barre supérieure pour
+Appuyez sur l'icône de recherche (🔍) dans la barre supérieure pour
 rechercher par date, titre de la liste, inspecteur, remarques, ainsi que dans toutes les réponses
 affichées dans l'aperçu des entrées (y compris le titre de la question lorsque l'option *Oui
 (Titre : Valeur)* est sélectionnée).
 
----
+### Filtrer par statut
 
-**Filtrer par statut** : Filtrez l'aperçu en appuyant sur un statut (Signé, Terminé, En cours).
+Filtrez l'aperçu en appuyant sur un statut (Signé, Terminé, En cours).
 Appuyer sur **Tous** annule le filtre.
 
----
+### Trier les entrées
 
-**Trier les entrées** : Par défaut, les entrées sont triées par date décroissante — ou selon la
+Par défaut, les entrées sont triées par date décroissante — ou selon la
 question définie comme critère de tri par défaut pour la liste sous
-[Points de contrôle / Questions](#points-de-contrôle--questions). Appuyez sur la puce **Tri** située
-sous les filtres de statut pour basculer à tout moment entre **Date** et n'importe quelle
-question/réponse et choisir le sens de tri. La puce **Croissant / Décroissant** inverse le sens en
-un geste et **Par défaut** rétablit l'ordre initial. Le tri tient automatiquement compte du type de
-données (nombres et calculs de manière numérique, dates/heures chronologiquement, textes par ordre
-alphabétique insensible à la casse) ; les réponses vides apparaissent toujours en bas de liste et,
-en cas d'égalité, la date décroissante reste prioritaire. Lorsqu'un tri porte sur une question qui
-n'est pas affichée autrement dans l'aperçu, sa valeur s'affiche automatiquement sur les cartes
-d'entrée.
+[Points de contrôle / Questions](#points-de-contrôle--questions).
 
----
+Appuyez sur la puce **Tri** située sous les filtres de statut pour basculer à tout moment entre
+**Date** et n'importe quelle question/réponse et choisir le sens de tri. La puce **Croissant /
+Décroissant** inverse le sens en un geste et **Par défaut** rétablit l'ordre initial.
 
-**Modifier l'entrée** : Sur une carte, appuyez sur l'icône Modifier (✏️) pour ouvrir « Modifier
-l'entrée » et adapter vos saisies. Les entrées déjà signées peuvent également être modifiées : lors
-d'un nouvel enregistrement, le statut repasse à **Terminé** (ou **En cours** si des champs requis
-sont vides). Après vérification, le rapport PDF peut ensuite être signé à nouveau.
+Le tri tient automatiquement compte du type de données (nombres et calculs de manière numérique,
+dates/heures chronologiquement, textes par ordre alphabétique insensible à la casse) ; les réponses
+vides apparaissent toujours en bas de liste et, en cas d'égalité, la date décroissante reste
+prioritaire. Lorsqu'un tri porte sur une question qui n'est pas affichée autrement dans l'aperçu, sa
+valeur s'affiche automatiquement sur les cartes d'entrée.
 
----
+### Modifier l'entrée
 
-**Supprimer une entrée** : Sur une carte, appuyez sur l'icône Supprimer (🗑️) et confirmez la
+Sur une carte, appuyez sur l'icône Modifier (✏️) pour ouvrir « Modifier
+l'entrée » et adapter vos saisies.
+
+Les entrées déjà signées peuvent également être modifiées : lors d'un nouvel enregistrement, le
+statut repasse à **Terminé** (ou **En cours** si des champs requis sont vides). Après vérification,
+le rapport PDF peut ensuite être signé à nouveau.
+
+### Supprimer une entrée
+
+Sur une carte, appuyez sur l'icône Supprimer (🗑️) et confirmez la
 suppression. Supprimer une entrée efface toutes les réponses associées. Remarque : au statut
 **Signé**, les entrées sont protégées contre toute suppression directe. Si vous souhaitez malgré
 tout supprimer une entrée signée, ouvrez-la via l'icône Modifier (✏️) et enregistrez-la à nouveau ;
 le statut repassera alors à **Terminé** (ou **En cours**) et l'entrée pourra ensuite être
 supprimée.
 
----
+### Voir le PDF
 
-**Voir le PDF** : Sur une carte, appuyez sur l'icône PDF pour ouvrir le rapport PDF généré (y compris
+Sur une carte, appuyez sur l'icône PDF pour ouvrir le rapport PDF généré (y compris
 toutes les pages des PDF joints annexées à la fin) dans une visionneuse PDF afin de l'imprimer ou
 de le partager. Pour générer une nouvelle version du rapport PDF, modifiez l'entrée (✏️) et enregistrez-la
 à nouveau. Lorsque toutes les questions requises sont remplies, un nouveau PDF est créé. Attendez
@@ -582,9 +586,9 @@ la disparition du message de l'application avant d'appuyer sur l'icône PDF.
 
 <img src="./images/fr/pdf.png" alt="Rapport PDF">
 
----
+### Signer PDF
 
-**Signer PDF** : Pour les entrées terminées, l'icône de signature (✍️) est affichée. Appuyez dessus
+Pour les entrées terminées, l'icône de signature (✍️) est affichée. Appuyez dessus
 pour apposer sur le rapport PDF la signature enregistrée dans le [Concepteur PDF](#concepteur-pdf).
 Le statut passe alors à **Signé** et le fichier PDF est automatiquement régénéré.
 
@@ -686,7 +690,7 @@ data;Clients;A002 Import;Rue 2, 12345 Ville;B. Nom;0123-789;b@example.com;A002;I
   cloud ou des tiers. Vous gardez à tout moment le contrôle total de vos données d'inspection.
 
 **Paramètres personnels :** Vos paramètres personnels résident dans une zone protégée de
-l'application (`/data/data/com.pobvol.mychecks/shared_prefs`).
+l'application (`/data/data/com.pobvol.mychecks/files/datastore` et `/data/data/com.pobvol.mychecks/shared_prefs`).
 
 **Base de données SQLite :** Les listes, les entrées et les blocs de texte sont stockés
 dans une base de données locale Android SQLite. Celle-ci se trouve également dans la zone protégée
@@ -897,16 +901,19 @@ listes.
 
 - **Framework UI** : Jetpack Compose & Material 3 (avec prise en charge Edge-to-Edge)
 
-- **Base de données** : Room Persistence Library (SQLite avec migrations automatiques de schéma et
-  suppressions en cascade)
+- **Base de données & paramètres** : Room Persistence Library (SQLite avec migrations automatiques
+  de schéma et suppressions en cascade), Jetpack DataStore Preferences et SharedPreferences
 
 - **Création de documents** : APIs Android `PdfDocument` & `PdfRenderer` (rendu vectoriel A4 avec
   ajout automatique des pages PDF jointes)
 
-- **Traitement d'images** : Coil Compose
+- **Traitement d'images & aide** : Coil Compose et Multiplatform Markdown Renderer pour l'aide
+  intégrée
 
-- **Autorisations & Matériel** : Camera Contracts, NFC Foreground Dispatch, services de
-  localisation natifs d'Android (`LocationManager`) et APIs Scoped Storage MediaStore
+- **Autorisations & Matériel** : Camera Contracts, CameraX & ML Kit Barcode Scanning (sur
+  l'appareil), NFC Foreground Dispatch, services de localisation natifs d'Android
+  (`LocationManager`) ainsi que Storage Access Framework (SAF / `DocumentFile`) & APIs Scoped
+  Storage MediaStore
 
 - **Appareils pris en charge** : Smartphones, tablettes et appareils Android de bureau / ChromeOS
 
@@ -917,9 +924,9 @@ listes.
 - **Système d'exploitation** : Android 7.0 (Nougat, niveau d'API 24) ou supérieur (optimisé
   jusqu'au niveau d'API 37 d'Android)
 
-- **Espace de stockage** : Env. 20 à 30 Mo pour l'application, plus de l'espace libre
-  supplémentaire pour les bases de données locales, photos, rapports PDF et sauvegardes (selon
-  l'utilisation)
+- **Espace de stockage** : Env. 40 à 70 Mo pour l'application (selon l'appareil et le mode
+  d'installation ; APK universel env. 60 Mo), plus de l'espace libre supplémentaire pour les bases
+  de données locales, photos, rapports PDF et sauvegardes (selon l'utilisation)
 
 - **Connexion Internet** : Non requise (100 % utilisable hors ligne ; l'application ne demande
   aucune autorisation Internet)
@@ -944,31 +951,31 @@ L'application **pobvol My Checks** est un
 avec Google Android Studio, Gemini et Antigravity. Le code source est
 publié sur [GitHub](https://github.com/pobvolcom/pobvol_My_Checks_Android)☯.
 
-## ⚖️ Licence
+### ⚖️ Licence
 
 ![GPLv3 ou ultérieure](./images/gplv3-or-later.png)
 
 Vous pouvez télécharger, installer, utiliser, modifier et redistribuer l'application selon les
 termes de la [GNU General Public License v3](https://www.gnu.org/licenses/gpl-3.0)☯.
 
-## ⚠️ Exclusion de garantie
+### ⚠️ Exclusion de garantie
 
 L'application est fournie dans l'espoir qu'elle soit utile, mais SANS AUCUNE GARANTIE ; même sans la
 garantie implicite de QUALITÉ MARCHANDE ou d'ADÉQUATION À UN USAGE PARTICULIER. Le développeur n'est
 pas responsable des pertes de données ou des rapports erronés.
 
-## ✅ Consentement
+### ✅ Consentement
 
 En cliquant sur [Accepter & Approuver] lors du premier démarrage, vous avez confirmé avoir lu,
 compris et accepté ces conditions.
 
-## 🔗 Liens externes
+### 🔗 Liens externes
 
 Le contenu des sites liés relève toujours de la responsabilité de leur fournisseur ou exploitant
 respectif. Les liens externes sont signalés par ce symbole : ☯
 
-## ©️ Droits d'auteur
+### ©️ Droits d'auteur
 
-Copyright © 2026 Volker Pobloth, pobvol Software Services. Tous droits réservés.
+Copyright © Volker Pobloth, pobvol Software Services. Tous droits réservés.
 
 [Haut ↑](#-pobvol-my-checks---aide-utilisateur)

@@ -118,11 +118,21 @@
 
 ---
 
-## 📱 Requisitos mínimos
+## 🏗️ Tecnología / Arquitectura
+
+* **Lenguaje de desarrollo:** Kotlin
+* **Framework de interfaz:** Jetpack Compose & Material 3 (con soporte Edge-to-Edge)
+* **Base de datos y ajustes:** Room Persistence Library (SQLite con migraciones automáticas de esquema y borrado en cascada), Jetpack DataStore Preferences y SharedPreferences
+* **Creación de documentos:** APIs `PdfDocument` y `PdfRenderer` de Android (renderizado vectorial A4 con incorporación automática de páginas PDF adjuntas)
+* **Procesamiento de imágenes y ayuda:** Coil Compose y Multiplatform Markdown Renderer para la ayuda integrada
+* **Permisos y Hardware:** Camera Contracts, CameraX y ML Kit Barcode Scanning (en el dispositivo), NFC Foreground Dispatch, servicios de ubicación nativos de Android (`LocationManager`), así como Storage Access Framework (SAF / `DocumentFile`) y APIs Scoped Storage MediaStore
+* **Dispositivos compatibles:** Smartphones, tabletas y dispositivos Android de escritorio / ChromeOS
+* **Idiomas admitidos:** Alemán, inglés, español y francés
+
+### 📱 Requisitos mínimos
 
 * **Sistema operativo:** Android 7.0 (Nougat, nivel de API 24) o superior (optimizado hasta el nivel de API 37 de Android)
-* **Dispositivos:** Smartphones, tabletas y dispositivos Android de escritorio / ChromeOS
-* **Almacenamiento:** Aprox. 20–30 MB para la aplicación, más espacio libre adicional para bases de datos locales, fotos, informes PDF y copias de seguridad
+* **Almacenamiento:** Aprox. 40–70 MB para la aplicación (según el dispositivo y el método de instalación; APK universal aprox. 60 MB), más espacio libre adicional para bases de datos locales, fotos, informes PDF y copias de seguridad (según el uso)
 * **Conexión a Internet:** No requerida (100 % utilizable sin conexión; la aplicación no solicita permiso de Internet)
 * **Hardware y permisos opcionales:**
     * **Cámara:** Opcional – solo necesaria para fotos en entradas/informes PDF y el escáner de códigos QR
@@ -201,4 +211,4 @@ La Aplicación se proporciona con la esperanza de que sea útil, pero SIN GARANT
 
 ## ©️ Derechos de autor
 
-Copyright © 2026 Volker Pobloth, pobvol Software Services
+Copyright © Volker Pobloth, pobvol Software Services

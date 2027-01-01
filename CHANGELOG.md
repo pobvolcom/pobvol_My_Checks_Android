@@ -4,6 +4,44 @@ All notable changes to **pobvol My Checks** are documented in this file.
 
 ## [Unreleased]
 
+### Security
+
+- **Hardened SQLite database import (`SqlExporter`, `MainViewModel`)**: routed both local backup
+  and URI database imports through staged validation (`importDatabaseFromStream`) that copies the
+  input to a temporary cache file, verifies the SQLite 3 magic header and `PRAGMA quick_check`,
+  checks required core tables, and strictly rejects embedded SQLite `TRIGGER` and `VIEW` objects
+  before touching the live database.
+- **Hardened SQL export escaping & filenames (`SqlExporter`)**: escaped all ID columns in addition
+  to string values, stripped NUL bytes and comment-breaking newlines from SQL headers, formatted
+  non-finite `Double` values (`NaN`/`Infinity`) as `NULL`, and sanitized generated export, photo,
+  and PDF attachment filenames against path traversal.
+- **Disabled Android cloud auto-backups (`AndroidManifest.xml`, `data_extraction_rules.xml`,
+  `backup_rules.xml`)**: set `android:allowBackup="false"` and explicitly excluded all app storage
+  domains from `<cloud-backup>` / `<full-backup-content>` to enforce 100% local-only storage at the
+  OS level.
+
+### Added
+
+- **Security unit tests (`SqlExporterSecurityTest`)**: added 7 unit tests covering SQL literal/ID
+  escaping, comment header sanitization, non-finite number formatting, path-safe filename
+  sanitization, SQLite 3 header checks, and schema validation (trigger/view rejection and core table
+  checks).
+
+### Changed
+
+- **Unified `###` heading structure & updated technical specs in user help (`help_de.md`,
+  `help_en.md`, `help_es.md`, `help_fr.md`)**: standardized `###` subheadings across all four
+  languages without duplicate anchor slugs, updated *Technology / Architecture* (DataStore,
+  Multiplatform Markdown Renderer, CameraX & on-device ML Kit Barcode Scanning, SAF/`DocumentFile`,
+  realistic 40–70 MB / ~60 MB APK storage requirements), and aligned license subsections and
+  copyright lines.
+- **Updated READMEs, `SECURITY.md`, and `PRIVACY_POLICY.md`**: replaced *Minimum Requirements* in
+  `README.md`, `README.de.md`, `README.es.md`, and `README.fr.md` with the synced
+  *Technology / Architecture* section (including *Minimum Requirements*), updated `SECURITY.md`
+  (version policy, SQL/DB import protections, disabled cloud backup), and refreshed
+  `PRIVACY_POLICY.md` (PDF attachments, CSV imports/logs, `FileProvider`, on-device ML Kit, and
+  disabled cloud backup).
+
 ## [27.0101.2] - 2027-01-01
 
 ### Added

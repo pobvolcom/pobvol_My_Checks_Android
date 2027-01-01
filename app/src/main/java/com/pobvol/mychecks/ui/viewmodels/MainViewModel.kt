@@ -2071,23 +2071,9 @@ class MainViewModel(
     suspend fun importDatabaseFromUri(c: Context, uri: Uri): Boolean {
         return withContext(Dispatchers.IO) {
             try {
-                val dbFile = c.getDatabasePath("mychecksdb.sqlite3")
-                AppDatabase.resetDatabaseInstance()
-                if (dbFile.exists()) dbFile.delete()
-                val walFile = c.getDatabasePath("mychecksdb.sqlite3-wal")
-                if (walFile.exists()) walFile.delete()
-                val shmFile = c.getDatabasePath("mychecksdb.sqlite3-shm")
-                if (shmFile.exists()) shmFile.delete()
-
                 c.contentResolver.openInputStream(uri)?.use { inputStream ->
-                    java.io.FileOutputStream(dbFile).use { outputStream ->
-                        inputStream.copyTo(outputStream)
-                    }
-                } ?: return@withContext false
-
-                SqlExporter.patchImportedDatabase(dbFile)
-
-                true
+                    SqlExporter.importDatabaseFromStream(c, inputStream)
+                } ?: false
             } catch (e: Exception) {
                 e.printStackTrace()
                 false

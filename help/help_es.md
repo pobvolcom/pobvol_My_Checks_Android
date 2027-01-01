@@ -126,67 +126,66 @@ Pulse la tarjeta "Mis listas" en el panel para abrir la pantalla correspondiente
 
 <img src="./images/es/my-checklists.png" alt="Mis listas">
 
----
+### Nueva lista
 
-**Nueva lista**: Puede crear nuevas listas rápidamente. Pulse el botón **`+`** en
+Puede crear nuevas listas rápidamente. Pulse el botón **`+`** en
 la esquina inferior derecha para abrir el diálogo "Nueva lista".
 
 <img src="./images/es/add-checklist.png" width="400" alt="Nueva lista">
 
 Introduzca un título, asigne una categoría y, si lo desea, una breve descripción.
-
 Opcionalmente, en *Copiar preguntas de una lista existente* puede tomar directamente los puntos de
 control de otra lista como plantilla.
 
 Con el botón "Agregar" se guardará su nueva lista y aparecerá en la vista general.
 
----
+### Buscar listas
 
-**Buscar listas**: Pulse el icono de búsqueda (🔍) en la barra superior para buscar listas por
+Pulse el icono de búsqueda (🔍) en la barra superior para buscar listas por
 título, descripción o categoría.
 
----
+### Filtrar por categoría
 
-**Filtrar por categoría**: Filtre las listas pulsando sobre una categoría (Salud, UVV, etc.). Al
+Filtre las listas pulsando sobre una categoría (Salud, UVV, etc.). Al
 pulsar en **Todos** se elimina el filtro.
 
----
+### Editar lista
 
-**Editar lista**: En una tarjeta, pulse el icono de editar (✏️) para abrir "Editar lista" y ajustar
+En una tarjeta, pulse el icono de editar (✏️) para abrir "Editar lista" y ajustar
 el título, la categoría y la descripción.
 
 <img src="./images/es/edit-checklist.png" width="400" alt="Editar lista">
 
----
+### Duplicar lista
 
-**Duplicar lista**: En una tarjeta, pulse el icono de copiar (📄) para abrir "Duplicar lista".
+En una tarjeta, pulse el icono de copiar (📄) para abrir "Duplicar lista".
 
 <img src="./images/es/copy-checklist.png" width="400" alt="Duplicar lista">
 
 Ajuste el título y seleccione **[Duplicar]**.
 La nueva lista se creará como copia de la seleccionada y aparecerá en la vista general.
 
----
+### Gestionar puntos de control / preguntas
 
-**Puntos de control / Preguntas**: En una tarjeta, pulse el icono de pregunta (💬) para abrir la
+En una tarjeta, pulse el icono de pregunta (💬) para abrir la
 pantalla "Puntos de control/Preguntas", donde gestiona los puntos de control y preguntas de esa lista.
 Más detalles en el capítulo [Puntos de control / Preguntas](#puntos-de-control--preguntas).
 
----
+### Eliminar lista
 
-**Eliminar lista**: En una tarjeta, pulse el icono de eliminar (🗑️) y confirme la eliminación. Al
+En una tarjeta, pulse el icono de eliminar (🗑️) y confirme la eliminación. Al
 eliminar una lista se eliminan automáticamente sus preguntas asociadas. Tenga en cuenta que no se
 pueden eliminar listas que ya tengan alguna entrada guardada.
 
----
+### Ver entradas y añadir inspección
 
-**Ver entradas y añadir inspección**: Pulse sobre una lista para abrir la pantalla "Mis entradas"
+Pulse sobre una lista para abrir la pantalla "Mis entradas"
 correspondiente a esa lista. Pulse el botón **`+`** en la esquina inferior derecha para añadir una
 nueva entrada. Más información en el capítulo [Realizar inspección](#realizar-inspección).
 
----
+### Mostrar gráfico(s)
 
-**Mostrar gráfico(s)**: Cuando se hayan registrado al menos 3 entradas para una lista, aparecerá el
+Cuando se hayan registrado al menos 3 entradas para una lista, aparecerá el
 icono de gráfico (📈). Al pulsarlo se abre la pantalla de gráficos: el primero muestra cuántas
 entradas se registraron por día. Mediante los chips de selección debajo de los filtros de período
 (**Seleccionar series de datos**) puede elegir libremente qué preguntas numéricas y calculadas (tipo
@@ -213,19 +212,21 @@ múltiple, NFC, Código QR, Coordenadas GPS, Cálculo y Otra lista.
 
 ---
 
-**Encabezado de sección / Punto de control**: Sirve como título para estructurar visualmente listas
+### Encabezado de sección / Punto de control
+
+Sirve como título para estructurar visualmente listas
 largas en secciones temáticas (no requiere entrada al rellenar).
 
----
+### Texto
 
-**Texto**: Entrada flexible de texto. Los textos cortos se alinean a la derecha en el PDF; los
+Entrada flexible de texto. Los textos cortos se alinean a la derecha en el PDF; los
 textos más largos o de varias líneas se alinean a la izquierda.
 Si una respuesta de texto contiene una dirección web (URL), aparece automáticamente el botón
 **Abrir enlace en el navegador** para abrir la página directamente.
 
----
+### Número
 
-**Número**: Entrada de valores numéricos.
+Entrada de valores numéricos.
 Puede asignar un valor mínimo, un valor máximo y un **Valor predeterminado** opcional.
 Los límites mínimo y máximo no podrán rebasarse al introducir los datos.
 El valor predeterminado se rellena automáticamente al iniciar una nueva lista y puede modificarse en
@@ -233,25 +234,25 @@ cualquier momento.
 Con **Mostrar en gráficos** decide si este valor numérico se muestra por defecto en la pantalla de
 gráficos.
 
----
+### Fecha
 
-**Fecha**: Selección de una fecha mediante el calendario.
+Selección de una fecha mediante el calendario.
 
----
+### Fecha y hora
 
-**Fecha y hora (date_time)**: Selección de fecha y hora mediante los selectores de calendario y hora.
+Selección de fecha y hora mediante los selectores de calendario y hora.
 
 En preguntas de tipo *Fecha y hora*, pulse el botón **Ahora** para insertar la fecha y hora actuales
 con un solo toque (ideal, por ejemplo, para horas de salida y llegada). Al pulsar el campo o el icono
 del reloj puede ajustar el valor en cualquier momento mediante los selectores de calendario y hora.
 
----
+### Casilla de verificación
 
-**Casilla de verificación**: Interruptor Sí/No.
+Interruptor Sí/No.
 
----
+### Cuadro combinado (Lista de selección)
 
-**Cuadro combinado (Lista de selección)**: Las opciones posibles deben introducirse separadas por
+Las opciones posibles deben introducirse separadas por
 comas. Al rellenar la lista se selecciona una opción.
 
 También puede indicar colores de fondo (verde, amarillo o rojo) añadiendo etiquetas de color entre
@@ -259,36 +260,36 @@ corchetes.
 Ejemplo: `sin defectos reconocibles [verde], reparación requerida [rojo], defectos eliminados [amarillo]`.
 En el informe PDF, la opción seleccionada se imprime con un fondo resaltado.
 
----
+### Selección múltiple
 
-**Selección múltiple**: Las opciones posibles deben introducirse separadas por comas. Al rellenar
+Las opciones posibles deben introducirse separadas por comas. Al rellenar
 la lista se pueden seleccionar una o varias opciones.
 
 También puede indicar colores de fondo (verde, amarillo o rojo) entre corchetes.
 Ejemplo: `Opción 1 [verde], Opción 2 [rojo], Opción 3 [amarillo]`.
 En el informe PDF, las opciones seleccionadas se imprimen con un fondo resaltado.
 
----
+### NFC
 
-**NFC**: Para preguntas NFC, pulse el botón NFC y acerque una etiqueta NFC a la parte trasera del
+Para preguntas NFC, pulse el botón NFC y acerque una etiqueta NFC a la parte trasera del
 dispositivo para escanearla. Una vez escaneada, los datos se insertan en el campo de respuesta.
 Si una respuesta NFC contiene una dirección web (URL), aparece automáticamente el botón
 **Abrir enlace en el navegador** para abrir la página directamente.
 
 Tenga en cuenta que su dispositivo debe ser compatible con NFC y tener NFC activado.
 
----
+### Código QR
 
-**Código QR**: Para preguntas QR, pulse el botón "Escanear código QR" para abrir el escáner de
+Para preguntas QR, pulse el botón "Escanear código QR" para abrir el escáner de
 cámara y capturar el código. Una vez escaneado, el valor se inserta en el campo de respuesta.
 Si una respuesta de código QR contiene una dirección web (URL), aparece automáticamente el botón
 **Abrir enlace en el navegador** para abrir la página directamente.
 
 Tenga en cuenta que la aplicación requiere permiso de cámara.
 
----
+### Coordenadas GPS
 
-**Coordenadas GPS**: En preguntas GPS, pulse **Obtener posición GPS** para registrar su ubicación
+En preguntas GPS, pulse **Obtener posición GPS** para registrar su ubicación
 actual directamente mediante los servicios de ubicación nativos de Android (sin Google Play
 Services) en formato `latitud, longitud`. Volver a pulsar el botón durante la búsqueda cancela la
 solicitud. Las coordenadas se pueden editar manualmente en cualquier momento.
@@ -298,9 +299,9 @@ aplicación de mapas instalada en su dispositivo.
 
 Se requiere permiso de ubicación y tener activados los servicios de ubicación del dispositivo.
 
----
+### Cálculo
 
-**Cálculo**: Calcula automáticamente resultados de solo lectura. Los campos de tipo *Cálculo* se
+Calcula automáticamente resultados de solo lectura. Los campos de tipo *Cálculo* se
 actualizan automáticamente en tiempo real tanto al rellenar una lista como al editar posteriormente
 una entrada guardada, en cuanto se introducen los valores de referencia. El resultado se guarda con
 la entrada y queda disponible en el resumen, en los informes PDF y en los gráficos estadísticos.
@@ -320,9 +321,9 @@ extraído, p. ej. `Velocidad media = Distancia ÷ Tiempo de viaje`.
 
 Con **Mostrar en gráficos** decide si el resultado se preselecciona en los gráficos estadísticos.
 
----
+### Otra lista
 
-**Otra lista**: Vincula una **lista de origen** (por ejemplo, una lista dedicada a datos maestros
+Vincula una **lista de origen** (por ejemplo, una lista dedicada a datos maestros
 como *Clientes*, *Equipos*, *Ubicaciones* o *Instrumentos de medición*) para poder seleccionar
 cualquiera de sus entradas como respuesta de texto sin volver a escribirlo.
 
@@ -350,7 +351,9 @@ ahorrando escritura repetitiva y permitiendo ajustar manualmente los campos edit
 
 ---
 
-**Agregar punto de control/pregunta**: Pulse el botón **`+`** en la esquina inferior derecha. Se
+### Agregar punto de control/pregunta
+
+Pulse el botón **`+`** en la esquina inferior derecha. Se
 abrirá el diálogo "Agregar punto de control/pregunta".
 
 <img src="./images/es/add-checkpoint-question.png" width="400" alt="Agregar punto de control/pregunta">
@@ -372,24 +375,24 @@ pregunta configurada se marca en la lista con la etiqueta **Orden ↑** u **Orde
 
 Pulse "Guardar" para guardar la entrada y mostrarla en la vista general.
 
----
+### Ajustar orden
 
-**Ajustar orden**: En cada entrada se muestra el número de orden (p. ej., `#1`, `#2`). Esto controla
+En cada entrada se muestra el número de orden (p. ej., `#1`, `#2`). Esto controla
 la posición en la lista. Puede mover los elementos paso a paso con las flechas arriba (↑) / abajo
 (↓) o **mantener pulsada una tarjeta y arrastrarla** directamente a la posición deseada (indicado
 mediante el icono de arrastre en la esquina inferior derecha de cada tarjeta). Los números de orden
 del resto de entradas se actualizan automáticamente.
 
----
+### Editar punto de control/pregunta
 
-**Editar punto de control/pregunta**: Pulse el icono de editar (✏️) en una entrada para abrir el
+Pulse el icono de editar (✏️) en una entrada para abrir el
 diálogo "Editar punto de control/pregunta" y adaptar la definición a sus necesidades.
 
 <img src="./images/es/edit-checkpoint-question.png" width="400" alt="Editar punto de control/pregunta">
 
----
+### Eliminar punto de control/pregunta
 
-**Eliminar punto de control/pregunta**: Pulse el icono de eliminar (🗑️) y confirme la eliminación.
+Pulse el icono de eliminar (🗑️) y confirme la eliminación.
 
 [Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
 
@@ -403,15 +406,14 @@ derecha. Se abrirá el formulario "Añadir entrada".
 
 <img src="./images/es/fill-out-checklist.png" alt="Añadir entrada">
 
----
+### Barra de progreso en el encabezado
 
-**Barra de progreso en el encabezado**: Justo debajo del título y estado de la lista, una barra
+Justo debajo del título y estado de la lista, una barra
 de progreso muestra en directo cuántas preguntas obligatorias se han respondido (p. ej., `3 / 5
 (60 %)`). En cuanto se completan todas las preguntas obligatorias, el indicador cambia a verde.
 
----
+### Datos generales (Inspector, Fecha de control, Ubicación, Notas)
 
-**Datos generales (Inspector, Fecha de control, Ubicación, Notas)**:
 - **Inspector**: Se rellena automáticamente desde la configuración y puede modificarse.
 - **Fecha de control**: Se rellena con la fecha actual y puede modificarse.
 - **Ubicación**: Se rellena automáticamente desde el Diseñador PDF y puede modificarse.
@@ -419,9 +421,9 @@ de progreso muestra en directo cuántas preguntas obligatorias se han respondido
   contador alineado a la derecha debajo del campo). Las notas se muestran en el resumen de entradas
   para localizar fácilmente cada entrada.
 
----
+### Puntos de control/Preguntas
 
-**Puntos de control / Preguntas**: Responda a todas las preguntas obligatorias.
+Responda a todas las preguntas obligatorias.
 
 Puede guardar en cualquier momento y continuar más tarde usando el botón Guardar de la cabecera o el
 botón situado al final de la lista.
@@ -429,9 +431,9 @@ botón situado al final de la lista.
 Si faltan preguntas obligatorias, el estado permanecerá en "En progreso"; cuando estén todas
 respondidas, al guardar cambiará automáticamente a "Completado".
 
----
+### Notas de respuesta y bloques de texto
 
-**Notas de respuesta y bloques de texto**: Justo debajo de cada campo de entrada, a la izquierda,
+Justo debajo de cada campo de entrada, a la izquierda,
 se encuentra una barra compacta de iconos para funciones adicionales (en los campos de texto, el
 contador `x / 500` aparece a la derecha).
 
@@ -440,15 +442,15 @@ Pulse el icono de notas para mostrar u ocultar el campo opcional de **Notas de r
 como en notas de respuesta puede pulsar el icono de bloques de texto a la derecha del campo para
 insertar directamente textos guardados en sus [Bloques de texto](#bloques-de-texto).
 
----
+### Restablecer entrada
 
-**Restablecer entrada**: Mediante el icono de restablecimiento (↺) en la barra de iconos debajo de
+Mediante el icono de restablecimiento (↺) en la barra de iconos debajo de
 una pregunta puede volver a dejar vacíos (`NULL`) todos los datos de esa pregunta: valor de
 respuesta, nota de respuesta, foto (restableciendo el tamaño de imagen) y documento PDF adjunto.
 
----
+### Añadir foto
 
-**Añadir foto**: Pulse el icono de cámara (*Tomar foto*) o el de galería (*Subir foto*) en la
+Pulse el icono de cámara (*Tomar foto*) o el de galería (*Subir foto*) en la
 barra de iconos debajo del campo de respuesta para adjuntar una foto.
 
 Las imágenes se guardan en la carpeta `Download/pobvolMyChecks/pictures`.
@@ -456,9 +458,9 @@ Las imágenes se guardan en la carpeta `Download/pobvolMyChecks/pictures`.
 Mediante los chips "S", "M" y "L" puede elegir el tamaño de cada imagen en el informe PDF (por
 defecto: S = 75px, M = 150px, L = 300px) de forma individual por respuesta.
 
----
+### Adjuntar documento PDF
 
-**Adjuntar documento PDF**: Pulse el icono de PDF en la barra de iconos debajo del campo de
+Pulse el icono de PDF en la barra de iconos debajo del campo de
 respuesta para subir un **documento PDF** opcional para cualquier respuesta (p. ej., recibos,
 facturas o justificantes; si tiene varios documentos, puede combinarlos previamente en un solo
 PDF). El PDF adjunto puede abrirse directamente en un visor PDF, sustituirse por otro o eliminarse
@@ -469,12 +471,13 @@ El archivo se guarda en `Download/pobvolMyChecks/documents`.
 Al generar el informe PDF se muestra una nota debajo de la respuesta y todas las páginas de los PDF
 adjuntos se añaden automáticamente como páginas anexas al final del informe PDF.
 
----
+### Informes PDF y archivos SQL
 
-**Informes PDF y archivos SQL**: En cuanto se guardan todos los datos obligatorios, la app cambia
+En cuanto se guardan todos los datos obligatorios, la app cambia
 automáticamente el estado a "Completado" y genera un informe PDF en `Download/pobvolMyChecks/pdf`
-junto con un archivo SQL y su suma de comprobación en `Download/pobvolMyChecks/sql`. Las imágenes y
-documentos PDF adjuntos también se copian en la carpeta `sql`.
+junto con un archivo SQL y su suma de comprobación en `Download/pobvolMyChecks/sql`.
+
+Las imágenes y documentos PDF adjuntos también se copian en la carpeta `sql`.
 
 [Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
 
@@ -484,71 +487,72 @@ documentos PDF adjuntos también se copian en la carpeta `sql`.
 
 Pulse en el panel la tarjeta «Mis entradas por estado» (o directamente una barra de estado para
 abrir el resumen filtrado) o la tarjeta «Mis entradas por mes» (o directamente una barra de mes para
-filtrar por ese mes) para abrir la pantalla correspondiente.
+filtrar por ese mes) para abrir la pantalla correspondiente. Consulte las entradas guardadas, filtre
+el resumen, edite sus respuestas y genere al instante su informe PDF en formato DIN A4.
 
 <img src="./images/es/my-logs.png" alt="Mis entradas">
 
----
+### Abrir configuración
 
-Consulte las entradas guardadas, filtre el resumen, edite sus respuestas y genere al instante su
-informe PDF en formato DIN A4.
-
----
-
-**Configuración**: Pulse el icono de engranaje (⚙) para abrir el menú de
+Pulse el icono de engranaje (⚙) para abrir el menú de
 [Configuración](#configuración). Desde allí puede acceder al [Diseñador PDF](#diseñador-pdf) para
 personalizar el diseño de los informes PDF (encabezado, pie de página, saltos de página, fecha y
 estado) y ajustar los tamaños de imagen S, M y L (por defecto: 75px, 150px y 300px).
 
----
+### Añadir entrada
 
-**Añadir entrada**: Pulse el botón **`+`** en la esquina inferior derecha. Más información en el
+Pulse el botón **`+`** en la esquina inferior derecha. Más información en el
 capítulo [Realizar inspección](#realizar-inspección).
 
----
+### Buscar entradas
 
-**Buscar entradas**: Pulse el icono de búsqueda (🔍) en la barra superior para buscar entradas por
+Pulse el icono de búsqueda (🔍) en la barra superior para buscar entradas por
 fecha, título de la lista, inspector, notas y también por todas las respuestas habilitadas para
 mostrarse en el resumen de entradas (incluido el título de la pregunta si está configurada la
 opción *Sí (Título: Valor)*).
 
----
+### Filtrar entradas por estado
 
-**Filtrar entradas por estado**: Filtre el resumen pulsando sobre un estado (Firmado, Completado, En
+Filtre el resumen pulsando sobre un estado (Firmado, Completado, En
 progreso). Al pulsar en **Todos** se elimina el filtro.
 
----
+### Ordenar entradas
 
-**Ordenar entradas**: Por defecto, las entradas se ordenan por fecha descendente — o según la
+Por defecto, las entradas se ordenan por fecha descendente — o según la
 pregunta configurada como orden predeterminado para esa lista en
-[Puntos de control / Preguntas](#puntos-de-control--preguntas). Pulse el chip **Orden** debajo de
-los filtros de estado para cambiar en cualquier momento entre **Fecha** y cualquier
-pregunta/respuesta y elegir el sentido. Con el chip **Ascendente / Descendente** puede invertir el
-orden con un toque, y con **Predeterminado** restablecer el orden inicial. La ordenación se adapta
-automáticamente al tipo de dato (números y fórmulas de forma numérica, fechas y horas
-cronológicamente, texto alfabéticamente sin distinguir mayúsculas/minúsculas); las respuestas vacías
-aparecen siempre al final y en caso de empate se ordena por fecha descendente. Si ordena por una
-pregunta que no se muestra habitualmente en el resumen, su valor aparece automáticamente en las
-tarjetas de entrada.
+[Puntos de control / Preguntas](#puntos-de-control--preguntas).
 
----
+Pulse el chip **Orden** debajo de los filtros de estado para cambiar en cualquier momento entre
+**Fecha** y cualquier pregunta/respuesta y elegir el sentido. Con el chip **Ascendente /
+Descendente** puede invertir el orden con un toque, y con **Predeterminado** restablecer el orden
+inicial.
 
-**Editar entrada**: En una tarjeta, pulse el icono de editar (✏️) para abrir "Editar entrada" y
-modificar sus datos. También pueden editarse las entradas ya firmadas: al volver a guardarlas,
+La ordenación se adapta automáticamente al tipo de dato (números y fórmulas de forma numérica,
+fechas y horas cronológicamente, texto alfabéticamente sin distinguir mayúsculas/minúsculas); las
+respuestas vacías aparecen siempre al final y en caso de empate se ordena por fecha descendente. Si
+ordena por una pregunta que no se muestra habitualmente en el resumen, su valor aparece
+automáticamente en las tarjetas de entrada.
+
+### Editar entrada
+
+En una tarjeta, pulse el icono de editar (✏️) para abrir "Editar entrada" y
+modificar sus datos.
+
+También pueden editarse las entradas ya firmadas: al volver a guardarlas,
 el estado cambia de nuevo a **Completado** (o **En progreso** si faltan campos obligatorios). Tras
 una nueva revisión, el informe PDF podrá volver a firmarse.
 
----
+### Eliminar entrada
 
-**Eliminar entrada**: En una tarjeta, pulse el icono de eliminar (🗑️) y confirme la eliminación. Al
+En una tarjeta, pulse el icono de eliminar (🗑️) y confirme la eliminación. Al
 eliminar una entrada se borran todas sus respuestas asociadas. Tenga en cuenta que, en el estado
 **Firmado**, las entradas están protegidas frente a la eliminación directa. Si aun así desea
 eliminar una entrada firmada, ábrala con el icono de editar (✏️) y vuelva a guardarla; de este modo
 el estado volverá a **Completado** (o **En progreso**) y podrá eliminarla a continuación.
 
----
+### Ver PDF
 
-**Ver PDF**: En una tarjeta, pulse el icono de PDF para abrir un visor PDF y consultar el informe PDF
+En una tarjeta, pulse el icono de PDF para abrir un visor PDF y consultar el informe PDF
 generado (incluidas todas las páginas de los PDF adjuntos añadidas al final), que podrá imprimir o
 compartir. Si necesita una nueva versión del informe PDF, edite la entrada (✏️) y vuelva a guardarla.
 Cuando todas las preguntas obligatorias estén respondidas se generará un nuevo archivo PDF. Espere a
@@ -556,9 +560,9 @@ que desaparezca el mensaje de la app antes de pulsar el icono de PDF.
 
 <img src="./images/es/pdf.png" alt="Informe PDF">
 
----
+### Firmar PDF
 
-**Firmar PDF**: En las entradas completadas aparece el icono de firma (✍️). Púlselo para incorporar
+En las entradas completadas aparece el icono de firma (✍️). Púlselo para incorporar
 al informe PDF la firma guardada en el [Diseñador PDF](#diseñador-pdf). El estado cambiará a **Firmado** y
 el archivo PDF se regenerará automáticamente.
 
@@ -659,7 +663,7 @@ data;Clientes;A002 Import;Calle 2, 12345 Ciudad;B. Nombre;0123-789;b@example.com
   nube ni terceros. Usted mantiene en todo momento el control total sobre sus datos de inspección.
 
 **Ajustes personales:** Sus ajustes personales se almacenan en una zona protegida de la aplicación
-(`/data/data/com.pobvol.mychecks/shared_prefs`).
+(`/data/data/com.pobvol.mychecks/files/datastore` y `/data/data/com.pobvol.mychecks/shared_prefs`).
 
 **Base de datos SQLite:** Las listas, las entradas y los bloques de texto se guardan en
 una base de datos local SQLite de Android. Esta también se encuentra en la zona protegida de la
@@ -864,16 +868,18 @@ Guarde bloques de texto reutilizables para insertarlos rápidamente al rellenar 
 
 - **Framework de interfaz**: Jetpack Compose & Material 3 (con soporte Edge-to-Edge)
 
-- **Base de datos**: Room Persistence Library (SQLite con migraciones automáticas de esquema y
-  borrado en cascada)
+- **Base de datos y ajustes**: Room Persistence Library (SQLite con migraciones automáticas de
+  esquema y borrado en cascada), Jetpack DataStore Preferences y SharedPreferences
 
 - **Creación de documentos**: APIs `PdfDocument` y `PdfRenderer` de Android (renderizado vectorial
   A4 con incorporación automática de páginas PDF adjuntas)
 
-- **Procesamiento de imágenes**: Coil Compose
+- **Procesamiento de imágenes y ayuda**: Coil Compose y Multiplatform Markdown Renderer para la
+  ayuda integrada
 
-- **Permisos y Hardware**: Camera Contracts, NFC Foreground Dispatch, servicios de ubicación
-  nativos de Android (`LocationManager`) y APIs Scoped Storage MediaStore
+- **Permisos y Hardware**: Camera Contracts, CameraX y ML Kit Barcode Scanning (en el dispositivo),
+  NFC Foreground Dispatch, servicios de ubicación nativos de Android (`LocationManager`), así como
+  Storage Access Framework (SAF / `DocumentFile`) y APIs Scoped Storage MediaStore
 
 - **Dispositivos compatibles**: Smartphones, tabletas y dispositivos Android de escritorio /
   ChromeOS
@@ -885,8 +891,9 @@ Guarde bloques de texto reutilizables para insertarlos rápidamente al rellenar 
 - **Sistema operativo**: Android 7.0 (Nougat, nivel de API 24) o superior (optimizado hasta el
   nivel de API 37 de Android)
 
-- **Almacenamiento**: Aprox. 20–30 MB para la aplicación, más espacio libre adicional para bases
-  de datos locales, fotos, informes PDF y copias de seguridad (según el uso)
+- **Almacenamiento**: Aprox. 40–70 MB para la aplicación (según el dispositivo y el método de
+  instalación; APK universal aprox. 60 MB), más espacio libre adicional para bases de datos locales,
+  fotos, informes PDF y copias de seguridad (según el uso)
 
 - **Conexión a Internet**: No requerida (100 % utilizable sin conexión; la aplicación no solicita
   permiso de Internet)
@@ -908,31 +915,31 @@ y se entrega como código abierto. Desarrollada con Google Android Studio, Gemin
 código fuente se publica
 en [GitHub](https://github.com/pobvolcom/pobvol_My_Checks_Android)☯.
 
-## ⚖️ Licencia
+### ⚖️ Licencia
 
 ![GPLv3 o posterior](./images/gplv3-or-later.png)
 
 Puede descargar, instalar, utilizar, modificar y redistribuir la aplicación bajo los términos de
 la [GNU General Public License v3](https://www.gnu.org/licenses/gpl-3.0)☯.
 
-## ⚠️ Exención de responsabilidad
+### ⚠️ Exención de responsabilidad
 
 La aplicación se proporciona con la esperanza de que sea útil, pero SIN GARANTÍA DE NINGÚN TIPO; ni
 siquiera la garantía implícita de COMERCIABILIDAD o IDONEIDAD PARA UN PROPÓSITO PARTICULAR. El
 desarrollador no se hace responsable de pérdidas de datos ni de informes erróneos.
 
-## ✅ Consentimiento
+### ✅ Consentimiento
 
 Al pulsar [Aceptar y acordar] en el primer inicio, confirmó que ha leído, comprendido y aceptado
 estas condiciones.
 
-## 🔗 Enlaces externos
+### 🔗 Enlaces externos
 
 El contenido de las páginas enlazadas es siempre responsabilidad de su respectivo proveedor u
 operador. Los enlaces externos están marcados con este símbolo: ☯
 
-## ©️ Copyright
+### ©️ Copyright
 
-Copyright © 2026 Volker Pobloth, pobvol Software Services. Todos los derechos reservados.
+Copyright © Volker Pobloth, pobvol Software Services. Todos los derechos reservados.
 
 [Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)

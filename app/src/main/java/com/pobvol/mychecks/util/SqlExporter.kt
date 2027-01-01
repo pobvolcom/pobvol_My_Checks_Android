@@ -19,12 +19,28 @@ import com.pobvol.mychecks.data.local.ChecklistSubmissionEntity
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import java.io.File
+import java.io.InputStream
 import java.security.MessageDigest
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+data class DatabaseValidationResult(
+    val isValid: Boolean,
+    val reason: String? = null,
+)
+
 object SqlExporter {
+
+    private val SQLITE_MAGIC_HEADER = "SQLite format 3\u0000".toByteArray(Charsets.US_ASCII)
+    private const val SQLITE_MIN_HEADER_BYTES = 100
+    internal val REQUIRED_CORE_TABLES = setOf(
+        "checklists",
+        "checklist_questions",
+        "checklist_submissions",
+        "checklist_answers",
+    )
+    internal val FORBIDDEN_SCHEMA_TYPES = setOf("trigger", "view")
 
     fun getDeviceFolder(context: Context): String {
         val deviceId = try {
@@ -192,7 +208,8 @@ object SqlExporter {
         val submissionAnswers = answers.filter { it.submissionid == submission.id }
         val sqlBuilder =
             buildSqlString(context, submission, checklist, questions, submissionAnswers)
-        val fileName = "Submission_${submission.id}_Export.sql"
+        val safeSubmissionId = sanitizeFileNameSegment(submission.id)
+        val fileName = "Submission_${safeSubmissionId}_Export.sql"
         var fileUri: Uri?
 
         try {
@@ -237,7 +254,8 @@ object SqlExporter {
         val submissionAnswers = answers.filter { it.submissionid == submission.id }
         val sqlBuilder =
             buildSqlString(context, submission, checklist, questions, submissionAnswers)
-        val fileName = "Submission_${submission.id}_Export.sql"
+        val safeSubmissionId = sanitizeFileNameSegment(submission.id)
+        val fileName = "Submission_${safeSubmissionId}_Export.sql"
 
         try {
             val sqlBytes = sqlBuilder.toString().toByteArray()
@@ -255,35 +273,31 @@ object SqlExporter {
         questions: List<ChecklistQuestionEntity>,
         submissionAnswers: List<ChecklistAnswerEntity>,
     ): StringBuilder {
-        val devices = try {
-            val db = AppDatabase.getDatabase(context)
-            runBlocking {
-                db.deviceDao().getDeviceId().first()
-            }
-        } catch (_: Exception) {
-            emptyList()
-        }
+        return buildSqlContent(
+            submission = submission,
+            checklist = checklist,
+            questions = questions,
+            submissionAnswers = submissionAnswers,
+            generatedAt = Date(),
+        )
+    }
 
+    internal fun buildSqlContent(
+        submission: ChecklistSubmissionEntity,
+        checklist: ChecklistEntity?,
+        questions: List<ChecklistQuestionEntity>,
+        submissionAnswers: List<ChecklistAnswerEntity>,
+        generatedAt: Date = Date(),
+    ): StringBuilder {
         return StringBuilder().apply {
             append("-- pobvol Open Checklists SQL Export\n")
-            append("-- Submission ID: ${submission.id}\n")
-            append("-- Generated at: ${Date()}\n\n")
-
-            // We don't need the device id at the moment
-            /*
-            if (devices.isNotEmpty()) {
-                append("-- Device\n")
-                devices.forEach { d ->
-                    append("INSERT OR REPLACE INTO `device` (`id`, `notes`) VALUES (\n")
-                    append("  '${d.id}', '${escapeSql(d.notes ?: "")}'\n);\n\n")
-                }
-            }
-            */
+            append("-- Submission ID: ${sanitizeSqlComment(submission.id)}\n")
+            append("-- Generated at: ${sanitizeSqlComment(generatedAt.toString())}\n\n")
 
             if (checklist != null) {
                 append("INSERT OR REPLACE INTO `checklists` (`id`, `title`, `language`, `description`, `category`, `icon`, `timestamp`) VALUES (\n")
                 append(
-                    "  '${checklist.id}', '${escapeSql(checklist.title)}', '${escapeSql(checklist.language)}', '${
+                    "  '${escapeSql(checklist.id)}', '${escapeSql(checklist.title)}', '${escapeSql(checklist.language)}', '${
                         escapeSql(
                             checklist.description
                         )
@@ -298,11 +312,11 @@ object SqlExporter {
                     // minValue, not min_value
                     append("INSERT OR REPLACE INTO `checklist_questions` (`id`, `checklistid`, `sortno`, `pos`, `title`, `description`, `type`, `options`, `required`, `minValue`, `maxValue`, `displayInOverview`, `showInCharts`, `sortInOverview`, `timestamp`) VALUES (\n")
                     append(
-                        "  '${q.id}', '${q.checklistid}', ${q.sortno}, $posSql, '${escapeSql(q.title)}', '${escapeSql(q.description ?: "")}', '${
+                        "  '${escapeSql(q.id)}', '${escapeSql(q.checklistid)}', ${q.sortno}, $posSql, '${escapeSql(q.title)}', '${escapeSql(q.description ?: "")}', '${
                             escapeSql(
                                 q.type
                             )
-                        }', '${escapeSql(q.options ?: "")}', ${if (q.required) 1 else 0}, ${q.minValue ?: "NULL"}, ${q.maxValue ?: "NULL"}, '${
+                        }', '${escapeSql(q.options ?: "")}', ${if (q.required) 1 else 0}, ${formatSqlReal(q.minValue)}, ${formatSqlReal(q.maxValue)}, '${
                             escapeSql(
                                 q.displayInOverview
                             )
@@ -316,7 +330,7 @@ object SqlExporter {
             val locationSql = submission.location?.let { "'${escapeSql(it)}'" } ?: "NULL"
             append("INSERT OR REPLACE INTO `checklist_submissions` (`id`, `checklistid`, `status`, `inspector`, `location`, `notes`, `date`, `timestamp`) VALUES (\n")
             append(
-                "  '${submission.id}', '${submission.checklistid}', '${escapeSql(submission.status)}', '${
+                "  '${escapeSql(submission.id)}', '${escapeSql(submission.checklistid)}', '${escapeSql(submission.status)}', '${
                     escapeSql(
                         submission.inspector ?: ""
                     )
@@ -335,7 +349,7 @@ object SqlExporter {
                 submissionAnswers.forEach { a ->
                     append("INSERT OR REPLACE INTO `checklist_answers` (`id`, `submissionid`, `questionid`, `value`, `notes`, `imagePath`, `pictureSize`, `documentPath`, `timestamp`) VALUES (\n")
                     append(
-                        "  '${a.id}', '${a.submissionid}', '${a.questionid}', '${escapeSql(a.value)}', '${
+                        "  '${escapeSql(a.id)}', '${escapeSql(a.submissionid)}', '${escapeSql(a.questionid)}', '${escapeSql(a.value)}', '${
                             escapeSql(
                                 a.notes ?: ""
                             )
@@ -356,7 +370,9 @@ object SqlExporter {
         answerId: String,
         sourceUri: Uri
     ): String? {
-        val fileName = "Submission_${submissionId}_Answer_${answerId}_Picture.jpg"
+        val safeSubmissionId = sanitizeFileNameSegment(submissionId)
+        val safeAnswerId = sanitizeFileNameSegment(answerId)
+        val fileName = "Submission_${safeSubmissionId}_Answer_${safeAnswerId}_Picture.jpg"
         try {
             val picBytes =
                 context.contentResolver.openInputStream(sourceUri)?.use { it.readBytes() }
@@ -403,7 +419,9 @@ object SqlExporter {
         answerId: String,
         sourceUri: Uri
     ): String? {
-        val fileName = "Submission_${submissionId}_Answer_${answerId}_Document.pdf"
+        val safeSubmissionId = sanitizeFileNameSegment(submissionId)
+        val safeAnswerId = sanitizeFileNameSegment(answerId)
+        val fileName = "Submission_${safeSubmissionId}_Answer_${safeAnswerId}_Document.pdf"
         try {
             val docBytes =
                 context.contentResolver.openInputStream(sourceUri)?.use { it.readBytes() }
@@ -486,7 +504,6 @@ object SqlExporter {
 
     fun importDatabase(context: Context): Boolean {
         try {
-            val dbFile = context.getDatabasePath("mychecksdb.sqlite3")
             val backupFiles = mutableListOf<File>()
 
             AppStorageManager.findLatestBackupToCache(context)?.let { backupFiles.add(it) }
@@ -516,27 +533,165 @@ object SqlExporter {
             }
 
             val latestBackup = backupFiles.maxByOrNull { it.lastModified() } ?: return false
+            return latestBackup.inputStream().use { input ->
+                importDatabaseFromStream(context, input)
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+        return false
+    }
 
-            // Close Room database connections and reset instance
+    /**
+     * Stages an untrusted SQLite database stream into a temporary file, validates its SQLite
+     * header, integrity, and schema (rejecting any embedded triggers or views and verifying
+     * required core tables), patches legacy schemas on the staged copy, and only then replaces
+     * the live database. If validation fails, the existing live database remains untouched.
+     */
+    fun importDatabaseFromStream(context: Context, inputStream: InputStream): Boolean {
+        val stagingFile = File(
+            context.cacheDir,
+            "mychecks_import_staging_${System.currentTimeMillis()}.sqlite3",
+        )
+        try {
+            stagingFile.outputStream().use { output ->
+                inputStream.copyTo(output)
+            }
+
+            val validation = validateStagedDatabase(stagingFile)
+            if (!validation.isValid) {
+                android.util.Log.w(
+                    "SqlExporter",
+                    "Rejected database import: ${validation.reason}",
+                )
+                return false
+            }
+
+            patchImportedDatabase(stagingFile)
+
+            // Re-verify integrity & schema safety after patching before touching the live DB
+            val postPatchValidation = validateStagedDatabase(stagingFile)
+            if (!postPatchValidation.isValid) {
+                android.util.Log.w(
+                    "SqlExporter",
+                    "Rejected database import after patch: ${postPatchValidation.reason}",
+                )
+                return false
+            }
+
+            val dbFile = context.getDatabasePath("mychecksdb.sqlite3")
+            dbFile.parentFile?.mkdirs()
+
+            // Close Room database connections and reset instance only after validation passed
             AppDatabase.resetDatabaseInstance()
 
-            // Delete SQLite WAL and SHM cache files if present
             val walFile = context.getDatabasePath("mychecksdb.sqlite3-wal")
             if (walFile.exists()) walFile.delete()
             val shmFile = context.getDatabasePath("mychecksdb.sqlite3-shm")
             if (shmFile.exists()) shmFile.delete()
 
-            latestBackup.inputStream().use { input ->
+            stagingFile.inputStream().use { input ->
                 dbFile.outputStream().use { output ->
                     input.copyTo(output)
                 }
             }
-            patchImportedDatabase(dbFile)
             return true
         } catch (e: Exception) {
             e.printStackTrace()
+            return false
+        } finally {
+            stagingFile.delete()
+            File("${stagingFile.absolutePath}-wal").delete()
+            File("${stagingFile.absolutePath}-shm").delete()
+            File("${stagingFile.absolutePath}-journal").delete()
         }
-        return false
+    }
+
+    internal fun hasValidSqliteHeader(file: File): Boolean {
+        if (!file.exists() || !file.isFile || file.length() < SQLITE_MIN_HEADER_BYTES) {
+            return false
+        }
+        return try {
+            val header = ByteArray(SQLITE_MAGIC_HEADER.size)
+            val read = file.inputStream().use { it.read(header) }
+            read == SQLITE_MAGIC_HEADER.size && header.contentEquals(SQLITE_MAGIC_HEADER)
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    internal fun validateSchemaEntries(entries: List<Pair<String, String>>): DatabaseValidationResult {
+        val tableNames = mutableSetOf<String>()
+        for (entry in entries) {
+            val type = entry.first.trim().lowercase(Locale.ROOT)
+            val name = entry.second.trim().lowercase(Locale.ROOT)
+            if (name.startsWith("sqlite_")) continue
+            if (type in FORBIDDEN_SCHEMA_TYPES) {
+                return DatabaseValidationResult(
+                    isValid = false,
+                    reason = "Database contains disallowed SQLite $type '$name'",
+                )
+            }
+            if (type == "table") {
+                tableNames.add(name)
+            }
+        }
+        val missingTables = REQUIRED_CORE_TABLES - tableNames
+        if (missingTables.isNotEmpty()) {
+            return DatabaseValidationResult(
+                isValid = false,
+                reason = "Missing required tables: ${missingTables.sorted().joinToString(", ")}",
+            )
+        }
+        return DatabaseValidationResult(isValid = true)
+    }
+
+    private fun validateStagedDatabase(dbFile: File): DatabaseValidationResult {
+        if (!hasValidSqliteHeader(dbFile)) {
+            return DatabaseValidationResult(
+                isValid = false,
+                reason = "File does not have a valid SQLite 3 header",
+            )
+        }
+        var db: android.database.sqlite.SQLiteDatabase? = null
+        return try {
+            db = android.database.sqlite.SQLiteDatabase.openDatabase(
+                dbFile.absolutePath,
+                null,
+                android.database.sqlite.SQLiteDatabase.OPEN_READONLY,
+            )
+
+            val checkResult = db.rawQuery("PRAGMA quick_check", null).use { cursor ->
+                if (cursor.moveToFirst()) cursor.getString(0) else null
+            }
+            if (!"ok".equals(checkResult, ignoreCase = true)) {
+                return DatabaseValidationResult(
+                    isValid = false,
+                    reason = "SQLite integrity check failed: $checkResult",
+                )
+            }
+
+            val schemaEntries = mutableListOf<Pair<String, String>>()
+            db.rawQuery(
+                "SELECT type, name FROM sqlite_master WHERE type IS NOT NULL AND name IS NOT NULL",
+                null,
+            ).use { cursor ->
+                while (cursor.moveToNext()) {
+                    schemaEntries.add(cursor.getString(0) to cursor.getString(1))
+                }
+            }
+            validateSchemaEntries(schemaEntries)
+        } catch (e: Exception) {
+            DatabaseValidationResult(
+                isValid = false,
+                reason = "Failed to open or validate SQLite file: ${e.message}",
+            )
+        } finally {
+            try {
+                db?.close()
+            } catch (_: Exception) {
+            }
+        }
     }
 
     fun patchImportedDatabase(dbFile: File) {
@@ -722,7 +877,30 @@ object SqlExporter {
         return false
     }
 
-    private fun escapeSql(input: String): String {
-        return input.replace("'", "''")
+    internal fun escapeSql(input: String): String {
+        return input
+            .replace("\u0000", "")
+            .replace("'", "''")
+    }
+
+    internal fun sanitizeSqlComment(input: String): String {
+        return input
+            .replace("\u0000", "")
+            .replace('\r', ' ')
+            .replace('\n', ' ')
+            .trim()
+    }
+
+    internal fun formatSqlReal(value: Double?): String {
+        return if (value == null || !value.isFinite()) "NULL" else value.toString()
+    }
+
+    internal fun sanitizeFileNameSegment(raw: String): String {
+        val cleaned = raw
+            .replace("\u0000", "")
+            .replace(Regex("[^A-Za-z0-9._-]"), "_")
+            .replace(Regex("\\.{2,}"), "_")
+            .trim('.', '_')
+        return cleaned.ifEmpty { "unknown" }
     }
 }

@@ -110,11 +110,21 @@
 
 ---
 
-## 📱 Minimum Requirements
+## 🏗️ Technology / Architecture
+
+* **Programming Language:** Kotlin
+* **UI Framework:** Jetpack Compose & Material 3 (with Edge-to-Edge support)
+* **Database & Settings:** Room Persistence Library (SQLite with automatic schema migrations & cascade deletes), Jetpack DataStore Preferences & SharedPreferences
+* **Document Generation:** Android `PdfDocument` & `PdfRenderer` API (A4 vector rendering including automatic appending of attached PDF pages)
+* **Image Processing & Help:** Coil Compose and Multiplatform Markdown Renderer for the built-in user help
+* **Permissions & Hardware:** Camera Contracts, CameraX & ML Kit Barcode Scanning (on-device), NFC Foreground Dispatch, native Android location services (`LocationManager`), and Storage Access Framework (SAF / `DocumentFile`) & Scoped Storage MediaStore APIs
+* **Supported Devices:** Android smartphones, tablets, and Android desktop / ChromeOS devices
+* **Supported Languages:** German, English, Spanish, and French
+
+### 📱 Minimum Requirements
 
 * **Operating System:** Android 7.0 (Nougat, API level 24) or higher (targeted up to Android API level 37)
-* **Devices:** Android smartphones, tablets, and Android desktop / ChromeOS devices
-* **Storage:** Approx. 20–30 MB for the app, plus additional free storage for local databases, photos, PDF logs, and backups
+* **Storage:** Approx. 40–70 MB for the app (depending on device/installation method; universal APK approx. 60 MB), plus additional free storage for local databases, photos, PDF logs, and backups (depending on usage)
 * **Internet Connection:** Not required (100% offline-capable; the app does not request any internet permission)
 * **Optional Hardware & Permissions:**
     * **Camera:** Optional – only required for taking photos in entries/PDF logs and scanning QR codes
@@ -193,4 +203,4 @@ The App is provided in the hope that it will be useful, but WITHOUT WARRANTY OF 
 
 ## ©️ Copyright
 
-Copyright © 2026 Volker Pobloth, pobvol Software Services
+Copyright © Volker Pobloth, pobvol Software Services

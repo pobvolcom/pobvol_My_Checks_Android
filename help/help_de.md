@@ -130,58 +130,67 @@ Bildschirm.
 <img src="./images/de/my-checklists.png" alt="Meine Listen">
 
 ### Liste hinzufügen
-Neue Listen erstellen Sie recht schnell. Klicken Sie einfach auf den **`+`** Button in der unteren rechten Ecke. 
+
+Neue Listen erstellen Sie recht schnell. Klicken Sie einfach auf den **`+`** Button in der unteren rechten Ecke.
 Es öffnet sich der Dialog "Neue Liste".
 
 <img src="./images/de/add-checklist.png" width="400" alt="add-checklist">
 
-Tragen Sie im Feld Titel einen Namen für Ihre neue Liste ein, ordnen Sie eine Kategorie zu und wenn Sie mögen, geben Sie eine kurze Beschreibung ein. 
+Tragen Sie im Feld Titel einen Namen für Ihre neue Liste ein, ordnen Sie eine Kategorie zu und wenn Sie mögen, geben Sie eine kurze Beschreibung ein.
 Optional können Sie unter *Fragen aus Liste kopieren* die Checkpunkte einer bestehenden Liste als Vorlage übernehmen.
 
 Mit dem Button "Hinzufügen" werden Ihre Eingaben gespeichert,
 Ihre neue Liste wird erstellt und in der Übersicht angezeigt.
 
-### Liste suchen
+### Listen suchen
+
 Klicken Sie auf das Suchsymbol (🔍) in der oberen Leiste, um Listen nach Titel, Beschreibung oder Kategorie zu finden.
 
-### Liste nach Kategorie filtern
-Filtern Sie die Liste, indem Sie auf eine Kategorie klicken (Health, UVV, usw.). Ein Klick auf **Alle** hebt den Filter wieder auf.
+### Listen nach Kategorie filtern
+
+Filtern Sie die Liste, indem Sie auf eine Kategorie klicken (Gesundheit, UVV, usw.). Ein Klick auf **Alle** hebt den Filter wieder auf.
 
 ### Liste bearbeiten
-Klicken Sie in einer Listenkarte auf das Ändern-Symbol (✏️), öffnet sich das Fenster "Liste bearbeiten". 
+
+Klicken Sie in einer Listenkarte auf das Ändern-Symbol (✏️), öffnet sich das Fenster "Liste bearbeiten".
 Hier können Sie den Titel, die Kategorie und die Beschreibung anpassen.
 
 <img src="./images/de/edit-checklist.png" width="400" alt="edit-checklist">
 
 ### Liste kopieren
+
 Klicken Sie in einer Listenkarte auf das Kopieren-Symbol (📄), öffnet sich das Fenster "Liste duplizieren".
 
 <img src="./images/de/copy-checklist.png" width="400" alt="copy-checklist">
 
 Passen Sie den Titel an und wählen Sie **[Duplizieren]**. Die neue Liste wird als Kopie der gewählten Liste erstellt und in der Übersicht angezeigt.
 
-### Checkpunkte / Fragen 
-Klicken Sie in einer Listenkarte auf das Frage-Symbol (💬), öffnet sich der Bildschirm "Checkpunkte/Fragen". 
-Hier verwalten Sie die Checkpunkte und Fragen für die gewählte Liste. 
+### Checkpunkte / Fragen verwalten
+
+Klicken Sie in einer Listenkarte auf das Frage-Symbol (💬), öffnet sich der Bildschirm "Checkpunkte/Fragen".
+Hier verwalten Sie die Checkpunkte und Fragen für die gewählte Liste.
 Wie das geht, finden Sie etwas weiter unten im Kapitel [Checkpunkte / Fragen](#checkpunkte--fragen).
 
 ### Liste löschen
-Klicken Sie in einer Listenkarte auf das Lösch-Symbol (🗑️), öffnet sich ein Fenster, in welchem Sie die Löschung bestätigen müssen. 
-Das Löschen einer Liste löscht automatisch die zugehörigen Fragen. 
+
+Klicken Sie in einer Listenkarte auf das Lösch-Symbol (🗑️), öffnet sich ein Fenster, in welchem Sie die Löschung bestätigen müssen.
+Das Löschen einer Liste löscht automatisch die zugehörigen Fragen.
 Bitte beachten Sie: Listen, zu denen bereits ein Eintrag erfasst wurde, können nicht gelöscht werden.
 
 ### Einträge anzeigen und Prüfung hinzufügen
-Klicken Sie auf eine Liste, öffnet sich der Bildschirm "Meine Einträge". 
-Dieser listet die erfassten Einträge für die gewählte Liste. 
-Klicken Sie auf den **`+`** Button in der unteren rechten Ecke, um einen Eintrag hinzuzufügen. 
+
+Klicken Sie auf eine Liste, öffnet sich der Bildschirm "Meine Einträge".
+Dieser listet die erfassten Einträge für die gewählte Liste.
+Klicken Sie auf den **`+`** Button in der unteren rechten Ecke, um einen Eintrag hinzuzufügen.
 Weitere Informationen finden Sie im Kapitel [Prüfung durchführen](#prüfung-durchführen).
 
 ### Chart(s) anzeigen
-Wurden zu einer Liste mindestens 3 Einträge erfasst, wird das Chart-Symbol (📈) angezeigt. 
-Mit diesem Icon öffnen Sie den Chart-Bildschirm. 
-Dieser zeigt in einem ersten Chart, wie viele Einträge pro Tag erfasst wurden. 
-Über die Auswahlchips unterhalb der Zeitraum-Filter (**Datenreihen auswählen**) können Sie flexibel festlegen, welche numerischen und berechneten Fragen (Typ *Zahl* oder *Berechnung*) als Diagramme angezeigt werden sollen. 
-Die Vorauswahl entspricht der jeweiligen Fragen-Einstellung **In Diagrammen anzeigen**. 
+
+Wurden zu einer Liste mindestens 3 Einträge erfasst, wird das Chart-Symbol (📈) angezeigt.
+Mit diesem Icon öffnen Sie den Chart-Bildschirm.
+Dieser zeigt in einem ersten Chart, wie viele Einträge pro Tag erfasst wurden.
+Über die Auswahlchips unterhalb der Zeitraum-Filter (**Datenreihen auswählen**) können Sie flexibel festlegen, welche numerischen und berechneten Fragen (Typ *Zahl* oder *Berechnung*) als Diagramme angezeigt werden sollen.
+Die Vorauswahl entspricht der jeweiligen Fragen-Einstellung **In Diagrammen anzeigen**.
 Über die Zeitraum-Filter (**Alle**, **1 Monat**, **6 Monate**) können Sie den angezeigten Zeitraum eingrenzen, und über das PDF-Symbol lassen sich die ausgewählten Diagramme direkt als PDF exportieren und teilen.
 
 <img src="./images/de/charts.png" alt="Statistik-Diagramme">
@@ -203,41 +212,49 @@ GPS-Koordinaten, Berechnung und Andere Liste.
 ---
 
 ### Abschnitt / Kontrollpunkt
+
 Dient als Überschrift zur optischen Gliederung längerer Listen in thematische Abschnitte (erfordert keine Eingabe beim Ausfüllen).
 
 ### Text
-Flexible Texteingaben. Kurze Texteingaben werden im PDF rechtsbündig ausgegeben. 
-Längere Texteingaben und Eingaben über mehrere Zeilen werden linksbündig ausgegeben. 
+
+Flexible Texteingaben. Kurze Texteingaben werden im PDF rechtsbündig ausgegeben.
+Längere Texteingaben und Eingaben über mehrere Zeilen werden linksbündig ausgegeben.
 Enthält eine Textantwort eine Webadresse (URL), erscheint automatisch der Button **Link im Browser öffnen**, mit dem Sie die Zielseite direkt aufrufen können.
 
 ### Zahl
-Eingabe von numerischen Werten. Sie können einen Minimum- und einen Maximumwert sowie optional einen **Standardwert** zuordnen. 
-Min-/Max-Werte dürfen bei der Eingabe nicht unter- bzw. überschritten werden. 
+
+Eingabe von numerischen Werten. Sie können einen Minimum- und einen Maximumwert sowie optional einen **Standardwert** zuordnen.
+Min-/Max-Werte dürfen bei der Eingabe nicht unter- bzw. überschritten werden.
 Der Standardwert wird beim Ausfüllen einer neuen Liste automatisch vorbelegt, kann aber geändert werden.
 Über die Option **In Diagrammen anzeigen** legen Sie fest, ob dieser Zahlenwert standardmäßig in den Statistik-Diagrammen dargestellt wird.
 
 ### Datum
+
 Auswahl eines Datums über den Kalender-Dialog.
 
 ### Datum & Uhrzeit
-Auswahl von Datum und Uhrzeit über Kalender- und Uhrzeit-Dialog. 
 
-Bei Fragen vom Typ *Datum & Uhrzeit* können Sie über den Button **Jetzt** mit einem einzigen Klick 
-das aktuelle Datum und die aktuelle Uhrzeit eintragen (ideal z. B. für Start- und Ankunftszeiten). 
-Durch Anklicken des Feldes oder des Uhr-Symbols lässt sich der Wert jederzeit über den 
+Auswahl von Datum und Uhrzeit über Kalender- und Uhrzeit-Dialog.
+
+Bei Fragen vom Typ *Datum & Uhrzeit* können Sie über den Button **Jetzt** mit einem einzigen Klick
+das aktuelle Datum und die aktuelle Uhrzeit eintragen (ideal z. B. für Start- und Ankunftszeiten).
+Durch Anklicken des Feldes oder des Uhr-Symbols lässt sich der Wert jederzeit über den
 Kalender- und Uhrzeit-Dialog ändern.
 
 ### Kontrollkästchen
-Ja/Nein-Umschalter
+
+Ja/Nein-Umschalter.
 
 ### Auswahlliste
-Mögliche Optionen müssen kommagetrennt erfasst werden. Eine Option wird dann beim Ausfüllen der Liste ausgewählt. 
+
+Mögliche Optionen müssen kommagetrennt erfasst werden. Eine Option wird dann beim Ausfüllen der Liste ausgewählt.
 
 Man kann auch Hintergrundfarben (grün, gelb oder rot) angeben, indem man Farbtags in Klammern einfügt.
 Beispiel: `ohne erkennbare Mängel [grün], Reparatur erforderlich [rot], Mängel beseitigt [gelb]`.
 Im PDF-Protokoll wird die ausgewählte Option mit einem farblich hervorgehobenen Hintergrundfeld gedruckt.
 
 ### Mehrfachauswahl
+
 Mögliche Optionen müssen kommagetrennt erfasst werden. Eine oder mehrere Optionen werden dann beim Ausfüllen der Liste ausgewählt.
 
 Man kann auch Hintergrundfarben (grün, gelb oder rot) angeben, indem man Farbtags in Klammern einfügt.
@@ -245,40 +262,44 @@ Beispiel: `Option 1 [grün], Option 2 [rot], Option 3 [gelb]`.
 Im PDF-Protokoll werden die ausgewählten Optionen mit einem farblich hervorgehobenen Hintergrundfeld gedruckt.
 
 ### NFC
-Bei NFC-Fragen klicken Sie auf den NFC-Button und halten einen NFC-Tag an die Rückseite Ihres Geräts, damit dieser gescannt werden kann. 
-Wenn alles geklappt hat, wurden die Daten in das Antwortfeld übernommen. 
+
+Bei NFC-Fragen klicken Sie auf den NFC-Button und halten einen NFC-Tag an die Rückseite Ihres Geräts, damit dieser gescannt werden kann.
+Wenn alles geklappt hat, wurden die Daten in das Antwortfeld übernommen.
 Enthält eine NFC-Antwort eine Webadresse (URL), erscheint automatisch der Button **Link im Browser öffnen**, mit dem Sie die Zielseite direkt aufrufen können.
 
 Bitte beachten Sie, dass Ihr Gerät NFC unterstützen und NFC eingeschaltet sein muss.
 
 ### QR-Code
-Für QR-Code-Fragen klicken Sie auf den Button "QR-Code scannen". Damit öffnet sich der Kamerascanner und Sie können den Code aufnehmen. 
-Wenn alles geklappt hat, wurden die Daten in das Antwortfeld übernommen. 
-Enthält eine QR-Code-Antwort eine Webadresse (URL), erscheint automatisch der Button **Link im Browser öffnen**, 
+
+Für QR-Code-Fragen klicken Sie auf den Button "QR-Code scannen". Damit öffnet sich der Kamerascanner und Sie können den Code aufnehmen.
+Wenn alles geklappt hat, wurden die Daten in das Antwortfeld übernommen.
+Enthält eine QR-Code-Antwort eine Webadresse (URL), erscheint automatisch der Button **Link im Browser öffnen**,
 mit dem Sie die Zielseite direkt aufrufen können.
 
 Bitte beachten Sie, dass die App dazu Kamera-Berechtigungen benötigt.
 
 ### GPS-Koordinaten
+
 Klicken Sie bei GPS-Fragen auf **GPS-Position ermitteln**, um Ihren aktuellen Standort direkt über die Android-Standortdienste (ohne Google Play Services) als Breitengrad, Längengrad zu erfassen.
-Ein erneuter Klick während der Ortung bricht die Suche ab. 
-Die Koordinaten können jederzeit manuell angepasst werden. 
+Ein erneuter Klick während der Ortung bricht die Suche ab.
+Die Koordinaten können jederzeit manuell angepasst werden.
 
 Sobald gültige Koordinaten eingetragen sind, öffnet der Button **Auf Karte öffnen** den Standort in einer auf Ihrem Gerät installierten Karten-App.
 
-Die App benötigt dazu die Standortberechtigung und aktivierte Standortdienste auf Ihrem Gerät. 
+Die App benötigt dazu die Standortberechtigung und aktivierte Standortdienste auf Ihrem Gerät.
 
 ### Berechnung
-Berechnet automatisch schreibgeschützte Ergebnisse. Felder vom Typ *Berechnung* werden beim Ausfüllen 
-und beim späteren Bearbeiten eines Eintrags automatisch live berechnet, sobald die zugrunde liegenden 
-Werte eingetragen wurden. Das berechnete Ergebnis wird beim Speichern übernommen und steht in der 
+
+Berechnet automatisch schreibgeschützte Ergebnisse. Felder vom Typ *Berechnung* werden beim Ausfüllen
+und beim späteren Bearbeiten eines Eintrags automatisch live berechnet, sobald die zugrunde liegenden
+Werte eingetragen wurden. Das berechnete Ergebnis wird beim Speichern übernommen und steht in der
 Übersicht, im PDF-Protokoll sowie in den Statistik-Diagrammen zur Verfügung.
 
-Unterstützt werden numerische Operationen (A − B, A + B, A × B, A ÷ B) mit optionaler Einheit und Nachkommastellen, 
-z. B. Kilometerstand Zielort − Kilometerstand Startort in km.  
+Unterstützt werden numerische Operationen (A − B, A + B, A × B, A ÷ B) mit optionaler Einheit und Nachkommastellen,
+z. B. Kilometerstand Zielort − Kilometerstand Startort in km.
 
-Unterstützt werden auch Zeitdifferenzen zwischen zwei Datums- oder Datum-&-Uhrzeit-Feldern, 
-z. B. Ankunft − Abfahrt als 1,25 Std (1 Std 15 Min), 1 Std 15 Min, Dezimalstunden, Minuten oder Tage. 
+Unterstützt werden auch Zeitdifferenzen zwischen zwei Datums- oder Datum-&-Uhrzeit-Feldern,
+z. B. Ankunft − Abfahrt als 1,25 Std (1 Std 15 Min), 1 Std 15 Min, Dezimalstunden, Minuten oder Tage.
 
 Unterstützt wird auch **Wert aus verknüpfter Liste**: Damit wird ein beliebiges Feld aus dem gewählten
 Eintrag einer Frage vom Typ *Andere Liste* schreibgeschützt ausgelesen,
@@ -289,74 +310,80 @@ weiterrechnen, z. B. `Durchschnittsgeschwindigkeit = Strecke ÷ Fahrzeit`.
 
 Über **In Diagrammen anzeigen** legen Sie fest, ob das Ergebnis standardmäßig in den Statistik-Diagrammen erscheint.
 
-### Andere Liste 
-Verknüpft eine **Quell-Liste** (z. B. eine eigene Stammdaten-Liste wie *Kunde*, *Maschinen*, *Standorte* oder *Prüfmittel*), 
-sodass bereits erfasste Einträge direkt als Textantwort ausgewählt werden können – ganz ohne erneutes Abtippen. 
+### Andere Liste
 
-Zur Auswahl steht exakt der zusammengesetzte Übersichts-String jedes Eintrags aus der Quell-Liste 
-(alle Fragen mit aktivierter Option **In Übersicht anzeigen**). 
+Verknüpft eine **Quell-Liste** (z. B. eine eigene Stammdaten-Liste wie *Kunde*, *Maschinen*, *Standorte* oder *Prüfmittel*),
+sodass bereits erfasste Einträge direkt als Textantwort ausgewählt werden können – ganz ohne erneutes Abtippen.
 
-Die Reihenfolge im Auswahlmenü richtet sich automatisch nach der Sortierung der Quell-Liste 
-(Standard: Datum absteigend oder die über **Übersicht sortieren** festgelegte Frage). 
+Zur Auswahl steht exakt der zusammengesetzte Übersichts-String jedes Eintrags aus der Quell-Liste
+(alle Fragen mit aktivierter Option **In Übersicht anzeigen**).
 
-Enthält die aktuelle Liste weitere bearbeitbare Felder mit **demselben Fragentitel** wie in der 
-Quell-Liste (z. B. KDNR, Adresse oder Telefon), werden diese beim Auswählen automatisch vorbelegt; 
-für schreibgeschützte Stammdatenfelder steht alternativ die Berechnungsart **Wert aus verknüpfter Liste** 
-zur Verfügung. Da die gewählten Werte direkt im Eintrag gespeichert werden, bleiben abgeschlossene 
-Einträge und PDF-Protokolle auch bei späteren Änderungen an den Stammdaten revisionssicher und 
+Die Reihenfolge im Auswahlmenü richtet sich automatisch nach der Sortierung der Quell-Liste
+(Standard: Datum absteigend oder die über **Übersicht sortieren** festgelegte Frage).
+
+Enthält die aktuelle Liste weitere bearbeitbare Felder mit **demselben Fragentitel** wie in der
+Quell-Liste (z. B. KDNR, Adresse oder Telefon), werden diese beim Auswählen automatisch vorbelegt;
+für schreibgeschützte Stammdatenfelder steht alternativ die Berechnungsart **Wert aus verknüpfter Liste**
+zur Verfügung. Da die gewählten Werte direkt im Eintrag gespeichert werden, bleiben abgeschlossene
+Einträge und PDF-Protokolle auch bei späteren Änderungen an den Stammdaten revisionssicher und
 funktionieren nahtlos in Übersicht, Suche, PDF-Protokoll und SQL-Export.
 
-Bei Fragen vom Typ *Andere Liste* tippen Sie auf das Listen-Symbol rechts im Eingabefeld 
-(analog zu den Textbausteinen). Es öffnet sich ein Auswahlmenü mit den vollständigen Übersichts-Strings 
-aller Einträge der verknüpften Quell-Liste (z. B. alle Einträge Ihrer Liste *Kunde*). 
-Mit einem Tipp auf den gewünschten Eintrag wird der Text direkt übernommen 
-(und ersetzt eine eventuell vorherige Auswahl) – gleichnamige bearbeitbare Felder derselben Liste 
-(z. B. KDNR, Telefon) werden dabei automatisch mit ausgefüllt und passende **Berechnung (Wert aus verknüpfter Liste)**-Felder 
-aktualisieren sich schreibgeschützt in Echtzeit. Das spart viel Tipparbeit bei wiederkehrenden 
+Bei Fragen vom Typ *Andere Liste* tippen Sie auf das Listen-Symbol rechts im Eingabefeld
+(analog zu den Textbausteinen). Es öffnet sich ein Auswahlmenü mit den vollständigen Übersichts-Strings
+aller Einträge der verknüpften Quell-Liste (z. B. alle Einträge Ihrer Liste *Kunde*).
+Mit einem Tipp auf den gewünschten Eintrag wird der Text direkt übernommen
+(und ersetzt eine eventuell vorherige Auswahl) – gleichnamige bearbeitbare Felder derselben Liste
+(z. B. KDNR, Telefon) werden dabei automatisch mit ausgefüllt und passende **Berechnung (Wert aus verknüpfter Liste)**-Felder
+aktualisieren sich schreibgeschützt in Echtzeit. Das spart viel Tipparbeit bei wiederkehrenden
 Prüfungen (z. B. UVV), und bei Bedarf lassen sich bearbeitbare Felder noch manuell anpassen.
 
+---
+
 ### Checkpunkt/Frage hinzufügen
-Klicken Sie einfach auf den **`+`** Button in der unteren rechten Ecke. 
-Es öffnet sich der Dialog "Checkpunkt/Frage hinzufügen". 
+
+Klicken Sie einfach auf den **`+`** Button in der unteren rechten Ecke.
+Es öffnet sich der Dialog "Checkpunkt/Frage hinzufügen".
 
 <img src="./images/de/add-checkpoint-question.png" width="400" alt="Checkpunkt/Frage hinzufügen">
 
-Tragen Sie im Feld Titel einen Namen für Ihren neuen Checkpunkt / Ihre neue Frage ein und ordnen Sie einen Antworttyp zu. 
-Abhängig vom Antworttyp sind weitere Angaben erforderlich oder möglich. 
-Wenn Sie mögen, geben Sie eine kurze Beschreibung ein. 
-Sie können auch die Sortiernummer eintragen, das macht die App aber für Sie automatisch. 
+Tragen Sie im Feld Titel einen Namen für Ihren neuen Checkpunkt / Ihre neue Frage ein und ordnen Sie einen Antworttyp zu.
+Abhängig vom Antworttyp sind weitere Angaben erforderlich oder möglich.
+Wenn Sie mögen, geben Sie eine kurze Beschreibung ein.
+Sie können auch die Sortiernummer eintragen, das macht die App aber für Sie automatisch.
 
-Neue Checkpunkte/Fragen werden automatisch als erforderlich markiert. 
-Ändern Sie diese Einstellung, wenn die Frage nicht unbedingt beantwortet werden muss. 
+Neue Checkpunkte/Fragen werden automatisch als erforderlich markiert.
+Ändern Sie diese Einstellung, wenn die Frage nicht unbedingt beantwortet werden muss.
 
 Über die Option **In Übersicht anzeigen** (*Nein*, *Ja (nur Wert)*, *Ja (Titel: Wert)*, *Ja – neue Zeile (nur
 Wert)* oder *Ja – neue Zeile (Titel: Wert)*) legen Sie fest, ob und ggf. ab einer neuen Zeile die
-Antwort direkt auf den Karten in der Übersicht angezeigt wird. 
+Antwort direkt auf den Karten in der Übersicht angezeigt wird.
 
 Über **Übersicht sortieren** (*Nein (Standard: Datum ↓)*, *Aufsteigend (↑)* oder *Absteigend (↓)*) können Sie die Frage
 zusätzlich als Standard-Sortierkriterium für die Übersicht dieser Liste festlegen (pro Liste
 ist maximal eine Frage als Standard-Sortierung aktiv; die gewählte Frage wird in der Fragenliste mit
-dem Hinweis **Sortierung ↑** bzw. **Sortierung ↓** markiert). 
+dem Hinweis **Sortierung ↑** bzw. **Sortierung ↓** markiert).
 
 Mit dem Button "Speichern" werden Ihre Eingaben gespeichert und in der Übersicht angezeigt.
 
 ### Reihenfolge anpassen
+
 Zu jedem Eintrag wird die Sortiernummer angezeigt (z. B. `#1`, `#2`).
-Damit wird die Position in der Liste gesteuert. 
-Sie können die Reihenfolge entweder über die Aufwärts- (↑) / Abwärts-Pfeile (↓) schrittweise verschieben 
-oder eine Karte **gedrückt halten und per Drag & Drop** an die gewünschte Position ziehen 
-(rechts unten auf der Karte durch das Griff-Symbol gekennzeichnet). 
+Damit wird die Position in der Liste gesteuert.
+Sie können die Reihenfolge entweder über die Aufwärts- (↑) / Abwärts-Pfeile (↓) schrittweise verschieben
+oder eine Karte **gedrückt halten und per Drag & Drop** an die gewünschte Position ziehen
+(rechts unten auf der Karte durch das Griff-Symbol gekennzeichnet).
 Eine Änderung bewirkt, dass die Sortiernummern anderer Einträge automatisch angepasst werden.
 
 ### Checkpunkt/Frage bearbeiten
-Klicken Sie bei einem Eintrag auf das Ändern-Symbol (✏️), öffnet sich der Dialog "Checkpunkt/Frage bearbeiten". 
+
+Klicken Sie bei einem Eintrag auf das Ändern-Symbol (✏️), öffnet sich der Dialog "Checkpunkt/Frage bearbeiten".
 Hier können Sie die Definition an Ihre Bedürfnisse anpassen.
 
 <img src="./images/de/edit-checkpoint-question.png" width="400" alt="Checkpunkt/Frage bearbeiten">
 
 ### Checkpunkt/Frage löschen
-Klicken Sie bei einem Eintrag auf das Lösch-Symbol (🗑️), öffnet sich ein Fenster, in welchem Sie die Löschung bestätigen müssen.
 
+Klicken Sie bei einem Eintrag auf das Lösch-Symbol (🗑️), öffnet sich ein Fenster, in welchem Sie die Löschung bestätigen müssen.
 
 [Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
 
@@ -373,11 +400,13 @@ Es öffnet sich das Formular "Eintrag hinzufügen".
 <img src="./images/de/fill-out-checklist.png" alt="Eintrag hinzufügen">
 
 ### Fortschrittsbalken im Kopfbereich
-Direkt unter Titel und Status der Liste zeigt ein Fortschrittsbalken live an, 
-wie viele erforderliche Fragen bereits beantwortet wurden (z. B. `3 / 5 (60 %)`). 
+
+Direkt unter Titel und Status der Liste zeigt ein Fortschrittsbalken live an,
+wie viele erforderliche Fragen bereits beantwortet wurden (z. B. `3 / 5 (60 %)`).
 Sobald alle Pflichtfragen ausgefüllt sind, wechselt die Anzeige auf Grün.
 
 ### Allgemeine Daten (Prüfer, Prüfdatum, Prüfort, Notizen)
+
 - **Prüfer**: Der Prüfer wurde automatisch aus den Einstellungen ausgefüllt. Sie können diesen ändern.
 - **Prüfdatum**: Das Datum wurde mit dem aktuellen Datum vorbelegt. Sie können dieses ändern.
 - **Prüfort**: Der Ort wurde automatisch aus den Einstellungen ausgefüllt. Sie können diesen ändern.
@@ -387,17 +416,19 @@ Sobald alle Pflichtfragen ausgefüllt sind, wechselt die Anzeige auf Grün.
   das Auffinden eines Eintrags.
 
 ### Checkpunkte/Fragen
-Beantworten Sie nun alle erforderlichen Listenfragen. 
 
-Sie können die Bearbeitung jederzeit speichern und später weitermachen. 
-Nutzen Sie dazu den Speichern-Button im Kopfbereich des Formulars. 
+Beantworten Sie nun alle erforderlichen Listenfragen.
+
+Sie können die Bearbeitung jederzeit speichern und später weitermachen.
+Nutzen Sie dazu den Speichern-Button im Kopfbereich des Formulars.
 Zusätzlich finden Sie einen Speichern-Button auch am Ende der Liste.
 
 Sollten noch nicht alle erforderlichen Fragen beantwortet sein, wird der Status mit "In Bearbeitung" vorbelegt.
 Wenn alle erforderlichen Checkpunkte/Fragen beantwortet wurden, wird der Status beim Speichern automatisch auf "Abgeschlossen" geändert.
 
 ### Antwortnotizen & Textbausteine
-Direkt unterhalb jedes Eingabefeldes befindet sich links eine kompakte Symbolleiste für Zusatzfunktionen 
+
+Direkt unterhalb jedes Eingabefeldes befindet sich links eine kompakte Symbolleiste für Zusatzfunktionen
 (bei Textfeldern steht rechts daneben der Zeichenzähler `x / 500`).
 
 Über das Notiz-Symbol blenden Sie das Feld für optionale **Antwortnotizen** (bis zu 500 Zeichen) ein oder aus;
@@ -406,37 +437,40 @@ können Sie über das Textbaustein-Symbol rechts im Eingabefeld gespeicherte Sta
 Ihren [Textbausteinen](#textbausteine) direkt einfügen.
 
 ### Eingabe zurücksetzen
-Über das Zurücksetzen-Symbol (↺) in der Symbolleiste unterhalb einer Frage können Sie alle Eingaben zu 
+
+Über das Zurücksetzen-Symbol (↺) in der Symbolleiste unterhalb einer Frage können Sie alle Eingaben zu
 dieser einzelnen Frage wieder auf leer (`NULL`) zurücksetzen – inklusive Antwortwert,
 Antwortnotiz, Foto (inkl. Bildgröße) und angehängtem PDF-Dokument.
 
 ### Bild hinzufügen
-Klicken Sie in der Symbolleiste unterhalb des Antwortfeldes auf das Kamera-Symbol (*Bild aufnehmen*) 
+
+Klicken Sie in der Symbolleiste unterhalb des Antwortfeldes auf das Kamera-Symbol (*Bild aufnehmen*)
 oder das Galerie-Symbol (*Bild hochladen*), um ein Foto zu einer Antwort hinzuzufügen.
 
-Bilder werden im Ordner (Download/pobvolMyChecks/pictures) gespeichert.
+Bilder werden im Ordner `Download/pobvolMyChecks/pictures` gespeichert.
 
 Legen Sie über die Auswahlchips "S", "M", "L" fest, in welcher Größe ein Bild im PDF-Protokoll ausgegeben werden soll
 (Standard: S = 75px, M = 150px, L = 300px). Das können Sie pro Bild / Antwort individuell festlegen.
 
 ### PDF-Dokument anhängen
-Über das PDF-Symbol in der Symbolleiste unterhalb des Antwortfeldes können Sie zu jeder Antwort 
-zusätzlich ein optionales **PDF-Dokument** hochladen (z. B. Belege, Rechnungen oder Nachweise; 
-mehrere Belege lassen sich vorab in einem gemeinsamen PDF bündeln). Ein angehängtes PDF lässt sich 
+
+Über das PDF-Symbol in der Symbolleiste unterhalb des Antwortfeldes können Sie zu jeder Antwort
+zusätzlich ein optionales **PDF-Dokument** hochladen (z. B. Belege, Rechnungen oder Nachweise;
+mehrere Belege lassen sich vorab in einem gemeinsamen PDF bündeln). Ein angehängtes PDF lässt sich
 direkt über die Antwortkarte im PDF-Viewer öffnen, durch ein anderes PDF ersetzen oder wieder entfernen.
 
-Die Datei wird im Ordner (Download/pobvolMyChecks/documents) gespeichert.
+Die Datei wird im Ordner `Download/pobvolMyChecks/documents` gespeichert.
 
 Beim Erstellen des PDF-Protokolls erscheint ein entsprechender Hinweis direkt unter der Antwort und
 alle Seiten des angehängten PDFs werden automatisch als Anhangsseiten am Ende des PDF-Protokolls eingebunden.
 
 ### PDF-Protokolle und SQL-Dateien
-Sobald alle erforderlichen Daten erfasst wurden, setzt die App den Status automatisch auf „Abgeschlossen“ 
-und erzeugt ein PDF-Protokoll im Ordner (Download/pobvolMyChecks/pdf) sowie eine SQL-Datei samt 
-zugehöriger Checksummen-Datei im Ordner (Download/pobvolMyChecks/sql). 
 
-Wurden Bilder oder PDF-Dokumente hinzugefügt, werden diese zusätzlich in den sql-Ordner kopiert.
+Sobald alle erforderlichen Daten erfasst wurden, setzt die App den Status automatisch auf „Abgeschlossen“
+und erzeugt ein PDF-Protokoll im Ordner `Download/pobvolMyChecks/pdf` sowie eine SQL-Datei samt
+zugehöriger Checksummen-Datei im Ordner `Download/pobvolMyChecks/sql`.
 
+Wurden Bilder oder PDF-Dokumente hinzugefügt, werden diese zusätzlich in den `sql`-Ordner kopiert.
 
 [Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
 
@@ -446,75 +480,82 @@ Wurden Bilder oder PDF-Dokumente hinzugefügt, werden diese zusätzlich in den s
 
 Klicken Sie im Dashboard auf die Karten „Meine Einträge nach Status“ (oder direkt auf einen
 Status-Balken für eine vorgefilterte Ansicht) bzw. „Meine Einträge nach Monat“ (oder direkt auf
-einen Monatsbalken für den jeweiligen Monat), um den entsprechenden Bildschirm zu öffnen. 
+einen Monatsbalken für den jeweiligen Monat), um den entsprechenden Bildschirm zu öffnen.
 Filtern Sie die Liste, bearbeiten Sie Ihre Antworten oder erstellen Sie sofort ein DIN A4 PDF-Protokoll.
 
 <img src="./images/de/my-logs.png" alt="Meine Einträge">
 
 ### Einstellungen
-Klicken Sie auf das Zahnrad-Symbol (⚙), öffnet sich das [Einstellungsmenü](#ihre-einstellungen). 
-Von hier erreichen Sie unter anderem den [PDF-Designer](#pdf-designer), um das Layout der PDF-Protokolle 
-(Kopfzeile, Fußzeile, Seitenumbrüche, Datums- und Statusanzeige) sowie die Bildgrößen für S, M und L 
+
+Klicken Sie auf das Zahnrad-Symbol (⚙), öffnet sich das [Einstellungsmenü](#ihre-einstellungen).
+Von hier erreichen Sie unter anderem den [PDF-Designer](#pdf-designer), um das Layout der PDF-Protokolle
+(Kopfzeile, Fußzeile, Seitenumbrüche, Datums- und Statusanzeige) sowie die Bildgrößen für S, M und L
 (Standard: 75px, 150px, 300px) an Ihre Wünsche anzupassen.
 
 ### Eintrag hinzufügen
-Klicken Sie dazu einfach auf den **`+`** Button in der unteren rechten Ecke. 
+
+Klicken Sie dazu einfach auf den **`+`** Button in der unteren rechten Ecke.
 Weitere Informationen finden Sie im Kapitel [Prüfung durchführen](#prüfung-durchführen).
 
 ### Eintrag suchen
-Klicken Sie auf das Suchsymbol (🔍) in der oberen Leiste, um die Übersicht nach Datum, Listen-Titel, 
-Prüfer, Notizen sowie allen Antworten zu durchsuchen, die für die Anzeige in der Übersicht aktiviert 
+
+Klicken Sie auf das Suchsymbol (🔍) in der oberen Leiste, um die Übersicht nach Datum, Listen-Titel,
+Prüfer, Notizen sowie allen Antworten zu durchsuchen, die für die Anzeige in der Übersicht aktiviert
 sind (bei der Option *Ja (Titel: Wert)* einschließlich des Fragetitels).
 
 ### Übersicht nach Status filtern
-Filtern Sie die Liste, indem Sie auf einen Status klicken (Signiert, Abgeschlossen, In Bearbeitung). 
-Ein Klick auf Alle hebt den Filter wieder auf.
+
+Filtern Sie die Liste, indem Sie auf einen Status klicken (Signiert, Abgeschlossen, In Bearbeitung).
+Ein Klick auf **Alle** hebt den Filter wieder auf.
 
 ### Übersicht sortieren
-Standardmäßig wird die Übersicht nach Datum absteigend sortiert – oder nach der Frage, die für die 
+
+Standardmäßig wird die Übersicht nach Datum absteigend sortiert – oder nach der Frage, die für die
 jeweilige Liste unter [Checkpunkte / Fragen](#checkpunkte--fragen) als Standard-Sortierkriterium hinterlegt wurde.
 
-Über den Chip **Sortierung** direkt unter den Status-Filtern können Sie jederzeit spontan zwischen 
-**Datum** und jeder beliebigen Frage/Antwort wechseln sowie die Richtung festlegen. 
+Über den Chip **Sortierung** direkt unter den Status-Filtern können Sie jederzeit spontan zwischen
+**Datum** und jeder beliebigen Frage/Antwort wechseln sowie die Richtung festlegen.
+Mit dem Chip **Aufsteigend / Absteigend** kehren Sie die Sortierrichtung mit einem Klick um.
+Über **Standard** stellen Sie die ursprüngliche Standard-Sortierung wieder her.
 
-Mit dem Chip **Aufsteigend / Absteigend** kehren Sie die Sortierrichtung mit einem Klick um; 
-
-über **Standard** stellen Sie die ursprüngliche Standard-Sortierung wieder her. 
-
-Die Sortierung erfolgt automatisch typgerecht (Zahlen und Formeln numerisch, Datum/Uhrzeit chronologisch, 
-Text alphabetisch ohne Unterscheidung von Groß- und Kleinschreibung); leere Antworten erscheinen 
-immer am Ende und bei Gleichstand gilt weiterhin das Datum absteigend. Wird nach einer Frage sortiert, 
+Die Sortierung erfolgt automatisch typgerecht (Zahlen und Formeln numerisch, Datum/Uhrzeit chronologisch,
+Text alphabetisch ohne Unterscheidung von Groß- und Kleinschreibung); leere Antworten erscheinen
+immer am Ende und bei Gleichstand gilt weiterhin das Datum absteigend. Wird nach einer Frage sortiert,
 die sonst nicht in der Übersicht eingeblendet ist, wird ihr Antwortwert automatisch auf den Karten angezeigt.
 
 ### Eintrag bearbeiten
-Klicken Sie in einer Karte auf das Ändern-Symbol (✏️), öffnet sich das Fenster "Eintrag bearbeiten" und Sie können Ihre Eingaben anpassen. 
+
+Klicken Sie in einer Karte auf das Ändern-Symbol (✏️), öffnet sich das Fenster "Eintrag bearbeiten" und Sie können Ihre Eingaben anpassen.
 
 Auch bereits signierte Einträge können bearbeitet werden: Beim erneuten Speichern ändert sich der Status wieder auf
-**Abgeschlossen** (bzw. **In Bearbeitung**, falls Pflichtfelder leer sind). 
+**Abgeschlossen** (bzw. **In Bearbeitung**, falls Pflichtfelder leer sind).
 Nach erneuter Prüfung kann das PDF-Protokoll anschließend wieder signiert werden.
 
 ### Eintrag löschen
-Klicken Sie in einer Karte auf das Lösch-Symbol (🗑️), öffnet sich ein Fenster, in welchem Sie die Löschung bestätigen müssen. 
-Das Löschen eines Eintrags löscht alle zugehörigen Antworten. 
-Bitte beachten Sie: Im Status **Signiert** sind Einträge vor direktem Löschen geschützt (das Lösch-Symbol ist nicht aktiv). 
-Möchten Sie einen signierten Eintrag dennoch löschen, öffnen Sie den Eintrag zunächst über das 
-Ändern-Symbol (✏️) und speichern Sie diesen erneut – dadurch wechselt der Status auf **Abgeschlossen** 
+
+Klicken Sie in einer Karte auf das Lösch-Symbol (🗑️), öffnet sich ein Fenster, in welchem Sie die Löschung bestätigen müssen.
+Das Löschen eines Eintrags löscht alle zugehörigen Antworten.
+Bitte beachten Sie: Im Status **Signiert** sind Einträge vor direktem Löschen geschützt (das Lösch-Symbol ist nicht aktiv).
+Möchten Sie einen signierten Eintrag dennoch löschen, öffnen Sie den Eintrag zunächst über das
+Ändern-Symbol (✏️) und speichern Sie diesen erneut – dadurch wechselt der Status auf **Abgeschlossen**
 (bzw. **In Bearbeitung**) und der Eintrag kann anschließend gelöscht werden.
 
 ### PDF anzeigen
-Klicken Sie in einer Karte auf das PDF-Symbol, öffnet sich ein PDF-Viewer und zeigt das erzeugte PDF-Protokoll 
-(inkl. aller an Antworten angehängten PDF-Seiten am Dokumentende) an. 
-Dieses können Sie dann drucken oder teilen. 
-Sollten Sie eine neue Version des PDF-Protokolls benötigen, klicken Sie in einer Karte auf das Ändern-Symbol (✏️). 
-In dem Fenster "Eintrag bearbeiten" speichern Sie den Eintrag erneut. 
+
+Klicken Sie in einer Karte auf das PDF-Symbol, öffnet sich ein PDF-Viewer und zeigt das erzeugte PDF-Protokoll
+(inkl. aller an Antworten angehängten PDF-Seiten am Dokumentende) an.
+Dieses können Sie dann drucken oder teilen.
+Sollten Sie eine neue Version des PDF-Protokolls benötigen, klicken Sie in einer Karte auf das Ändern-Symbol (✏️).
+In dem Fenster "Eintrag bearbeiten" speichern Sie den Eintrag erneut.
 Wenn alle erforderlichen Fragen beantwortet wurden, wird damit eine neue PDF-Datei erstellt.
 Warten Sie, bis die App-Nachricht nicht mehr sichtbar ist, bevor Sie auf das PDF-Icon klicken.
 
 <img src="./images/de/pdf.png" alt="PDF-Protokoll">
 
-### PDF signieren 
-Bei abgeschlossenen Einträgen erscheint das Signieren-Symbol (✍️). 
-Klicken Sie darauf, um das PDF-Protokoll mit Ihrer im [PDF-Designer](#pdf-designer) hinterlegten Unterschrift zu versehen. 
+### PDF signieren
+
+Bei abgeschlossenen Einträgen erscheint das Signieren-Symbol (✍️).
+Klicken Sie darauf, um das PDF-Protokoll mit Ihrer im [PDF-Designer](#pdf-designer) hinterlegten Unterschrift zu versehen.
 Der Status ändert sich dadurch auf **Signiert** und die PDF-Datei wird automatisch neu erstellt.
 
 [Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
@@ -613,7 +654,7 @@ data;Kunden;A002 Import;Strasse 2, D-12345 Ort;B. Name;0123-789;b@example.com;A0
   übertragen. Sie behalten jederzeit die volle Kontrolle über Ihre Prüfdaten.
 
 **Persönliche Einstellungen:** Ihre persönlichen Einstellungen liegen in einem abgesicherten Bereich
-der App (`/data/data/com.pobvol.mychecks/shared_prefs`).
+der App (`/data/data/com.pobvol.mychecks/files/datastore` und `/data/data/com.pobvol.mychecks/shared_prefs`).
 
 **SQLite Datenbank:** Listen, Einträge und Textbausteine werden in einer lokalen Android
 SQLite-Datenbank gespeichert. Auch diese liegt im abgesicherten Bereich der App
@@ -822,16 +863,18 @@ von Listen schnell einzufügen.
 
 - **UI Framework**: Jetpack Compose & Material 3 (mit Edge-to-Edge-Unterstützung)
 
-- **Datenbank**: Room Persistence Library (SQLite mit automatischen Schema-Migrationen & Cascade
-  Deletes)
+- **Datenbank & Einstellungen**: Room Persistence Library (SQLite mit automatischen
+  Schema-Migrationen & Cascade Deletes) sowie Jetpack DataStore Preferences & SharedPreferences
 
 - **Dokumentenerstellung**: Android `PdfDocument` & `PdfRenderer` API (A4-Vektor-Rendering inkl.
   automatischer Einbindung angehängter PDF-Seiten)
 
-- **Bildverarbeitung**: Coil Compose
+- **Bildverarbeitung & Hilfe**: Coil Compose sowie Multiplatform Markdown Renderer für die
+  integrierte Benutzerhilfe
 
-- **Berechtigungen & Hardware**: Camera Contracts, NFC Foreground Dispatch, native
-  Android-Standortdienste (`LocationManager`) und Scoped Storage MediaStore APIs
+- **Berechtigungen & Hardware**: Camera Contracts, CameraX & ML Kit Barcode Scanning (On-Device),
+  NFC Foreground Dispatch, native Android-Standortdienste (`LocationManager`) sowie Storage Access
+  Framework (SAF / `DocumentFile`) & Scoped Storage MediaStore APIs
 
 - **Unterstützte Geräte**: Android Smartphones, Tablets und Android-Desktop-/ChromeOS-Geräte
 
@@ -842,8 +885,9 @@ von Listen schnell einzufügen.
 - **Betriebssystem**: Android 7.0 (Nougat, API-Level 24) oder neuer (optimiert bis Android
   API-Level 37)
 
-- **Speicherplatz**: ca. 20–30 MB für die App sowie zusätzlicher freier Speicherplatz für lokale
-  Datenbanken, Fotos, PDF-Protokolle und Datensicherungen (abhängig von der Nutzung)
+- **Speicherplatz**: ca. 40–70 MB für die App (je nach Gerät/Installationsweg; Universal-APK
+  ca. 60 MB) sowie zusätzlicher freier Speicherplatz für lokale Datenbanken, Fotos, PDF-Protokolle
+  und Datensicherungen (abhängig von der Nutzung)
 
 - **Internetverbindung**: Nicht erforderlich (100 % offline nutzbar; die App benötigt keine
   Internet-Berechtigung)

@@ -120,11 +120,21 @@
 
 ---
 
-## 📱 Mindestanforderungen
+## 🏗️ Technik / Architektur
+
+* **Entwicklungssprache:** Kotlin
+* **UI Framework:** Jetpack Compose & Material 3 (mit Edge-to-Edge-Unterstützung)
+* **Datenbank & Einstellungen:** Room Persistence Library (SQLite mit automatischen Schema-Migrationen & Cascade Deletes) sowie Jetpack DataStore Preferences & SharedPreferences
+* **Dokumentenerstellung:** Android `PdfDocument` & `PdfRenderer` API (A4-Vektor-Rendering inkl. automatischer Einbindung angehängter PDF-Seiten)
+* **Bildverarbeitung & Hilfe:** Coil Compose sowie Multiplatform Markdown Renderer für die integrierte Benutzerhilfe
+* **Berechtigungen & Hardware:** Camera Contracts, CameraX & ML Kit Barcode Scanning (On-Device), NFC Foreground Dispatch, native Android-Standortdienste (`LocationManager`) sowie Storage Access Framework (SAF / `DocumentFile`) & Scoped Storage MediaStore APIs
+* **Unterstützte Geräte:** Android Smartphones, Tablets und Android-Desktop-/ChromeOS-Geräte
+* **Unterstützte Sprachen:** Deutsch, Englisch, Spanisch und Französisch
+
+### 📱 Mindestanforderungen
 
 * **Betriebssystem:** Android 7.0 (Nougat, API-Level 24) oder neuer (optimiert bis Android API-Level 37)
-* **Geräte:** Android Smartphones, Tablets und Android-Desktop-/ChromeOS-Geräte
-* **Speicherplatz:** ca. 20–30 MB für die App sowie zusätzlicher freier Speicherplatz für lokale Datenbanken, Fotos, PDF-Protokolle und Datensicherungen
+* **Speicherplatz:** ca. 40–70 MB für die App (je nach Gerät/Installationsweg; Universal-APK ca. 60 MB) sowie zusätzlicher freier Speicherplatz für lokale Datenbanken, Fotos, PDF-Protokolle und Datensicherungen (abhängig von der Nutzung)
 * **Internetverbindung:** Nicht erforderlich (100 % offline nutzbar; die App benötigt keine Internet-Berechtigung)
 * **Optionale Hardware & Berechtigungen:**
     * **Kamera:** Optional – nur erforderlich für Fotos in Einträgen/PDF-Protokollen und den QR-Code-Scanner
@@ -203,4 +213,4 @@ Die App wird in der Hoffnung bereitgestellt, dass sie nützlich sein wird, jedoc
 
 ## ©️ Urheberrecht
 
-Copyright © 2026 Volker Pobloth, pobvol Software Services
+Copyright © Volker Pobloth, pobvol Software Services

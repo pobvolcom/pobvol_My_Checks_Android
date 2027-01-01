@@ -123,11 +123,21 @@
 
 ---
 
-## 📱 Configuration minimale requise
+## 🏗️ Technologie / Architecture
+
+* **Langage de développement :** Kotlin
+* **Framework UI :** Jetpack Compose & Material 3 (avec prise en charge Edge-to-Edge)
+* **Base de données & paramètres :** Room Persistence Library (SQLite avec migrations automatiques de schéma et suppressions en cascade), Jetpack DataStore Preferences et SharedPreferences
+* **Création de documents :** APIs Android `PdfDocument` & `PdfRenderer` (rendu vectoriel A4 avec ajout automatique des pages PDF jointes)
+* **Traitement d'images & aide :** Coil Compose et Multiplatform Markdown Renderer pour l'aide intégrée
+* **Autorisations & Matériel :** Camera Contracts, CameraX & ML Kit Barcode Scanning (sur l'appareil), NFC Foreground Dispatch, services de localisation natifs d'Android (`LocationManager`) ainsi que Storage Access Framework (SAF / `DocumentFile`) & APIs Scoped Storage MediaStore
+* **Appareils pris en charge :** Smartphones, tablettes et appareils Android de bureau / ChromeOS
+* **Langues prises en charge :** Allemand, anglais, espagnol et français
+
+### 📱 Configuration minimale requise
 
 * **Système d'exploitation :** Android 7.0 (Nougat, niveau d'API 24) ou supérieur (optimisé jusqu'au niveau d'API 37 d'Android)
-* **Appareils :** Smartphones, tablettes et appareils Android de bureau / ChromeOS
-* **Espace de stockage :** Env. 20 à 30 Mo pour l'application, plus de l'espace libre supplémentaire pour les bases de données locales, photos, rapports PDF et sauvegardes
+* **Espace de stockage :** Env. 40 à 70 Mo pour l'application (selon l'appareil et le mode d'installation ; APK universel env. 60 Mo), plus de l'espace libre supplémentaire pour les bases de données locales, photos, rapports PDF et sauvegardes (selon l'utilisation)
 * **Connexion Internet :** Non requise (100 % utilisable hors ligne ; l'application ne demande aucune autorisation Internet)
 * **Matériel et autorisations optionnels :**
     * **Appareil photo :** Optionnel – uniquement requis pour les photos dans les entrées/rapports PDF et le scanner de codes QR
@@ -206,4 +216,4 @@ L'Application est fournie dans l'espoir qu'elle sera utile, mais SANS AUCUNE GAR
 
 ## ©️ Droits d'auteur
 
-Copyright © 2026 Volker Pobloth, pobvol Software Services
+Copyright © Volker Pobloth, pobvol Software Services

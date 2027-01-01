@@ -120,40 +120,39 @@ Tap the "My Lists" card on the dashboard to open this screen.
 
 <img src="./images/en/my-checklists.png" alt="My Lists">
 
----
+### Add List
 
-**Add List**: Create new lists quickly. Simply tap the **`+`** button in the lower right
+Create new lists quickly. Simply tap the **`+`** button in the lower right
 corner to open the "Add List" dialog.
 
 <img src="./images/en/add-checklist.png" width="400" alt="Add List">
 
 Enter a title for your new list, assign a category, and optionally add a short description.
-
 Optionally, under *Copy questions from list*, you can directly adopt the checkpoints of an
 existing list as a template.
 
 Tap "Add" to save your entries, create your new list, and display it in the overview.
 
----
+### Search Lists
 
-**Search Lists**: Tap the search icon (🔍) in the top bar to find lists by title,
+Tap the search icon (🔍) in the top bar to find lists by title,
 description, or category.
 
----
+### Filter Lists by Category
 
-**Filter Lists by Category**: Filter the lists by tapping a category (Health, UVV, etc.).
+Filter the lists by tapping a category (Health, UVV, etc.).
 Tapping **All** clears the filter.
 
----
+### Edit List
 
-**Edit List**: Tap the edit icon (✏️) on a list card to open the "Edit List" window.
+Tap the edit icon (✏️) on a list card to open the "Edit List" window.
 Here you can adjust the title, category, and description.
 
 <img src="./images/en/edit-checklist.png" width="400" alt="Edit List">
 
----
+### Copy List
 
-**Copy List**: Tap the copy icon (📄) on a list card to open the "Duplicate List"
+Tap the copy icon (📄) on a list card to open the "Duplicate List"
 window.
 
 <img src="./images/en/copy-checklist.png" width="400" alt="Duplicate List">
@@ -161,28 +160,28 @@ window.
 Adjust the title and select **[Duplicate]**.
 The new list is created as a copy of the selected list and displayed in the overview.
 
----
+### Manage Checkpoints / Questions
 
-**Checkpoints / Questions**: Tap the question icon (💬) on a list card to open the
+Tap the question icon (💬) on a list card to open the
 "Checkpoints/Questions" screen. Here you manage the checkpoints and questions for the selected
 list. Find more details below in the
 chapter [Checkpoints / Questions](#checkpoints--questions).
 
----
+### Delete List
 
-**Delete List**: Tap the delete icon (🗑️) on a list card to open a confirmation window.
+Tap the delete icon (🗑️) on a list card to open a confirmation window.
 Deleting a list automatically deletes its associated questions. Please note: Lists for
 which an entry has already been recorded cannot be deleted.
 
----
+### View Entries and Add Inspection
 
-**View Entries and Add Inspection**: Tap a list card to open the "My Entries" screen, which lists the
+Tap a list card to open the "My Entries" screen, which lists the
 recorded entries for the selected list. Tap the **`+`** button in the lower right corner to add an
 entry. For more details, see the chapter [Perform Inspection](#perform-inspection).
 
----
+### Show Chart(s)
 
-**Show Chart(s)**: Once at least 3 entries have been recorded for a list, the chart icon (📈) is
+Once at least 3 entries have been recorded for a list, the chart icon (📈) is
 displayed. Tap it to open the chart screen. The first chart shows how many entries were
 recorded per day. Using the selection chips below the time filters (**Select chart series**), you
 can flexibly choose which numeric and calculated questions (*Number* or *Calculation* type) are
@@ -208,79 +207,81 @@ and Other list.
 
 ---
 
-**Section Header / Checkpoint**: Serves as a heading to visually organize longer lists into
+### Section Header / Checkpoint
+
+Serves as a heading to visually organize longer lists into
 thematic sections (requires no input when filling out).
 
----
+### Text
 
-**Text**: Flexible text input. Short text entries are right-aligned in the PDF.
+Flexible text input. Short text entries are right-aligned in the PDF.
 Longer text entries and multi-line inputs are left-aligned.
 If a text answer contains a web address (URL), an **Open Link in Browser** button appears
 automatically so you can launch the target page directly.
 
----
+### Number
 
-**Number**: Input of numeric values.
+Input of numeric values.
 You can assign a minimum value, a maximum value, and an optional **Default Value**.
 Minimum and maximum limits must not be undercut or exceeded during entry.
 The default value is automatically pre-filled when starting a new list and can be changed at any time.
 Use **Show in charts** to control whether this numeric value is displayed by default on the charts screen.
 
----
+### Date
 
-**Date**: Select a date via the calendar dialog.
+Select a date via the calendar dialog.
 
----
+### Date & Time
 
-**Date & Time (date_time)**: Select date and time via the calendar and time picker.
+Select date and time via the calendar and time picker.
 
 For *Date & Time* questions, tap the **Now** button to insert the current date and time with a
 single tap (ideal for departure and arrival times, for example). Tap the field or clock icon at any
 time to adjust the value via the calendar and time picker.
 
----
+### Checkbox
 
-**Checkbox**: Yes/No toggle.
+Yes/No toggle.
 
----
+### Combobox (Selection list)
 
-**Combobox (Selection list)**: Possible options must be entered separated by commas.
+Possible options must be entered separated by commas.
 One option is then selected when filling out the list.
 
 You can also specify background colors (green, yellow, or red) by adding color tags in brackets.
 Example: `without recognizable defects [green], repair required [red], defects eliminated [yellow]`.
 In the PDF log, the selected option is printed with a color-highlighted background box.
 
----
+### Multi-select
 
-**Multi-select**: Possible options must be entered separated by commas.
+Possible options must be entered separated by commas.
 One or more options are then selected when filling out the list.
 
 You can also specify background colors (green, yellow, or red) by adding color tags in brackets.
 Example: `Option 1 [green], Option 2 [red], Option 3 [yellow]`.
 In the PDF log, the selected options are printed with a color-highlighted background box.
 
----
+### NFC
 
-**NFC**: For NFC questions, tap the NFC button and hold an NFC tag against the back of your device
+For NFC questions, tap the NFC button and hold an NFC tag against the back of your device
 to scan it. Once scanned, the data is inserted into the answer field.
 If an NFC answer contains a web address (URL), an **Open Link in Browser** button appears
 automatically so you can launch the target page directly.
 
 Please note that your device must support NFC and NFC must be enabled.
 
----
+### QR Code
 
-**QR Code**: For QR code questions, tap the "Scan QR Code" button to open the camera scanner and
+For QR code questions, tap the "Scan QR Code" button to open the camera scanner and
 capture the code. Once scanned, the value is inserted into the answer field.
 If a QR code answer contains a web address (URL), an **Open Link in Browser** button appears
 automatically so you can launch the target page directly.
 
 Please note that camera permission is required.
 
----
+### GPS Coordinates
 
-**GPS Coordinates**: For GPS questions, tap **Get GPS Position** to capture your current location
+For GPS questions, tap **Get GPS Position** to capture your current location
 directly via native Android location services (without Google Play Services) in
 `latitude, longitude` format. Tapping the button again while searching cancels the request.
 Coordinates can be edited manually at any time.
@@ -290,9 +291,9 @@ device.
 
 Location permission and enabled device location services are required.
 
----
+### Calculation
 
-**Calculation**: Automatically calculates read-only results. *Calculation* fields are evaluated
+Automatically calculates read-only results. *Calculation* fields are evaluated
 automatically in real time both while filling out a list and when editing a saved entry later, as
 soon as the referenced input values are entered. The calculated result is saved with the entry and
 is available in the entry overview, PDF logs, and statistical charts.
@@ -313,9 +314,9 @@ value, e.g. `Average Speed = Distance ÷ Drive Time`.
 Use **Show in charts** to control whether the calculated value is selected by default on the charts
 screen.
 
----
+### Other list
 
-**Other list**: Links a **source list** (for example, a dedicated *Customers*, *Machines*,
+Links a **source list** (for example, a dedicated *Customers*, *Machines*,
 *Locations*, or *Test Equipment* master-data list) so you can pick any of its recorded entries as a
 text answer without retyping.
 
@@ -342,7 +343,9 @@ while still letting you adjust editable fields manually if needed.
 
 ---
 
-**Add Checkpoint/Question**: Simply tap the **`+`** button in the lower right corner. The "Add
+### Add Checkpoint/Question
+
+Simply tap the **`+`** button in the lower right corner. The "Add
 Checkpoint/Question" dialog opens.
 
 <img src="./images/en/add-checkpoint-question.png" width="400" alt="Add Checkpoint/Question">
@@ -365,24 +368,24 @@ displays a **Sort ↑** or **Sort ↓** badge in the question list).
 
 Tap "Save" to store your entries and display them in the overview.
 
----
+### Adjust Order
 
-**Adjust Order**: A sort number is displayed for each entry (e.g., `#1`, `#2`). This controls the
+A sort number is displayed for each entry (e.g., `#1`, `#2`). This controls the
 position in the list. You can either use the Up (↑) / Down (↓) arrows to move items step by step, or
 **long-press and drag** any card directly to its new position (indicated by the drag handle icon in
 the bottom right corner of each card). Any change automatically updates the sort numbers of the
 other entries.
 
----
+### Edit Checkpoint/Question
 
-**Edit Checkpoint/Question**: Tap the edit icon (✏️) on an entry to open the "Edit Question" dialog.
+Tap the edit icon (✏️) on an entry to open the "Edit Question" dialog.
 Here you can adjust the definition to suit your needs.
 
 <img src="./images/en/edit-checkpoint-question.png" width="400" alt="Edit Question">
 
----
+### Delete Checkpoint/Question
 
-**Delete Checkpoint/Question**: Tap the delete icon (🗑️) on an entry to open a confirmation window.
+Tap the delete icon (🗑️) on an entry to open a confirmation window.
 
 [Top ↑](#-pobvol-my-checks---user-help)
 
@@ -396,15 +399,14 @@ corner. The "Add Entry" form opens.
 
 <img src="./images/en/fill-out-checklist.png" alt="Add Entry">
 
----
+### Header Progress Bar
 
-**Header Progress Bar**: Directly below the list title and status, a live progress bar shows
+Directly below the list title and status, a live progress bar shows
 how many required questions have already been answered (e.g. `3 / 5 (60%)`).
 Once all required questions are filled in, the indicator switches to green.
 
----
+### General Data (Inspector, Inspection Date, Inspection Location, Notes)
 
-**General Data (Inspector, Inspection Date, Inspection Location, Notes)**:
 - **Inspector**: Automatically pre-filled from your settings; you can change it.
 - **Inspection Date**: Pre-filled with the current date; you can change it.
 - **Inspection Location**: Automatically pre-filled from your PDF Designer settings; you can change it.
@@ -412,9 +414,9 @@ Once all required questions are filled in, the indicator switches to green.
   character counter right-aligned below the field). Notes are shown in the entry overview, making it
   easier to find specific entries later.
 
----
+### Checkpoints/Questions
 
-**Checkpoints/Questions**: Answer all required list questions.
+Answer all required list questions.
 
 You can save your progress at any time and continue later using the Save button in the header or at
 the bottom of the list.
@@ -423,9 +425,9 @@ If not all required questions are answered yet, the status is set to "In process
 Once all required checkpoints/questions are answered, saving automatically changes the status to
 "Completed".
 
----
+### Answer Notes & Text Blocks
 
-**Answer Notes & Text Blocks**: Directly below each input field on the left is a compact action
+Directly below each input field on the left is a compact action
 icon bar for extra functions (for text fields, the `x / 500` character counter is shown on the
 right).
 
@@ -434,15 +436,15 @@ be printed in the PDF log if enabled. For both text answers and answer notes, ta
 icon on the right side of the input field to insert saved standard texts from your
 [Text Blocks](#text-blocks) directly.
 
----
+### Reset Input
 
-**Reset Input**: Tap the reset icon (↺) in the action bar below a question to clear all inputs for
+Tap the reset icon (↺) in the action bar below a question to clear all inputs for
 that single question back to empty (`NULL`) — including the answer value, answer notes, attached
 photo (resetting picture size), and attached PDF document.
 
----
+### Add Picture
 
-**Add Picture**: Tap the camera icon (*Take Picture*) or gallery icon (*Upload Picture*) in the
+Tap the camera icon (*Take Picture*) or gallery icon (*Upload Picture*) in the
 action bar below the answer field to attach a photo to an answer.
 
 Pictures are saved in `Download/pobvolMyChecks/pictures`.
@@ -450,9 +452,9 @@ Pictures are saved in `Download/pobvolMyChecks/pictures`.
 Use the "S", "M", and "L" chips to choose the image size in the PDF log (default: S = 75px,
 M = 150px, L = 300px) individually for each image/answer.
 
----
+### Attach PDF Document
 
-**Attach PDF Document**: Tap the PDF icon in the action bar below the answer field to attach an
+Tap the PDF icon in the action bar below the answer field to attach an
 optional **PDF document** to any answer (for example, receipts, invoices, or supporting records;
 multiple documents can be combined into a single PDF beforehand). An attached PDF can be opened
 directly in a PDF viewer, replaced with another PDF, or removed right from the answer card.
@@ -462,12 +464,13 @@ The file is saved in `Download/pobvolMyChecks/documents`.
 When the PDF log is generated, an attachment note is shown below the answer and all pages of
 attached PDFs are automatically appended as attachment pages at the end of the PDF log.
 
----
+### PDF Logs and SQL Files
 
-**PDF Logs and SQL Files**: Once all required data is captured, the app automatically sets the
+Once all required data is captured, the app automatically sets the
 status to "Completed" and generates a PDF log in `Download/pobvolMyChecks/pdf` along with an SQL
-file and its corresponding checksum file in `Download/pobvolMyChecks/sql`. Any attached images and
-PDF documents are also copied into the `sql` folder.
+file and its corresponding checksum file in `Download/pobvolMyChecks/sql`.
+
+Any attached images and PDF documents are also copied into the `sql` folder.
 
 [Top ↑](#-pobvol-my-checks---user-help)
 
@@ -477,68 +480,69 @@ PDF documents are also copied into the `sql` folder.
 
 Tap the "My Entries by Status" card (or tap a specific status bar for a pre-filtered view) or the
 "My Entries by Month" card (or tap a specific month bar to filter by that month) on the dashboard to
-open this screen.
+open this screen. View recorded entries, filter the overview, edit your answers, and immediately
+generate your A4 PDF log.
 
 <img src="./images/en/my-logs.png" alt="My Entries">
 
----
+### Settings
 
-View recorded entries, filter the overview, edit your answers, and immediately generate your A4 PDF log.
-
----
-
-**Settings**: Tap the gear icon (⚙) to open the [Settings Menu](#your-settings). From there you can
+Tap the gear icon (⚙) to open the [Settings Menu](#your-settings). From there you can
 open the [PDF Designer](#pdf-designer) to customize the layout of your PDF logs (header, footer,
 page breaks, date, and status display) as well as the S, M, and L image sizes (default: 75px, 150px,
 300px).
 
----
+### Add Entry
 
-**Add Entry**: Simply tap the **`+`** button in the lower right corner. For more information, see the
+Simply tap the **`+`** button in the lower right corner. For more information, see the
 chapter [Perform Inspection](#perform-inspection).
 
----
+### Search Entries
 
-**Search Entries**: Tap the search icon (🔍) in the top bar to find entries by date, list title,
+Tap the search icon (🔍) in the top bar to find entries by date, list title,
 inspector, notes, as well as any answers enabled for display in the entry overview (including
 the question title when set to *Yes (Title: Value)*).
 
----
+### Filter Entries by Status
 
-**Filter Entries by Status**: Filter the overview by tapping a status (Signed, Completed, In process).
+Filter the overview by tapping a status (Signed, Completed, In process).
 Tapping **All** clears the filter.
 
----
+### Sort Entries
 
-**Sort Entries**: By default, entries are sorted by date descending — or by the question configured as the
+By default, entries are sorted by date descending — or by the question configured as the
 default sort criterion for that list under [Checkpoints / Questions](#checkpoints--questions).
+
 Tap the **Sort** chip right below the status filters at any time to switch between **Date** and any
 question/answer and pick the sort direction. Tap the **Ascending / Descending** chip to flip the
-direction with a single tap, or tap **Default** to restore the default sort order. Sorting is
-automatically type-aware (numbers and formulas numerically, dates/times chronologically, text
-alphabetically case-insensitively); empty answers are always placed at the bottom, with date
+direction with a single tap, or tap **Default** to restore the default sort order.
+
+Sorting is automatically type-aware (numbers and formulas numerically, dates/times chronologically,
+text alphabetically case-insensitively); empty answers are always placed at the bottom, with date
 descending used as the tie-breaker. When sorting by a question that is not otherwise shown in the
 overview, its answer value is automatically displayed on the entry cards so the sort order is easy to
 verify.
 
----
+### Edit Entry
 
-**Edit Entry**: Tap the edit icon (✏️) on a card to open the "Edit Entry" window and adjust your
-entries. Entries that have already been signed can also be edited: saving them again resets the status
+Tap the edit icon (✏️) on a card to open the "Edit Entry" window and adjust your
+entries.
+
+Entries that have already been signed can also be edited: saving them again resets the status
 to **Completed** (or **In process** if required fields are empty). After reviewing the changes, the
 PDF log can be signed again.
 
----
+### Delete Entry
 
-**Delete Entry**: Tap the delete icon (🗑️) on a card to open a confirmation window. Deleting an entry
+Tap the delete icon (🗑️) on a card to open a confirmation window. Deleting an entry
 removes all associated answers. Please note: While in **Signed** status, entries are protected from
 direct deletion. If you still want to delete a signed entry, open it via the edit icon (✏️) and save
 it again—this changes the status back to **Completed** (or **In process**), allowing the entry to be
 deleted afterwards.
 
----
+### View PDF
 
-**View PDF**: Tap the PDF icon on a card to open a PDF viewer displaying the generated PDF log
+Tap the PDF icon on a card to open a PDF viewer displaying the generated PDF log
 (including any attached answer PDF pages appended at the end), which you can print or share. If you
 need a new version of the PDF log, tap the edit icon (✏️) on a card and save the entry again. When all
 required questions are answered, a new PDF file is created. Wait until the app message disappears
@@ -546,9 +550,9 @@ before tapping the PDF icon.
 
 <img src="./images/en/pdf.png" alt="PDF Log">
 
----
+### Sign PDF
 
-**Sign PDF**: For completed entries, the sign icon (✍️) is shown. Tap it to sign the PDF log with
+For completed entries, the sign icon (✍️) is shown. Tap it to sign the PDF log with
 the signature saved in the [PDF Designer](#pdf-designer). The status changes to **Signed** and the
 PDF file is automatically regenerated.
 
@@ -643,7 +647,7 @@ data;Customers;A002 Import;Main St 2, 12345 City;B. Name;0123-789;b@example.com;
   third parties. You retain full control over your inspection data at all times.
 
 **Personal Settings:** Your personal settings are stored in a protected area of the app
-(`/data/data/com.pobvol.mychecks/shared_prefs`).
+(`/data/data/com.pobvol.mychecks/files/datastore` and `/data/data/com.pobvol.mychecks/shared_prefs`).
 
 **SQLite Database:** Lists, entries, and text blocks are stored in a local Android SQLite
 database. This is also located in the protected area of the app
@@ -840,15 +844,18 @@ Store reusable standard texts so you can quickly insert them when filling out li
 
 - **UI Framework**: Jetpack Compose & Material 3 (with Edge-to-Edge support)
 
-- **Database**: Room Persistence Library (SQLite with automatic schema migrations & cascade deletes)
+- **Database & Settings**: Room Persistence Library (SQLite with automatic schema migrations &
+  cascade deletes), Jetpack DataStore Preferences & SharedPreferences
 
 - **Document Generation**: Android `PdfDocument` & `PdfRenderer` API (A4 vector rendering
   including automatic appending of attached PDF pages)
 
-- **Image Processing**: Coil Compose
+- **Image Processing & Help**: Coil Compose and Multiplatform Markdown Renderer for the built-in
+  user help
 
-- **Permissions & Hardware**: Camera Contracts, NFC Foreground Dispatch, native Android location
-  services (`LocationManager`), and Scoped Storage MediaStore APIs
+- **Permissions & Hardware**: Camera Contracts, CameraX & ML Kit Barcode Scanning (on-device),
+  NFC Foreground Dispatch, native Android location services (`LocationManager`), and Storage Access
+  Framework (SAF / `DocumentFile`) & Scoped Storage MediaStore APIs
 
 - **Supported Devices**: Android smartphones, tablets, and Android desktop / ChromeOS devices
 
@@ -859,8 +866,9 @@ Store reusable standard texts so you can quickly insert them when filling out li
 - **Operating System**: Android 7.0 (Nougat, API level 24) or higher (targeted up to Android
   API level 37)
 
-- **Storage**: Approx. 20–30 MB for the app, plus additional free storage for local databases,
-  photos, PDF logs, and backups (depending on usage)
+- **Storage**: Approx. 40–70 MB for the app (depending on device/installation method; universal APK
+  approx. 60 MB), plus additional free storage for local databases, photos, PDF logs, and backups
+  (depending on usage)
 
 - **Internet Connection**: Not required (100% offline-capable; the app does not request any
   internet permission)
@@ -882,31 +890,31 @@ delivered as open source. Developed with Google Android Studio, Gemini and Antig
 code is published
 on [GitHub](https://github.com/pobvolcom/pobvol_My_Checks_Android)☯.
 
-## ⚖️ License
+### ⚖️ License
 
 ![GPLv3 or later](./images/gplv3-or-later.png)
 
 You can download, install, operate, modify, and redistribute the app under the terms of
 the [GNU General Public License v3](https://www.gnu.org/licenses/gpl-3.0)☯.
 
-## ⚠️ Disclaimer
+### ⚠️ Disclaimer
 
 The app is provided in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the
 implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. The developer is not liable
 for data loss or erroneous logs.
 
-## ✅ Consent
+### ✅ Consent
 
 By clicking [Accept & Agree] on first launch, you confirmed that you have read, understood, and
 accepted these terms.
 
-## 🔗 External Links
+### 🔗 External Links
 
 The respective provider or operator of linked pages is always responsible for their content.
 External links are marked with this symbol: ☯
 
-## ©️ Copyright
+### ©️ Copyright
 
-Copyright © 2026 Volker Pobloth, pobvol Software Services. All rights reserved.
+Copyright © Volker Pobloth, pobvol Software Services. All rights reserved.
 
 [Top ↑](#-pobvol-my-checks---user-help)
