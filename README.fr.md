@@ -87,7 +87,8 @@
   plus qu'à saisir les résultats de contrôle
 * Enregistrez vos fichiers CSV dans un format défini dans le dossier d'import
   `Download/pobvolMyChecks/import/`
-* Lancez l'application pour déclencher l'import automatique des données depuis les fichiers CSV
+* Lancez l'import manuellement via **Paramètres → Import CSV** (aucun import automatique au
+  démarrage de l'application)
 
 ### 💾 [Gestion des données](help/help_fr.md#gestion-des-données)
 
@@ -104,8 +105,8 @@
 * Mode d'affichage : Choisissez le mode d'affichage qui vous convient – Système / Clair / Sombre
   ou personnalisé
 * Affichage / Couleurs : Personnalisez l'affichage – vos couleurs et tailles de police
-* Journal d'importation CSV : Consultez le journal des imports CSV effectués, y compris les
-  avertissements et erreurs
+* Import CSV : Vérifiez les fichiers CSV en attente dans le dossier d'import, lancez l'import
+  manuellement et consultez le Journal d'importation CSV avec avertissements et erreurs
 * Base de données : Gérez la base de données (export, import, données de démonstration,
   réinitialisation)
 * Exporter/importer les paramètres : Sauvegardez vos paramètres personnels et importez-les au

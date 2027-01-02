@@ -38,7 +38,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.Help
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.rounded.ReceiptLong
 import androidx.compose.material.icons.automirrored.rounded.TextSnippet
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material.icons.rounded.Badge
@@ -53,6 +52,7 @@ import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.PictureAsPdf
 import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.Upload
+import androidx.compose.material.icons.rounded.UploadFile
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material.icons.rounded.ZoomIn
 import androidx.compose.material.icons.rounded.ZoomOut
@@ -154,6 +154,7 @@ fun SettingsMenuScreen(
     onChooseExportFolderClick: () -> Unit = {},
     onExportSettingsClick: () -> Unit = {},
     onImportSettingsClick: () -> Unit = {},
+    onOpenCsvImportClick: () -> Unit = {},
     onAddCategory: (String) -> Unit = {},
     onDeleteCategory: (CategoryEntity) -> Unit = {},
     modifier: Modifier = Modifier,
@@ -170,8 +171,6 @@ fun SettingsMenuScreen(
     var showExportSettingsDialog by remember { mutableStateOf(false) }
     var showImportSettingsDialog by remember { mutableStateOf(false) }
     var showManageCategoriesDialog by remember { mutableStateOf(false) }
-    var showAppLogDialog by remember { mutableStateOf(false) }
-    val coroutineScope = rememberCoroutineScope()
     BackHandler(onBack = onBackClick)
 
     LaunchedEffect(uiState.userMessage) {
@@ -348,11 +347,11 @@ fun SettingsMenuScreen(
                     onClick = onOpenTextBlocksClick,
                 ),
                 SettingsMenuEntry(
-                    key = "menu_app_log",
+                    key = "menu_csv_import",
                     title = stringResource(R.string.settings_menu_app_log),
                     subtitle = stringResource(R.string.settings_menu_app_log_subtitle),
-                    icon = Icons.AutoMirrored.Rounded.ReceiptLong,
-                    onClick = { showAppLogDialog = true },
+                    icon = Icons.Rounded.UploadFile,
+                    onClick = onOpenCsvImportClick,
                 ),
             )
             val sortedMenuEntries = remember(menuEntries, activeLangCode) {
@@ -457,18 +456,6 @@ fun SettingsMenuScreen(
                 onAddCategory = onAddCategory,
                 onDeleteCategory = onDeleteCategory,
                 onDismissRequest = { showManageCategoriesDialog = false },
-            )
-        }
-
-        if (showAppLogDialog) {
-            val clearedMsg = stringResource(R.string.app_log_cleared_msg)
-            AppLogDialog(
-                onDismissRequest = { showAppLogDialog = false },
-                onLogCleared = {
-                    coroutineScope.launch {
-                        snackbarHostState.showSnackbar(clearedMsg)
-                    }
-                },
             )
         }
     }

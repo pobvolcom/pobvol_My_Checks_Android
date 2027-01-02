@@ -85,7 +85,8 @@
   Prüfergebnisse eintragen müssen
 * Speichern Sie dazu CSV-Dateien in einem festgelegten Format im Importordner
   `Download/pobvolMyChecks/import/`
-* Starten Sie die App und damit den automatischen Import der Daten aus den CSV-Dateien
+* Starten Sie den Import manuell unter **Einstellungen → CSV-Import** (kein automatischer Import
+  beim App-Start)
 
 ### 💾 [Datenverwaltung](help/help_de.md#datenverwaltung)
 
@@ -103,8 +104,8 @@
 * Anzeigemodus: Nutzen Sie den Anzeigemodus, der zu Ihnen passt – System / Hell / Dunkel oder
   benutzerdefiniert
 * Anzeige / Farben: Passen Sie die Anzeige an – Ihre Farben und Schriftgrößen
-* CSV-Import-Log: Prüfen Sie das Protokoll der durchgeführten CSV-Importe inkl. Hinweisen und
-  Fehlermeldungen
+* CSV-Import: Prüfen Sie ausstehende CSV-Dateien im Import-Ordner, starten Sie den Import manuell
+  und öffnen Sie bei Bedarf das CSV-Import-Log inkl. Hinweisen und Fehlermeldungen
 * Datenbank: Verwalten Sie die Datenbank (Export, Import, Demodaten, Reset)
 * Einstellungen exportieren/importieren: Sichern Sie Ihre persönlichen Einstellungen und
   importieren Sie diese bei Bedarf

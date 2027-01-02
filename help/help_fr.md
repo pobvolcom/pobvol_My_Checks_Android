@@ -74,7 +74,8 @@ L'application a été développée avec Google Android Studio, Gemini et Antigra
     plus qu'à saisir les résultats de contrôle
   * Enregistrez vos fichiers CSV dans un format défini dans le dossier d'import
     `Download/pobvolMyChecks/import/`
-  * Lancez l'application pour déclencher l'import automatique des données depuis les fichiers CSV
+  * Lancez l'import manuellement via **Paramètres → Import CSV** (aucun import automatique au
+    démarrage de l'application)
 
 * 💾 **[Gestion des données](#gestion-des-données)**
   * Fonctionnement 100 % hors ligne – aucune connexion Internet requise
@@ -91,35 +92,30 @@ L'application a été développée avec Google Android Studio, Gemini et Antigra
 
 ## Tableau de bord
 
-Le tableau de bord est votre point de départ.
+Le tableau de bord est votre point de départ. Utilisez les cartes du tableau de bord pour accéder à vos
+[Listes](#mes-listes) et [Entrées / Rapports PDF](#mes-entrées--rapports-pdf).
 
 <img src="./images/fr/dashboard.png" alt="Tableau de bord">
 
-Utilisez les cartes du tableau de bord pour accéder à vos
-[Listes](#mes-listes) et [Entrées / Rapports PDF](#mes-entrées--rapports-pdf) :
+### Mes listes
+Affiche le nombre de listes et ouvre l'écran [Mes listes](#mes-listes).
 
-- **Mes listes** : Affiche le nombre de listes et ouvre l'écran
-  [Mes listes](#mes-listes).
+### Mes entrées par statut
+Affiche le nombre d'entrées par statut (**Tous**, **Signé**, **Terminé**, **En cours**) sous forme 
+de graphique en barres, chaque valeur étant affichée directement au-dessus de sa barre. Appuyer sur 
+une barre ouvre [Mes entrées](#mes-entrées--rapports-pdf) directement filtré sur le statut choisi ; appuyer sur l'en-tête 
+de la carte ouvre toutes les entrées.
 
-- **Mes entrées par statut** : Affiche le nombre d'entrées par statut (**Tous**, **Signé**,
-  **Terminé**, **En cours**) sous forme de graphique en barres, chaque valeur étant affichée
-  directement au-dessus de sa barre. Appuyer sur une barre ouvre [Mes entrées](#mes-entrées--rapports-pdf)
-  directement filtré sur le statut choisi ; appuyer sur l'en-tête de la carte ouvre toutes les
-  entrées.
+### Mes entrées par mois
+Affiche le nombre d'entrées par mois sous forme de graphique en barres (avec chaque valeur directement 
+au-dessus de sa barre) pour les 6 derniers mois contenant des données. Si plus de 6 mois contiennent 
+des valeurs, vous pouvez faire défiler vers la gauche et la droite par glissement ou à l'aide des 
+boutons fléchés. Appuyer sur une barre de mois ouvre [Mes entrées](#mes-entrées--rapports-pdf) directement filtré sur le 
+mois sélectionné ; appuyer sur l'en-tête de la carte ouvre toutes les entrées.
 
-- **Mes entrées par mois** : Affiche le nombre d'entrées par mois sous forme de graphique en
-  barres (avec chaque valeur directement au-dessus de sa barre) pour les 6 derniers mois contenant
-  des données. Si plus de 6 mois contiennent des valeurs, vous pouvez faire défiler vers la gauche
-  et la droite par glissement ou à l'aide des boutons fléchés. Appuyer sur une barre de mois ouvre
-  [Mes entrées](#mes-entrées--rapports-pdf) directement filtré sur le mois sélectionné ; appuyer sur l'en-tête
-  de la carte ouvre toutes les entrées.
-
-L'icône du menu en haut à gauche ouvre un menu donnant accès à
-- le contrat de licence,
-- vos [Paramètres](#vos-paramètres),
-- cette aide utilisateur (dans l'application, utilisez les icônes de loupe en haut à droite pour
-  ajuster la taille du texte et appuyez sur une capture d'écran pour l'agrandir en plein écran),
-- et vous pouvez également fermer l'application.
+### Menu
+L'icône du menu en haut à gauche ouvre un menu donnant accès à le contrat de licence, vos [Paramètres](#vos-paramètres), 
+cette aide utilisateur et vous pouvez également fermer l'application.
 
 [Haut ↑](#-pobvol-my-checks---aide-utilisateur)
 
@@ -632,18 +628,21 @@ des caractères spéciaux doivent être encodées en URL.)*
 
 ## Import depuis des fichiers CSV
 
-L'importation CSV automatique vous permet d'importer en masse des entrées (par exemple des données
+L'importation CSV manuelle vous permet d'importer en masse des entrées (par exemple des données
 de base clients, équipements ou sites) depuis des fichiers CSV dans des listes
 existantes.
 
 * **Dossier d'import :** Placez un ou plusieurs fichiers `.csv` dans le sous-dossier
   `Download/pobvolMyChecks/import/`.
-* **Exécution automatique :** Au démarrage de l'application (ainsi qu'immédiatement après la
-  confirmation du dossier d'exportation), tous les fichiers `.csv` présents sont traités
-  automatiquement. Une boîte de dialogue affiche l'avancement en direct puis un récapitulatif final
-  (nouveaux, mis à jour, avertissements/erreurs).
+* **Démarrage manuel (sécurité) :** Pour des raisons de sécurité, l'import CSV ne démarre pas
+  automatiquement au lancement de l'application. Ouvrez **Paramètres → Import CSV**, vérifiez les
+  fichiers `.csv` en attente dans le dossier d'import et appuyez sur **Démarrer l'import** pour
+  lancer l'importation explicitement. Sans action de votre part, rien n'est importé. Une boîte de
+  dialogue affiche l'avancement en direct puis un récapitulatif final (nouveaux, mis à jour,
+  avertissements/erreurs).
 * **Protection contre les doublons :** Une fois traité, chaque fichier `<nom>.csv` est
-  automatiquement renommé en `<nom>.csv.done` afin de ne pas être réimporté au démarrage suivant.
+  automatiquement renommé en `<nom>.csv.done` afin de ne pas être réimporté lors des prochains
+  imports.
 
 **Structure d'un fichier CSV :**
 
@@ -674,9 +673,9 @@ data;Clients;A002 Import;Rue 2, 12345 Ville;B. Nom;0123-789;b@example.com;A002;I
 * **Journal d'importation CSV :** Chaque import (fichiers traités, entrées créées/mises à jour,
   avertissements sur des listes ou colonnes introuvables et erreurs) est enregistré localement dans
   le dossier d'importation sous `Download/pobvolMyChecks/import/CSV-Import-Log.log`. Vous pouvez
-  l'ouvrir directement via le bouton **Ouvrir le Journal d'importation CSV** de la boîte de
-  dialogue de fin ou à tout moment via **Paramètres → Journal d'importation CSV** (avec **Retour à
-  la ligne** et commandes de **zoom** pour la taille du texte), et le vider si besoin.
+  l'ouvrir directement via le bouton **Ouvrir le Journal d'importation CSV** depuis la boîte de
+  dialogue d'import ou de fin sous **Paramètres → Import CSV** (avec **Retour à la ligne** et
+  commandes de **zoom** pour la taille du texte), et le vider si besoin.
 
 [Haut ↑](#-pobvol-my-checks---aide-utilisateur)
 
@@ -756,14 +755,15 @@ titres/textes, tailles de police et mise en gras) peuvent être configurées ind
 
 ---
 
-### Journal d'importation CSV
+### Import CSV
 
-Consultez le journal des imports CSV effectués, y compris les avertissements et les erreurs. Dans la
-boîte de dialogue du journal, vous pouvez activer **Retour à la ligne**, ajuster la taille du texte
-à l'aide des icônes de loupe (**Réduire / Agrandir la taille du texte**) et vider le journal si
-besoin.
+Ouvrez la boîte de dialogue d'import CSV manuel pour consulter les fichiers `.csv` en attente dans
+le dossier d'import et lancer l'importation explicitement via **Démarrer l'import**. Via **Ouvrir le
+Journal d'importation CSV**, consultez le journal des imports effectués, y compris les
+avertissements et les erreurs (avec **Retour à la ligne**, **Réduire / Agrandir la taille du texte**
+et **Vider le journal**).
 
-<img src="./images/fr/settings-csv-import-log.png" width="400" alt="Journal d'importation CSV">
+<img src="./images/fr/settings-csv-import-log.png" width="400" alt="Import CSV">
 
 ---
 
@@ -872,24 +872,29 @@ Choisissez la langue souhaitée pour l'application (anglais, allemand, espagnol,
 
 ---
 
-### Blocs de texte
+## Blocs de texte
 
 Enregistrez des blocs de texte réutilisables pour les insérer rapidement lors du remplissage de vos
 listes.
 
 <img src="./images/fr/text-blocks.png" width="400" alt="Blocs de texte">
 
-- **Ajouter un bloc de texte** : Appuyez sur le bouton **`+`** en bas à droite. La boîte de dialogue
-  « Ajouter un bloc de texte » s'ouvre. Saisissez le texte puis appuyez sur « Enregistrer » pour le
-  sauvegarder et l'afficher dans la liste.
-- **Ajuster l'ordre** : Un numéro de tri s'affiche pour chaque entrée (par exemple `#1`, `#2`) et
-  détermine sa position dans la liste. Vous pouvez déplacer les éléments pas à pas à l'aide des
-  flèches haut (↑) / bas (↓) ou **maintenir une carte appuyée et la faire glisser** directement vers
-  sa nouvelle position (indiquée par l'icône de poignée de glissement en bas à droite de chaque
-  carte). Les numéros de tri des autres entrées sont automatiquement mis à jour.
-- **Modifier un bloc de texte** : Appuyez sur l'icône Modifier (✏️) pour ouvrir « Modifier le bloc
-  de texte » et adapter son contenu.
-- **Supprimer un bloc de texte** : Appuyez sur l'icône Supprimer (🗑️) et confirmez la suppression.
+### Ajouter un bloc de texte
+Appuyez sur le bouton **`+`** en bas à droite. La boîte de dialogue « Ajouter un bloc de texte » s'ouvre. 
+Saisissez le texte puis appuyez sur « Enregistrer » pour le sauvegarder et l'afficher dans la liste.
+
+### Ajuster l'ordre
+Un numéro de tri s'affiche pour chaque entrée (par exemple `#1`, `#2`) et détermine sa position dans 
+la liste. Vous pouvez déplacer les éléments pas à pas à l'aide des flèches haut (↑) / bas (↓) ou 
+**maintenir une carte appuyée et la faire glisser** directement vers sa nouvelle position (indiquée 
+par l'icône de poignée de glissement en bas à droite de chaque carte). Les numéros de tri des autres 
+entrées sont automatiquement mis à jour.
+
+### Modifier un bloc de texte
+Appuyez sur l'icône Modifier (✏️) pour ouvrir « Modifier le bloc de texte » et adapter son contenu.
+
+### Supprimer un bloc de texte
+Appuyez sur l'icône Supprimer (🗑️) et confirmez la suppression.
 
 [Haut ↑](#-pobvol-my-checks---aide-utilisateur)
 

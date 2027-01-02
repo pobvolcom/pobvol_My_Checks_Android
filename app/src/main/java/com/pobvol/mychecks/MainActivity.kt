@@ -311,7 +311,6 @@ class MainActivity : AppCompatActivity() {
                             } else if (!exportFolderDismissedThisSession) {
                                 showExportFolderDialog = true
                             }
-                            viewModel.runPendingCsvImports(this@MainActivity)
                         }
                     }
 
@@ -457,6 +456,9 @@ class MainActivity : AppCompatActivity() {
                             },
                             onImportSettingsClick = {
                                 viewModel.importAllSettings(this@MainActivity)
+                            },
+                            onOpenCsvImportClick = {
+                                viewModel.openCsvImportDialog(this@MainActivity)
                             },
                             onAddCategory = viewModel::addCategory,
                             onDeleteCategory = viewModel::deleteCategory,
@@ -835,14 +837,20 @@ class MainActivity : AppCompatActivity() {
                         val activeCsvImportState = csvImportDialogState
                         if (activeCsvImportState != null &&
                             !showExportFolderDialog &&
+                            !showAppLogFromImport &&
                             !isSplashVisible &&
                             uiState.userSettings.isLicenseAccepted &&
                             !uiState.isLicenseScreenVisible
                         ) {
                             CsvImportProgressDialog(
                                 state = activeCsvImportState,
+                                onStartImportClick = {
+                                    viewModel.runPendingCsvImports(this@MainActivity)
+                                },
+                                onRefreshPendingClick = {
+                                    viewModel.refreshPendingCsvFiles(this@MainActivity)
+                                },
                                 onOpenAppLogClick = {
-                                    viewModel.dismissCsvImportDialog()
                                     showAppLogFromImport = true
                                 },
                                 onDismissRequest = viewModel::dismissCsvImportDialog,

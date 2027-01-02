@@ -71,7 +71,8 @@ Die App wurde mit Google Android Studio, Gemini und Antigravity entwickelt.
     Prüfergebnisse eintragen müssen
   * Speichern Sie dazu CSV-Dateien in einem festgelegten Format im Importordner
     `Download/pobvolMyChecks/import/`
-  * Starten Sie die App und damit den automatischen Import der Daten aus den CSV-Dateien
+  * Starten Sie den Import manuell unter **Einstellungen → CSV-Import** (kein automatischer Import
+    beim App-Start)
 
 * 💾 **[Datenverwaltung](#datenverwaltung)**
   * Vollständige Offline-Funktionalität – keine Internetverbindung benötigt
@@ -89,34 +90,29 @@ Die App wurde mit Google Android Studio, Gemini und Antigravity entwickelt.
 
 ## Dashboard
 
-Das Dashboard ist Ihr Startpunkt.
+Das Dashboard ist Ihr Startpunkt. Navigieren Sie über die Dashboard-Karten zu Ihren [Listen](#meine-listen) und [Einträgen / PDF-Protokollen](#meine-einträge--pdf-protokolle).
 
 <img src="./images/de/dashboard.png" alt="Dashboard">
 
-Navigieren Sie über die Dashboard-Karten zu Ihren [Listen](#meine-listen) und
-[Einträgen / PDF-Protokollen](#meine-einträge--pdf-protokolle):
+### Meine Listen
+Zeigt die Anzahl Ihrer Listen und öffnet die [Listenübersicht](#meine-listen).
 
-- **Meine Listen**: Zeigt die Anzahl Ihrer Listen und öffnet die [Listenübersicht](#meine-listen).
+### Meine Einträge nach Status
+Zeigt die Anzahl der Einträge nach Status (**Alle**, **Signiert**, **Abgeschlossen**, **in Bearbeitung**) 
+als Balkendiagramm mit dem jeweiligen Wert direkt über dem Balken. Ein Klick auf einen Balken öffnet eine 
+[Übersicht](#meine-einträge--pdf-protokolle), vorgefiltert nach dem gewählten Status; ein Klick auf die Kartenüberschrift zeigt 
+alle Einträge in der Übersicht.
 
-- **Meine Einträge nach Status**: Zeigt die Anzahl der Einträge nach Status (**Alle**,
-  **Signiert**, **Abgeschlossen**, **in Bearbeitung**) als Balkendiagramm mit dem jeweiligen Wert
-  direkt über dem Balken. Ein Klick auf einen Balken öffnet eine
-  [Übersicht](#meine-einträge--pdf-protokolle), vorgefiltert nach dem gewählten Status; ein Klick auf die
-  Kartenüberschrift zeigt alle Einträge in der Übersicht.
+### Meine Einträge nach Monat
+Zeigt die Anzahl der Einträge pro Monat als Balkendiagramm (mit dem Wert direkt über jedem Balken) 
+für die letzten 6 Monate mit Einträgen. Sind Werte für mehr als 6 Monate vorhanden, können Sie per 
+Wischgeste oder über die Pfeiltasten nach links und rechts scrollen. Ein Klick auf einen Monatsbalken 
+öffnet eine [Übersicht](#meine-einträge--pdf-protokolle) vorgefiltert nach dem gewählten Monat; ein Klick auf die Kartenüberschrift 
+zeigt alle Einträge in der Übersicht.
 
-- **Meine Einträge nach Monat**: Zeigt die Anzahl der Einträge pro Monat als
-  Balkendiagramm (mit dem Wert direkt über jedem Balken) für die letzten 6 Monate mit Einträgen.
-  Sind Werte für mehr als 6 Monate vorhanden, können Sie per Wischgeste oder über die Pfeiltasten
-  nach links und rechts scrollen. Ein Klick auf einen Monatsbalken öffnet eine
-  [Übersicht](#meine-einträge--pdf-protokolle) vorgefiltert nach dem gewählten Monat; ein Klick auf die
-  Kartenüberschrift zeigt alle Einträge in der Übersicht.
-
-Über das Menüsymbol oben links öffnen Sie ein Menü. Hier haben Sie Zugriff auf
-- die Lizenzvereinbarung,
-- die [Einstellungen](#ihre-einstellungen),
-- die Benutzerhilfe (in der App können Sie über die Lupen-Symbole oben rechts die Schriftgröße
-  anpassen und Screenshots per Klick im Vollbild vergrößern),
-- und Sie können die App schließen.
+### Menü
+Über das Menüsymbol oben links öffnen Sie ein Menü. Hier haben Sie Zugriff auf die Lizenzvereinbarung, 
+die [Einstellungen](#ihre-einstellungen), die Benutzerhilfe und Sie können die App schließen.
 
 [Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
 
@@ -597,17 +593,19 @@ Sonderzeichen müssen URL-codiert werden.)*
 
 ## Import aus CSV-Dateien
 
-Über den automatischen CSV-Import können Sie Einträge (z. B. Kunden-, Anlagen- oder
+Über den manuellen CSV-Import können Sie Einträge (z. B. Kunden-, Anlagen- oder
 Gerätestammdaten) gesammelt aus CSV-Dateien in bestehende Listen importieren.
 
 * **Import-Ordner:** Legen Sie eine oder mehrere `.csv`-Dateien im Unterordner
   `Download/pobvolMyChecks/import/` ab.
-* **Automatischer Start:** Nach dem Start der App (sowie direkt nach Bestätigung des Export-Ordners)
-  werden alle vorhandenen `.csv`-Dateien automatisch verarbeitet. Während des Imports zeigt ein
-  Dialog den aktuellen Fortschritt und nach Abschluss das Ergebnis (neu angelegt, überschrieben,
+* **Manueller Start (Sicherheit):** Aus Sicherheitsgründen startet der CSV-Import nicht automatisch
+  beim App-Start. Öffnen Sie **Einstellungen → CSV-Import**, prüfen Sie die im Import-Ordner
+  gefundenen `.csv`-Dateien und starten Sie den Vorgang gezielt über **Import starten**. Ohne
+  ausdrückliche Bestätigung wird nichts importiert. Während des Imports zeigt der Dialog den
+  aktuellen Fortschritt und nach Abschluss das Ergebnis (neu angelegt, überschrieben,
   Hinweise/Fehler) an.
 * **Schutz vor Doppelimport:** Jede verarbeitete Datei `<name>.csv` wird im Anschluss automatisch in
-  `<name>.csv.done` umbenannt und beim nächsten App-Start übersprungen.
+  `<name>.csv.done` umbenannt und bei künftigen Importen übersprungen.
 
 **Aufbau einer CSV-Datei:**
 
@@ -638,9 +636,9 @@ data;Kunden;A002 Import;Strasse 2, D-12345 Ort;B. Name;0123-789;b@example.com;A0
 * **CSV-Import-Log:** Jeder Import-Vorgang (verarbeitete Dateien, neu angelegte/überschriebene
   Einträge, Warnungen bei nicht gefundenen Listen oder Spalten sowie Fehler) wird lokal im
   Importverzeichnis unter `Download/pobvolMyChecks/import/CSV-Import-Log.log` protokolliert. Sie
-  können das Log direkt über den Button **CSV-Import-Log anzeigen** im Abschlussdialog oder
-  jederzeit unter **Einstellungen → CSV-Import-Log** einsehen (inkl. **Zeilenumbruch** und
-  **Schriftgröße per Lupe kleiner/größer**) und bei Bedarf leeren.
+  können das Log direkt über den Button **CSV-Import-Log anzeigen** im Import- oder Abschlussdialog
+  unter **Einstellungen → CSV-Import** einsehen (inkl. **Zeilenumbruch** und **Schriftgröße per Lupe
+  kleiner/größer**) und bei Bedarf leeren.
 
 [Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
 
@@ -648,45 +646,48 @@ data;Kunden;A002 Import;Strasse 2, D-12345 Ort;B. Name;0123-789;b@example.com;A0
 
 ## Datenverwaltung
 
-* **100 % lokale Speicherung:** Daten werden nur auf Ihrem Gerät gespeichert. Die App selbst
-  überträgt keine Daten in die Cloud oder auf fremde Server.
-* **Keine Datenweitergabe:** Es werden keinerlei Daten an externe Server, Cloud-Dienste oder Dritte
-  übertragen. Sie behalten jederzeit die volle Kontrolle über Ihre Prüfdaten.
+### 100 % lokale Speicherung 
+Daten werden nur auf Ihrem Gerät gespeichert. Die App selbst überträgt keine Daten in die Cloud oder auf fremde Server.
 
-**Persönliche Einstellungen:** Ihre persönlichen Einstellungen liegen in einem abgesicherten Bereich
-der App (`/data/data/com.pobvol.mychecks/files/datastore` und `/data/data/com.pobvol.mychecks/shared_prefs`).
+### Keine Datenweitergabe 
+Es werden keinerlei Daten an externe Server, Cloud-Dienste oder Dritte übertragen. Sie behalten jederzeit die volle Kontrolle über Ihre Prüfdaten.
 
-**SQLite Datenbank:** Listen, Einträge und Textbausteine werden in einer lokalen Android
-SQLite-Datenbank gespeichert. Auch diese liegt im abgesicherten Bereich der App
-(`/data/data/com.pobvol.mychecks/databases`).
+### Persönliche Einstellungen:
+Ihre persönlichen Einstellungen liegen in einem abgesicherten Bereich  der App (`/data/data/com.pobvol.mychecks/files/datastore` und `/data/data/com.pobvol.mychecks/shared_prefs`).
+
+### SQLite Datenbank 
+Listen, Einträge und Textbausteine werden in einer lokalen Android SQLite-Datenbank gespeichert. 
+Auch diese liegt im abgesicherten Bereich der App (`/data/data/com.pobvol.mychecks/databases`).
+
 Das folgende Bild visualisiert genau die Beziehungen und Struktur der SQLite-Datenbank – von
 Listen über Checkpunkte / Fragen, Einträge, Antworten, Fotos bis hin zu Textbausteinen und
 Nachschlagetabellen.
 
 <img src="./images/sqlite-db-schema-pobvol-my-checks.jpg" alt="DB Schema">
 
-**PDF-Protokolle:** erstellt die App automatisch, sobald eine Prüfung abgeschlossen und der Eintrag
+### PDF-Protokolle 
+PDF-Protokolle erstellt die App automatisch, sobald eine Prüfung abgeschlossen und der Eintrag
 gespeichert wird. Die PDF-Dateien finden Sie in Ihrem **Download**-Ordner, Unterordner
 `pobvolMyChecks/pdf`. PDFs, die Sie nicht mehr benötigen, können Sie aus diesem Ordner löschen.
 Bitte beachten Sie, dass PDF-Protokolle neu erstellt werden, sobald Sie den Eintrag noch einmal speichern.
 
-**Bilder**, die Sie Ihren Antworten hinzufügen, finden Sie in Ihrem **Download**-Ordner, Unterordner
+### Bilder 
+Bilder, die Sie Ihren Antworten hinzufügen, finden Sie in Ihrem **Download**-Ordner, Unterordner
 `pobvolMyChecks/pictures`. Die App nutzt diese, wenn ein PDF-Protokoll neu erstellt werden soll. Bilder, die
 Sie nicht mehr benötigen, können Sie aus diesem Ordner löschen. Bitte beachten Sie, dass gelöschte
 Bilder nicht in neu erstellten PDF-Protokollen ausgegeben werden!
 
-**PDF-Dokumente (Anhänge)**, die Sie einzelnen Antworten hinzufügen, finden Sie in Ihrem
-**Download**-Ordner, Unterordner `pobvolMyChecks/documents`. Die App bindet deren Seiten beim
-Erstellen eines PDF-Protokolls automatisch als Anhang ein. Bitte beachten Sie, dass gelöschte
-Dokumente bei einer Neuerstellung des PDF-Protokolls nicht mehr angehängt werden können.
+### PDF-Dokumente (Anhänge) 
+PDF-Dokumente, die Sie einzelnen Antworten hinzufügen, finden Sie in Ihrem **Download**-Ordner, Unterordner `pobvolMyChecks/documents`. 
+Die App bindet deren Seiten beim Erstellen eines PDF-Protokolls automatisch als Anhang ein. 
+Bitte beachten Sie, dass gelöschte Dokumente bei einer Neuerstellung des PDF-Protokolls nicht mehr angehängt werden können.
 
-**SQL-Dateien** erstellt die App automatisch, sobald eine Prüfung abgeschlossen und der Eintrag
-gespeichert wird. Die SQL-Dateien finden Sie in Ihrem **Download**-Ordner, Unterordner
-`pobvolMyChecks/sql`. In diesem Ordner finden Sie für jede SQL-Datei eine Datei mit der
-entsprechenden Checksumme. Zusätzlich werden Kopien der genutzten Bilder und PDF-Dokumente in diesem
-Ordner abgelegt. Bitte beachten Sie, dass SQL-Dateien neu erstellt werden, sobald Sie einen
-abgeschlossenen Eintrag noch einmal speichern.
-
+### SQL-Dateien 
+SQL-Dateien erstellt die App automatisch, sobald eine Prüfung abgeschlossen und der Eintrag gespeichert wird. 
+Die SQL-Dateien finden Sie in Ihrem **Download**-Ordner, Unterordner `pobvolMyChecks/sql`. 
+In diesem Ordner finden Sie für jede SQL-Datei eine Datei mit der entsprechenden Checksumme. 
+Zusätzlich werden Kopien der genutzten Bilder und PDF-Dokumente in diesem Ordner abgelegt. 
+Bitte beachten Sie, dass SQL-Dateien neu erstellt werden, sobald Sie einen abgeschlossenen Eintrag noch einmal speichern.
 Daten, die in Ihrem Download-Ordner liegen, können Sie mit einer anderen App (bspw. Autosync) auf
 einen PC oder in die Cloud übertragen. **Die App pobvol My Checks überträgt keine Daten.**
 
@@ -721,13 +722,15 @@ Passen Sie das Erscheinungsbild an Ihre Bedürfnisse an: Farben sowie das Schrif
 
 ---
 
-### CSV-Import-Log
+### CSV-Import
 
-Prüfen Sie das Protokoll der durchgeführten CSV-Importe inkl. Hinweisen und Fehlermeldungen. Im
-Log-Dialog können Sie über die Option **Zeilenumbruch** lange Zeilen umbrechen, die Schriftgröße
-über die Lupen-Symbole (**kleiner / größer**) anpassen und das Log bei Bedarf leeren.
+Öffnen Sie den manuellen CSV-Import-Dialog: Hier sehen Sie alle im Import-Ordner bereitliegenden
+`.csv`-Dateien und können den Import über **Import starten** gezielt auslösen. Über **CSV-Import-Log
+anzeigen** prüfen Sie das Protokoll der durchgeführten CSV-Importe inkl. Hinweisen und
+Fehlermeldungen (mit **Zeilenumbruch**, **Schriftgröße per Lupe kleiner / größer** und **Log
+leeren**).
 
-<img src="./images/de/settings-csv-import-log.png" width="400" alt="CSV-Import-Log">
+<img src="./images/de/settings-csv-import-log.png" width="400" alt="CSV-Import">
 
 ---
 
@@ -832,26 +835,32 @@ Wählen Sie die gewünschte App-Sprache (Englisch, Deutsch, Spanisch, Französis
 
 ---
 
-### Textbausteine
+## Textbausteine
 
 Hinterlegen Sie Textbausteine, um wiederverwendbare Standardtexte zu erstellen und beim Ausfüllen
 von Listen schnell einzufügen.
 
 <img src="./images/de/text-blocks.png" width="400" alt="Textbausteine">
 
-- **Textbaustein hinzufügen**: Klicken Sie einfach auf den **`+`** Button in der unteren rechten
-  Ecke. Es öffnet sich der Dialog "Textbaustein hinzufügen". Tragen Sie im Feld den Text ein. Mit
-  dem Button "Speichern" wird Ihr Textbaustein gespeichert und in der Übersicht angezeigt.
-- **Reihenfolge anpassen**: Zu jedem Eintrag wird die Sortiernummer angezeigt (z. B. `#1`, `#2`).
-  Damit wird die Position in der Liste gesteuert. Sie können die Reihenfolge entweder über die
-  Aufwärts- (↑) / Abwärts-Pfeile (↓) schrittweise verschieben oder eine Karte **gedrückt halten und
-  per Drag & Drop** an die gewünschte Position ziehen (rechts unten auf der Karte durch das
-  Griff-Symbol gekennzeichnet). Eine Änderung bewirkt, dass die Sortiernummern anderer Einträge
-  automatisch angepasst werden.
-- **Textbaustein bearbeiten**: Klicken Sie bei einem Eintrag auf das Ändern-Symbol (✏️), öffnet
-  sich der Dialog "Textbaustein bearbeiten". Hier können Sie den Text anpassen.
-- **Textbaustein löschen**: Klicken Sie bei einem Eintrag auf das Lösch-Symbol (🗑️), öffnet sich
-  ein Fenster, in welchem Sie die Löschung bestätigen müssen.
+### Textbaustein hinzufügen** 
+Klicken Sie einfach auf den **`+`** Button in der unteren rechten Ecke. Es öffnet sich der Dialog 
+"Textbaustein hinzufügen". Tragen Sie im Feld den Text ein. Mit dem Button "Speichern" wird Ihr 
+Textbaustein gespeichert und in der Übersicht angezeigt.
+
+### Reihenfolge anpassen 
+Zu jedem Eintrag wird die Sortiernummer angezeigt (z. B. `#1`, `#2`). Damit wird die Position in 
+der Liste gesteuert. Sie können die Reihenfolge entweder über die Aufwärts- (↑) / Abwärts-Pfeile (↓) 
+schrittweise verschieben oder eine Karte **gedrückt halten und per Drag & Drop** an die gewünschte 
+Position ziehen (rechts unten auf der Karte durch das Griff-Symbol gekennzeichnet). 
+Eine Änderung bewirkt, dass die Sortiernummern anderer Einträge automatisch angepasst werden.
+
+### Textbaustein bearbeiten 
+Klicken Sie bei einem Eintrag auf das Ändern-Symbol (✏️), öffnet sich der Dialog "Textbaustein bearbeiten". 
+Hier können Sie den Text anpassen. 
+
+### Textbaustein löschen
+Klicken Sie bei einem Eintrag auf das Lösch-Symbol (🗑️), öffnet sich ein Fenster, in welchem Sie die 
+Löschung bestätigen müssen.
 
 [Nach oben ↑](#-pobvol-my-checks---benutzerhilfe)
 

@@ -468,8 +468,8 @@ Al hacer clic en [Aceptar y acordar], confirma que ha leído, entendido y acepta
     <string name="msg_settings_file_not_found">Archivo de ajustes no encontrado: %1$s</string>
     <string name="msg_settings_import_invalid">El archivo de ajustes no es válido o está dañado.</string>
     <string name="msg_settings_import_failed">Error al importar los ajustes.</string>
-    <string name="settings_menu_app_log">Registro de importación CSV</string>
-    <string name="settings_menu_app_log_subtitle">Ver el registro de importaciones CSV</string>
+    <string name="settings_menu_app_log">Importación CSV</string>
+    <string name="settings_menu_app_log_subtitle">Importar archivos CSV y ver registro</string>
     <string name="app_log_dialog_title">Registro de importación CSV</string>
     <string name="app_log_empty">Aún no hay entradas en el registro.</string>
     <string name="app_log_clear">Vaciar registro</string>
@@ -494,6 +494,11 @@ Al hacer clic en [Aceptar y acordar], confirma que ha leído, entendido y acepta
     <string name="csv_import_summary_skipped">Filas omitidas: %1$d</string>
     <string name="csv_import_summary_warnings_errors">Avisos: %1$d · Errores: %2$d</string>
     <string name="csv_import_open_log_button">Abrir Registro de importación CSV</string>
+    <string name="csv_import_refresh">Actualizar</string>
+    <string name="csv_import_scanning">Comprobando carpeta de importación…</string>
+    <string name="csv_import_no_pending_files">No se encontraron archivos CSV en la carpeta de importación.</string>
+    <string name="csv_import_pending_files_count">%1$d archivo(s) CSV listo(s) para importar:</string>
+    <string name="csv_import_start_button">Iniciar importación</string>
     <string name="required_questions_progress_label">Progreso</string>
     <string name="required_questions_progress_count">%1$d / %2$d (%3$d%%)</string>
 </resources>

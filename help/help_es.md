@@ -71,7 +71,8 @@ La aplicación fue desarrollada con Google Android Studio, Gemini y Antigravity.
     resultados de la inspección
   * Guarde archivos CSV en un formato definido en la carpeta de importación
     `Download/pobvolMyChecks/import/`
-  * Inicie la app para ejecutar la importación automática de los datos desde los archivos CSV
+  * Inicie la importación manualmente desde **Configuración → Importación CSV** (sin importación
+    automática al iniciar la app)
 
 * 💾 **[Gestión de datos](#gestión-de-datos)**
   * Funcionalidad 100 % sin conexión – no se requiere conexión a Internet
@@ -87,34 +88,29 @@ La aplicación fue desarrollada con Google Android Studio, Gemini y Antigravity.
 
 ## Panel
 
-El panel es su punto de partida.
+El panel es su punto de partida. Utilice las tarjetas del panel para acceder a sus [Listas](#mis-listas) y [Entradas / Informes PDF](#mis-entradas--informes-pdf).
 
 <img src="./images/es/dashboard.png" alt="Panel">
 
-Utilice las tarjetas del panel para acceder a sus [Listas](#mis-listas) y
-[Entradas / Informes PDF](#mis-entradas--informes-pdf):
+### Mis listas 
+Muestra el número de listas y abre la pantalla [Mis listas](#mis-listas).
 
-- **Mis listas**: Muestra el número de listas y abre la pantalla
-  [Mis listas](#mis-listas).
+### Mis entradas por estado
+Muestra el número de entradas por estado (**Todos**, **Firmado**, **Completado**, **En progreso**) 
+en un gráfico de barras con el valor situado directamente sobre cada barra. Al pulsar una barra se 
+abre [Mis entradas](#mis-entradas--informes-pdf) filtrado por el estado seleccionado; al pulsar el encabezado de la tarjeta 
+se abren todas las entradas.
 
-- **Mis entradas por estado**: Muestra el número de entradas por estado (**Todos**, **Firmado**,
-  **Completado**, **En progreso**) en un gráfico de barras con el valor situado directamente sobre
-  cada barra. Al pulsar una barra se abre [Mis entradas](#mis-entradas--informes-pdf) filtrado por el estado
-  seleccionado; al pulsar el encabezado de la tarjeta se abren todas las entradas.
+### Mis entradas por mes
+Muestra el número de entradas por mes en un gráfico de barras (con el valor situado directamente 
+sobre cada barra) para los últimos 6 meses con datos. Si hay entradas en más de 6 meses, puede 
+desplazarse hacia la izquierda y la derecha deslizando o mediante los botones de flecha. Al pulsar 
+una barra de mes se abre [Mis entradas](#mis-entradas--informes-pdf) filtrado por el mes seleccionado; al pulsar el 
+encabezado de la tarjeta se abren todas las entradas.
 
-- **Mis entradas por mes**: Muestra el número de entradas por mes en un gráfico de barras (con el
-  valor situado directamente sobre cada barra) para los últimos 6 meses con datos. Si hay entradas
-  en más de 6 meses, puede desplazarse hacia la izquierda y la derecha deslizando o mediante los
-  botones de flecha. Al pulsar una barra de mes se abre [Mis entradas](#mis-entradas--informes-pdf) filtrado por
-  el mes seleccionado; al pulsar el encabezado de la tarjeta se abren todas las entradas.
-
-A través del icono de menú en la parte superior izquierda se abre un menú con acceso a
-- el acuerdo de licencia,
-- la [Configuración](#configuración),
-- esta ayuda al usuario (en la app, use los iconos de lupa en la esquina superior derecha para
-  ajustar el tamaño del texto y toque cualquier captura de pantalla para ampliarla a pantalla
-  completa),
-- y también puede cerrar la aplicación.
+### Menú
+A través del icono de menú en la parte superior izquierda se abre un menú con acceso a el acuerdo de licencia, 
+la [Configuración](#configuración), esta ayuda al usuario y también puede cerrar la aplicación.
 
 [Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
 
@@ -606,18 +602,20 @@ especiales deben ir codificados en URL.)*
 
 ## Importar desde archivos CSV
 
-Mediante la importación automática de CSV puede importar entradas de forma masiva (p. ej., datos
+Mediante la importación manual de CSV puede importar entradas de forma masiva (p. ej., datos
 maestros de clientes, equipos o instalaciones) desde archivos CSV directamente en listas
 existentes.
 
 * **Carpeta de importación:** Coloque uno o varios archivos `.csv` en la subcarpeta
   `Download/pobvolMyChecks/import/`.
-* **Inicio automático:** Al iniciar la aplicación (y justo después de confirmar la carpeta de
-  exportación), todos los archivos `.csv` pendientes se procesan automáticamente. Un diálogo muestra
-  el progreso en vivo y, al finalizar, un resumen del resultado (nuevas, actualizadas,
+* **Inicio manual (seguridad):** Por motivos de seguridad, la importación CSV no se ejecuta
+  automáticamente al iniciar la app. Abra **Configuración → Importación CSV**, revise los archivos
+  `.csv` pendientes en la carpeta de importación y pulse **Iniciar importación** para iniciar el
+  proceso de forma explícita. Sin su confirmación no se importa nada. Un diálogo muestra el
+  progreso en vivo y, al finalizar, un resumen del resultado (nuevas, actualizadas,
   avisos/errores).
 * **Protección contra duplicados:** Tras el procesamiento, cada archivo `<nombre>.csv` se renombra
-  automáticamente a `<nombre>.csv.done` para evitar volver a importarlo en el siguiente inicio.
+  automáticamente a `<nombre>.csv.done` para evitar volver a importarlo en futuras importaciones.
 
 **Estructura del archivo CSV:**
 
@@ -647,9 +645,9 @@ data;Clientes;A002 Import;Calle 2, 12345 Ciudad;B. Nombre;0123-789;b@example.com
 * **Registro de importación CSV:** Cada importación (archivos procesados, entradas
   creadas/actualizadas, avisos por listas o columnas no encontradas y errores) queda registrada
   localmente en la carpeta de importación en `Download/pobvolMyChecks/import/CSV-Import-Log.log`.
-  Puede abrirlo directamente con el botón **Abrir Registro de importación CSV** del diálogo final o
-  en cualquier momento desde **Configuración → Registro de importación CSV** (con **Ajuste de
-  línea** y controles de **zoom** para el tamaño de texto) y vaciarlo si lo desea.
+  Puede abrirlo directamente con el botón **Abrir Registro de importación CSV** desde el diálogo de
+  importación o el diálogo final en **Configuración → Importación CSV** (con **Ajuste de línea** y
+  controles de **zoom** para el tamaño de texto) y vaciarlo si lo desea.
 
 [Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
 
@@ -727,13 +725,15 @@ fuente y negrita) pueden configurarse de forma independiente para cada **Modo** 
 
 ---
 
-### Registro de importación CSV
+### Importación CSV
 
-Consulte el registro de las importaciones CSV realizadas, incluidos avisos y errores. En el diálogo
-del registro puede activar **Ajuste de línea**, cambiar el tamaño del texto con los iconos de lupa
-(**Reducir / Aumentar tamaño de texto**) y vaciar el registro cuando lo desee.
+Abra el diálogo manual de importación CSV para consultar los archivos `.csv` pendientes en la
+carpeta de importación e iniciar la importación explícitamente con **Iniciar importación**. Con
+**Abrir Registro de importación CSV** puede consultar el registro de importaciones realizadas,
+incluidos avisos y errores (con **Ajuste de línea**, **Reducir / Aumentar tamaño de texto** y
+**Vaciar registro**).
 
-<img src="./images/es/settings-csv-import-log.png" width="400" alt="Registro de importación CSV">
+<img src="./images/es/settings-csv-import-log.png" width="400" alt="Importación CSV">
 
 ---
 
@@ -839,24 +839,27 @@ Seleccione el idioma deseado para la aplicación (inglés, alemán, español, fr
 
 ---
 
-### Bloques de texto
+## Bloques de texto
 
 Guarde bloques de texto reutilizables para insertarlos rápidamente al rellenar sus listas.
 
 <img src="./images/es/text-blocks.png" width="400" alt="Bloques de texto">
 
-- **Añadir bloque de texto**: Pulse el botón **`+`** en la esquina inferior derecha. Se abrirá el
-  diálogo "Añadir bloque de texto". Introduzca el texto en el campo y pulse "Guardar" para guardarlo
-  y mostrarlo en la vista general.
-- **Ajustar orden**: En cada entrada se muestra su número de orden (p. ej., `#1`, `#2`), que
-  controla su posición en la lista. Puede mover los elementos paso a paso con las flechas arriba (↑)
-  / abajo (↓) o **mantener pulsada una tarjeta y arrastrarla** directamente a la posición deseada
-  (indicado mediante el icono de arrastre en la esquina inferior derecha de cada tarjeta). Los
-  números de orden de las demás entradas se actualizan automáticamente.
-- **Editar bloque de texto**: Pulse el icono de editar (✏️) en una entrada para abrir el diálogo
-  "Editar bloque de texto" y modificar el contenido.
-- **Eliminar bloque de texto**: Pulse el icono de eliminar (🗑️) en una entrada para abrir una
-  ventana de confirmación.
+### Añadir bloque de texto
+Pulse el botón **`+`** en la esquina inferior derecha. Se abrirá el diálogo "Añadir bloque de texto". 
+Introduzca el texto en el campo y pulse "Guardar" para guardarlo y mostrarlo en la vista general.
+
+### Ajustar orden
+En cada entrada se muestra su número de orden (p. ej., `#1`, `#2`), que controla su posición en la lista. 
+Puede mover los elementos paso a paso con las flechas arriba (↑) / abajo (↓) o **mantener pulsada una 
+tarjeta y arrastrarla** directamente a la posición deseada (indicado mediante el icono de arrastre en 
+la esquina inferior derecha de cada tarjeta). Los números de orden de las demás entradas se actualizan automáticamente.
+
+### Editar bloque de texto
+Pulse el icono de editar (✏️) en una entrada para abrir el diálogo "Editar bloque de texto" y modificar el contenido.
+
+### Eliminar bloque de texto
+Pulse el icono de eliminar (🗑️) en una entrada para abrir una ventana de confirmación.
 
 [Inicio ↑](#-pobvol-my-checks---ayuda-del-usuario)
 

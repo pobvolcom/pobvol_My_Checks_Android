@@ -2028,8 +2028,58 @@ class MainViewModel(
         }
     }
 
+    fun openCsvImportDialog(callerContext: Context) {
+        if (isImportingCsv.get() || _csvImportDialogState.value?.isRunning == true) return
+        val folderPath = com.pobvol.mychecks.util.AppStorageManager.getDisplayImportFolderPath(
+            callerContext,
+        )
+        _csvImportDialogState.value = CsvImportDialogState(
+            isScanning = true,
+            importFolderPath = folderPath,
+        )
+        refreshPendingCsvFiles(callerContext)
+    }
+
+    fun refreshPendingCsvFiles(callerContext: Context) {
+        if (isImportingCsv.get() || _csvImportDialogState.value?.isRunning == true) return
+        val currentFolder = com.pobvol.mychecks.util.AppStorageManager.getDisplayImportFolderPath(
+            callerContext,
+        )
+        _csvImportDialogState.value = CsvImportDialogState(
+            isScanning = true,
+            importFolderPath = currentFolder,
+            pendingFileNames = _csvImportDialogState.value?.pendingFileNames ?: emptyList(),
+        )
+        viewModelScope.launch {
+            val (folderPath, pendingFiles) = withContext(Dispatchers.IO) {
+                val path = com.pobvol.mychecks.util.AppStorageManager.getDisplayImportFolderPath(
+                    callerContext,
+                )
+                val files = com.pobvol.mychecks.util.AppStorageManager.listPendingImportCsvFileNames(
+                    callerContext,
+                )
+                path to files
+            }
+            val current = _csvImportDialogState.value
+            if (current != null && !current.isRunning && !isImportingCsv.get()) {
+                _csvImportDialogState.value = CsvImportDialogState(
+                    isScanning = false,
+                    importFolderPath = folderPath,
+                    pendingFileNames = pendingFiles,
+                )
+            }
+        }
+    }
+
     fun runPendingCsvImports(callerContext: Context) {
         if (!isImportingCsv.compareAndSet(false, true)) return
+        val folderPath = com.pobvol.mychecks.util.AppStorageManager.getDisplayImportFolderPath(
+            callerContext,
+        )
+        _csvImportDialogState.value = CsvImportDialogState(
+            importFolderPath = folderPath,
+            isRunning = true,
+        )
         viewModelScope.launch {
             try {
                 val summary = withContext(Dispatchers.IO) {
@@ -2042,6 +2092,7 @@ class MainViewModel(
                         settingsRepository = settingsRepository,
                         onProgress = { progress ->
                             _csvImportDialogState.value = CsvImportDialogState(
+                                importFolderPath = folderPath,
                                 isRunning = true,
                                 progress = progress,
                             )
@@ -2050,15 +2101,22 @@ class MainViewModel(
                 }
                 if (summary.filesProcessed > 0) {
                     _csvImportDialogState.value = CsvImportDialogState(
+                        importFolderPath = folderPath,
                         isRunning = false,
                         summary = summary,
                     )
                 } else {
-                    _csvImportDialogState.value = null
+                    _csvImportDialogState.value = CsvImportDialogState(
+                        isScanning = false,
+                        importFolderPath = folderPath,
+                        pendingFileNames = emptyList(),
+                        isRunning = false,
+                    )
                 }
             } catch (e: Exception) {
                 AppLogManager.error(callerContext, "CSV import aborted with unexpected error", e)
                 _csvImportDialogState.value = CsvImportDialogState(
+                    importFolderPath = folderPath,
                     isRunning = false,
                     fatalError = e.message?.takeIf { it.isNotBlank() } ?: e.javaClass.simpleName,
                 )

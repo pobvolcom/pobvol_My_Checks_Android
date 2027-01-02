@@ -468,8 +468,8 @@ En cliquant sur [Accepter &amp; Approuver], vous confirmez avoir lu, compris et 
     <string name="msg_settings_file_not_found">Fichier de paramètres introuvable : %1$s</string>
     <string name="msg_settings_import_invalid">Le fichier de paramètres est invalide ou endommagé.</string>
     <string name="msg_settings_import_failed">Échec de l\'importation des paramètres.</string>
-    <string name="settings_menu_app_log">Journal d\'importation CSV</string>
-    <string name="settings_menu_app_log_subtitle">Afficher le journal des imports CSV</string>
+    <string name="settings_menu_app_log">Import CSV</string>
+    <string name="settings_menu_app_log_subtitle">Importer des fichiers CSV et voir le journal</string>
     <string name="app_log_dialog_title">Journal d\'importation CSV</string>
     <string name="app_log_empty">Aucune entrée dans le journal pour le moment.</string>
     <string name="app_log_clear">Vider le journal</string>
@@ -494,6 +494,11 @@ En cliquant sur [Accepter &amp; Approuver], vous confirmez avoir lu, compris et 
     <string name="csv_import_summary_skipped">Lignes ignorées : %1$d</string>
     <string name="csv_import_summary_warnings_errors">Avertissements : %1$d · Erreurs : %2$d</string>
     <string name="csv_import_open_log_button">Ouvrir le Journal d\'importation CSV</string>
+    <string name="csv_import_refresh">Actualiser</string>
+    <string name="csv_import_scanning">Vérification du dossier d\'import…</string>
+    <string name="csv_import_no_pending_files">Aucun fichier CSV trouvé dans le dossier d\'import.</string>
+    <string name="csv_import_pending_files_count">%1$d fichier(s) CSV prêt(s) à importer :</string>
+    <string name="csv_import_start_button">Démarrer l\'import</string>
     <string name="required_questions_progress_label">Progression</string>
     <string name="required_questions_progress_count">%1$d / %2$d (%3$d%%)</string>
 </resources>

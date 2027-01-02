@@ -82,7 +82,7 @@
 * Import inspection data to pre-create entries where you only need to fill in the
   inspection results
 * Save CSV files in a defined format in the import folder `Download/pobvolMyChecks/import/`
-* Start the app to trigger automatic import of the data from the CSV files
+* Start the import manually under **Settings → CSV Import** (no automatic import on app launch)
 
 ### 💾 [Data Management](help/help_en.md#data-management)
 
@@ -97,7 +97,8 @@
 
 * Display mode: Choose the display mode that suits you – System / Light / Dark or custom
 * Display / Colors: Customize the appearance – your colors and font sizes
-* CSV Import Log: Review the log of completed CSV imports including warnings and error messages
+* CSV Import: Inspect pending CSV files in the import folder, start the import manually, and review
+  the CSV Import Log including warnings and error messages
 * Database: Manage the database (export, import, demo data, reset)
 * Export/import settings: Back up your personal settings and import them whenever needed
 * Export/import folder: Choose your preferred export/import folder

@@ -85,7 +85,8 @@
   resultados de la inspección
 * Guarde archivos CSV en un formato definido en la carpeta de importación
   `Download/pobvolMyChecks/import/`
-* Inicie la app para ejecutar la importación automática de los datos desde los archivos CSV
+* Inicie la importación manualmente desde **Configuración → Importación CSV** (sin importación
+  automática al iniciar la app)
 
 ### 💾 [Gestión de datos](help/help_es.md#gestión-de-datos)
 
@@ -101,8 +102,8 @@
 * Modo de visualización: Elija el modo que mejor se adapte a usted – Sistema / Claro / Oscuro o
   personalizado
 * Pantalla / Colores: Personalice la apariencia – sus colores y tamaños de fuente
-* Registro de importación CSV: Revise el registro de las importaciones CSV realizadas, incluidos
-  avisos y errores
+* Importación CSV: Revise los archivos CSV pendientes en la carpeta de importación, inicie la
+  importación manualmente y consulte el Registro de importación CSV con avisos y errores
 * Base de datos: Gestione la base de datos (exportación, importación, datos de demostración,
   restablecimiento)
 * Exportar/importar ajustes: Guarde sus ajustes personales e impórtelos cuando sea necesario

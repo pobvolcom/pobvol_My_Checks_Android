@@ -4,30 +4,40 @@
 
 package com.pobvol.mychecks.ui.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ReceiptLong
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Error
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.UploadFile
 import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
@@ -38,17 +48,22 @@ import androidx.compose.ui.window.DialogProperties
 import com.pobvol.mychecks.R
 import com.pobvol.mychecks.ui.CsvImportDialogState
 import com.pobvol.mychecks.ui.screens.CardSectionTitle
+import com.pobvol.mychecks.ui.screens.appPrimaryButtonColors
 import com.pobvol.mychecks.ui.theme.AppInactiveButton
+import com.pobvol.mychecks.ui.theme.DarkCardBorderGold
 import com.pobvol.mychecks.ui.theme.darkGoldDialogBorderStroke
 import com.pobvol.mychecks.util.CsvSubmissionImporter
 
 @Composable
 fun CsvImportProgressDialog(
     state: CsvImportDialogState,
+    onStartImportClick: () -> Unit,
+    onRefreshPendingClick: () -> Unit,
     onOpenAppLogClick: () -> Unit,
     onDismissRequest: () -> Unit,
 ) {
     val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    val hasResult = state.summary != null || state.fatalError != null
 
     Dialog(
         onDismissRequest = {
@@ -76,7 +91,27 @@ fun CsvImportProgressDialog(
                     .padding(24.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                CardSectionTitle(text = stringResource(R.string.csv_import_dialog_title))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    CardSectionTitle(
+                        text = stringResource(R.string.csv_import_dialog_title),
+                        modifier = Modifier.weight(1f),
+                    )
+                    if (!state.isRunning && !hasResult) {
+                        IconButton(
+                            onClick = onRefreshPendingClick,
+                            enabled = !state.isScanning,
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Refresh,
+                                contentDescription = stringResource(R.string.csv_import_refresh),
+                            )
+                        }
+                    }
+                }
 
                 if (state.isRunning) {
                     val progress = state.progress
@@ -139,7 +174,7 @@ fun CsvImportProgressDialog(
                         )
                         LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
                     }
-                } else {
+                } else if (hasResult) {
                     val summary = state.summary
                     val isError = state.fatalError != null ||
                             (summary != null && summary.errorsCount > 0 && summary.submissionsImported == 0)
@@ -249,23 +284,154 @@ fun CsvImportProgressDialog(
                         }
                     }
 
-                    Row(
+                    Column(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
-                        Button(onClick = onOpenAppLogClick) {
+                        Button(
+                            onClick = onOpenAppLogClick,
+                            colors = appPrimaryButtonColors(),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
                             Icon(
                                 imageVector = Icons.AutoMirrored.Rounded.ReceiptLong,
                                 contentDescription = null,
                                 modifier = Modifier.size(18.dp),
                             )
-                            Spacer(modifier = Modifier.width(6.dp))
+                            Spacer(modifier = Modifier.width(8.dp))
                             Text(stringResource(R.string.csv_import_open_log_button))
                         }
 
-                        AppInactiveButton(onClick = onDismissRequest) {
-                            Text(stringResource(R.string.close))
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.End,
+                        ) {
+                            AppInactiveButton(onClick = onDismissRequest) {
+                                Text(stringResource(R.string.close))
+                            }
+                        }
+                    }
+                } else {
+                    if (state.importFolderPath.isNotBlank()) {
+                        Text(
+                            text = state.importFolderPath,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+
+                    val boxBg = if (isDark) Color(0xFF121418) else Color(0xFFF4F6FA)
+                    val boxBorder = if (isDark) {
+                        DarkCardBorderGold.copy(alpha = 0.5f)
+                    } else {
+                        MaterialTheme.colorScheme.outlineVariant
+                    }
+
+                    when {
+                        state.isScanning -> {
+                            Text(
+                                text = stringResource(R.string.csv_import_scanning),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                        }
+
+                        state.pendingFileNames.isEmpty() -> {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(boxBg)
+                                    .border(1.dp, boxBorder, RoundedCornerShape(12.dp))
+                                    .padding(12.dp),
+                            ) {
+                                Text(
+                                    text = stringResource(R.string.csv_import_no_pending_files),
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+
+                        else -> {
+                            Text(
+                                text = stringResource(
+                                    R.string.csv_import_pending_files_count,
+                                    state.pendingFileNames.size,
+                                ),
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface,
+                            )
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .heightIn(max = 180.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(boxBg)
+                                    .border(1.dp, boxBorder, RoundedCornerShape(12.dp))
+                                    .padding(12.dp),
+                            ) {
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .verticalScroll(rememberScrollState()),
+                                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                                ) {
+                                    state.pendingFileNames.forEach { fileName ->
+                                        Text(
+                                            text = "• $fileName",
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            color = MaterialTheme.colorScheme.onSurface,
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    Column(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Button(
+                            onClick = onStartImportClick,
+                            enabled = !state.isScanning && state.pendingFileNames.isNotEmpty(),
+                            colors = appPrimaryButtonColors(),
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.UploadFile,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(stringResource(R.string.csv_import_start_button))
+                        }
+
+                        AppInactiveButton(
+                            onClick = onOpenAppLogClick,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Rounded.ReceiptLong,
+                                contentDescription = null,
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(stringResource(R.string.csv_import_open_log_button))
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.End,
+                        ) {
+                            AppInactiveButton(onClick = onDismissRequest) {
+                                Text(stringResource(R.string.close))
+                            }
                         }
                     }
                 }

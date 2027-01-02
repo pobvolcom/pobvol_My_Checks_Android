@@ -716,6 +716,52 @@ object AppStorageManager {
         }
     }
 
+    fun getDisplayImportFolderPath(context: Context, folderUri: String? = null): String {
+        val rootPath = getDisplayFolderPath(context, folderUri)
+        return "$rootPath/$SUBFOLDER_IMPORT"
+    }
+
+    /**
+     * Lists the filenames of all pending `*.csv` files in the `import` subfolder (ignoring
+     * `*.csv.done` and other extensions), sorted alphabetically, without reading file contents.
+     * Uses the confirmed SAF folder when available and falls back to the direct
+     * `Download/pobvolMyChecks/import` directory otherwise.
+     */
+    fun listPendingImportCsvFileNames(context: Context): List<String> {
+        val treeUri = getActiveTreeUri(context)
+        if (treeUri != null) {
+            val (_, entries) = querySubfolderChildren(context, treeUri, SUBFOLDER_IMPORT)
+                ?: return emptyList()
+            return entries
+                .asSequence()
+                .filter { it.isFile && it.name.endsWith(".csv", ignoreCase = true) }
+                .map { it.name }
+                .sortedBy { it.lowercase() }
+                .toList()
+        }
+
+        val directImportDir = File(
+            File(
+                Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS),
+                DEFAULT_ROOT_FOLDER_NAME,
+            ),
+            SUBFOLDER_IMPORT,
+        )
+        if (!directImportDir.exists() || !directImportDir.isDirectory) return emptyList()
+
+        return try {
+            directImportDir.listFiles()
+                ?.asSequence()
+                ?.filter { it.isFile && it.name.endsWith(".csv", ignoreCase = true) }
+                ?.map { it.name }
+                ?.sortedBy { it.lowercase() }
+                ?.toList()
+                ?: emptyList()
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }
+
     /**
      * Lists all pending `*.csv` files in the `import` subfolder (ignoring `*.csv.done` and
      * other extensions), sorted alphabetically by filename.

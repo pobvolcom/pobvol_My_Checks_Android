@@ -67,7 +67,7 @@ The app was developed with Google Android Studio, Gemini, and Antigravity.
   * Import inspection data to pre-create entries where you only need to fill in the
     inspection results
   * Save CSV files in a defined format in the import folder `Download/pobvolMyChecks/import/`
-  * Start the app to trigger automatic import of the data from the CSV files
+  * Start the import manually under **Settings → CSV Import** (no automatic import on app launch)
 
 * 💾 **[Data Management](#data-management)**
   * Full offline functionality – no internet connection required
@@ -83,32 +83,27 @@ The app was developed with Google Android Studio, Gemini, and Antigravity.
 
 ## Dashboard
 
-The dashboard is your starting point.
+The dashboard is your starting point. Use the dashboard cards to navigate to your [Lists](#my-lists) and [Entries / PDF Logs](#my-entries--pdf-logs).
 
 <img src="./images/en/dashboard.png" alt="Dashboard">
 
-Use the dashboard cards to navigate to your [Lists](#my-lists) and [Entries / PDF Logs](#my-entries--pdf-logs):
+### My Lists
+Shows the number of lists and opens the [My Lists](#my-lists) screen.
 
-- **My Lists**: Shows the number of lists and opens the [My Lists](#my-lists)
-  screen.
+### My Entries by Status
+Displays the number of entries per status (**All**, **Signed**, **Completed**, **In process**) 
+as a bar chart with each count shown directly above its bar. Tapping a bar opens [My Entries](#my-entries--pdf-logs) 
+pre-filtered by the selected status; tapping the card header opens all entries.
 
-- **My Entries by Status**: Displays the number of entries per status (**All**, **Signed**,
-  **Completed**, **In process**) as a bar chart with each count shown directly above its bar.
-  Tapping a bar opens [My Entries](#my-entries--pdf-logs) pre-filtered by the selected status; tapping the card
-  header opens all entries.
+### My Entries by Month
+Displays the number of entries per month as a bar chart (with each count shown directly above its bar) 
+for the last 6 months with values. If values exist for more than 6 months, you can scroll left and 
+right by swiping or using the arrow buttons. Tapping a month bar opens [My Entries](#my-entries--pdf-logs) pre-filtered 
+to the selected month; tapping the card header opens all entries.
 
-- **My Entries by Month**: Displays the number of entries per month as a bar chart (with each
-  count shown directly above its bar) for the last 6 months with values. If values exist for more
-  than 6 months, you can scroll left and right by swiping or using the arrow buttons. Tapping a
-  month bar opens [My Entries](#my-entries--pdf-logs) pre-filtered to the selected month; tapping the card header
-  opens all entries.
-
-Tap the menu icon at the top left to open a menu. Here you have access to
-- the license agreement,
-- your [Settings](#your-settings),
-- this user help (in the app, use the zoom icons in the top right to adjust the font size and tap
-  any screenshot to open and zoom it full-screen),
-- and you can close the app.
+### Menu
+Tap the menu icon at the top left to open a menu. Here you have access to the license agreement, 
+your [Settings](#your-settings), this user help and you can close the app.
 
 [Top ↑](#-pobvol-my-checks---user-help)
 
@@ -594,16 +589,18 @@ must be URL-encoded.)*
 
 ## Import from CSV Files
 
-With automatic CSV import, you can bulk-import entries (such as customer, asset, or equipment master
+With manual CSV import, you can bulk-import entries (such as customer, asset, or equipment master
 data) from CSV files directly into existing lists.
 
 * **Import folder:** Place one or more `.csv` files in the subfolder
   `Download/pobvolMyChecks/import/`.
-* **Automatic execution:** On app startup (and right after confirming the export folder), all
-  pending `.csv` files are processed automatically. A progress dialog shows the current file and
-  step, followed by a completion summary (created, updated, warnings/errors).
+* **Manual start (security):** For security reasons, CSV import never runs automatically on app
+  startup. Open **Settings → CSV Import**, review the pending `.csv` files found in the import
+  folder, and tap **Start Import** to run the import explicitly. Nothing is imported unless you
+  start it yourself. A progress dialog shows the current file and step, followed by a completion
+  summary (created, updated, warnings/errors).
 * **Duplicate protection:** After processing, each `<name>.csv` file is automatically renamed to
-  `<name>.csv.done` so it will not be imported again on subsequent launches.
+  `<name>.csv.done` so it will not be imported again in future import runs.
 
 **CSV file format:**
 
@@ -632,7 +629,7 @@ data;Customers;A002 Import;Main St 2, 12345 City;B. Name;0123-789;b@example.com;
 * **CSV Import Log:** Every import run (processed files, created/updated entries, warnings for
   unmatched lists or columns, and errors) is recorded locally in the import directory at
   `Download/pobvolMyChecks/import/CSV-Import-Log.log`. You can open the log directly via **Open CSV
-  Import Log** in the completion dialog or anytime under **Settings → CSV Import Log** (with **Line
+  Import Log** inside the import or completion dialog under **Settings → CSV Import** (with **Line
   wrap** and **Zoom Out / Zoom In** text size controls), and clear it whenever needed.
 
 [Top ↑](#-pobvol-my-checks---user-help)
@@ -709,13 +706,14 @@ Mode*, *Custom Theme*) and **Card Type** (*List*, *Entries*, *Other*).
 
 ---
 
-### CSV Import Log
+### CSV Import
 
-Review the log of completed CSV imports including warnings and error messages. In the log dialog,
-you can toggle **Line wrap**, adjust the font size using the zoom icons (**Decrease / Increase text
-size**), and clear the log whenever needed.
+Open the manual CSV import dialog to inspect any pending `.csv` files in the import folder and
+explicitly start the import via **Start Import**. Tap **Open CSV Import Log** to review the log of
+completed CSV imports including warnings and error messages (with **Line wrap**, **Decrease /
+Increase text size**, and **Clear Log**).
 
-<img src="./images/en/settings-csv-import-log.png" width="400" alt="CSV Import Log">
+<img src="./images/en/settings-csv-import-log.png" width="400" alt="CSV Import">
 
 ---
 
@@ -816,23 +814,27 @@ Choose your preferred app language (English, German, Spanish, French).
 
 ---
 
-### Text Blocks
+## Text Blocks
 
 Store reusable standard texts so you can quickly insert them when filling out lists.
 
 <img src="./images/en/text-blocks.png" width="400" alt="Text Blocks">
 
-- **Add Text Block**: Simply tap the **`+`** button in the lower right corner. The "Add Text Block"
-  dialog opens. Enter the text in the field and tap "Save" to store your text block and display it
-  in the overview.
-- **Adjust Order**: A sort number is displayed for each entry (e.g., `#1`, `#2`). This controls the
-  position in the list. You can either use the Up (↑) / Down (↓) arrows to move items step by step,
-  or **long-press and drag** any card directly to its new position (indicated by the drag handle
-  icon in the bottom right corner of each card). Any change automatically adjusts the sort numbers
-  of the other entries.
-- **Edit Text Block**: Tap the edit icon (✏️) on an entry to open the "Edit Text Block" dialog and
-  modify the text.
-- **Delete Text Block**: Tap the delete icon (🗑️) on an entry to open a confirmation window.
+### Add Text Block
+Simply tap the **`+`** button in the lower right corner. The "Add Text Block" dialog opens. Enter the 
+text in the field and tap "Save" to store your text block and display it in the overview.
+
+### Adjust Order
+A sort number is displayed for each entry (e.g., `#1`, `#2`). This controls the position in the list. 
+You can either use the Up (↑) / Down (↓) arrows to move items step by step, or **long-press and drag** 
+any card directly to its new position (indicated by the drag handle icon in the bottom right corner 
+of each card). Any change automatically adjusts the sort numbers of the other entries.
+
+### Edit Text Block
+Tap the edit icon (✏️) on an entry to open the "Edit Text Block" dialog and modify the text.
+
+### Delete Text Block
+Tap the delete icon (🗑️) on an entry to open a confirmation window.
 
 [Top ↑](#-pobvol-my-checks---user-help)
 

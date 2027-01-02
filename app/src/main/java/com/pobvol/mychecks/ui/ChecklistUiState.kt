@@ -88,6 +88,9 @@ data class AnswerInput(
 )
 
 data class CsvImportDialogState(
+    val isScanning: Boolean = false,
+    val importFolderPath: String = "",
+    val pendingFileNames: List<String> = emptyList(),
     val isRunning: Boolean = false,
     val progress: CsvSubmissionImporter.ImportProgress? = null,
     val summary: CsvSubmissionImporter.ImportSummary? = null,

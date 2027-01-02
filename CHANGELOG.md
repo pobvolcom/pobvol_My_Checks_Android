@@ -6,6 +6,13 @@ All notable changes to **pobvol My Checks** are documented in this file.
 
 ### Security
 
+- **Manual-only CSV import (`MainActivity`, `MainViewModel`, `AppStorageManager`,
+  `SettingsMenuScreen`, `CsvImportProgressDialog`)**: disabled automatic CSV import on app launch
+  so files placed in `Download/pobvolMyChecks/import/` are never processed without explicit user
+  action; renamed the Settings menu entry *CSV Import Log* to **CSV Import** (*CSV-Import* /
+  *Importación CSV* / *Import CSV*), which opens the import dialog listing pending `.csv` filenames
+  (without reading file contents), lets the user start the import via **Start Import**, and keeps
+  direct access to **Open CSV Import Log**.
 - **Hardened SQLite database import (`SqlExporter`, `MainViewModel`)**: routed both local backup
   and URI database imports through staged validation (`importDatabaseFromStream`) that copies the
   input to a temporary cache file, verifies the SQLite 3 magic header and `PRAGMA quick_check`,
