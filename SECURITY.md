@@ -24,12 +24,8 @@ Only the latest published release of **pobvol My Checks** on [GitHub Releases](h
 ## Reporting a Vulnerability
 
 If you discover a security vulnerability (for example, related to deep link handling, intent/FileProvider exposure, CSV import, SQL export/import, or local data handling):
-
-1. **Please do not open a public GitHub issue.**
-2. Report the issue privately via email to **poppi66292@gmail.com** (or via GitHub's private vulnerability reporting if enabled on the repository).
-3. Include a clear description of the vulnerability, steps to reproduce, and affected app/Android versions.
-
-You can expect an initial acknowledgment within a few days, followed by coordination on a fix and disclosure timeline.
+Please open a GitHub issue and include a clear description of the vulnerability, steps to reproduce,
+and affected app/Android versions.
 
 ---
 
@@ -55,9 +51,6 @@ Nur das jeweils neueste veröffentlichte Release von **pobvol My Checks** auf [G
 ## Sicherheitslücke melden
 
 Wenn Sie eine Sicherheitslücke entdecken (z. B. im Zusammenhang mit Deeplinks, Intent-/FileProvider-Freigaben, CSV-Import, SQL-Export/-Import oder lokaler Datenverarbeitung):
+Bitte erstellen Sie ein GitHub-Issue und beschreiben Sie die Schwachstelle, die Schritte zur
+Reproduktion sowie die betroffenen App- und Android-Versionen möglichst genau.
 
-1. **Bitte erstellen Sie kein öffentliches GitHub-Issue.**
-2. Melden Sie das Problem vertraulich per E-Mail an **poppi66292@gmail.com** (oder über die private Schwachstellenmeldung auf GitHub, sofern im Repository aktiviert).
-3. Beschreiben Sie die Schwachstelle, die Schritte zur Reproduktion sowie die betroffenen App- und Android-Versionen möglichst genau.
-
-Sie erhalten innerhalb weniger Tage eine erste Rückmeldung, gefolgt von der Abstimmung zur Behebung und Veröffentlichung.
