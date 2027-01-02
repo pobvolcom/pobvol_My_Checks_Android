@@ -1,3 +1,7 @@
+🌐 [English](#privacy-policy-for-pobvol-my-checks) | [Deutsch](#datenschutzerklärung-für-pobvol-my-checks)
+
+---
+
 # Privacy Policy for pobvol My Checks
 
 **Effective Date:** January 2, 2027
@@ -87,3 +91,97 @@ at:
 - **Developer:** Volker Pobloth, pobvol Software Services (poppi66292@gmail.com)
 - **GitHub
   Repository:** [https://github.com/pobvolcom/pobvol_My_Checks_Android](https://github.com/pobvolcom/pobvol_My_Checks_Android)
+
+---
+
+# Datenschutzerklärung für pobvol My Checks
+
+**Stand:** 2. Januar 2027
+
+Die App **pobvol My Checks** wird als freie Open-Source-Anwendung für Android entwickelt. Diese
+Datenschutzerklärung erläutert, wie die App mit Ihren Daten umgeht.
+
+## 1. Datenerhebung und -verwendung
+
+**Datenschutz ist ein zentrales Grundprinzip dieser App.**
+
+- **Keine Erhebung personenbezogener Daten & keine Telemetrie:** Die App erhebt, überträgt,
+  speichert oder teilt keinerlei personenbezogene Daten, Nutzungsanalysen, Werbe-IDs oder
+  Telemetriedaten.
+- **Ausschließlich lokale Speicherung:** Alle Listen, Fragen, Einträge, Antworten, optional vom
+  Nutzer ausgelöste GPS-Koordinaten, Fotos, angehängte PDF-Dokumente, Textbausteine, Unterschriften,
+  CSV-Importdateien/-Logs und persönlichen Einstellungen werden ausschließlich lokal auf Ihrem Gerät
+  im geschützten App-Speicher (`/data/data/com.pobvol.mychecks` – SQLite-/Room-Datenbank, DataStore
+  und SharedPreferences) sowie in lokalen Export-Ordnern (`Download/pobvolMyChecks` oder einem von
+  Ihnen ausdrücklich über das Android Storage Access Framework gewählten lokalen Ordner)
+  gespeichert.
+- **Keine Cloud-Übertragung & kein Cloud-Auto-Backup:** Die App überträgt weder Prüfdaten noch
+  Standortdaten an externe Cloud-Server oder Dritte, und Android-Cloud-Backups (`allowBackup` /
+  `<cloud-backup>`) sind explizit deaktiviert. Sämtliche Datenvorgänge (z. B. Datenbanksicherungen,
+  SQL-Exporte, CSV-Importe, Einstellungs-JSON-Export/-Import sowie PDF-Protokoll- und
+  Diagramm-Erstellung) erfolgen ausschließlich lokal auf Ihrem Gerät.
+- **Geräte-ID:** Beim erstmaligen Erstellen der Datenbank wird lokal eine zufällige eindeutige UUID
+  erzeugt. Diese ID verbleibt auf Ihrem Gerät und wird nicht an externe Server übertragen.
+- **Deeplinks:** Eingehende Deeplinks (`pobvolmychecks://fill?...` und `mychecks://fill?...`)
+  werden ausschließlich lokal auf Ihrem Gerät verarbeitet, um Formulare vorzubelegen, und niemals an
+  externe Server gesendet.
+
+## 2. Netzwerkaktivität & externe Apps
+
+Die App arbeitet für alle Abläufe zu 100 % offline und fordert keine Android-`INTERNET`-Berechtigung
+an. Es finden keinerlei Hintergrund-Netzwerkanfragen statt.
+
+- **Externe Weblinks & QR-Codes:** Beim Antippen von Weblinks oder gescannten URL-Buttons wird der
+  Link ausschließlich auf Ihren ausdrücklichen Wunsch im Standard-Webbrowser Ihres Geräts geöffnet.
+- **Externe Karten-Apps (`Auf Karte öffnen`):** Wenn eine GPS-Koordinaten-Antwort vorhanden ist,
+  übergibt ein Tipp auf **Auf Karte öffnen** den gespeicherten Breiten- und Längengrad per
+  Android-`geo:`-Intent ausschließlich auf Ihren ausdrücklichen Wunsch an eine auf Ihrem Gerät
+  installierte Karten-App. Ab diesem Zeitpunkt gilt die Datenschutzerklärung der gewählten
+  Karten-App.
+- **Externe PDF-Viewer & Teilen:** Beim Öffnen oder Teilen eines erzeugten PDF-Protokolls,
+  Diagramm-PDFs oder angehängten PDF-Dokuments gewährt die App der von Ihnen gewählten PDF-Viewer-
+  oder Teilen-App temporären Lesezugriff über den Android `FileProvider`.
+- **App-Updates über Obtainium / GitHub:** App-Updates werden extern vom Nutzer über Open-Source-Tools
+  wie [Obtainium](https://github.com/ImranR98/Obtainium) oder durch direkten Download der Releases
+  von [GitHub](https://github.com/pobvolcom/pobvol_My_Checks_Android/releases/latest) verwaltet.
+
+## 3. Berechtigungen
+
+Die App fordert bestimmte Geräteberechtigungen ausschließlich für ihre Kernfunktionen an:
+
+- **STANDORT (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`):** Optional und ausschließlich auf
+  Anforderung, wenn Sie in einer *GPS-Koordinaten*-Frage ausdrücklich auf **GPS-Position ermitteln**
+  tippen. Der Standort wird direkt über den nativen Android-`LocationManager` ohne Google Play
+  Services ermittelt. Die App erfasst Ihren Standort niemals im Hintergrund
+  (`ACCESS_BACKGROUND_LOCATION` wird nicht angefordert). Erfasste Koordinaten werden ausschließlich
+  lokal auf Ihrem Gerät als Teil Ihrer Antwort (sowie in von Ihnen ausgelösten PDF-/SQL-Exporten)
+  gespeichert.
+- **KAMERA:** Optional und ausschließlich lokal auf dem Gerät zum Scannen von QR-Codes/Barcodes
+  sowie zum Aufnehmen von Fotoanhängen für Antworten. Fotos werden lokal gespeichert.
+- **NFC:** Optional und ausschließlich lokal auf dem Gerät zum Auslesen von NFC-Tags.
+- **SPEICHER / MEDIEN & SAF-ORDNERZUGRIFF:** Dient dem lokalen Speichern und Lesen von erzeugten
+  PDF-Protokollen, Diagramm-PDFs, Fotos, angehängten PDF-Dokumenten, SQL-Backups, Datenbankkopien,
+  CSV-Importdateien/-Logs und Einstellungs-JSON-Exporten im lokalen Ordner
+  `Download/pobvolMyChecks` (oder einem ausdrücklich über das Android Storage Access Framework
+  freigegebenen Ordner).
+
+## 4. Dienste von Drittanbietern
+
+Die App enthält **keinerlei** Werbenetzwerke, kommerzielle Tracking-SDKs oder Analysedienste von
+Drittanbietern (z. B. kein Firebase Analytics, kein Google Analytics, kein Facebook SDK, keine
+Crash-Reporter). Die GPS-Standortermittlung nutzt direkt den integrierten Android-`LocationManager`
+ohne Google Play Services oder externe Standort-SDKs. Das Scannen von QR-Codes verwendet das
+eingebettete On-Device-Modell von ML Kit Barcode Scanning vollständig offline (die App besitzt keine
+`INTERNET`-Berechtigung und kann keine Daten an Google oder Dritte senden).
+
+## 5. Änderungen dieser Datenschutzerklärung
+
+Diese Datenschutzerklärung kann gelegentlich aktualisiert werden. Es wird empfohlen, diese Seite
+regelmäßig auf Änderungen zu prüfen.
+
+## 6. Kontakt
+
+Bei Fragen oder Hinweisen zu dieser Datenschutzerklärung wenden Sie sich bitte an:
+
+- **Entwickler:** Volker Pobloth, pobvol Software Services (poppi66292@gmail.com)
+- **GitHub-Repository:** [https://github.com/pobvolcom/pobvol_My_Checks_Android](https://github.com/pobvolcom/pobvol_My_Checks_Android)

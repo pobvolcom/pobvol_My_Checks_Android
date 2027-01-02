@@ -195,7 +195,7 @@ Das Bild visualisiert die Beziehungen und Struktur der SQLite-Datenbank – von 
 
 * **100 % lokale Speicherung:** Alle Listen, Einträge, PDF-Protokolle, Fotos, Textbausteine und Einstellungen werden ausschließlich lokal auf Ihrem Gerät gespeichert.
 * **Keine Datenweitergabe:** Es werden keinerlei Daten an externe Server, Cloud-Dienste oder Dritte übertragen. Sie behalten jederzeit die volle Kontrolle über Ihre Prüfdaten.
-* [Datenschutzerklärung (Privacy Policy)](PRIVACY_POLICY.md)
+* [Datenschutzerklärung](PRIVACY_POLICY.md#datenschutzerklärung-für-pobvol-my-checks)
 
 ---
 
